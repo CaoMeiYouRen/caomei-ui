@@ -19,7 +19,9 @@ name: Downstream Compat
 # - **未覆盖 + 风险（接入即登记，不得读成已覆盖）**：
 #   - `dependfix`：仓库内未检出 e2e / 视觉回归脚本（根与 `apps/platform` 均只有 vitest），两项均未覆盖；
 #     该仓的 `inert` 手势用例在本地手工复核，不属本工作流受检面。
-#   - `caomei-auth`：无 e2e 脚本，**关键流未覆盖**；视觉回归经 `test:visual` 覆盖。
+#   - `caomei-auth`：无 e2e 脚本，**关键流未覆盖**；视觉回归脚本 `test:visual` 内部会重新安装并受其
+#     `.npmrc` 的 `minimumReleaseAge` 约束——刚发布的版本在其锁文件校验中被拒（1.5.0 实测
+#     `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`），故该仓**视觉回归在本工作流内不可覆盖**，按风险登记。
 #   - `momei`：关键流 `test:e2e:critical` 与视觉回归 `test:visual` 均覆盖。
 #   上述判定取自各仓 `package.json` 的 `scripts`（2026-11-28 复核）；下游移除对应脚本时本工作流会红，
 #   届时按下游实际能力重登。
@@ -74,7 +76,9 @@ jobs:
             timeout-minutes: 60
             # 无 e2e 脚本：关键流未覆盖（见文件头「未覆盖 + 风险」）
             critical-command: ''
-            visual-command: pnpm test:visual
+            # 视觉脚本内部会重新安装并受其 `.npmrc` 的 minimumReleaseAge 约束，刚发布的版本被拒
+            # （1.5.0 实测 ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION）→ 无法在本工作流内覆盖，按未覆盖登记
+            visual-command: ''
             setup-command: |
               pnpm exec nuxt prepare
             typecheck-command: pnpm typecheck

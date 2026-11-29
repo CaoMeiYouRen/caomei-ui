@@ -42,10 +42,14 @@
 - **qrcode 直接依赖**：`artifacts/review-gate/2026-11-29-qrcode-direct-dependency.md` → `standard` `Pass`（0 blocker / 3 warning）。
 - **归档批次（本记录）**：见 §7。
 
-## 6. 发布收口结果（执行后回填）
+## 6. 发布收口结果
 
-- 待回填：release run 结论、npm `dist-tags.latest`、tag、GitHub Release、`docs:check:version` 与下游兼容 dispatch。
+- **发布**：`release.yml` run `46224427115` → **success**（`workflow_dispatch`，OIDC Trusted Publishing，无需本地 token）；semantic-release 由 `feat` 提交推断为 **`1.5.0`**，发布提交 `977a4bc1 chore(release): 1.5.0 [skip ci]`。
+- **产物**：npm `dist-tags.latest` = **`1.5.0`**；`npm view caomei-ui@1.5.0 dependencies.qrcode` = `^1.5.4`（直接依赖已随包发布）；tag `v1.5.0` 已推；GitHub Release `v1.5.0` 已建（非 draft）。
+- **下游兼容 dispatch**（发布成功后自动触发，run `46225224941`）：`dependfix` success、`momei` success（含新增的关键流 + 视觉两步）、`caomei-auth` **failure** —— 根因是该仓视觉脚本 rsync 到固定路径 `/tmp/opencode/...`（runner 上不存在）。已补 `mkdir -p /tmp/opencode`（PR #82，merge `b911791b`）；重跑 `46226433350` 后失败面变为该仓 `test:visual` 内部重新安装时的 `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`（其 `.npmrc` 的发布年龄策略拒绝刚发布的版本），本工作流在不改下游的前提下无法绕过 → 按既定口径把 `caomei-auth` 的视觉回归登记为**未覆盖 + 风险**（PR #83），其关键流此前已因无 e2e 脚本登记为未覆盖。
+- **发布未回滚**：`1.5.0` 已发布且产物校验正常；失败面是下游 CI 环境策略，非本库缺陷（同 run 的 dependfix / momei 证明兼容）。
 
 ## 7. 归档批次 Review Gate
 
-- 待回填。
+- **R1（`quick`，2026-11-29）**：**Pass** —— 0 blocker；1 warning（`docs-integrity` 提示 `todo.md` 的 H1/H2 由 4 降为 3，属归档预期缩减）。首跑被 `check-stage-counts` 的 `phase-state-residue`（状态段含阶段编号与归档链接）与 6 处链接深度问题拦下，均已修复并复跑 `governance:check` 全绿。
+- **发布后修复两批**：`ci/downstream-visual-tmpdir`（`quick` Pass）与 `ci/caomei-auth-visual-policy`（`quick` Pass），结论与证据分别见 `artifacts/review-gate/2026-11-29-downstream-visual-tmpdir.md` 与本条。

@@ -2,13 +2,13 @@
 
 The chart wrapper renders Apache ECharts charts inside a page: `option` is forwarded verbatim, the container resizes automatically, and the kernel is **loaded on demand** with a placeholder fallback when it is missing.
 
-> **Prerequisite: install `vue-echarts` and `echarts` before use**
+> **Browser usage: install the kernel and pass it through `kernel`**
 >
 > ```bash
 > pnpm add vue-echarts echarts
 > ```
 >
-> Both are **optional peer dependencies** (this library never installs them for you, and the public type surface never references them). **Without them installed**, the bundler resolves the loader's dynamic `import()` (a literal specifier) through the module graph, so **any bundle that reaches the package root fails at build time** with "cannot resolve vue-echarts", whether or not this component is used (measured with a consumer fixture, `pnpm check:optional-peer`). Install both alongside this library. See “Dependencies and on-demand registration” below.
+> Both are **optional peer dependencies** (this library never installs them for you, and the public type surface never references them). A missing peer no longer blocks the build — the loader uses a runtime specifier, so the bundler does not resolve it; but the browser cannot resolve a bare specifier, so the consumer imports the kernel and passes `kernel` (see "Basic usage"). Without injection the loader falls back to the runtime specifier, which suits Node / SSR. See “Dependencies and on-demand registration” below.
 
 ## Basic usage
 
@@ -35,7 +35,8 @@ The chart wrapper renders Apache ECharts charts inside a page: `option` is forwa
     **The renderer must be registered too**: `initOptions.renderer` only selects which one to use — both `canvas` and `svg` renderers must be imported via `use()` (`canvas` is the default); the `svg` renderer emits real DOM, which is convenient for tests and screenshot diffs.
 
 - Registration and chart instances share one kernel module (`vue-echarts` and this library both take the runtime from `echarts/core`), so no extra wiring is needed.
-- `vue-echarts` styles are **loaded on demand** by the component; no manual `import` is required.
+- `vue-echarts` styles are imported by the consumer when the kernel is injected (`import 'vue-echarts/style.css'`); without injection the component does not load styles.
+- With an injected kernel, ECharts locale bundles (`echarts/i18n/*`) are imported and registered by the consumer; non-built-in locales (such as ja / ko) need their bundles imported there.
 - The kernel is loaded after mount, so **SSR / SSG only renders the placeholder** and never touches the DOM on the server.
 
 ## Container and autoresize

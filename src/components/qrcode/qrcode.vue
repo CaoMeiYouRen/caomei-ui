@@ -92,7 +92,7 @@ async function render(): Promise<void> {
         dataUrl.value = ''
         status.value = 'failed'
         warnDev(
-            `[CaomeiQRCode] 二维码生成失败，请确认已安装可选依赖 qrcode 且内容可编码。${String(error)}`,
+            `[CaomeiQRCode] 二维码生成失败，请确认内容可编码（qrcode 内核随本库安装）。${String(error)}`,
         )
     }
 }

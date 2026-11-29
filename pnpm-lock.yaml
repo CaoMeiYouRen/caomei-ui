@@ -49,6 +49,9 @@ importers:
       embla-carousel-vue:
         specifier: 8.6.0
         version: 8.6.0(vue@3.5.45(typescript@6.0.3))
+      qrcode:
+        specifier: ^1.5.4
+        version: 1.5.4
       reka-ui:
         specifier: 2.11.0
         version: 2.11.0(vue@3.5.45(typescript@6.0.3))
@@ -149,9 +152,6 @@ importers:
       postcss:
         specifier: ^8.5.18
         version: 8.5.32
-      qrcode:
-        specifier: ^1.5.4
-        version: 1.5.4
       sass:
         specifier: ^1.104.0
         version: 1.108.2

@@ -17,7 +17,7 @@
  *   node scripts/release/check-optional-peer-consumer.mjs   # 任一断言不符 exit 1
  */
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,8 +26,12 @@ import { isDirectExecution } from '../shared/cli.mjs'
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const VITE_BIN = join(REPO_ROOT, 'node_modules', '.bin', 'vite')
 
-/** 消费方必需的运行时依赖（可选 peer 除外） */
-const RUNTIME_DEPS = ['vue', 'reka-ui', '@internationalized', '@tanstack', '@lucide']
+/**
+ * 消费方必需的依赖：`vue`（peer）+ 本包全部 `dependencies`（含 `qrcode`）。
+ * 打包器在摇树前解析整张模块图，任一 import 解析失败都会中止构建，与被测 peer 无关。
+ */
+const PACKAGE_DEPS = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).dependencies
+const RUNTIME_DEPS = ['vue', ...Object.keys(PACKAGE_DEPS)]
 
 /**
  * 消费方构建配置：把其它可选 peer 一律 external，隔离出待测 peer。
@@ -38,7 +42,7 @@ const VITE_CONFIG = `export default {
     build: {
         rollupOptions: {
             external: [
-                'vue-echarts', 'vue-echarts/style.css',
+                'vue-echarts/style.css',
                 'md-editor-v3', 'md-editor-v3/lib/style.css',
                 'echarts', /^echarts\\//, '@vavt/cm-extension', /^@vavt\\//,
             ],
@@ -54,21 +58,22 @@ function linkDependency(root, name) {
     symlinkSync(target, link, 'dir')
 }
 
-function createConsumer({ useQRCode, withQRCode }) {
+function createConsumer({ useChart, withChart }) {
     const root = mkdtempSync(join(tmpdir(), 'caomei-ui-consumer-'))
     mkdirSync(join(root, 'node_modules'), { recursive: true })
     cpSync(join(REPO_ROOT, 'dist'), join(root, 'node_modules', 'caomei-ui'), { recursive: true })
     for (const dep of RUNTIME_DEPS) {
         linkDependency(root, dep)
     }
-    if (withQRCode) {
-        linkDependency(root, 'qrcode')
+    if (withChart) {
+        linkDependency(root, 'vue-echarts')
+        linkDependency(root, 'echarts')
     }
     writeFileSync(join(root, 'index.html'), '<!DOCTYPE html><html><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>\n')
     writeFileSync(
         join(root, 'main.js'),
-        useQRCode
-            ? 'import { createApp, h } from \'vue\'\nimport { CaomeiQRCode } from \'caomei-ui\'\ncreateApp(() => h(CaomeiQRCode, { value: \'https://example.com\' })).mount(\'#app\')\n'
+        useChart
+            ? 'import { createApp, h } from \'vue\'\nimport { CaomeiChart } from \'caomei-ui\'\ncreateApp(() => h(CaomeiChart, { option: {} })).mount(\'#app\')\n'
             : 'import { createApp, h } from \'vue\'\nimport { CaomeiButton } from \'caomei-ui\'\ncreateApp(() => h(CaomeiButton, null, () => \'ok\')).mount(\'#app\')\n',
     )
     writeFileSync(join(root, 'vite.config.mjs'), VITE_CONFIG)
@@ -83,8 +88,8 @@ function build(root) {
     })
 }
 
-function assertCase(label, useQRCode, withQRCode, expectSuccess) {
-    const root = createConsumer({ useQRCode, withQRCode })
+function assertCase(label, useChart, withChart, expectSuccess) {
+    const root = createConsumer({ useChart, withChart })
     try {
         const result = build(root)
         const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
@@ -99,10 +104,10 @@ function assertCase(label, useQRCode, withQRCode, expectSuccess) {
         if (success) {
             throw new Error(`${label}：预期构建失败，实际成功（可选 peer 未被解析？）`)
         }
-        if (!/qrcode/.test(output)) {
-            throw new Error(`${label}：构建失败但错误信息未点名 qrcode\n${output}`)
+        if (!/vue-echarts/.test(output)) {
+            throw new Error(`${label}：构建失败但错误信息未点名 vue-echarts\n${output}`)
         }
-        console.info(`[optional-peer] ${label}：构建失败且点名 qrcode（符合预期）`)
+        console.info(`[optional-peer] ${label}：构建失败且点名 vue-echarts（符合预期）`)
     } finally {
         rmSync(root, { recursive: true, force: true })
     }

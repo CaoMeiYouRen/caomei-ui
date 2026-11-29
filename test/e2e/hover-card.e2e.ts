@@ -48,7 +48,11 @@ test('悬停展开，移出后关闭', async ({ page }) => {
 test('聚焦展开，Esc 关闭', async ({ page }) => {
     await page.locator(SECTION).scrollIntoViewIfNeeded()
     const trigger = page.locator(TRIGGER).first()
-    await trigger.focus()
+    // 并行负载下 focus() 可能落在元素可聚焦性就绪之前；先确认焦点确实落到触发器再断言面板。
+    await expect(async () => {
+        await trigger.focus()
+        await expect(trigger).toBeFocused({ timeout: 1000 })
+    }).toPass()
     await expect(page.locator(PANEL)).toBeVisible()
 
     await page.keyboard.press('Escape')

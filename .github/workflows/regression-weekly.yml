@@ -171,14 +171,52 @@ jobs:
         run: pnpm exec playwright install-deps ${{ env.PLAYWRIGHT_BROWSERS }}
 
       - name: Run E2E tests
+        id: e2e
         run: pnpm run test:e2e
         continue-on-error: true
 
       # 文档站产物的浏览器回归（组件画廊 + 主题 CSS 隔离）：`docs:build` 后 preview 断言，
       # 使 VitePress 升级 / 主题改动导致的浮层样式泄漏与画廊回归可被感知（沿用同一 Chromium）。
       - name: Run docs site browser regression
+        id: gallery
         run: pnpm run test:e2e:gallery
         continue-on-error: true
+
+      # 周回归 NON-BLOCKING 语义（Phase 47 M1-2 明示）：
+      # - 交互族（浮层 / 表单 / 数据展示）的 desktop 档已进入 PR 门禁 `test.yml`，失败会阻断合并；
+      # - 本作业保留三档矩阵与布局 / 视觉族的深度覆盖，失败**不阻断**周回归（`continue-on-error`），
+      #   但必须显式可见——写入 step summary 与 warning annotation，避免「绿灯但实际失败」；
+      # - 转阻断条件：PR 交互门禁连续 4 周全绿后，删除 `continue-on-error` 把本步骤转为阻断；
+      #   出现「PR 门禁绿、周回归同类失败」时优先排查档位差异，不得直接放宽断言。
+      - name: Report E2E outcome (non-blocking)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          e2e='${{ steps.e2e.outcome }}'
+          gallery='${{ steps.gallery.outcome }}'
+          if [ "$e2e" = 'failure' ] || [ "$gallery" = 'failure' ]; then
+            echo "::warning::周回归 E2E 失败（非阻断）：e2e=$e2e gallery=$gallery"
+            {
+              echo "## ⚠️ 周回归 E2E 失败（非阻断）"
+              echo ""
+              echo "| 步骤 | 结果 |"
+              echo "|------|------|"
+              echo "| test:e2e | $e2e |"
+              echo "| test:e2e:gallery | $gallery |"
+              echo ""
+              echo "交互族 desktop 档已在 PR 门禁拦截；本作业失败请查看上方步骤日志与 playwright-report 工件。"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## ✅ 周回归 E2E 通过（三档全量 + 画廊）"
+              echo ""
+              echo "| 步骤 | 结果 |"
+              echo "|------|------|"
+              echo "| test:e2e | $e2e |"
+              echo "| test:e2e:gallery | $gallery |"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       # 计算样式等价回归：与仓库内冻结基线逐属性比对，检出样式治理改动的非预期漂移
       # （单测跑在 happy-dom 上，看不到 scoped CSS 与层叠结果）。沿用本 job 已装好的 Chromium。

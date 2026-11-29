@@ -82,6 +82,128 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
+  # 交互 E2E 门禁：只跑交互族 spec（浮层 / 表单 / 数据展示，共 52 个）的 desktop 档。
+  # 族划分、时长预算与既有失败归属见 docs/design/governance/2026-11-30-phase47-m1-1-e2e-family-classification.md。
+  # 三档矩阵与布局 / 视觉族仍由周回归 test:e2e 承载；此处拆成三个显式 job，
+  # 使 check:dependabot-policy 能把 mergify.yml 的 check-success 与字面 job name 双向对账。
+  interactive-e2e-overlay:
+    name: Interactive E2E (overlay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Interactive E2E (overlay)
+        run: >-
+          pnpm exec playwright test
+          test/e2e/cascader-panel.e2e.ts
+          test/e2e/context-menu.e2e.ts
+          test/e2e/date-picker-granular.e2e.ts
+          test/e2e/date-picker-range.e2e.ts
+          test/e2e/drawer-convergence.e2e.ts
+          test/e2e/hover-card.e2e.ts
+          test/e2e/menubar.e2e.ts
+          test/e2e/navigation-menu.e2e.ts
+          test/e2e/overflow-tooltip-layout.e2e.ts
+          test/e2e/overlay-collaboration.e2e.ts
+          test/e2e/overlay-first-click.e2e.ts
+          test/e2e/overlay-interaction.e2e.ts
+          test/e2e/overlay-motion.e2e.ts
+          test/e2e/overlay-panel-isolation.e2e.ts
+          test/e2e/overlay-stacking.e2e.ts
+          test/e2e/popconfirm.e2e.ts
+          test/e2e/select-long-list.e2e.ts
+          test/e2e/select-open-inert.e2e.ts
+          test/e2e/selector-motion.e2e.ts
+          test/e2e/toast-tone-contrast.e2e.ts
+          test/e2e/tour.e2e.ts
+          test/e2e/tree-select.e2e.ts
+          --project=desktop
+
+  interactive-e2e-form:
+    name: Interactive E2E (form)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Interactive E2E (form)
+        run: >-
+          pnpm exec playwright test
+          test/e2e/button-states.e2e.ts
+          test/e2e/button-wrap.e2e.ts
+          test/e2e/color-picker-swatches.e2e.ts
+          test/e2e/editable.e2e.ts
+          test/e2e/field-overflow.e2e.ts
+          test/e2e/form-motion.e2e.ts
+          test/e2e/form.e2e.ts
+          test/e2e/input-otp.e2e.ts
+          test/e2e/picker.e2e.ts
+          test/e2e/rating.e2e.ts
+          test/e2e/tag-group.e2e.ts
+          test/e2e/textarea-layout.e2e.ts
+          test/e2e/time-picker.e2e.ts
+          --project=desktop
+
+  interactive-e2e-data-display:
+    name: Interactive E2E (data-display)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Interactive E2E (data-display)
+        run: >-
+          pnpm exec playwright test
+          test/e2e/carousel.e2e.ts
+          test/e2e/chart-theme.e2e.ts
+          test/e2e/chart.e2e.ts
+          test/e2e/data-display-motion.e2e.ts
+          test/e2e/data-table-cell-tooltip.e2e.ts
+          test/e2e/data-table-column-sizing.e2e.ts
+          test/e2e/data-table-header-height.e2e.ts
+          test/e2e/data-table-keyboard-scroll.e2e.ts
+          test/e2e/data-table-resize.e2e.ts
+          test/e2e/data-table-scroll.e2e.ts
+          test/e2e/data-table-select-all-scope.e2e.ts
+          test/e2e/data-table-sort-width.e2e.ts
+          test/e2e/descriptions.e2e.ts
+          test/e2e/paginator-sizing.e2e.ts
+          test/e2e/result.e2e.ts
+          test/e2e/tree-virtualizer.e2e.ts
+          test/e2e/tree.e2e.ts
+          --project=desktop
+
   # 视觉回归基线：真实渲染整体像素与仓库内冻结基线比对。依赖升级（尤其 Playwright / Chromium）会
   # 改变栅格化结果，因此该 job 也是 dependabot 自动合并的必经门禁（见 .github/mergify.yml）。
   # 新增 / 重命名本工作流的 job 时，须同批更新 mergify.yml 的 check-success；

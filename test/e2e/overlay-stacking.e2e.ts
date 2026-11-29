@@ -310,6 +310,10 @@ test.describe('模态内浮层层级', () => {
      * 命中，而非面板自身）——只断言 `z-index` 不足以证明绘制结果，命中测试是其充分性证据。
      */
     test('内联 ColorPicker 面板不参与浮层层叠', async ({ page }) => {
+        // 模态触发器的点击会把页面滚回上方，内联面板必须与触发器同屏才能做命中测试。
+        // 用更高的视口把两段同时纳入，避免依赖滚动位置。
+        await page.setViewportSize({ width: 1280, height: 1200 })
+        await page.reload()
         const inlinePanel = page.locator('#inline-color-picker .caomei-color-picker__panel--inline')
         await expect(inlinePanel, '夹具应渲染内联面板').toBeVisible()
         // 几何前置：面板须落在视口内，模态遮罩覆盖整个视口，命中测试才有意义

@@ -4604,8 +4604,11 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     display: flex;
     flex-direction: column;
     width: 320px;
+    /* 320px 视口下不能连同 section 内边距超出页面宽度，否则页面级横向溢出会污染无关用例的判据 */
+    max-width: 100%;
     height: 320px;
     overflow: hidden;
+    box-sizing: border-box;
     border: 1px solid var(--caomei-color-border);
 }
 

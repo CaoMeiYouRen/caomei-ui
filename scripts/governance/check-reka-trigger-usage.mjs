@@ -47,15 +47,17 @@ export const WRAPPED_REKA_TRIGGERS = [
     { reka: 'PopoverTrigger', wrapper: 'popover/popover-trigger.vue' },
     { reka: 'DropdownMenuTrigger', wrapper: 'dropdown-menu/dropdown-menu-trigger.vue' },
     { reka: 'TooltipTrigger', wrapper: 'tooltip/tooltip-trigger.vue' },
-    // 内部规范消费者（非对外包装）：`menu/sub-menu.vue` 复用 `CollapsibleTrigger` 承载子菜单展开，
-    // 本库未导出 `CaomeiCollapsibleTrigger`；登记用于阻止其它组件直连同名 primitive。
-    { reka: 'CollapsibleTrigger', wrapper: 'menu/sub-menu.vue' },
+    // 内部规范消费者（非对外包装）：`menu/sub-menu.vue` 复用 `CollapsibleTrigger` 承载子菜单展开。
+    // 对外包装为 `CaomeiCollapsible`；其余组件直连同名 primitive 仍判违规。
+    { reka: 'CollapsibleTrigger', wrapper: 'collapsible/collapsible.vue' },
     { reka: 'TabsTrigger', wrapper: 'tabs/tabs-trigger.vue' },
     { reka: 'StepperTrigger', wrapper: 'stepper/stepper-trigger.vue' },
 ]
 
 /** 允许直连的例外（`{ reka, file, reason }`）；受 T2 反向校验，条目须仍被实际豁免。 */
-export const ALLOWED_DIRECT_USERS = []
+export const ALLOWED_DIRECT_USERS = [
+    { reka: 'CollapsibleTrigger', file: 'menu/sub-menu.vue', reason: '子菜单内部复用折叠触发器，不对应独立对外包装' },
+]
 
 /**
  * 受检面下界（防静默收窄）：受检文件数、导入 reka-ui 的文件数。
@@ -103,7 +105,7 @@ export function scanDirectUsage(files, { wrapped = WRAPPED_REKA_TRIGGERS, allowe
 }
 
 /** 映射与允许名单的反向校验（T2）。 */
-export function findRegistryRot(files, violations, { wrapped = WRAPPED_REKA_TRIGGERS, allowed = ALLOWED_DIRECT_USERS } = {}) {
+export function findRegistryRot(files, _violations, { wrapped = WRAPPED_REKA_TRIGGERS, allowed = ALLOWED_DIRECT_USERS } = {}) {
     const textByFile = new Map(files.map((entry) => [entry.file, entry.text]))
     const issues = []
     for (const entry of wrapped) {
@@ -115,7 +117,8 @@ export function findRegistryRot(files, violations, { wrapped = WRAPPED_REKA_TRIG
         }
     }
     for (const entry of allowed) {
-        const exempt = violations.some((item) => item.file === entry.file && item.reka === entry.reka)
+        const text = textByFile.get(entry.file)
+        const exempt = text !== undefined && extractRekaImports(text).has(entry.reka)
         if (!exempt) {
             issues.push({ code: 'allowlist-rot', detail: `允许条目未再被实际豁免：${entry.reka} @ ${entry.file}` })
         }

@@ -169,6 +169,8 @@ export const LAYOUT_TRANSITIONS = {
 export const LAYOUT_KEYFRAMES = {
     'caomei-accordion-slide-down': { file: 'src/components/accordion/accordion-item.vue', reason: '展开高度（单面板、时长 200 / 300ms）' },
     'caomei-accordion-slide-up': { file: 'src/components/accordion/accordion-item.vue', reason: '收起高度（单面板、时长 200 / 300ms）' },
+    'caomei-collapsible-slide-down': { file: 'src/components/collapsible/collapsible.vue', reason: '单面板展开高度（单面板、时长 200ms）' },
+    'caomei-collapsible-slide-up': { file: 'src/components/collapsible/collapsible.vue', reason: '单面板收起高度（单面板、时长 200ms）' },
     'caomei-menu-submenu-down': { file: 'src/components/menu/sub-menu.vue', reason: '子菜单展开高度（单层、非高频）' },
     'caomei-menu-submenu-up': { file: 'src/components/menu/sub-menu.vue', reason: '子菜单收起高度（单层、非高频）' },
 }

@@ -27,7 +27,7 @@
 
 | 条目 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- |
-| **M1-1** 门禁划面与时长预算 | 把全部 `*.e2e.ts`（当前 81 个，复算 `ls test/e2e/*.e2e.ts | wc -l`）按交互族归类（浮层 / 表单 / 数据展示 / 布局），产出 PR 门禁 job 矩阵与单次时长预算；至少 1 族在 `desktop` 档实测时长并落盘 | 新增治理记录；无 `src/**` 改动 | — |
+| **M1-1** 门禁划面与时长预算 | 把全部 `*.e2e.ts`（当前 81 个，复算 `ls test/e2e/*.e2e.ts | wc -l`）按交互族归类（浮层 / 表单 / 数据展示 / 布局），产出 PR 门禁 job 矩阵与单次时长预算；至少 1 族在`desktop` 档实测时长并落盘 | 新增治理记录；无 `src/**` 改动 | — |
 | **M1-2** 接线与负向对照 | 按 D4 只把交互族 spec 接入 PR 门禁；做一次**故意失败**的负向对照（失败日志留痕）后恢复全绿；周回归 `test:e2e` 的 `continue-on-error` 语义写明（保持非阻断但失败可见 / 转阻断条件） | `.github/workflows/test.yml`（或新增 `e2e-pr.yml`）、`playwright.config.ts`（如需分 project）、治理记录 | M1-1 |
 | **M2-1** 新组件触屏语义用例 | `Editable` / `TagGroup` / `TreeVirtualizer` / `Picker` / `Sticky` 在 `mobile` + `tablet` 档各有至少 1 条触屏语义用例（拖拽 / 惯性 / 长按 / 滚动吸顶）并通过 | `test/e2e/{editable,tag-group,tree-virtualizer,picker,sticky}.e2e.ts` 与夹具 | M1-1（族划分） |
 | **M2-2** 跨档矩阵与时长复核 | 周回归 E2E 时长读数与 60 分钟上限对比；新增用例不导致超时；若逼近上限给出分流方案 | `.github/workflows/regression-weekly.yml`、治理记录 | M2-1 |

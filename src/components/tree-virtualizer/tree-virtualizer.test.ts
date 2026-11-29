@@ -92,6 +92,14 @@ function mountTreeVirtualizer(items: TreeNode[], options: { expanded?: string[],
 }
 
 describe('CaomeiTreeVirtualizer 渲染窗口', () => {
+    it('把 itemHeight 注入组件私有 CSS 变量（与样式行高同源）', async () => {
+        const { wrapper } = mountTreeVirtualizer(buildItems(3, 0))
+        await measure(wrapper)
+
+        const element = wrapper.find('.caomei-tree-virtualizer').element as HTMLElement
+        expect(element.style.getPropertyValue('--caomei-tree-virtualizer-item-height')).toBe(`${ITEM_HEIGHT}px`)
+    })
+
     it('大列表只渲染可视区附近的行', async () => {
         const { wrapper } = mountTreeVirtualizer(buildItems(50, 10))
         await measure(wrapper)

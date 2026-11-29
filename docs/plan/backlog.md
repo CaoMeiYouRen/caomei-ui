@@ -49,6 +49,7 @@
 
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |:---|:---|:---|:-:|:-:|:-:|
+| 交互 E2E 纳入 PR 门禁 | 合并后审查 W7（2026-11-29） | 目前 PR 的 Test 工作流只跑 `test:visual` + `test:e2e:geometry`，`overlay-first-click` 等交互 E2E 只在周回归执行——合并后审查正是因此漏掉了它的失败（坐标点击未滚动）。**触发条件** = 需要把至少一组交互 spec 纳入 PR 门禁（需评估 job 划面与时长预算） | 3 | 2 | 排期 |
 | 可选 peer 结构改进（chart / editor 两族） | Phase 46 M1（按用户 2026-11-29 裁定移出阶段） | `qrcode` 一族已解决（改为直接依赖 + `check:qrcode-treeshake` 机检摇树，见 [记录](../design/governance/2026-11-29-qrcode-direct-dependency.md)）。**剩余两族不能照搬**：`vue-echarts` + `echarts` 与 `md-editor-v3` 的体积是数十万字节量级，改直接依赖会让所有消费方无条件安装。三案记录：**A** 运行期说明符（消除构建期失败，但已安装时也不再被消费方打包器收进 chunk，浏览器端组件不可用）；**B** 子路径入口（构建期点名报错、已安装可用，但从包根移除 3 个内核组件属破坏性变更）；**C** 内核注入 + 运行期兜底（新增 additive 的 kernel / 注册入口，唯一同时满足「未安装不阻断构建」与「已安装可用」）。**建议 C**，需用户裁定；取证见[可选 peer 加载形态取证](../design/governance/2026-11-27-optional-peer-loader-probe.md)。**触发条件** = 用户就三案之一裁定 | 3 | 2 | 排期 |
 
 

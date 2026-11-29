@@ -4,7 +4,7 @@ A tree built for **large lists**: only rows near the viewport are rendered, so t
 
 ## Basic usage
 
-`height` fixes the scroll container's height (virtualization needs a known height to compute the visible window). `itemHeight` is the estimated row height and must match the real one (28px by default), otherwise scroll positioning drifts.
+`height` fixes the scroll container's height (virtualization needs a known height to compute the visible window). `itemHeight` is the estimated row height (28px by default); the component mirrors it into `--caomei-tree-virtualizer-item-height` so the style follows automatically. If you override that variable yourself, keep it equal to `itemHeight`, otherwise scroll positioning drifts.
 
 <demo
     vue="../examples/tree-virtualizer/basic.vue"

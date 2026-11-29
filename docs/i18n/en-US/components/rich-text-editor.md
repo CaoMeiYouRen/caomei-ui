@@ -2,13 +2,13 @@
 
 A **lightweight wrapper** around the third-party `md-editor-v3` Markdown editor: `v-model` binds the Markdown source, while the theme and language follow the host state automatically with no per-item wiring. The kernel is an **optional peer dependency**, loaded on demand.
 
-> **Prerequisite: install `md-editor-v3` first**
+> **Browser usage: install the kernel and pass it through `kernel`**
 >
 > ```sh
 > pnpm add md-editor-v3
 > ```
 >
-> The kernel is an **optional peer dependency** (this library does not force it and the public type surface never references it). **Without it installed**, the bundler resolves the loader's dynamic `import()` through the module graph, so **any bundle that reaches the package root** fails at build time with "cannot resolve md-editor-v3", whether or not this component is used (measured with a consumer fixture, `pnpm check:optional-peer`). The extra locale pack `@vavt/cm-extension` ships with this library (no manual install), and the kernel styles are loaded on demand by the component — the host does not need to `import` them. See [Dependencies and styling](#dependencies-and-styling) below.
+> The kernel is an **optional peer dependency** (this library does not force it and the public type surface never references it). A missing peer no longer blocks the build — the loader uses a runtime specifier; but the browser cannot resolve a bare specifier, so the consumer imports `MdEditor` (and `config`) plus `md-editor-v3/lib/style.css` and passes `kernel`. The extra locale pack `@vavt/cm-extension` ships with this library (no manual install). See [Dependencies and styling](#dependencies-and-styling) below.
 
 ## Basic usage
 
@@ -49,7 +49,8 @@ A **lightweight wrapper** around the third-party `md-editor-v3` Markdown editor:
 ## Dependencies and styling
 
 - `md-editor-v3` (kernel) is an **optional peer dependency**: install it before using this component (`pnpm add md-editor-v3`). `@vavt/cm-extension` (extra locale pack) ships with this library for the eight on-demand locales other than `zh-CN` / `en-US` (`zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`); no manual install needed.
-- When `md-editor-v3` is not installed: the bundler resolves the loader's dynamic `import()` through the module graph, so **any bundle that reaches the package root** fails at build time with "cannot resolve md-editor-v3", whether or not this component is used (measured with a consumer fixture, `pnpm check:optional-peer`). The component's placeholder covers **runtime load failures** of the kernel (for example when SSR externalizes the peer, or the assets fail to load): it renders a `role="alert"` placeholder and emits a console warning.
+- When `md-editor-v3` is not installed: the build no longer fails (the runtime specifier is not statically resolved). Without a `kernel` the loader falls back to the runtime specifier, which only suits Node / SSR; browsers need the injected kernel. The component's placeholder covers **runtime load failures**, rendering a `role="alert"` placeholder and a console warning.
+- Kernel styles are imported by the consumer when injecting the kernel (`import 'md-editor-v3/lib/style.css'`); extension locale bundles are still loaded on demand by the component.
 - The kernel styles and texts are loaded **on demand** by the component (`md-editor-v3/lib/style.css` and friends); the host does not need to `import` them manually.
 - Override hooks: `--caomei-rich-text-editor-radius` (radius), `--caomei-rich-text-editor-min-height` (placeholder min height).
 - The container border uses the interactive control-boundary token (`--caomei-color-control-border`, ≥ 3:1 against `bg` / `bg-elevated`); the kernel root's `data-theme` triggers this library's dark tokens, so the wrapper bridges the value before applying it and keeps the preset value intact.

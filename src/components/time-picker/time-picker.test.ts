@@ -223,6 +223,29 @@ describe('CaomeiTimePicker 选择模式', () => {
         wrapper.unmount()
     })
 
+    it('滚轮列方向键在首末项之间回绕（重构前后语义一致）', async () => {
+        const wrapper = mount(CaomeiTimePicker, {
+            props: { label: '时间', mode: 'wheel', modelValue: new Date(2026, 0, 1, 0, 0, 0) },
+            attachTo: document.body,
+        })
+
+        await wrapper.get('.caomei-time-picker__trigger--fill').trigger('click')
+        await nextTick()
+        const content = getWheelContent()
+        const hourColumn = content.get('[role="listbox"][aria-label="时"]')
+
+        // 00 点：上一条应回绕到 23（夹取语义会停在 0）
+        await hourColumn.trigger('keydown', { key: 'ArrowUp' })
+        expect((wrapper.emitted('update:modelValue')?.at(-1)?.[0] as Date).getHours()).toBe(23)
+
+        // 23 点：下一条应回绕到 0
+        await wrapper.setProps({ modelValue: new Date(2026, 0, 1, 23, 0, 0) })
+        await nextTick()
+        await hourColumn.trigger('keydown', { key: 'ArrowDown' })
+        expect((wrapper.emitted('update:modelValue')?.at(-1)?.[0] as Date).getHours()).toBe(0)
+        wrapper.unmount()
+    })
+
     it('both 模式保留输入并增加滚轮入口', async () => {
         const wrapper = mount(CaomeiTimePicker, {
             props: { label: '时间', mode: 'both', modelValue: new Date(2026, 0, 1, 9, 30, 0) },

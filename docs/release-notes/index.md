@@ -6,6 +6,7 @@
 
 ## 版本
 
+- [1.5.0](./1.5.0)：20 个新组件（含 Editable / TagGroup / TreeVirtualizer / Picker / Sticky）、`qrcode` 改为直接依赖（未使用即被摇树）+ `check:qrcode-treeshake` 门禁、非模态浮层首击穿透、`Cascader` 面板几何修复、`DataTable` 行高与表单提交语义等升级注意。
 - [1.4.0](./1.4.0)：`CaomeiButton` 根节点形态、按钮内容单行截断、`DataTable` 文本包装与行高、浮层展开态 `inert` 隔离，附三家下游的实测证据与适配写法。
 - [1.3.0](./1.3.0)：动效体系、图标体系、触摸目标、组件增强与工具链。
 - [1.2.0](./1.2.0)：`DatePicker` 范围选择与 `v-model` 类型放宽、Toast 逐语气样式、`DataTable` 迁移适配。

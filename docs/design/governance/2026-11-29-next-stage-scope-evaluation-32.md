@@ -90,7 +90,7 @@
 - **M5 `Collapsible`**（2 条）。
 - **M6 `DatePicker` 月 / 年范围**（2 条）。
 - **不纳入 N4 `Combobox`**（与 `AutoComplete` 边界未评估），只登记候选。
-- 容量 6 / 13 在[规划规范 §6（阶段容量）](../../standards/planning.md#6-阶段容量)区间（3–6 主线、10–15 条）内；未用到第 7–8 条，无需写拆分理由。
+- 容量 6 / 13 在[规划规范 §6（阶段容量）](../../standards/planning.md#_6-阶段容量)区间（3–6 主线、10–15 条）内；未用到第 7–8 条，无需写拆分理由。
 
 ## 4. 推荐与非目标
 
@@ -111,7 +111,7 @@
 
 - **R1（`standard`，2026-11-29）**：**Reject** —— 2 blocker（`recurring.md` 第 50 轮 `useLabelAttrs` 读数与命令复算不符且归因漏算第 49 轮修复；本记录 §2.4 覆盖声明把新增提名 N1 算进在册 28 条，`28 − 4` 与 §2.2 实际枚举矛盾）/ 3 warning（§2 判定列出现 `M1` 与「C 案」歧义；`continue-on-error` 取证少报 1 处；缺「跳过浏览器验证」声明）/ 3 suggest（测试未覆盖 `$attrs` 其余面；「§6 区间」自指；N1 评分缺依据）。
 - **R2（`quick`，2026-11-29）**：**Pass** —— 2 个 blocker 全部闭合（读数 22 / 修复前 21，归因 +3；覆盖声明改为 3 + 25 + N1 出池 = 28）；5 项 warning / suggest 已同批修复（判定列改「见 §3」与「D2-C」；取证改为 3 处命中并排除 `pnpm audit`；`picker.test.ts` 增加 `data-testid` 透传断言；容量改指规划规范 §6 并带锚点；N1 补评分依据）；RG-W03（§6 回填）在本段闭合。R1 的 warning / suggest 均无新增。
-- **UI 验证口径**：本轮 `picker` 修复为**属性级改动**（根节点 `aria-label` 接线），无视觉与布局影响，按 [AGENTS.md §7](../../../AGENTS.md) 显式跳过 `@ui-validator` 浏览器验证；由单测断言 `aria-label` 优先级与 `data-testid` 透传落点。
+- **UI 验证口径**：本轮 `picker` 修复为**属性级改动**（根节点 `aria-label` 接线），无视觉与布局影响，按 `AGENTS.md` §7 显式跳过 `@ui-validator` 浏览器验证；由单测断言 `aria-label` 优先级与 `data-testid` 透传落点。
 - **用时实测**：R1 / R2 发起前未记录宿主时间戳，**用时未实测**（过程偏差，按 [AI 协作规范 §3.3](../../standards/ai-collaboration.md) 应实测并回填，此处不写推测值）；两轮审计范围分别限于上表列出的核验点。
 - **归档**：本条为提名期评估记录，未登记阶段、未分配编号；D1–D4 由用户裁定后另开登记批次。
 
@@ -121,7 +121,7 @@
 - **发布态**：`npm view caomei-ui version` → `1.5.0`；release run `46224427115` success（见归档批次 §6）。
 - **下游版本**：`gh api repos/CaoMeiYouRen/{caomei-auth,momei,dependfix}/contents/package.json` 读取 `caomei-ui` 字段 → `1.4.0` / `^1.4.0` / `1.4.0`。
 - **门禁事实**：`rg -n "test:e2e|test:visual|geometry" .github/workflows/test.yml` → 仅 visual + geometry；`rg -n -B 1 "continue-on-error" .github/workflows/regression-weekly.yml` → **3 处命中**：1 处为 `pnpm audit`（非 E2E 面，排除）、2 处为 `test:e2e` 与 `test:e2e:gallery`（E2E 作业，非阻断）。
-- **E2E 规模**：`ls test/e2e | wc -l` → **83** 个 spec；`playwright.config.ts` 含 `mobile` / `tablet` / `desktop` 三档与 6 条定向视口。
+- **E2E 规模**：`ls test/e2e/*.e2e.ts | wc -l` → **81** 个 spec（`ls test/e2e | wc -l` = 83 含 `fixtures` / `helpers` 两个目录）；`playwright.config.ts` 含 `mobile` / `tablet` / `desktop` 三档与 6 条定向视口。
 - **候选计数**：`backlog.md` 各小节**数据行**逐节计数（扣除表头）：§1.1 = 1 / §1.4 = 4 / §1.5 = 5 / §1.6 = 15 / §1.8 = 2 / §1.9 = 1，合计 **28**；§3 为 **9** 条数据行。
 - **周期任务**：Phase 46 收口与 `1.5.0` 发布前两次义务当轮均未执行，第 50 轮于本批按同一门槛逾期补测并留痕（见 [`recurring.md`](../../plan/recurring.md) §3）。
 - **新功能依据**：`gh search code "collapsible" --owner CaoMeiYouRen` → momei `components/admin/settings/ai-quota-policies-editor.vue`；`Combobox` 在本仓生态内只有测试选择器同名命中，无组件用法；`reka-ui` 2.11.0 导出含 `Collapsible*` / `MonthRangePicker*` / `YearRangePicker*`（本地 `node_modules/reka-ui/dist/index.d.ts`）。

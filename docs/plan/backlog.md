@@ -49,8 +49,6 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| 交互 E2E 纳入 PR 门禁 | 来源：合并后审查 W7（2026-11-29）。目前 PR 的 Test 工作流只跑 `test:visual` + `test:e2e:geometry`，`overlay-first-click` 等交互 E2E 只在周回归执行——合并后审查正是因此漏掉了它的失败（坐标点击未滚动）。**触发条件** = 需要把至少一组交互 spec 纳入 PR 门禁（需评估 job 划面与时长预算） | 3 | 2 | 排期 |
-| 可选 peer 结构改进（chart / editor 两族） | 来源：Phase 46 M1（按用户 2026-11-29 裁定移出阶段）。`qrcode` 一族已解决（改为直接依赖 + `check:qrcode-treeshake` 机检摇树，见 [记录](../design/governance/2026-11-29-qrcode-direct-dependency.md)）。**剩余两族不能照搬**：`vue-echarts` + `echarts` 与 `md-editor-v3` 的体积是数十万字节量级，改直接依赖会让所有消费方无条件安装。三案记录：**A** 运行期说明符（消除构建期失败，但已安装时也不再被消费方打包器收进 chunk，浏览器端组件不可用）；**B** 子路径入口（构建期点名报错、已安装可用，但从包根移除 3 个内核组件属破坏性变更）；**C** 内核注入 + 运行期兜底（新增 additive 的 kernel / 注册入口，唯一同时满足「未安装不阻断构建」与「已安装可用」）。**建议 C**，需用户裁定；取证见[可选 peer 加载形态取证](../design/governance/2026-11-27-optional-peer-loader-probe.md)。**触发条件** = 用户就三案之一裁定 | 3 | 2 | 排期 |
 | 单 Demo 抽屉预览（P2） | [设备预览评估](../design/governance/2026-11-20-docs-device-preview-evaluation.md)：P1 整页预览已纳入 Phase 39（M6-1 / M6-2）；P2 单 Demo 抽屉未纳入本阶段，需 Demo 注册表与预览路由，约 3–4 天。**触发条件 = P1 落地后评估，或用户裁定** | 3 | 1 | 延后 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |
@@ -74,7 +72,6 @@
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
 | momei 侧迁移执行与页面级反馈 | **执行主体为 momei 项目**；迁移已执行，**页面级反馈仍待补**（本仓等待外部输入） | 3 | 2 | 延后 |
-| 三家下游 1.4.0 适配回收 | Button 单元素根与换行开关**已交付**（Phase 43），待 `1.5.0` 发布后按[覆盖指引](../guide/overriding-styles.md)回收下游临时写法：caomei-auth 的 `!important` 与 `white-space: normal`、momei 的 `vertical-align: top`，并复核 dependfix 的 `inert` e2e 手势。**触发条件 = `1.5.0` 发布后** | 4 | 2 | 排期 |
 
 ### 1.9 图标体系候选
 
@@ -92,9 +89,13 @@
 
 > 来源：[国际化、组件缺口与移动端调研](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §4（2026-11-18）。用户裁定「组件缺口后续列入计划完善」——本组只登记候选，**不立即启动、不分配阶段编号**。Reka 2.11.0 实测已导出对应 primitive（§4.1），封装成本主要在样式与文档。
 
-> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口，现存候选按用户指定的快速开发期方向取重要度 4、紧急度 2（无硬时点），象限为**排期**——即按节奏逐步推进，而不是插队；已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
+> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。**2026-11-26 登记 Phase 45 的 5 个组件**按用户指定的快速开发期方向取重要度 4、紧急度 2（无硬时点），象限为**排期**；**当前唯一在册候选 `Combobox` 因与 `AutoComplete` 的能力边界未评估，记 2 / 1（延后）**，边界评估确认存在不可替代用例后再按排期重估。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
 
-> **本组暂无在册候选**：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) §2）；后续候选解禁后再行登记。
+> **在册候选 1 条（`Combobox`）**：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45、Editable / TagGroup / TreeVirtualizer / Picker / Sticky 已于 2026-11-27 登记 Phase 46（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) / [Phase 46 登记批次](../design/governance/2026-11-27-phase46-registration.md) §2）；`Collapsible` 与 `DatePicker` 月 / 年范围已于 2026-11-29 登记 Phase 47。本表只保留尚未进入阶段的候选。
+
+| 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
+|------|------|------|:-:|:-:|:-:|
+| `Combobox`（可搜索选择） | [第三十二轮评估](../design/governance/2026-11-29-next-stage-scope-evaluation-32.md) N4 | **仅登记，不实现**：Reka `ComboboxRoot` 可封装，但与 `CaomeiAutoComplete`（可搜索输入 + 选项）能力可能重叠。**触发条件 = 先完成与 `AutoComplete` / `Select` 的边界评估，确认存在不可替代用例** | 2 | 1 | 延后 |
 
 - **不建议纳入**：App Shell（`container` / `aside` / `header`）与 `Overlay` / `Fab` / `List`（结论见 §3）；业务件（`address-*` / `coupon-*` / `contact-*`）与 `TreeTable` / `Knob` / `OrganizationChart`（见 [组件设计 §6](../design/components.md)）。
 - **Sticky / SafeArea**：`Sticky` 已于 2026-11-27 登记 Phase 46 M7（按组件实现）；`SafeArea` 已于 2026-11-20 登记 Phase 38 M1-1 / M1-2，均不在本表重复。

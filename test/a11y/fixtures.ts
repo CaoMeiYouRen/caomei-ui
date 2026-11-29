@@ -25,6 +25,7 @@ import {
     CaomeiCheckbox,
     CaomeiCheckboxGroup,
     CaomeiCol,
+    CaomeiCollapsible,
     CaomeiColorPicker,
     CaomeiConfirmDialog,
     CaomeiContextMenu,
@@ -438,6 +439,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiToggleButton', root: CaomeiToggleButton, definition: { components: { CaomeiToggleButton }, template: '<CaomeiToggleButton label="固定">固定</CaomeiToggleButton>' } },
     /* 移动端壳层 / 操作与空态：本批追加，位置保持在本批新增段内便于对照变更集 */
     { name: 'CaomeiCellGroup', root: CaomeiCellGroup, definition: { components: { CaomeiCellGroup, CaomeiCell }, template: '<CaomeiCellGroup title="账户设置"><CaomeiCell title="个人资料" description="头像、昵称与简介" value="已完善" arrow /><CaomeiCell as="button" title="消息通知" value="开启" /></CaomeiCellGroup>' } },
+    { name: 'CaomeiCollapsible', root: CaomeiCollapsible, definition: { components: { CaomeiCollapsible }, template: '<CaomeiCollapsible label="高级设置" open><template #trigger>高级设置</template>面板内容</CaomeiCollapsible>' } },
     { name: 'CaomeiTabbar', root: CaomeiTabbar, definition: { components: { CaomeiTabbar, CaomeiTabbarItem }, template: '<CaomeiTabbar label="主导航"><CaomeiTabbarItem value="home" label="首页" /><CaomeiTabbarItem value="me" label="我的" badge="5" /></CaomeiTabbar>' } },
     {
         name: 'CaomeiActionSheet',
@@ -637,4 +639,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 97
+export const A11Y_FIXTURE_BUDGET = 98

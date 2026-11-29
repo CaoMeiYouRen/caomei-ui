@@ -1,6 +1,6 @@
 # QRCode
 
-QRCode encodes text or links into a QR image with error correction, quiet zone, colors and a centered icon. The encoder `qrcode` is an optional peer loaded on demand; on load or encoding failure the old image is cleared and a failure notice is shown.
+QRCode encodes text or links into a QR image with error correction, quiet zone, colors and a centered icon. Since `1.5.0` the encoder `qrcode` is a **direct dependency** (installed with this library, no separate `pnpm add`) and the component loads it on demand; on load or encoding failure the old image is cleared and a failure notice is shown.
 
 ## Basic usage
 
@@ -11,15 +11,14 @@ QRCode encodes text or links into a QR image with error correction, quiet zone, 
     ssg="true"
 />
 
-## Installing the optional peer
+## Dependency and bundle weight
 
-`qrcode` is declared as an optional peer: `npm install` does not pull it and the public type surface never references it. **Consumers must install `qrcode` to bundle, whether or not they use this component** — the loader's dynamic `import()` uses a literal specifier, which the bundler resolves through the module graph and fails with "cannot resolve qrcode" when missing. This is the same structural boundary as `CaomeiChart` (`vue-echarts` + `echarts`) and `CaomeiRichTextEditor` (`md-editor-v3`); the improvement candidate is tracked in the [Backlog](/plan/backlog) (Chinese).
+`qrcode` is a **direct dependency**: installing this library installs it, and the public type surface still does not reference it. The kernel is loaded through a dynamic `import()`, so:
 
-```bash
-pnpm add qrcode
-```
+- when `CaomeiQRCode` is **not** used, tree-shaking drops the `qrcode` code entirely (`sideEffects` only declares CSS);
+- when it **is** used, the kernel lands in its own async chunk (~23.5 KB min / 8.8 KB gzip, measured in `docs/design/governance/2026-11-29-qrcode-direct-dependency.md`).
 
-> This repository measures all four paths (missing × used/unused, installed × used/unused) with a consumer fixture; recompute with `pnpm check:optional-peer`.
+> `pnpm check:qrcode-treeshake` asserts both directions with two consumer fixtures.
 
 ## Icon and error correction
 

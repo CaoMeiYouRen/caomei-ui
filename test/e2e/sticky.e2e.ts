@@ -80,6 +80,7 @@ test('触屏拖动滚动后吸顶并应用 offset', async ({ page, context }, te
 
     await expect(page.locator(STATE_OUT)).toHaveText('idle')
     await page.locator(SCROLLER).scrollIntoViewIfNeeded()
+    await expect(page.locator(SCROLLER)).toBeInViewport()
 
     await touchDrag(page, context, page.locator(SCROLLER), -140)
 

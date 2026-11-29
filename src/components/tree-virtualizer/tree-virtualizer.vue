@@ -137,7 +137,7 @@ function textContentOf(item: TreeNode): string {
         :expanded="expandedKeys"
         :model-value="modelForReka"
         :multiple="multiple"
-        :style="{height}"
+        :style="{height, '--caomei-tree-virtualizer-item-height': `${itemHeight}px`}"
         @update:expanded="onExpandedUpdate"
         @update:model-value="onSelectUpdate"
     >

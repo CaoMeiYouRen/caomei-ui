@@ -71,6 +71,8 @@ function build(label, entryFile) {
     const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
 
     let bundle = ''
+    /** 入口 chunk（index.html 直接引用的 JS）内容，用于断言内核不在首屏 */
+    let entryBundle = ''
     const walk = (dir) => {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
             const full = join(dir, entry.name)
@@ -85,6 +87,10 @@ function build(label, entryFile) {
     }
     try {
         walk(join(root, 'dist'))
+        const html = readFileSync(join(root, 'dist', 'index.html'), 'utf8')
+        for (const match of html.matchAll(/src="\.\/(assets\/[^"]+\.js)"/gu)) {
+            entryBundle += readFileSync(join(root, 'dist', match[1]), 'utf8')
+        }
     } catch {
         // 构建失败时无产物，由断言兜底
     }
@@ -93,20 +99,26 @@ function build(label, entryFile) {
     if (result.status !== 0) {
         throw new Error(`${label}：消费方构建失败（摇树前提是构建可通过）\n${output.slice(-600)}`)
     }
-    return QRCODE_MARKERS.some((marker) => bundle.includes(marker))
+    return {
+        inBundle: QRCODE_MARKERS.some((marker) => bundle.includes(marker)),
+        inEntry: QRCODE_MARKERS.some((marker) => entryBundle.includes(marker)),
+    }
 }
 
 export function runChecks() {
-    const unusedHasQRCode = build('unused', CASES.unused)
-    console.info(`[qrcode-treeshake] 不使用 CaomeiQRCode：产物${unusedHasQRCode ? '含' : '不含'} qrcode 代码`)
-    if (unusedHasQRCode) {
+    const unused = build('unused', CASES.unused)
+    console.info(`[qrcode-treeshake] 不使用 CaomeiQRCode：产物${unused.inBundle ? '含' : '不含'} qrcode 代码`)
+    if (unused.inBundle) {
         throw new Error('未使用 CaomeiQRCode 时 qrcode 仍进入产物：直接依赖的前提（可摇掉）不成立')
     }
 
-    const usedHasQRCode = build('used', CASES.used)
-    console.info(`[qrcode-treeshake] 使用 CaomeiQRCode：产物${usedHasQRCode ? '含' : '不含'} qrcode 代码`)
-    if (!usedHasQRCode) {
+    const used = build('used', CASES.used)
+    console.info(`[qrcode-treeshake] 使用 CaomeiQRCode：产物${used.inBundle ? '含' : '不含'} qrcode 代码${used.inEntry ? '（入口 chunk 也含）' : '（仅异步 chunk）'}`)
+    if (!used.inBundle) {
         throw new Error('使用 CaomeiQRCode 时产物缺少 qrcode 代码：内核未被打包，组件将无法编码')
+    }
+    if (used.inEntry) {
+        throw new Error('使用 CaomeiQRCode 时 qrcode 进入入口 chunk：应保持动态 import 分到独立异步 chunk（首屏体积回退）')
     }
 }
 

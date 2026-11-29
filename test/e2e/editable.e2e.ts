@@ -29,6 +29,17 @@ test('聚焦预览进入编辑并把焦点交给输入框', async ({ page }) => 
     await expect(input).toHaveValue('季度经营分析')
 })
 
+test('触屏点按预览进入编辑并接管焦点', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.use.hasTouch !== true, '触屏语义仅在移动 / 平板档验证')
+
+    await page.locator(PREVIEW).tap()
+
+    const input = page.locator(INPUT)
+    await expect(input, '点按后应进入编辑态').toBeVisible()
+    await expect(input).toBeFocused()
+    await expect(input).toHaveValue('季度经营分析')
+})
+
 test('回车提交回写模型并派发 submit', async ({ page }) => {
     await page.locator(PREVIEW).focus()
     const input = page.locator(INPUT)

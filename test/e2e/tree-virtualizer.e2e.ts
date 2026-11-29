@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { touchDrag } from './helpers/touch'
 
 /**
  * 虚拟树的真实浏览器回归（常驻）。
@@ -74,4 +75,22 @@ test('容器带可访问名与 tree 角色', async ({ page }) => {
     const scroller = page.locator(SCROLLER)
     await expect(scroller).toHaveAttribute('role', 'tree')
     await expect(scroller).toHaveAttribute('aria-label', '虚拟树')
+})
+
+test('触屏拖动触发虚拟滚动并更新渲染窗口', async ({ page, context }, testInfo) => {
+    test.skip(testInfo.project.use.hasTouch !== true, '触屏语义仅在移动 / 平板档验证')
+
+    await expect(page.locator(ITEM).first()).toBeVisible()
+    const firstTextBefore = (await page.locator(ITEM).first().innerText()).trim()
+
+    await touchDrag(page, context, page.locator(SCROLLER), -180)
+
+    await expect
+        .poll(async () => (await page.locator(ITEM).first().innerText()).trim(), { message: '触摸拖动后首行应变化' })
+        .not.toBe(firstTextBefore)
+    expect(
+        await page.locator(SCROLLER).evaluate((element) => element.scrollTop),
+        '触摸拖动应产生实际滚动',
+    ).toBeGreaterThan(20)
+    expect(await page.locator(ITEM).count(), '虚拟化渲染数仍受上界约束').toBeLessThanOrEqual(VISIBLE_UPPER_BOUND)
 })

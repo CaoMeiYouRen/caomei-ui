@@ -32,6 +32,20 @@ test('多选模式点击切换选中并写回模型', async ({ page }) => {
     await expect(items.nth(0)).toHaveAttribute('data-state', 'unchecked')
 })
 
+test('触屏点按标签切换选中并写回模型', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.use.hasTouch !== true, '触屏语义仅在移动 / 平板档验证')
+
+    const items = page.locator(ITEMS)
+    await items.nth(1).tap()
+
+    await expect(page.locator(SELECTED_OUT)).toHaveText('Vue,TypeScript')
+    await expect(items.nth(1)).toHaveAttribute('data-state', 'checked')
+
+    await items.nth(1).tap()
+    await expect(page.locator(SELECTED_OUT)).toHaveText('Vue')
+    await expect(items.nth(1)).toHaveAttribute('data-state', 'unchecked')
+})
+
 test('方向键在同一组的标签之间移动焦点', async ({ page }) => {
     const items = page.locator(ITEMS)
     await items.nth(0).focus()

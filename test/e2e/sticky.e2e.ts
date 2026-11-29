@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { touchDrag } from './helpers/touch'
 
 /**
  * 吸顶的真实浏览器回归（常驻）。
@@ -72,6 +73,23 @@ test('回到顶部后恢复未吸顶', async ({ page }) => {
         element.scrollTop = 0
     })
     await expect(page.locator(STATE_OUT)).toHaveText('idle')
+})
+
+test('触屏拖动滚动后吸顶并应用 offset', async ({ page, context }, testInfo) => {
+    test.skip(testInfo.project.use.hasTouch !== true, '触屏语义仅在移动 / 平板档验证')
+
+    await expect(page.locator(STATE_OUT)).toHaveText('idle')
+    await page.locator(SCROLLER).scrollIntoViewIfNeeded()
+
+    await touchDrag(page, context, page.locator(SCROLLER), -140)
+
+    await expect.poll(
+        () => page.locator(SCROLLER).evaluate((element) => element.scrollTop),
+        { message: '触摸拖动应让滚动容器下移' },
+    ).toBeGreaterThan(80)
+    await expect(page.locator(STATE_OUT)).toHaveText('stuck')
+    const offset = await barOffsetInScroller(page)
+    expect(Math.abs(offset - OFFSET), '触摸滚动后吸顶仍应用 offset').toBeLessThanOrEqual(TOLERANCE)
 })
 
 test('吸顶条层级取自基础档位且不大于浮层档位', async ({ page }) => {

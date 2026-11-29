@@ -18,7 +18,7 @@
  * 用法：
  *   node scripts/release/check-qrcode-treeshake.mjs   # 断言不符 exit 1
  */
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,6 +36,13 @@ const QRCODE_MARKERS = [
 ]
 
 const CASES = {
+    /** 负向对照：把 qrcode 静态写进入口，门禁必须能检测到「内核进了入口 chunk」 */
+    'entry-static': `import QRCode from 'qrcode'
+import { CaomeiButton } from 'caomei-ui'
+import { createApp, h } from 'vue'
+QRCode.toDataURL('https://example.com/x')
+createApp(() => h(CaomeiButton, null, () => 'ok')).mount('#app')
+`,
     // 用单引号包裹、内部换行以反引号字符串表达，避免双引号转义触发风格规则
     unused: `import { CaomeiButton } from 'caomei-ui'
 import { createApp, h } from 'vue'
@@ -73,6 +80,7 @@ function build(label, entryFile) {
     let bundle = ''
     /** 入口 chunk（index.html 直接引用的 JS）内容，用于断言内核不在首屏 */
     let entryBundle = ''
+    let entryCount = 0
     const walk = (dir) => {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
             const full = join(dir, entry.name)
@@ -85,14 +93,20 @@ function build(label, entryFile) {
             }
         }
     }
-    try {
-        walk(join(root, 'dist'))
-        const html = readFileSync(join(root, 'dist', 'index.html'), 'utf8')
-        for (const match of html.matchAll(/src="\.\/(assets\/[^"]+\.js)"/gu)) {
-            entryBundle += readFileSync(join(root, 'dist', match[1]), 'utf8')
+    const distDir = join(root, 'dist')
+    if (existsSync(distDir)) {
+        walk(distDir)
+        // 入口识别不假设前缀（Vite 默认产出 `/assets/xxx.js`，以 `/` 开头而非 `./`）
+        const html = readFileSync(join(distDir, 'index.html'), 'utf8')
+        for (const match of html.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/gu)) {
+            const src = match[1].replace(/^\.?\//u, '')
+            const file = join(distDir, src)
+            if (!existsSync(file)) {
+                throw new Error(`${label}：index.html 引用的入口 ${match[1]} 在产物中不存在（入口识别失效）`)
+            }
+            entryBundle += readFileSync(file, 'utf8')
+            entryCount += 1
         }
-    } catch {
-        // 构建失败时无产物，由断言兜底
     }
     rmSync(root, { recursive: true, force: true })
 
@@ -102,20 +116,37 @@ function build(label, entryFile) {
     return {
         inBundle: QRCODE_MARKERS.some((marker) => bundle.includes(marker)),
         inEntry: QRCODE_MARKERS.some((marker) => entryBundle.includes(marker)),
+        entryCount,
     }
 }
 
 export function runChecks() {
+    // 0) 检测器自检：静态引入必须被判为「入口 chunk 含 qrcode」，否则后面的「不含」结论不可信
+    const control = build('entry-static', CASES['entry-static'])
+    if (!control.inBundle) {
+        throw new Error('自检失败：qrcode 静态引入后产物未命中特征文案，检测器失灵（marker 可能随上游版本变化）')
+    }
+    if (!control.inEntry || control.entryCount < 1) {
+        throw new Error(`自检失败：静态引入时未能在入口 chunk 命中 qrcode（entryCount=${control.entryCount}）——入口判定失效，「不在首屏」的断言将恒真`)
+    }
+    console.info('[qrcode-treeshake] 负向对照：静态引入 → 入口 chunk 含 qrcode（检测器有效）')
+
     const unused = build('unused', CASES.unused)
     console.info(`[qrcode-treeshake] 不使用 CaomeiQRCode：产物${unused.inBundle ? '含' : '不含'} qrcode 代码`)
     if (unused.inBundle) {
         throw new Error('未使用 CaomeiQRCode 时 qrcode 仍进入产物：直接依赖的前提（可摇掉）不成立')
+    }
+    if (unused.entryCount < 1) {
+        throw new Error('未解析到入口 chunk（index.html 的 <script src>）：入口判定失效，无法断言首屏体积')
     }
 
     const used = build('used', CASES.used)
     console.info(`[qrcode-treeshake] 使用 CaomeiQRCode：产物${used.inBundle ? '含' : '不含'} qrcode 代码${used.inEntry ? '（入口 chunk 也含）' : '（仅异步 chunk）'}`)
     if (!used.inBundle) {
         throw new Error('使用 CaomeiQRCode 时产物缺少 qrcode 代码：内核未被打包，组件将无法编码')
+    }
+    if (used.entryCount < 1) {
+        throw new Error('使用 CaomeiQRCode 时未解析到入口 chunk：入口判定失效，无法断言首屏体积')
     }
     if (used.inEntry) {
         throw new Error('使用 CaomeiQRCode 时 qrcode 进入入口 chunk：应保持动态 import 分到独立异步 chunk（首屏体积回退）')

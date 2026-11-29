@@ -109,3 +109,62 @@ test('可访问名：可见区间文本 + 开始 / 结束语义，且不被 aria
     await expect(page.locator(PANEL)).toHaveAccessibleName(/26-09-01 – 26-09-07/u)
     await expect(page.locator(`${PANEL} .caomei-calendar`)).toHaveAttribute('aria-label', /日历/u)
 })
+
+test.describe('月 / 年区间', () => {
+    const RANGE_SECTION = '#date-picker-granular-range'
+
+    async function openGranular(page: Page, id: string): Promise<void> {
+        await page.locator(id).click()
+        await expect(page.locator(`${PANEL} .caomei-month-year-panel`)).toBeVisible()
+    }
+
+    function granularItem(page: Page, index: number) {
+        return page.locator(`${PANEL} .caomei-month-year-panel__item`).nth(index)
+    }
+
+    test('month-range 两次点击写回按当月 1 日归一化的区间', async ({ page }) => {
+        await page.goto('/')
+        await expect(page.locator(RANGE_SECTION)).toBeVisible()
+        await expect(page.locator('#dp-month-range-value')).toHaveText('2026-01~2026-03')
+
+        await openGranular(page, '#dp-month-range')
+        await expect(page.locator(`${PANEL} .caomei-month-year-panel__grid`)).toHaveAttribute('aria-multiselectable', 'true')
+
+        // 初始锚定 2026：索引 3 = 4 月，索引 5 = 6 月
+        await granularItem(page, 3).click()
+        await expect(page.locator('#dp-month-range')).toHaveAttribute('aria-expanded', 'true')
+        await granularItem(page, 5).click()
+
+        await expect(page.locator('#dp-month-range')).toHaveAttribute('aria-expanded', 'false')
+        await expect(page.locator('#dp-month-range-value')).toHaveText('2026-04~2026-06')
+        await expect(page.locator('#dp-month-range')).toContainText('开始 / 结束')
+    })
+
+    test('year-range 两次点击按 1 月 1 日归一化', async ({ page }) => {
+        await page.goto('/')
+        await expect(page.locator('#dp-year-range-value')).toHaveText('2024~2025')
+
+        await openGranular(page, '#dp-year-range')
+        await expect(page.locator(`${PANEL} .caomei-month-year-panel`)).toHaveClass(/--year/u)
+
+        // 初始锚定 2024 → 2016–2027 窗口：索引 10 = 2026，索引 11 = 2027
+        await granularItem(page, 10).click()
+        await granularItem(page, 11).click()
+
+        await expect(page.locator('#dp-year-range')).toHaveAttribute('aria-expanded', 'false')
+        await expect(page.locator('#dp-year-range-value')).toHaveText('2026~2027')
+    })
+
+    test('完整区间下同一周期点击两次清空模型', async ({ page }) => {
+        await page.goto('/')
+        await expect(page.locator('#dp-month-range-value')).toHaveText('2026-01~2026-03')
+
+        await openGranular(page, '#dp-month-range')
+        // 索引 4 = 5 月：第一次作为新起点，第二次同一项清空
+        await granularItem(page, 4).click()
+        await granularItem(page, 4).click()
+
+        await expect(page.locator('#dp-month-range')).toHaveAttribute('aria-expanded', 'false')
+        await expect(page.locator('#dp-month-range-value')).toHaveText('null')
+    })
+})

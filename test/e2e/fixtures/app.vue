@@ -839,6 +839,19 @@ function onNavBack(): void {
 const granularMonth = ref<Date | null>(new Date(2026, 8, 1))
 const granularMonthMin = new Date(2026, 5, 1)
 const granularYear = ref<Date | null>(new Date(2026, 0, 1))
+const monthRangeValue = ref<[Date, Date] | null>([new Date(2026, 0, 1), new Date(2026, 2, 1)])
+const yearRangeValue = ref<[Date, Date] | null>([new Date(2024, 0, 1), new Date(2025, 0, 1)])
+
+/** 月 / 年区间的夹具输出：按粒度截断到 `YYYY-MM` 或 `YYYY`，空值为 `null` */
+function formatGranularRange(value: [Date, Date] | null, granularity: 'month' | 'year'): string {
+    if (!value) {
+        return 'null'
+    }
+    const format = (date: Date) => granularity === 'year'
+        ? String(date.getFullYear())
+        : `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+    return `${format(value[0])}~${format(value[1])}`
+}
 const formName = ref('')
 const formFruit = ref<string>('a')
 const formRoles = ref<string[]>(['reader'])
@@ -4259,6 +4272,26 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     禁用内容
                 </p>
             </CaomeiCollapsible>
+        </section>
+        <!--
+          DatePicker 月 / 年区间：与单值月 / 年夹具分开，避免改变既有 section 的偏移。
+          追加在 `<main>` 末尾。
+        -->
+        <section id="date-picker-granular-range" class="fixture__case">
+            <CaomeiDatePicker
+                id="dp-month-range"
+                v-model="monthRangeValue"
+                selection-mode="month-range"
+                locale="zh-CN"
+            />
+            <output id="dp-month-range-value">{{ formatGranularRange(monthRangeValue, 'month') }}</output>
+            <CaomeiDatePicker
+                id="dp-year-range"
+                v-model="yearRangeValue"
+                selection-mode="year-range"
+                locale="zh-CN"
+            />
+            <output id="dp-year-range-value">{{ formatGranularRange(yearRangeValue, 'year') }}</output>
         </section>
     </main>
 </template>

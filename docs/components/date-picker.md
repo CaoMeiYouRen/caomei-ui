@@ -48,6 +48,24 @@
 - **不支持**取消选择：月 / 年模式再次点击已选项不会清空，`preventDeselect` 只在 `single` 生效。
 - **不支持** `showTime`：粒度粗于日，时间层被忽略并给出开发期告警；默认宽度档位为 13rem。
 
+## 月 / 年区间
+
+`selectionMode="month-range"` / `"year-range"` 在月 / 年网格上选择闭区间：第一次点击记录起点（不写回模型），第二次点击按粒度归一化并排序后写回 `[Date, Date]`；`closeOnSelect` 在两端齐全后收起。已有完整区间时点击任意项会以该项为新起点重新开始；在新起点上再次点击同一项清空并写回 `null`。
+
+<demo
+    vue="../examples/date-picker/granular-range.vue"
+    ssg="true"
+/>
+
+<demo
+    vue="../examples/date-picker/granular-year-range.vue"
+    ssg="true"
+/>
+
+- 两端都按粒度归一化：月份区间写回各月 1 日 00:00，年份区间写回各年 1 月 1 日 00:00（本地时区）。
+- `minValue` / `maxValue` 与单值月 / 年一致，按粒度比较；网格 `aria-multiselectable="true"`，端点用 `aria-selected` 表达。
+- **不支持** `showTime`（时间层被忽略并给出开发期告警）；默认宽度档位为 18rem。
+
 ## 范围选择
 
 设置 `selectionMode="range"` 后改为选择日期区间，`v-model` 为 `[Date, Date]`（开始、结束）；未选择时为 `null`。依次点击起点与终点即完成选择，`closeOnSelect`（默认 `true`）在两端齐全后收起面板。只选到起点时不会写回模型（半开区间不对外），面板内可继续选择终点。清空行为分三种情形：已有完整区间时点击任意日期会以该日为起点重新开始（触发器仍显示旧区间，直到选完终点）；区间为同一天（`[d, d]`）时再次点击该日取消并写回 `null`；`preventDeselect` 为真时不清空。
@@ -101,6 +119,7 @@ PrimeVue v4 用单个 `DatePicker`（`Calendar` 为其历史别名）同时承�
 | `modelValue`（`Date`） | `v-model`（原生 `Date`，语义一致） |
 | `view="month"` / `view="year"` | `selectionMode="month"` / `"year"`；值仍为 `Date` 并按粒度归一化，不支持 `showTime` |
 | `selection-mode="range"` | `selectionMode="range"`；`v-model` 改为 `[Date, Date]`（`null` 表示未选择）。`multiple` 未实现 |
+| 月 / 年区间（无直接对应） | `selectionMode="month-range"` / `"year-range"`；`v-model` 为 `[Date, Date]`，两端按粒度归一化 |
 | `manual-input="false"` | 无需映射：本组件固定为「触发按钮 + 面板」，不支持手工键入 |
 | `minDate` / `maxDate` | `minValue` / `maxValue` |
 | `dateFormat` | `dateFormat`（PrimeVue 风格 token，缺省按 `locale` 输出本地化短日期） |

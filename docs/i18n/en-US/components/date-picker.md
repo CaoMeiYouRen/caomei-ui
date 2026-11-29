@@ -48,6 +48,24 @@ With `showTime`, a time input (hour / minute) is shown at the bottom of the pane
 - **Deselect is not supported**: clicking the selected month / year again does not clear it, and `preventDeselect` only applies to `single`.
 - **`showTime` is not supported**: the granularity is coarser than a day, the time layer is ignored with a dev warning; the default width step is 13rem.
 
+## Month / year range
+
+`selectionMode="month-range"` / `"year-range"` selects a closed interval on the month / year grid: the first click records the start (nothing is emitted), and the second click normalizes and sorts both ends before writing back `[Date, Date]`; `closeOnSelect` closes the panel once both ends exist. With a complete range, clicking any option restarts from that option; clicking the new start again clears it and emits `null`.
+
+<demo
+    vue="../examples/date-picker/granular-range.vue"
+    ssg="true"
+/>
+
+<demo
+    vue="../examples/date-picker/granular-year-range.vue"
+    ssg="true"
+/>
+
+- Both ends are normalized to the granularity: month ranges write the 1st at 00:00 of each month, year ranges write January 1st at 00:00 (local time zone).
+- `minValue` / `maxValue` compare at the same granularity as the single month / year mode; the grid sets `aria-multiselectable="true"` and endpoints use `aria-selected`.
+- **`showTime` is not supported** (the time layer is ignored with a dev warning); the default width step is 18rem.
+
 ## Range selection
 
 Set `selectionMode="range"` to pick an interval; `v-model` becomes `[Date, Date]` (start, end) and `null` when nothing is selected. Click a start date and then an end date to complete the range; `closeOnSelect` (default `true`) closes the panel once both ends exist. A half-open selection (start only) is never emitted; the panel keeps it so the end can be chosen next. Clearing has three cases: with a complete range, clicking any date restarts the selection from that date (the trigger keeps showing the old range until the end is chosen); when the range is a single day (`[d, d]`), clicking that day again clears it and emits `null`; `preventDeselect` disables clearing.
@@ -100,6 +118,7 @@ PrimeVue v4 uses a single `DatePicker` (`Calendar` being its historical alias) f
 | --- | --- |
 | `modelValue` (`Date`) | `v-model` (native `Date`, same semantics) |
 | `selection-mode="range"` | `selectionMode="range"`; `v-model` becomes `[Date, Date]` (`null` when empty). `multiple` is not implemented |
+| Month / year range (no direct equivalent) | `selectionMode="month-range"` / `"year-range"`; `v-model` is `[Date, Date]` with both ends normalized to the granularity |
 | `manual-input="false"` | No mapping needed: this component is always "trigger button + panel" and does not support typing |
 | `minDate` / `maxDate` | `minValue` / `maxValue` |
 | `dateFormat` | `dateFormat` (PrimeVue-style tokens; defaults to a localized short date from `locale`) |

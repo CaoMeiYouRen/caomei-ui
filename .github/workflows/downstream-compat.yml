@@ -190,6 +190,12 @@ jobs:
       - name: Build downstream
         working-directory: downstream
         run: ${{ matrix.build-command }}
+      # 下游的视觉脚本会用固定临时目录（如 `/tmp/opencode`）存放基线副本；runner 上该目录可能不存在，
+      # 先建好再执行，避免把「目录缺失」误报成视觉回归失败（1.5.0 首次 dispatch 实测：
+      # caomei-auth 的 `test:visual` 因 `rsync: mkdir ... No such file or directory` 退出 11）
+      - name: Prepare downstream regression temp dir
+        if: matrix.critical-command != '' || matrix.visual-command != ''
+        run: mkdir -p /tmp/opencode
       # 渲染 / 交互面回归：仅在具备对应脚本的下游执行（矩阵为空即跳过，口径见文件头）
       - name: Critical flow regression (downstream)
         if: matrix.critical-command != ''

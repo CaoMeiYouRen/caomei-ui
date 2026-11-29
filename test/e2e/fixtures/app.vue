@@ -40,6 +40,7 @@ import {
     CaomeiCheckbox,
     CaomeiCheckboxGroup,
     CaomeiCol,
+    CaomeiCollapsible,
     CaomeiColorPicker,
     CaomeiConfirmDialog,
     CaomeiContextMenu,
@@ -939,6 +940,12 @@ const tourSteps = [
 const tourMissingSteps = [
     { target: '#tour-missing-target', title: '目标不存在', description: '应降级为居中卡片与整屏遮罩。' },
 ]
+
+/**
+ * Collapsible 用例（见 `test/e2e/collapsible.e2e.ts`）：非受控开合、受控回写、禁用与卸载语义。
+ */
+const collapsibleOpen = ref(false)
+const collapsibleUpdates = ref(0)
 
 function startTour(): void {
     tourCurrent.value = 0
@@ -4199,6 +4206,59 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 </h2>
                 <div class="anchor-space" />
             </div>
+        </section>
+        <!--
+          Collapsible（供单面板折叠 E2E 使用）：非受控 / 受控 / 禁用三种形态。
+          追加在 `<main>` 末尾，避免插入到既有受检面之前改变其亚像素偏移。
+        -->
+        <section id="collapsible" class="fixture__case">
+            <CaomeiCollapsible
+                id="collapsible-basic"
+                label="基础折叠"
+            >
+                <template #trigger>
+                    <span id="collapsible-basic-trigger">基础折叠</span>
+                </template>
+                <p id="collapsible-basic-content">
+                    非受控内容
+                </p>
+            </CaomeiCollapsible>
+            <div class="fixture__row">
+                <button
+                    id="collapsible-external"
+                    type="button"
+                    @click="collapsibleOpen = !collapsibleOpen"
+                >
+                    外部切换
+                </button>
+                <output id="collapsible-open">{{ collapsibleOpen }}</output>
+                <output id="collapsible-updates">{{ collapsibleUpdates }}</output>
+            </div>
+            <CaomeiCollapsible
+                id="collapsible-controlled"
+                v-model:open="collapsibleOpen"
+                label="受控折叠"
+                @update:open="collapsibleUpdates += 1"
+            >
+                <template #trigger>
+                    <span id="collapsible-controlled-trigger">受控折叠</span>
+                </template>
+                <p id="collapsible-controlled-content">
+                    受控内容
+                </p>
+            </CaomeiCollapsible>
+            <CaomeiCollapsible
+                id="collapsible-disabled"
+                disabled
+                label="禁用折叠"
+            >
+                <template #trigger>
+                    <span id="collapsible-disabled-trigger">禁用折叠</span>
+                </template>
+                <p id="collapsible-disabled-content">
+                    禁用内容
+                </p>
+            </CaomeiCollapsible>
         </section>
     </main>
 </template>

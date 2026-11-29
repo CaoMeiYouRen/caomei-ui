@@ -60,6 +60,7 @@
 |------|----------|--------------|
 | Tabs（含 TabList/TabContent） | 封装 Tabs | Tabs |
 | Accordion | 封装 Accordion | Accordion |
+| Collapsible | 封装 | Collapsible | 稳定 | 单面板折叠：受控 / 非受控开合、禁用与卸载语义，根 `label` 授予 group 语义（**已实现**） |
 | Menu / DropdownMenu | 封装 DropdownMenu | DropdownMenu |
 | Image | 自建（img + 懒加载 + 点击预览） | Dialog（预览遮罩模态） |
 | SelectButton / SegmentedControl | 封装 ToggleGroup | ToggleGroup |

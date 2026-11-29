@@ -36,6 +36,18 @@
         }
     },
     {
+        "name": "Collapsible",
+        "group": {
+            "zh": "基础与布局",
+            "en": "Basics & Layout"
+        },
+        "example": "collapsible/basic.vue",
+        "description": {
+            "zh": "单面板折叠：只需要一段可展开 / 收起的区域时使用，不必为单个面板引入多面板结构。",
+            "en": "Single-panel disclosure for one expandable region, without the multi-panel structure."
+        }
+    },
+    {
         "name": "Row",
         "group": {
             "zh": "基础与布局",

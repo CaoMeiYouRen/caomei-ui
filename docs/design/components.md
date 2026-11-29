@@ -20,7 +20,7 @@
 - 组件清单以「Reka UI 对应」列为准维护：新增组件时先判定能否封装，再决定是否自建。
 - Reka UI 文档站无 `/docs/components` 索引页（404）；组件清单以任一组件页的侧栏导航或本地 `reka-ui` 导出为准，外链统一指向 [官方简介](https://reka-ui.com/docs/overview/introduction)。
 
-## 2. Tier 0：必选（10 个）
+## 2. Tier 0：必选（11 个）
 
 覆盖下游约 80% 使用场景。
 
@@ -38,7 +38,7 @@
 | CheckboxGroup | 封装 CheckboxGroup（分组值数组 + 全选 / 半选） | CheckboxGroup |
 | Editable | 封装 Editable（Root / Area / Preview / Input / Edit·Submit·Cancel 触发器共 7 个部件）：聚焦 / 双击进入、回车与失焦提交、`Esc` 回退、只读与禁用、激活态焦点管理（**已实现**） | Editable |
 
-## 3. Tier 1：强烈推荐（8 个）
+## 3. Tier 1：强烈推荐（9 个）
 
 在 Tier 0 基础上覆盖至约 95%。
 
@@ -107,7 +107,7 @@
 | HoverCard | 封装 | HoverCardRoot / HoverCardTrigger / HoverCardContent / HoverCardArrow | 稳定 | 悬停 / 聚焦浮出的补充信息卡：延迟、方位与箭头；非模态，焦点离开 / Esc 关闭（**已实现**） |
 | Menubar | 封装 | MenubarRoot / MenubarMenu / MenubarTrigger / MenubarContent / MenubarItem | 稳定 | 桌面式菜单栏：一组触发器共享弹出菜单、受控展开、方向键 / Home / End / Esc 与焦点归还；条目支持禁用与快捷键提示（**已实现**） |
 | ContextMenu | 封装 | ContextMenu | 稳定 | 右键 / 触屏长按：数据条目（图标 / 快捷键 / 危险 / 禁用 / command）+ Group / Label / Item / Separator 子组件；复用浮层隔离与受控开合（**已实现**） |
-| QRCode | 封装（可选 peer `qrcode`，按需加载） | 无（`qrcode` 为编码内核） | — | 文本 / 链接编码：尺寸、容错级别、静区、配色、居中图标与插槽；失败清空旧图并 `role="alert"`（**已实现**） |
+| QRCode | 封装（直接依赖 `qrcode`，按需加载） | 无（`qrcode` 为编码内核） | — | 文本 / 链接编码：尺寸、容错级别、静区、配色、居中图标与插槽；失败清空旧图并 `role="alert"`（**已实现**） |
 | Tour | 自建（遮罩挖空 + 目标定位 + 模态滚动锁） | 无 | — | 分步引导：`steps` 驱动、受控步骤、挖空高亮与翻转钳位、滚动 / 尺寸变化重算、`Escape` 归还焦点（**已实现**） |
 | Tooltip | 封装（+ 一次性 Provider） | Tooltip | 稳定 | 悬停 / 聚焦即显的只读提示；不构成焦点陷阱，描述经隐藏 `role="tooltip"` 元素接线；库内图标触发器与长文本面内建提示（Button 需 `tooltip` 开启，其余默认开启）（**已实现**） |
 | Menu | 自建（disclosure 导航 + Reka `Collapsible`） | Collapsible（子菜单展开） | 稳定 | 导航菜单（含 `SubMenu` / `MenuItem` 子件）：方向键序列、子菜单就地展开、`aria-current` 标记当前项（**已实现**） |

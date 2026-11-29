@@ -497,7 +497,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
         requiredSelectors: ['.caomei-tour', '[role="dialog"]', '.caomei-tour__card'],
     },
     /*
-      二维码为可选 peer 内核：受检对象是容器与图片的可访问名，
+      二维码内核（直接依赖）按需加载：受检对象是容器与图片的可访问名，
       编码在挂载后异步完成，故关键元素只取容器（图片由组件单测覆盖）。
     */
     {

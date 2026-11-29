@@ -78,6 +78,11 @@ for (const surface of SURFACES) {
         await target.evaluate((element) => {
             element.scrollIntoView({ block: 'center' })
         })
+        // 点击前复核：滚动不能把浮层滚没（面板仍展开），且目标确实仍处于隔离面内
+        await expect(page.locator(surface.content), '滚动后浮层仍展开').toBeVisible()
+        const stillIsolated = await page.evaluate((selector) => document.querySelector(selector)?.closest('[inert]') !== null, TARGET)
+        expect(stillIsolated, '点击前目标仍被隔离').toBe(true)
+        const countBefore = Number((await page.locator(COUNT).innerText()).trim() || '0')
         // 不能用 `locator.click()`：它会先做 actionability 检查并以「element is inert」直接失败，
         // 根本不会派发 pointerdown。这里用原始鼠标按坐标点击，等价于用户真实点击（无检查）。
         const box = await target.boundingBox()
@@ -88,11 +93,12 @@ for (const surface of SURFACES) {
 
         await expect(page.locator(surface.content)).toBeHidden()
         // count 的初始值可能受前序用例干扰，取修复后的读数与点击前读数比较
-        const countAfter = await page.locator(COUNT).innerText()
+        const countAfter = Number((await page.locator(COUNT).innerText()).trim() || '0')
+        // 精确计数而非「> 0」：双派发会让计数 +2，弱断言发现不了
         if (surface.passThrough) {
-            expect(Number(countAfter), '非模态浮层：一次点击应激活背景按钮').toBeGreaterThan(0)
+            expect(countAfter, '非模态浮层：一次点击应恰好激活一次（不得双派发）').toBe(countBefore + 1)
         } else {
-            expect(Number(countAfter), '模态浮层：首击只关闭面板，不激活背景控件（有意）').toBe(0)
+            expect(countAfter, '模态浮层：首击只关闭面板，不激活背景控件（有意）').toBe(countBefore)
         }
 
         const residual = await page.evaluate((selector) => ({

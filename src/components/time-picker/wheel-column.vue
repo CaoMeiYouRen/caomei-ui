@@ -23,7 +23,7 @@ const emit = defineEmits<{
 
 /**
  * 交互逻辑与 `Picker` 共用 `use-wheel-column`（吸附 / 动量收敛 / 键盘 / 程序化对齐同口径）；
- * 本组件只保留模板与 `--caomei-time-picker-wheel-*` 样式。`loop` 在时间轮上恒关闭。
+ * 本组件只保留模板与 `--caomei-time-picker-wheel-*` 样式；时间轮的方向键在首末项之间取模回绕（`loop` 恒开启，与重构前一致）。
  */
 const {
     columnEl,

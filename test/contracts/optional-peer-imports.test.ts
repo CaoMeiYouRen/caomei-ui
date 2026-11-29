@@ -71,7 +71,10 @@ export function scanPeerImports(source: string, peer: string): PeerImports {
 
     return {
         staticRefs: collect(dynamicOnly, staticPattern),
-        dynamicRefs: collect(code, new RegExp(`import\\s*\\(\\s*${specifier}`, 'u')),
+        dynamicRefs: collect(
+            code,
+            new RegExp(`(?:import\\s*\\(\\s*${specifier}|importOptionalPeer(?:<[^>]*>)?\\s*\\(\\s*${specifier})`, 'u'),
+        ),
     }
 }
 
@@ -167,6 +170,18 @@ describe('可选 peer 依赖的引用形态', () => {
         )
 
         expect(hits.length, `${peer} 没有任何动态 import() 路径`).toBeGreaterThan(0)
+    })
+
+    it('chart / editor 加载器支持内核注入且使用运行期说明符', () => {
+        const chart = readFileSync(join(SRC_DIR, 'components/chart/chart-loader.ts'), 'utf-8')
+        expect(chart).toContain('kernel?: ChartKernel')
+        expect(chart).toContain('importOptionalPeer')
+        expect(chart).not.toContain('import(\'vue-echarts\')')
+
+        const editor = readFileSync(join(SRC_DIR, 'components/rich-text-editor/editor-language.ts'), 'utf-8')
+        expect(editor).toContain('kernel?: EditorKernel')
+        expect(editor).toContain('importOptionalPeer')
+        expect(editor).not.toContain('import(\'md-editor-v3\')')
     })
 
     it('可选 peer 已装为 devDependency（本仓测试与文档站依赖其存在）', () => {

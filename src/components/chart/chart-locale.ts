@@ -1,4 +1,5 @@
 import type { CaomeiLocale } from '../../locale'
+import { importOptionalPeer } from '../_shared/optional-kernel'
 
 /**
  * 图表语言与宿主 locale 的映射、以及扩展语言的按需注册。
@@ -32,15 +33,15 @@ export const CHART_LOCALE_BY_LOCALE: Record<CaomeiLocale, string> = {
  */
 export const CHART_BUILTIN_LOCALES = ['EN', 'ZH'] as const
 
-/** 未内置语言的语言包加载器（副作用注册）。 */
+/** 未内置语言的语言包加载器（副作用注册；运行期说明符避免未安装 peer 时阻断构建）。 */
 const EXTRA_LOCALE_LOADERS: Partial<Record<string, () => Promise<unknown>>> = {
-    JA: () => import('echarts/i18n/langJA'),
-    KO: () => import('echarts/i18n/langKO'),
-    ES: () => import('echarts/i18n/langES'),
-    FR: () => import('echarts/i18n/langFR'),
-    DE: () => import('echarts/i18n/langDE'),
-    RU: () => import('echarts/i18n/langRU'),
-    'PT-br': () => import('echarts/i18n/langPT-br'),
+    JA: () => importOptionalPeer('echarts/i18n/langJA'),
+    KO: () => importOptionalPeer('echarts/i18n/langKO'),
+    ES: () => importOptionalPeer('echarts/i18n/langES'),
+    FR: () => importOptionalPeer('echarts/i18n/langFR'),
+    DE: () => importOptionalPeer('echarts/i18n/langDE'),
+    RU: () => importOptionalPeer('echarts/i18n/langRU'),
+    'PT-br': () => importOptionalPeer('echarts/i18n/langPT-br'),
 }
 
 /**

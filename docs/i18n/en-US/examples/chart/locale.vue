@@ -4,6 +4,7 @@ import { GridComponent, TooltipComponent } from 'echarts/components'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { CaomeiChart, useChartFormat } from '@/components/chart'
+import { chartKernel } from './kernel'
 
 use([CanvasRenderer, BarChart, GridComponent, TooltipComponent])
 
@@ -29,6 +30,7 @@ const option = {
 
 <template>
     <CaomeiChart
+        :kernel="chartKernel"
         label="Daily traffic"
         :option="option"
     />

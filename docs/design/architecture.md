@@ -65,7 +65,7 @@
 
 - 产物（**2026-09-20 起**）：`unbundle: true` 的**逐模块 ESM**（镜像 `src/`，含逐模块 `.d.ts`）+ `css.inject: true`（JS 保留逐模块 CSS import）；`index` / `resolver` / `nuxt` 三入口。
 - 样式：不再抽取单体 CSS；基础层落 `dist/styles/index.css`（经 `caomei-ui/theme.css` 暴露），组件样式随各自模块产出。
-- `vue`、`reka-ui`、`embla-carousel-vue` 必须 external；可选 peer `md-editor-v3`（富文本内核）、`vue-echarts` / `echarts`（图表内核）与运行时依赖 `@vavt/cm-extension`（扩展语言包）、`qrcode`（二维码内核）同样 external，且只在运行期动态加载、不被静态 import（公共类型面不引用）。**动态 `import()` 使用字面量说明符，打包器会在模块图中解析**：可选 peer（`md-editor-v3` / `vue-echarts` / `echarts`）未安装时，即使不使用对应组件也会在构建期报错（消费方 fixture 实测，`pnpm check:optional-peer`），因此消费方须随本库一并安装；组件内的占位降级只覆盖运行期加载失败。
+- `vue`、`reka-ui`、`embla-carousel-vue` 必须 external；可选 peer `md-editor-v3`（富文本内核）、`vue-echarts` / `echarts`（图表内核）与运行时依赖 `@vavt/cm-extension`（扩展语言包）、`qrcode`（二维码内核）同样 external，且只在运行期动态加载、不被静态 import（公共类型面不引用）。**可选 peer 使用运行期说明符加载**：未安装时构建不再失败；浏览器无法解析裸说明符，故图表 / 富文本组件提供 `kernel` 注入，由消费方自行导入内核（与样式）后传入。组件内的占位降级覆盖运行期加载失败。
 
 **例外：`qrcode` 是直接依赖**（`1.5.0` 起）。它同样经动态 `import()` 按需加载，但随本库安装、构建期必然可解析；未使用 `CaomeiQRCode` 时其代码被摇树整体丢弃（`sideEffects` 只声明 CSS），使用时分到独立异步 chunk。结论由 `pnpm check:qrcode-treeshake` 用两条消费方 fixture 机检。
 - `sideEffects: ["**/*.css"]` 声明支持 tree-shaking——**消费方打包器据此丢弃未使用组件的 CSS**，这是按需机制的前提（消费方不应覆写该字段）。

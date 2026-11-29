@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { config as configureEditor, MdEditor } from 'md-editor-v3'
+import 'md-editor-v3/lib/style.css'
 import { CaomeiRichTextEditor } from '@/index'
+
+const editorKernel = { MdEditor, config: configureEditor }
 
 /*
  * 富文本编辑器窄屏几何夹具（见 test/e2e/rich-text-editor-overflow.e2e.ts）。
@@ -22,7 +26,10 @@ const content = ref('# 标题\n\n正文内容')
     <main class="fixture">
         <section id="rich-text-editor-narrow" class="fixture__case">
             <div class="editor-host">
-                <CaomeiRichTextEditor v-model="content" />
+                <CaomeiRichTextEditor
+                    v-model="content"
+                    :kernel="editorKernel"
+                />
             </div>
         </section>
     </main>

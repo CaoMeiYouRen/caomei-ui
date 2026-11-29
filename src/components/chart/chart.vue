@@ -90,7 +90,7 @@ onMounted(async () => {
     localeKey.value = await applyLocale(localeCode.value)
 
     try {
-        const module = await loadChart()
+        const module = await loadChart(props.kernel)
         chartModule.value = module.VChart
         status.value = 'ready'
     } catch (error) {
@@ -101,9 +101,13 @@ onMounted(async () => {
     }
 })
 
-/** 注册并返回当前语言键；语言包缺失时回落内置语言，不阻断渲染。 */
+/** 注册并返回当前语言键；注入内核时由消费方负责语言包，缺省回落内置语言。 */
 async function applyLocale(code: Parameters<typeof resolveChartLocale>[0]): Promise<string> {
     const key = resolveChartLocale(code)
+    if (props.kernel) {
+        // 内核注入场景：语言包来自消费方模块图（其自行 import echarts i18n），本组件不再动态注册
+        return key
+    }
     try {
         return await registerChartLocale(key)
     } catch (error) {

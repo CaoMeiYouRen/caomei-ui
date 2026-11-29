@@ -4,6 +4,7 @@ import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/compon
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { CaomeiChart } from '@/components/chart'
+import { chartKernel } from './kernel'
 
 use([CanvasRenderer, BarChart, GridComponent, LegendComponent, TooltipComponent])
 
@@ -22,6 +23,7 @@ const option = {
 
 <template>
     <CaomeiChart
+        :kernel="chartKernel"
         label="Installs and active users"
         :option="option"
     />

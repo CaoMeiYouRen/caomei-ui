@@ -1,3 +1,15 @@
+import type { Component } from 'vue'
+
+/**
+ * 编辑器内核注入（与 `editor-language` 的 `EditorModule` 同构，避免消费方直接依赖内部加载器）。
+ */
+export interface EditorKernel {
+    /** 编辑器组件（`md-editor-v3` 的 `MdEditor`） */
+    MdEditor: Component
+    /** 注册自定义语言等全局配置（可选；参数形态由消费方内核决定） */
+    config?: (...args: never[]) => void
+}
+
 /**
  * 图片上传处理器：接收用户选择的图片文件，返回可供 Markdown 引用的 URL 列表。
  * @en Image upload handler: receives the image files picked by the user and returns the URLs to
@@ -18,6 +30,13 @@ export type RichTextEditorUploader = (files: File[]) => Promise<string[]> | stri
  * hatch only).
  */
 export interface RichTextEditorProps {
+    /**
+     * 编辑器内核（可选）：消费方自行 `import { MdEditor, config } from 'md-editor-v3'`（并引入
+     * `md-editor-v3/lib/style.css`）后传入，使浏览器打包场景可用；缺省回退运行期说明符
+     * @en Optional editor kernel: the consumer imports `md-editor-v3` (and its `style.css`) and passes
+     * it so the browser bundle works; when omitted it falls back to a runtime specifier
+     */
+    kernel?: EditorKernel
     /**
      * 占位提示；缺省由编辑器给出
      * @en Placeholder hint; the editor provides its own default

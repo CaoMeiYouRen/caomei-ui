@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import VChart from 'vue-echarts'
+import 'vue-echarts/style.css'
 import { CaomeiChart, useChartFormat } from '@/index'
+
+/** 注入图表内核：浏览器打包场景下裸说明符无法解析，消费方需自行导入内核与样式 */
+const chartKernel = { VChart }
 
 /*
  * 图表宿主：必须是 `CaomeiConfigProvider` 的**后代**才能读到注入的语言（provide / inject 只沿
@@ -25,5 +30,6 @@ const option = computed(() => ({
         label="月度趋势"
         :option="option"
         :init-options="{renderer: 'svg'}"
+        :kernel="chartKernel"
     />
 </template>

@@ -4,6 +4,7 @@ import { GridComponent, TooltipComponent } from 'echarts/components'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { CaomeiChart } from '@/components/chart'
+import { chartKernel } from './kernel'
 
 // Register chart types and components on demand (the wrapper registers none; see the component page)
 use([CanvasRenderer, BarChart, GridComponent, TooltipComponent])
@@ -18,6 +19,7 @@ const option = {
 
 <template>
     <CaomeiChart
+        :kernel="chartKernel"
         label="Monthly installs"
         :option="option"
     />

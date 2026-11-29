@@ -1,5 +1,7 @@
 import type { Component } from 'vue'
 import type { CaomeiLocale } from '../../locale'
+import { createOptionalKernelError, importOptionalPeer } from '../_shared/optional-kernel'
+import type { EditorKernel } from './types'
 
 /**
  * 编辑器语言与宿主 locale 的映射、以及扩展语言的按需加载。
@@ -84,8 +86,8 @@ export async function loadExtensionLocale(locale: CaomeiLocale): Promise<unknown
 export interface EditorModule {
     /** 编辑器组件（`MdEditor`） */
     MdEditor: Component
-    /** 注册自定义语言等全局配置 */
-    config: (options: EditorConfigOptions) => void
+    /** 注册自定义语言等全局配置（注入内核时可省略；参数形态由消费方内核决定） */
+    config?: (...args: never[]) => void
 }
 
 /** `config()` 的最小入参形态（仅覆盖包装层需要写入的部分）。 */
@@ -95,17 +97,39 @@ export interface EditorConfigOptions {
     }
 }
 
+/** 消费方注入的编辑器内核。 */
+export type { EditorKernel } from './types'
+
+const INSTALL_COMMAND = 'pnpm add md-editor-v3 @vavt/cm-extension'
+
 /**
- * 按需加载编辑器内核与样式（先样式后内核，避免首帧无样式闪烁）。
+ * 解析编辑器内核：优先使用注入的 `kernel`，否则回退运行期说明符。
+ *
+ * 回退路径只适用于 Node / SSR；浏览器打包场景应由消费方注入内核并引入
+ * `md-editor-v3/lib/style.css`。
  *
  * @throws 可选 peer `md-editor-v3` 未安装或加载失败时抛出，由包装组件降级为占位。
  */
-export async function loadEditor(): Promise<EditorModule> {
-    await import('md-editor-v3/lib/style.css')
-    const module = await import('md-editor-v3')
-    return {
-        MdEditor: module.MdEditor as unknown as Component,
-        config: module.config as unknown as EditorModule['config'],
+export async function loadEditor(kernel?: EditorKernel): Promise<EditorModule> {
+    if (kernel?.MdEditor) {
+        return { MdEditor: kernel.MdEditor, config: kernel.config }
+    }
+    try {
+        const module = await importOptionalPeer('md-editor-v3') as {
+            MdEditor: Component
+            config: EditorModule['config']
+        }
+        return {
+            MdEditor: module.MdEditor,
+            config: module.config,
+        }
+    } catch (error) {
+        throw createOptionalKernelError({
+            component: 'CaomeiRichTextEditor',
+            packageName: 'md-editor-v3',
+            installCommand: INSTALL_COMMAND,
+            cause: error,
+        })
     }
 }
 
@@ -126,7 +150,12 @@ export async function registerEditorLanguage(
     }
     try {
         const text = await loadExtensionLocale(locale)
-        module.config({ editorConfig: { languageUserDefined: { [language]: text } } })
+        if (!module.config) {
+            warn?.(`[CaomeiRichTextEditor] 注入内核未提供 config()，无法注册扩展语言，回退 ${EDITOR_FALLBACK_LANGUAGE}`)
+            return EDITOR_FALLBACK_LANGUAGE
+        }
+        const configure = module.config as (options: EditorConfigOptions) => void
+        configure({ editorConfig: { languageUserDefined: { [language]: text } } })
         return language
     } catch (error) {
         warn?.(`[CaomeiRichTextEditor] 语言扩展加载失败，回退 ${EDITOR_FALLBACK_LANGUAGE}：${String(error)}`)

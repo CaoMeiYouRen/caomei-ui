@@ -2,13 +2,13 @@
 
 基于第三方 `md-editor-v3` 的 Markdown 编辑器**轻量封装**：`v-model` 绑定 Markdown 源文本，暗色与语言跟随宿主状态自动联动，无需使用方逐项传参。内核为**可选 peer 依赖**，按需加载。
 
-> **前置依赖：使用前须先安装 `md-editor-v3`**
+> **浏览器使用：安装内核并由消费方注入 `kernel`**
 >
 > ```sh
 > pnpm add md-editor-v3
 > ```
 >
-> 内核是**可选 peer 依赖**（本库不强制安装、公共类型面不引用）；**未安装时**打包器会在模块图中解析加载器的动态 `import()`，因此**无论是否使用本组件**，打包链路过包根导出即会在构建期报「无法解析 md-editor-v3」（消费方 fixture 实测，`pnpm check:optional-peer`）。扩展语言包 `@vavt/cm-extension` 随本库安装，无需手工安装；内核样式由组件按需加载，宿主无需手工 `import`。详见下文「[依赖与样式定制](#依赖与样式定制)」。
+> 内核是**可选 peer 依赖**（本库不强制安装、公共类型面不引用）。未安装时构建不再失败——加载器使用运行期说明符；但浏览器无法解析裸说明符，故消费方需自行导入 `MdEditor`（与 `config`）及 `md-editor-v3/lib/style.css` 后通过 `kernel` 传入。扩展语言包 `@vavt/cm-extension` 随本库安装，无需手工安装。详见下文「[依赖与样式定制](#依赖与样式定制)」。
 
 ## 基础用法
 
@@ -48,9 +48,9 @@
 
 ## 依赖与样式定制
 
-- `md-editor-v3`（内核）为**可选 peer 依赖**：使用本组件前需自行安装（`pnpm add md-editor-v3`）。`@vavt/cm-extension`（扩展语言包）随本库安装，用于除 `zh-CN` / `en-US` 外的 8 门按需语言（`zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`），无需手工安装。
-- `md-editor-v3` 未安装时：打包器会在模块图中解析加载器的动态 `import()`，**无论是否使用本组件**，打包链路过包根导出都会在构建期报「无法解析 md-editor-v3」（消费方 fixture 实测，`pnpm check:optional-peer`）。组件内的占位降级覆盖内核**运行期加载失败**（如 SSR 将 peer 外部化、资源加载失败），此时渲染 `role="alert"` 占位并给出控制台告警。
-- 内核样式与文案由组件**按需加载**（`md-editor-v3/lib/style.css` 等），宿主无需手工 `import`。
+- `md-editor-v3`（内核）为**可选 peer 依赖**：浏览器使用前需自行安装（`pnpm add md-editor-v3`）并注入 `kernel`。`@vavt/cm-extension`（扩展语言包）随本库安装，用于除 `zh-CN` / `en-US` 外的 8 门按需语言（`zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`），无需手工安装。
+- `md-editor-v3` 未安装时：构建不再失败（运行期说明符不被静态解析）。未注入 `kernel` 时回退运行期说明符，仅适用于 Node / SSR；浏览器需注入内核。组件内的占位降级覆盖内核**运行期加载失败**，此时渲染 `role="alert"` 占位并给出控制台告警。
+- 内核样式由消费方在注入内核时导入（`import 'md-editor-v3/lib/style.css'`）；扩展语言文案仍由组件按需加载。
 - 覆盖钩子：`--caomei-rich-text-editor-radius`（圆角）、`--caomei-rich-text-editor-min-height`（占位最小高度）。
 - 容器描边取交互控件边界 token（`--caomei-color-control-border`，对 `bg` / `bg-elevated` ≥ 3:1）；内核根元素的 `data-theme` 会触发本库暗色 token，组件在包装层桥接后再应用，保证预设取值不被回退。
 

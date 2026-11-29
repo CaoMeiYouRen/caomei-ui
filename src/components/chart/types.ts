@@ -10,9 +10,28 @@
  * only forwards `option` without reading its fields, so no schema is redefined here — precise typing
  * stays with the downstream `EChartsOption`.
  */
+import type { Component } from 'vue'
+
 export type ChartOption = object
 
+/** 图表内核注入（与 `chart-loader` 的 `ChartKernel` 同构，避免消费方直接依赖内部加载器） */
+export interface ChartKernel {
+    /** 图表组件（`vue-echarts` 的默认导出 `ECharts`） */
+    VChart: Component
+}
+
+/** 包装层实际使用到的最小内核接口。 */
+export type ChartModule = ChartKernel
+
 export interface ChartProps {
+    /**
+     * 图表内核（可选）：消费方自行 `import` `vue-echarts`（并引入 `vue-echarts/style.css`）后传入，
+     * 使浏览器打包场景可用；缺省回退运行期说明符（适合 Node / SSR，浏览器裸说明符无法解析）
+     * @en Optional chart kernel: the consumer imports `vue-echarts` (and its `style.css`) and passes it
+     * so the browser bundle works; when omitted it falls back to a runtime specifier (suitable for
+     * Node / SSR, where a bare specifier resolves, but not for browser bundles)
+     */
+    kernel?: ChartKernel
     /**
      * 图表配置对象，原样透传给 ECharts（本组件不读取 / 不改写其字段）
      * @en Chart option forwarded verbatim to ECharts (this component neither reads nor rewrites it)

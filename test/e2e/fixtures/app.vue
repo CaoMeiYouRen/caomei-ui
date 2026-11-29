@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, defineComponent, h, onMounted, ref, watch } from 'vue'
+import { computed, defineComponent, h, onMounted, ref, shallowRef, watch } from 'vue'
 import { Compass, Home, Settings, User, X } from '@lucide/vue'
 import { BarChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import VChart from 'vue-echarts'
+import 'vue-echarts/style.css'
+import type { EditorKernel } from '@/components/rich-text-editor'
 import {
     CaomeiAccordion,
     CaomeiAccordionItem,
@@ -517,6 +520,22 @@ const presetContrastRte = ref('# 标题')
 const includeRte = ref(false)
 onMounted(() => {
     includeRte.value = new URLSearchParams(location.search).get('rte') === '1'
+})
+
+/** 图表内核直接注入（本夹具已静态引入 echarts 注册图表类型） */
+const chartKernel = { VChart }
+
+/** 富文本内核按需加载：只在 `?rte=1` 时导入，避免共享夹具常驻重型内核 */
+const rteKernel = shallowRef<EditorKernel | null>(null)
+onMounted(async () => {
+    if (!includeRte.value) {
+        return
+    }
+    const [module] = await Promise.all([
+        import('md-editor-v3'),
+        import('md-editor-v3/lib/style.css'),
+    ])
+    rteKernel.value = { MdEditor: module.MdEditor, config: module.config }
 })
 
 /**
@@ -2394,6 +2413,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     id="chart-basic"
                     label="月度趋势"
                     :option="chartOption"
+                    :kernel="chartKernel"
                 />
             </div>
         </section>
@@ -2484,8 +2504,10 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             </div>
             <div v-if="includeRte" data-nontext="rte">
                 <CaomeiRichTextEditor
+                    v-if="rteKernel"
                     v-model="presetContrastRte"
                     placeholder="富文本"
+                    :kernel="rteKernel"
                 />
             </div>
             <p
@@ -4292,6 +4314,17 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 locale="zh-CN"
             />
             <output id="dp-year-range-value">{{ formatGranularRange(yearRangeValue, 'year') }}</output>
+        </section>
+        <!--
+          可选 peer 回退面：不注入 kernel 的图表。浏览器无法解析裸说明符，应渲染失败占位而非白屏。
+          追加在 `<main>` 末尾，避免改变既有受检面位置。
+        -->
+        <section id="chart-fallback" class="fixture__case">
+            <CaomeiChart
+                id="chart-no-kernel"
+                label="无内核图表"
+                :option="{}"
+            />
         </section>
     </main>
 </template>

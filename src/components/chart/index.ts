@@ -8,4 +8,4 @@ export {
     useChartFormat,
 } from './use-chart-format'
 export type { ChartFormat } from './use-chart-format'
-export type { ChartOption, ChartProps } from './types'
+export type { ChartKernel, ChartOption, ChartProps } from './types'

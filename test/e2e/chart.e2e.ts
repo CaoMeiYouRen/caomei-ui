@@ -161,4 +161,12 @@ test.describe('图表封装', () => {
             element.style.width = ''
         })
     })
+
+    test('未注入内核时渲染失败占位，不白屏', async ({ page }) => {
+        const fallback = page.locator('#chart-no-kernel')
+        const status = fallback.locator('.caomei-chart__status')
+        await expect(status).toHaveRole('alert')
+        await expect(status).toContainText('图表加载失败')
+        await expect(fallback.locator('canvas')).toHaveCount(0)
+    })
 })

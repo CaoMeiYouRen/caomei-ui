@@ -1,2 +1,2 @@
 export { default as CaomeiRichTextEditor } from './rich-text-editor.vue'
-export type { RichTextEditorProps, RichTextEditorUploader } from './types'
+export type { EditorKernel, RichTextEditorProps, RichTextEditorUploader } from './types'

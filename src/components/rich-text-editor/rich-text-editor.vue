@@ -75,7 +75,7 @@ function handleUploadImg(files: File[], callBack: (urls: string[]) => void): voi
 
 onMounted(async () => {
     try {
-        const module = await loadEditor()
+        const module = await loadEditor(props.kernel)
         editorModule.value = module
         await applyLanguage(module, localeCode.value)
         status.value = 'ready'

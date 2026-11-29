@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { CaomeiRichTextEditor } from '@/components/rich-text-editor'
+import { editorKernel } from './kernel'
 
 const content = ref('# Hello, caomei-ui\n\nThis is a **Markdown** editor; the toolbar and preview pane come from the editor kernel.')
 </script>
@@ -9,6 +10,7 @@ const content = ref('# Hello, caomei-ui\n\nThis is a **Markdown** editor; the to
     <div class="demo-stack">
         <CaomeiRichTextEditor
             v-model="content"
+            :kernel="editorKernel"
             label="Content"
             height="18rem"
         />

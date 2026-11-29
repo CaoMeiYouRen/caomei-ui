@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import { CaomeiRichTextEditor } from '@/components/rich-text-editor'
+import { editorKernel } from './kernel'
 
 const content = ref('')
 
@@ -14,6 +15,7 @@ const uploader = (files: File[]): Promise<string[]> =>
     <div class="demo-stack">
         <CaomeiRichTextEditor
             v-model="content"
+            :kernel="editorKernel"
             label="Content with upload"
             height="18rem"
             :uploader="uploader"

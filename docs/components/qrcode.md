@@ -1,6 +1,6 @@
 # QRCode 二维码
 
-QRCode 把文本或链接编码为二维码图片，支持容错级别、静区、配色与居中图标。编码器 `qrcode` 为可选 peer 依赖，组件内部按需加载；加载或编码失败时清空旧图并给出失败提示。
+QRCode 把文本或链接编码为二维码图片，支持容错级别、静区、配色与居中图标。编码器 `qrcode` 自 `1.5.0` 起是本库的**直接依赖**（随本库安装，无需单独 `pnpm add`），组件内部按需加载；加载或编码失败时清空旧图并给出失败提示。
 
 ## 基础用法
 
@@ -11,15 +11,14 @@ QRCode 把文本或链接编码为二维码图片，支持容错级别、静区�
     ssg="true"
 />
 
-## 安装可选 peer
+## 依赖与打包体积
 
-`qrcode` 声明为可选 peer：`npm install` 不会强制拉取，公共类型面也不引用它。**但消费方无论是否使用本组件，都需要安装 `qrcode` 才能通过打包**——加载器中的动态 `import()` 是字面量说明符，打包器会在模块图中解析它，未安装即报「无法解析 qrcode」。这与 `CaomeiChart`（`vue-echarts` + `echarts`）和 `CaomeiRichTextEditor`（`md-editor-v3`）同属既有结构边界，改进候选见 [Backlog](../plan/backlog.md)。
+`qrcode` 是**直接依赖**：安装本库即装上它，公共类型面仍不引用它。内核以动态 `import()` 按需加载，因此：
 
-```bash
-pnpm add qrcode
-```
+- **不使用 `CaomeiQRCode`** 时，`qrcode` 的代码会被打包器摇树整体丢弃（本库 `sideEffects` 只声明 CSS）；
+- **使用 `CaomeiQRCode`** 时，内核进入独立的异步 chunk（约 23.5 KB min / 8.8 KB gzip，实测见 `docs/design/governance/2026-11-29-qrcode-direct-dependency.md`）。
 
-> 本仓用消费方 fixture 实测了四条路径（未安装 × 是否使用、已安装 × 是否使用），复算命令为 `pnpm check:optional-peer`。
+> 该行为由 `pnpm check:qrcode-treeshake` 机检（两条消费方 fixture 构建：不用则产物不含 `qrcode`、用了则必须含）。
 
 ## 图标与容错
 

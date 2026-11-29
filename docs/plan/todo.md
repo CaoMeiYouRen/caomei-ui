@@ -14,4 +14,3 @@
 
 - **可选 peer 结构改进（chart / editor 两族）**：`qrcode` 一族已随 `1.5.0` 改为直接依赖并解决（见 [qrcode 直接依赖记录](../design/governance/2026-11-29-qrcode-direct-dependency.md)）；`vue-echarts` + `echarts`、`md-editor-v3` 两族仍在 [Backlog](./backlog.md) §1.6 等用户裁定修法。
 - **真机验收**：iOS `dvh` 真实收缩、触摸滚动惯性、OTP 自动填充与触摸拖拽仍无真机执行，等待设备或真机反馈。
-- **`1.5.0` 发布收口**：已获用户授权，按[发布指南](../guide/release.md)经 `release.yml` 执行（见 [Phase 46 归档批次](../design/governance/2026-11-29-phase46-archive.md) §4）。

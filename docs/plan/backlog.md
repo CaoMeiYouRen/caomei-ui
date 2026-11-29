@@ -47,15 +47,10 @@
 
 ### 1.6 基建与治理候选
 
-| 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
-|:---|:---|:---|:-:|:-:|:-:|
-| 交互 E2E 纳入 PR 门禁 | 合并后审查 W7（2026-11-29） | 目前 PR 的 Test 工作流只跑 `test:visual` + `test:e2e:geometry`，`overlay-first-click` 等交互 E2E 只在周回归执行——合并后审查正是因此漏掉了它的失败（坐标点击未滚动）。**触发条件** = 需要把至少一组交互 spec 纳入 PR 门禁（需评估 job 划面与时长预算） | 3 | 2 | 排期 |
-| 可选 peer 结构改进（chart / editor 两族） | Phase 46 M1（按用户 2026-11-29 裁定移出阶段） | `qrcode` 一族已解决（改为直接依赖 + `check:qrcode-treeshake` 机检摇树，见 [记录](../design/governance/2026-11-29-qrcode-direct-dependency.md)）。**剩余两族不能照搬**：`vue-echarts` + `echarts` 与 `md-editor-v3` 的体积是数十万字节量级，改直接依赖会让所有消费方无条件安装。三案记录：**A** 运行期说明符（消除构建期失败，但已安装时也不再被消费方打包器收进 chunk，浏览器端组件不可用）；**B** 子路径入口（构建期点名报错、已安装可用，但从包根移除 3 个内核组件属破坏性变更）；**C** 内核注入 + 运行期兜底（新增 additive 的 kernel / 注册入口，唯一同时满足「未安装不阻断构建」与「已安装可用」）。**建议 C**，需用户裁定；取证见[可选 peer 加载形态取证](../design/governance/2026-11-27-optional-peer-loader-probe.md)。**触发条件** = 用户就三案之一裁定 | 3 | 2 | 排期 |
-
-
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `1.5.0` 发布收口（窗口 2026-11-29 后） | 门槛复核与升级注意（须补 Button 根形态、`CaomeiTooltipText` 根形态、Popover / Popconfirm 打开态 `inert` 面收窄三项）、经 `release.yml` 发布与发布后校验、下游三仓兼容复验与适配回收清单。**已授权执行（2026-11-29）**：用户 2026-11-29 明确授权发布收口，经 `release.yml`（semantic-release，OIDC 发布）执行；发布结果见 [Phase 46 归档批次](../design/governance/2026-11-29-phase46-archive.md) §4；**评分依据**：重要 5 = 阻断发布 / 版本一致性；紧急 4 = 明确发布窗口（用户裁定窗口前不列入规划）。 | 5 | 4 | 首排 |
+| 交互 E2E 纳入 PR 门禁 | 来源：合并后审查 W7（2026-11-29）。目前 PR 的 Test 工作流只跑 `test:visual` + `test:e2e:geometry`，`overlay-first-click` 等交互 E2E 只在周回归执行——合并后审查正是因此漏掉了它的失败（坐标点击未滚动）。**触发条件** = 需要把至少一组交互 spec 纳入 PR 门禁（需评估 job 划面与时长预算） | 3 | 2 | 排期 |
+| 可选 peer 结构改进（chart / editor 两族） | 来源：Phase 46 M1（按用户 2026-11-29 裁定移出阶段）。`qrcode` 一族已解决（改为直接依赖 + `check:qrcode-treeshake` 机检摇树，见 [记录](../design/governance/2026-11-29-qrcode-direct-dependency.md)）。**剩余两族不能照搬**：`vue-echarts` + `echarts` 与 `md-editor-v3` 的体积是数十万字节量级，改直接依赖会让所有消费方无条件安装。三案记录：**A** 运行期说明符（消除构建期失败，但已安装时也不再被消费方打包器收进 chunk，浏览器端组件不可用）；**B** 子路径入口（构建期点名报错、已安装可用，但从包根移除 3 个内核组件属破坏性变更）；**C** 内核注入 + 运行期兜底（新增 additive 的 kernel / 注册入口，唯一同时满足「未安装不阻断构建」与「已安装可用」）。**建议 C**，需用户裁定；取证见[可选 peer 加载形态取证](../design/governance/2026-11-27-optional-peer-loader-probe.md)。**触发条件** = 用户就三案之一裁定 | 3 | 2 | 排期 |
 | 单 Demo 抽屉预览（P2） | [设备预览评估](../design/governance/2026-11-20-docs-device-preview-evaluation.md)：P1 整页预览已纳入 Phase 39（M6-1 / M6-2）；P2 单 Demo 抽屉未纳入本阶段，需 Demo 注册表与预览路由，约 3–4 天。**触发条件 = P1 落地后评估，或用户裁定** | 3 | 1 | 延后 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |

@@ -49,16 +49,17 @@ async function settle(): Promise<void> {
     await nextTick()
 }
 
-function mountPicker(options: { columns?: PickerColumn[], initial?: (string | number)[], loop?: boolean, disabled?: boolean, readonly?: boolean } = {}) {
+function mountPicker(options: { columns?: PickerColumn[], initial?: (string | number)[], loop?: boolean, disabled?: boolean, readonly?: boolean, label?: string, attrs?: Record<string, string> } = {}) {
     const model = ref<(string | number)[]>(options.initial ?? [])
     const Host = defineComponent({
         setup: () => () => h(CaomeiPicker, {
+            ...options.attrs,
             columns: options.columns ?? COLUMNS,
             modelValue: model.value,
             loop: options.loop ?? false,
             disabled: options.disabled ?? false,
             readonly: options.readonly ?? false,
-            label: '地区选择',
+            label: 'label' in options ? options.label : '地区选择',
             'onUpdate:modelValue': (value: (string | number)[]) => {
                 model.value = value
             },
@@ -112,6 +113,18 @@ describe('CaomeiPicker 渲染与模型', () => {
         const group = wrapper.find('.caomei-picker')
         expect(group.attributes('role')).toBe('group')
         expect(group.attributes('aria-label')).toBe('地区选择')
+    })
+
+    it('透传 aria-label 不被覆盖，显式 label 优先', async () => {
+        const forwarded = mountPicker({ label: undefined, attrs: { 'aria-label': '外部名称', 'data-testid': 'picker-root' } })
+        await settle()
+        const root = forwarded.wrapper.find('.caomei-picker')
+        expect(root.attributes('aria-label')).toBe('外部名称')
+        expect(root.attributes('data-testid'), '其余透传属性不受可访问名接线影响').toBe('picker-root')
+
+        const explicit = mountPicker({ attrs: { 'aria-label': '外部名称' } })
+        await settle()
+        expect(explicit.wrapper.find('.caomei-picker').attributes('aria-label')).toBe('地区选择')
     })
 })
 

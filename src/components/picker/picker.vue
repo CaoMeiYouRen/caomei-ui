@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CaomeiPickerColumn from './picker-column.vue'
+import { useLabelAttrs } from '../_shared/use-label-attrs'
 import type { PickerProps } from './types'
 
 defineOptions({ name: 'CaomeiPicker', inheritAttrs: false })
@@ -24,6 +25,9 @@ const model = defineModel<(string | number)[]>({ default: () => [] })
 /** 当前值：`defineModel` 已保证非空数组（默认 `[]`），无需再兜底 */
 const effective = computed(() => model.value)
 
+/** 根属性：显式 `label` 优先于透传的 `aria-label`，缺省时保留透传值 */
+const forwardedAttrs = useLabelAttrs(() => props.label)
+
 function valueFor(index: number): string | number {
     const values = effective.value
     if (index < values.length) {
@@ -43,11 +47,10 @@ function onColumnUpdate(index: number, value: string | number): void {
 
 <template>
     <div
-        v-bind="$attrs"
+        v-bind="forwardedAttrs"
         class="caomei-picker"
         :class="{'caomei-picker--disabled': disabled}"
         role="group"
-        :aria-label="label"
         :aria-disabled="disabled || undefined"
     >
         <CaomeiPickerColumn

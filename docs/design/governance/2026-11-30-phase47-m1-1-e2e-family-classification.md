@@ -42,9 +42,9 @@
 
 | 族 | 用例数 | 本地实测用时 | 结果 |
 | :--- | :---: | :---: | :--- |
-| 表单 | 66 | **101 s** | 66 passed |
-| 数据展示 | 50 | **104 s** | 50 passed |
-| 浮层 | 118 | **198 s** | 113 passed / 4 failed / 1 skipped（失败见 §4） |
+| 表单 | 66 | **101 s** | 66 passed（复算 `pnpm exec playwright test <表单 spec> --project=desktop`） |
+| 数据展示 | 50 | **104 s** | 50 passed（复算 `pnpm exec playwright test <数据展示 spec> --project=desktop`） |
+| 浮层 | 118 | **198 s** | 113 passed / 4 failed / 1 skipped（失败见 §4；复算 `pnpm exec playwright test <浮层 spec> --project=desktop`） |
 
 - **预算是预算不是读数**：CI 以 `workers: 1`、`retries: 1` 运行，且包含浏览器安装。按本地并发读数放大并预留重试余量，单 job 预算取 **25 min**（三 job 并行，PR 关键路径约等于最慢 job）。
 - **实测边界**：未在 CI runner 上读数；25 min 为依据本地读数与重试余量给出的**预算值**，不是 CI 实测值。首次接线运行后应回填实际用时（见 §5）。
@@ -60,7 +60,7 @@
 | `hover-card` 聚焦展开 | 隔离通过 | 并行负载下的偶发，按 [测试规范 §6.1](../../standards/testing.md) 判为环境偶发 |
 
 - 上述 3 个确定性失败在 `M1-2` 接线前修复（夹具宽度收敛 + 用例视口前置），否则 PR 门禁首跑即红；偶发例按测试规范记录，不因此放宽断言。
-- **修复后复跑（2026-11-30，M1-2 同批）**：三族 52 spec desktop 全量 **233 passed / 1 skipped / 0 failed**；接线与负向对照见 [M1-2 记录](./2026-11-30-phase47-m1-2-interactive-e2e-pr-gate.md) §2 / §3。
+- **修复后复跑（2026-11-30，M1-2 同批）**：三族 52 spec desktop 全量 **233 passed / 1 skipped / 0 failed**（命令：`pnpm exec playwright test <52 spec> --project=desktop`）；接线与负向对照见 [M1-2 记录](./2026-11-30-phase47-m1-2-interactive-e2e-pr-gate.md) §2 / §3。
 
 ## 5. 回填义务
 

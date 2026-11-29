@@ -7,7 +7,7 @@
 ## 1. 矩阵读数
 
 - 命令：`pnpm test:e2e --reporter=line`（本机容器，Chromium，`--no-sandbox --disable-dev-shm-usage --no-zygote`；3 档全量 + 6 条定向档）。
-- 结果：**1428 例：1395 passed / 15 failed / 18 skipped**；**用时 47.6 min（2855 s）**。
+- 结果：**1428 例：1395 passed / 15 failed / 18 skipped**（命令 `pnpm test:e2e`）；**用时 47.6 min（2855 s）**。
 - 与 60 min 上限对比：**47.6 / 60 = 79%**，未超时，但已逼近上限（≥ 80% 即进入分流评估区）。
 
 ## 2. 新增触屏用例的增量

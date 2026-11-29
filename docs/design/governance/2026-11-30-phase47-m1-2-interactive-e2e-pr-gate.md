@@ -49,7 +49,7 @@ M1-1 浮层族首轮 4 例失败中 3 例为确定性失败，接线前修复：
 
 - ★ `python3 -c "import yaml; yaml.safe_load(...)"`：`test.yml` / `regression-weekly.yml` / `mergify.yml` 均可解析。
 - ★ `pnpm check:dependabot-policy` → OK（三个新 job 与 `check-success` 双向一致）。
-- ★ 交互族 52 spec desktop 全量 → 233 passed / 1 skipped / 0 failed（本地 7.4 min，低于 25 min 预算）。
+- ★ 交互族 52 spec desktop 全量 → 233 passed / 1 skipped / 0 failed（本地 7.4 min，低于 25 min 预算；命令 `pnpm exec playwright test <52 spec> --project=desktop`）。
 - ★ 负向对照 → 2 failed（断言值不符），恢复后 0 failed。
 - **未实测**：CI runner 实际用时与三 job 并行总时长；首次 CI 运行后回填 M1-1 §3。
 

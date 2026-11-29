@@ -8,8 +8,9 @@ import { expect, test } from '@playwright/test'
  * **一次点击同时完成「关闭浮层」与「激活背景控件」**。
  *
  * 机制：`src/_shared/open-state-inert.ts` 在 `pointerdown` 的 `window` 捕获阶段（早于组件层 /
- * Reka 的 `document` 捕获监听）撤销本模块写入的 `inert`，使浏览器后续的命中测试落到真实控件；
- * 不做合成点击补派（补派会与原生点击叠加成双触发）。
+ * Reka 的 `document` 捕获监听）临时撤掉本模块写入的 `inert`、用 `elementsFromPoint` 取指针下的
+ * 真实目标，**恢复属性后**对该目标补派一次 `click`（原生点击不会落到仍被隔离的控件上）。
+ * 模态浮层（`body` 为 `pointer-events: none`）不穿透，保持「点击只关闭」。
  *
  * 判定口径：
  * - 打开时背景确实被隔离（前置守卫：否则「点击生效」可能因为压根没隔离而恒真）；
@@ -71,9 +72,15 @@ for (const surface of SURFACES) {
         }, TARGET)
         expect(isolated.background, '展开态背景被隔离').toBe(true)
 
+        // 打开浮层会把页面滚动位置留在别处（夹具里浮层内联在页面中部），目标按钮可能在视口外；
+        // 先把目标滚进视口再取坐标，否则鼠标事件落在视口外的坐标上、判定失去意义。
+        const target = page.locator(TARGET)
+        await target.evaluate((element) => {
+            element.scrollIntoView({ block: 'center' })
+        })
         // 不能用 `locator.click()`：它会先做 actionability 检查并以「element is inert」直接失败，
         // 根本不会派发 pointerdown。这里用原始鼠标按坐标点击，等价于用户真实点击（无检查）。
-        const box = await page.locator(TARGET).boundingBox()
+        const box = await target.boundingBox()
         if (!box) {
             throw new Error('背景按钮没有几何盒')
         }
@@ -88,8 +95,8 @@ for (const surface of SURFACES) {
             expect(Number(countAfter), '模态浮层：首击只关闭面板，不激活背景控件（有意）').toBe(0)
         }
 
-        const residual = await page.evaluate((target) => ({
-            background: document.querySelector(target)?.closest('[inert]') !== null,
+        const residual = await page.evaluate((selector) => ({
+            background: document.querySelector(selector)?.closest('[inert]') !== null,
         }), TARGET)
         expect(residual.background, '关闭后背景不得残留隔离').toBe(false)
     })

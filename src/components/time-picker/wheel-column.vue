@@ -37,6 +37,9 @@ const {
     modelValue: () => props.modelValue,
     disabled: () => props.disabled,
     readonly: () => props.readonly,
+    // 重构前的语义是「方向键在首末项之间取模回绕」，故时间轮恒开启 loop；
+    // 通用 Picker 才由自身的 loop prop 决定（默认关闭）
+    loop: () => true,
     onChange: (value) => {
         emit('update:modelValue', value)
     },

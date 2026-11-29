@@ -4,10 +4,10 @@ import { expectSettled } from '../../../test/helpers/settle'
 import { CaomeiQRCode } from './index'
 
 /**
- * 缺失可选 peer `qrcode` 时的降级路径。
+ * `qrcode` 内核加载失败时的降级路径。
  *
  * 与「编码失败」分开验证：这里让加载器本身 reject（模拟 `import('qrcode')` 失败），
- * 覆盖「内核未安装 / 无法加载」而不是「内核已加载但内容不可编码」。
+ * 覆盖「内核无法加载」而不是「内核已加载但内容不可编码」（`qrcode` 是直接依赖，不再有「未安装」分支）。
  */
 vi.mock('./qrcode-loader', () => ({
     loadQRCode: () => Promise.reject(new Error('Cannot find module qrcode')),

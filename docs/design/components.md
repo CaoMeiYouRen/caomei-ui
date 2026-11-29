@@ -36,7 +36,7 @@
 | Card | 自建（布局 + variants） | 无 |
 | Checkbox | 封装 Checkbox | Checkbox |
 | CheckboxGroup | 封装 CheckboxGroup（分组值数组 + 全选 / 半选） | CheckboxGroup |
-| Editable | 封装 | EditableRoot / EditableArea / EditablePreview / EditableInput / EditableEditTrigger / EditableSubmitTrigger / EditableCancelTrigger | 稳定 | 行内编辑：聚焦 / 双击进入、回车与失焦提交、Esc 回退、只读与禁用、激活态焦点管理（**已实现**） |
+| Editable | 封装 Editable（Root / Area / Preview / Input / Edit·Submit·Cancel 触发器共 7 个部件）：聚焦 / 双击进入、回车与失焦提交、`Esc` 回退、只读与禁用、激活态焦点管理（**已实现**） | Editable |
 
 ## 3. Tier 1：强烈推荐（8 个）
 
@@ -46,7 +46,7 @@
 |------|----------|--------------|
 | Message / Alert | 自建（业务语义包装）；`Alert` 是 `Message` 的**语义预设包装**，与本体共用同一外观层与 token，仅收敛语义（静态档）与变体（无 `simple`） | 无 |
 | Password | Input 派生（Tier 0 已含基础能力，此处为增强） | 无 |
-| Picker | 自建（与 TimePicker wheel 共用交互） | 无（复用 `use-wheel-column`） | 稳定 | 通用滚轮选择器：单列 / 多列、吸附与动量收敛、循环（键盘与点击）、键盘导航；与 `TimePicker` 共用同一份滚轮逻辑（**已实现**） |
+| Picker | 自建（复用 TimePicker wheel 的 `use-wheel-column`）：单列 / 多列、吸附与动量收敛、循环（键盘与点击）、键盘导航（**已实现**） | 无（滚轮交互为自研） |
 | ProgressSpinner | 封装 Progress 派生 | Progress |
 | MultiSelect | 封装 Combobox | Combobox |
 | ConfirmDialog | 封装 AlertDialog + 服务 | AlertDialog |

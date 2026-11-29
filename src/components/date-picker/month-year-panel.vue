@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import type { DatePickerRange } from './types'
 
 /**
  * 月 / 年粒度选择面板：`DatePicker` 在 `selectionMode="month" | "year"` 时使用。
@@ -12,7 +13,8 @@ defineOptions({ name: 'CaomeiMonthYearPanel' })
 
 const props = withDefaults(defineProps<{
     mode: 'month' | 'year'
-    modelValue?: Date | null
+    modelValue?: Date | DatePickerRange | null
+    range?: boolean
     minValue?: Date
     maxValue?: Date
     locale?: string
@@ -20,6 +22,7 @@ const props = withDefaults(defineProps<{
     readonly?: boolean
 }>(), {
     modelValue: null,
+    range: false,
     minValue: undefined,
     maxValue: undefined,
     locale: undefined,
@@ -28,18 +31,27 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-    'update:modelValue': [value: Date]
+    'update:modelValue': [value: Date | DatePickerRange | null]
 }>()
 
 const messages = useLocale()
 const currentYear = new Date().getFullYear()
-const anchorYear = ref(props.modelValue?.getFullYear() ?? currentYear)
+const anchorYear = ref(props.modelValue instanceof Date
+    ? props.modelValue.getFullYear()
+    : Array.isArray(props.modelValue) ? props.modelValue[0].getFullYear() : currentYear)
+
+/** 区间模式的已选起点（尚未形成完整区间）；完整区间由 `modelValue` 承载 */
+const pendingStart = ref<Date | null>(null)
 
 watch(
     () => props.modelValue,
     (value) => {
-        if (value) {
+        if (value instanceof Date) {
             anchorYear.value = value.getFullYear()
+            pendingStart.value = null
+        } else if (Array.isArray(value)) {
+            anchorYear.value = value[0].getFullYear()
+            pendingStart.value = null
         }
     },
 )
@@ -53,8 +65,61 @@ const heading = computed(() => (props.mode === 'year'
     ? `${yearStart.value}–${yearStart.value + 11}`
     : String(anchorYear.value)))
 
-const selectedMonth = computed(() => props.modelValue?.getMonth() ?? -1)
-const selectedYear = computed(() => props.modelValue?.getFullYear() ?? -1)
+const selectedMonth = computed(() => (props.modelValue instanceof Date ? props.modelValue.getMonth() : -1))
+const selectedYear = computed(() => {
+    if (props.modelValue instanceof Date) {
+        return props.modelValue.getFullYear()
+    }
+    if (Array.isArray(props.modelValue)) {
+        return props.modelValue[0].getFullYear()
+    }
+    return -1
+})
+
+/** 区间起点：本地半开起点优先，其次完整区间的 `modelValue[0]` */
+const rangeStart = computed<Date | null>(() => {
+    if (pendingStart.value) {
+        return pendingStart.value
+    }
+    if (Array.isArray(props.modelValue)) {
+        return props.modelValue[0]
+    }
+    return null
+})
+/** 区间终点：本地已按下新起点时不沿用旧区间终点 */
+const rangeEnd = computed<Date | null>(() => {
+    if (pendingStart.value) {
+        return null
+    }
+    return Array.isArray(props.modelValue) ? props.modelValue[1] : null
+})
+
+function periodStart(year: number, month = 0): Date {
+    return new Date(year, month, 1, 0, 0, 0, 0)
+}
+
+/** 某个月 / 年是否落在当前区间内（含两端） */
+function isInRange(year: number, month = 0): boolean {
+    const start = rangeStart.value
+    if (!start || !props.range) {
+        return false
+    }
+    const end = rangeEnd.value
+    const target = periodStart(year, month).getTime()
+    if (!end) {
+        return target === start.getTime()
+    }
+    return target >= start.getTime() && target <= end.getTime()
+}
+
+/** 某个月 / 年是否为区间端点（含半开区间的起点） */
+function isRangeEndpoint(year: number, month = 0): boolean {
+    if (!props.range) {
+        return false
+    }
+    const target = periodStart(year, month).getTime()
+    return target === rangeStart.value?.getTime() || target === rangeEnd.value?.getTime()
+}
 
 function isMonthDisabled(year: number, month: number): boolean {
     const start = new Date(year, month, 1)
@@ -83,6 +148,7 @@ interface PanelItem {
     value: number
     disabled: boolean
     selected: boolean
+    inRange: boolean
 }
 
 const items = computed<PanelItem[]>(() => {
@@ -92,7 +158,8 @@ const items = computed<PanelItem[]>(() => {
             label: String(year),
             value: year,
             disabled: isYearDisabled(year),
-            selected: year === selectedYear.value,
+            selected: props.range ? isRangeEndpoint(year) : year === selectedYear.value,
+            inRange: isInRange(year) && !isRangeEndpoint(year),
         }))
     }
 
@@ -101,7 +168,10 @@ const items = computed<PanelItem[]>(() => {
         label: monthFormatter.value.format(new Date(anchorYear.value, month, 1)),
         value: month,
         disabled: isMonthDisabled(anchorYear.value, month),
-        selected: month === selectedMonth.value && anchorYear.value === selectedYear.value,
+        selected: props.range
+            ? isRangeEndpoint(anchorYear.value, month)
+            : month === selectedMonth.value && anchorYear.value === selectedYear.value,
+        inRange: isInRange(anchorYear.value, month) && !isRangeEndpoint(anchorYear.value, month),
     }))
 })
 
@@ -126,11 +196,28 @@ function select(value: number): void {
         return
     }
     const next = props.mode === 'year'
-        ? new Date(value, 0, 1, 0, 0, 0, 0)
-        : new Date(anchorYear.value, value, 1, 0, 0, 0, 0)
+        ? periodStart(value)
+        : periodStart(anchorYear.value, value)
     if (props.mode === 'year' ? isYearDisabled(value) : isMonthDisabled(anchorYear.value, value)) {
         return
     }
+
+    if (props.range) {
+        const start = rangeStart.value
+        const end = rangeEnd.value
+        // 无起点或已有完整区间：本次点击作为新起点，等待第二次点击形成区间
+        if (!start || end) {
+            pendingStart.value = next
+            return
+        }
+        const first = start.getTime() <= next.getTime() ? start : next
+        const second = start.getTime() <= next.getTime() ? next : start
+        pendingStart.value = null
+        // 同一周期点击两次视为清除
+        emit('update:modelValue', first.getTime() === second.getTime() ? null : [first, second])
+        return
+    }
+
     emit('update:modelValue', next)
 }
 
@@ -242,7 +329,7 @@ function onKeydown(event: KeyboardEvent): void {
             class="caomei-month-year-panel__grid"
             role="listbox"
             :aria-label="heading"
-            :aria-multiselectable="false"
+            :aria-multiselectable="range"
             :aria-readonly="readonly || undefined"
             @keydown="onKeydown"
         >
@@ -254,6 +341,7 @@ function onKeydown(event: KeyboardEvent): void {
                 class="caomei-hit-target caomei-month-year-panel__item"
                 :class="{
                     'caomei-month-year-panel__item--selected': item.selected,
+                    'caomei-month-year-panel__item--in-range': item.inRange,
                     'caomei-month-year-panel__item--disabled': item.disabled
                 }"
                 role="option"
@@ -362,6 +450,10 @@ function onKeydown(event: KeyboardEvent): void {
 
 .caomei-month-year-panel__item--selected:hover:not(:disabled) {
     background: color-mix(in srgb, var(--caomei-color-primary) 88%, var(--caomei-color-text));
+}
+
+.caomei-month-year-panel__item--in-range {
+    background: color-mix(in srgb, var(--caomei-color-primary) 14%, transparent);
 }
 
 .caomei-month-year-panel__item--disabled {

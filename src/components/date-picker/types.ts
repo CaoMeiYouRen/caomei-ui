@@ -12,15 +12,23 @@ export interface TimeParts {
 export type DatePickerRange = DateRangeValue
 
 /**
- * 选择模式：单日期 / 日期区间 / 月份 / 年份。
+ * 选择模式：单日期 / 日期区间 / 月份 / 年份 / 月份区间 / 年份区间。
  *
  * `month` 与 `year` 的值仍是原生 `Date`，按粒度归一化（月份 → 当月 1 日 00:00，年份 → 1 月 1 日 00:00，本地时区）。
- * @en Selection mode: single date, date range, month or year.
+ * `month-range` 与 `year-range` 的值为 `[Date, Date]` 闭区间，两端同样按粒度归一化（各取所在月 / 年的起始）。
+ * @en Selection mode: single date, date range, month, year, month range or year range.
  *
  * `month` and `year` still use a native `Date`, normalized to the granularity (month → the 1st at 00:00,
- * year → January 1st at 00:00, local time zone).
+ * year → January 1st at 00:00, local time zone). `month-range` and `year-range` use a closed `[Date, Date]`
+ * interval whose endpoints are normalized the same way (the start of each month / year).
  */
-export type DatePickerSelectionMode = 'single' | 'range' | 'month' | 'year'
+export type DatePickerSelectionMode =
+    | 'single'
+    | 'range'
+    | 'month'
+    | 'year'
+    | 'month-range'
+    | 'year-range'
 
 /**
  * 组件模型：`single` / `month` / `year` 为原生 `Date`（月 / 年按粒度归一化），
@@ -33,10 +41,11 @@ export type DatePickerModelValue = Date | DatePickerRange | null
 
 export interface DatePickerProps {
     /**
-     * 选择模式：`single` 单选日期，`range` 日期区间，`month` 月份，`year` 年份
+     * 选择模式：`single` 单选日期，`range` 日期区间，`month` 月份，`year` 年份，
+     * `month-range` 月份区间，`year-range` 年份区间
      * @default 'single'
      * @en Selection mode: `single` for one date, `range` for a date interval, `month` for a month,
-     * `year` for a year
+     * `year` for a year, `month-range` for a month interval, `year-range` for a year interval
      */
     selectionMode?: DatePickerSelectionMode
 
@@ -92,10 +101,11 @@ export interface DatePickerProps {
      */
     showIcon?: boolean
     /**
-     * 是否在面板中选择时间（时 / 分，可选秒）；`range` / `month` / `year` 模式下不支持（日期粒度小于日，时间部分被忽略并给出开发期告警）
+     * 是否在面板中选择时间（时 / 分，可选秒）；`range` / `month` / `year` / `month-range` / `year-range` 模式下不支持（日期粒度小于日，时间部分被忽略并给出开发期告警）
      * @default false
      * @en Whether to pick a time (hour / minute, optionally seconds) in the panel; not supported in `range` /
-     * `month` / `year` modes (the granularity is coarser than a day, the time part is ignored with a dev warning)
+     * `month` / `year` / `month-range` / `year-range` modes (the granularity is coarser than a day, the time
+     * part is ignored with a dev warning)
      */
     showTime?: boolean
     /**

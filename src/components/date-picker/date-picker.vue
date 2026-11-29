@@ -118,8 +118,14 @@ onBeforeUnmount(() => {
 const isRange = computed(() => props.selectionMode === 'range')
 const isMonth = computed(() => props.selectionMode === 'month')
 const isYear = computed(() => props.selectionMode === 'year')
-/** 月 / 年粒度：值仍为 `Date`，但只保留到月或年 */
+const isMonthRange = computed(() => props.selectionMode === 'month-range')
+const isYearRange = computed(() => props.selectionMode === 'year-range')
+/** 月 / 年粒度的单值模式：值仍为 `Date`，但只保留到月或年 */
 const isGranular = computed(() => isMonth.value || isYear.value)
+/** 月 / 年粒度的区间模式：值为 `[Date, Date]`，两端按粒度归一化 */
+const isGranularRange = computed(() => isMonthRange.value || isYearRange.value)
+/** 月 / 年粒度面板的年份模式（单值与区间共用） */
+const granularUsesYear = computed(() => isYear.value || isYearRange.value)
 
 /** 单值模型（`single` / `month` / `year`）：模型为区间时视为未选择 */
 const singleDate = computed<Date | null>(() => (model.value instanceof Date ? model.value : null))
@@ -137,18 +143,34 @@ const rangeModel = computed<DatePickerRange | null>(() => {
     return [value[0], value[1]]
 })
 
+/** 月 / 年区间模型：两端按粒度归一化；异常形状按未选择处理 */
+const granularRangeModel = computed<DatePickerRange | null>(() => {
+    if (!isGranularRange.value) {
+        return null
+    }
+
+    const value = model.value
+    if (!Array.isArray(value) || !(value[0] instanceof Date) || !(value[1] instanceof Date)) {
+        return null
+    }
+
+    const first = normalizeGranular(value[0])
+    const second = normalizeGranular(value[1])
+    return first.getTime() <= second.getTime() ? [first, second] : [second, first]
+})
+
 const messages = useLocale()
 
 /** 月 / 年粒度的 Intl 格式化器缓存（键为 locale + 粒度） */
 const granularFormatters = new Map<string, Intl.DateTimeFormat>()
 
 function granularFormatter(): Intl.DateTimeFormat {
-    const key = `${resolvedLocale.value}|${isYear.value ? 'year' : 'month'}`
+    const key = `${resolvedLocale.value}|${granularUsesYear.value ? 'year' : 'month'}`
     const cached = granularFormatters.get(key)
     if (cached) {
         return cached
     }
-    const formatter = new Intl.DateTimeFormat(resolvedLocale.value, isYear.value
+    const formatter = new Intl.DateTimeFormat(resolvedLocale.value, granularUsesYear.value
         ? { year: 'numeric' }
         : { year: 'numeric', month: 'long' })
     granularFormatters.set(key, formatter)
@@ -173,6 +195,14 @@ const displayText = computed(() => {
             return ''
         }
         return `${formatDate(range[0], props.dateFormat, resolvedLocale.value)} – ${formatDate(range[1], props.dateFormat, resolvedLocale.value)}`
+    }
+
+    if (isGranularRange.value) {
+        const range = granularRangeModel.value
+        if (!range) {
+            return ''
+        }
+        return `${formatGranular(range[0])} – ${formatGranular(range[1])}`
     }
 
     if (isGranular.value) {
@@ -214,7 +244,7 @@ const timeParts = computed<TimeParts>(() => ({
  * 显式 `label` / 透传 `aria-label` 仍按三级优先级优先。
  */
 const fallbackLabel = computed(() =>
-    isRange.value ? messages.value.datePicker.range : messages.value.datePicker.label)
+    isRange.value || isGranularRange.value ? messages.value.datePicker.range : messages.value.datePicker.label)
 const attrs = useAttrs()
 /**
  * 触发器可访问名优先级：显式 `label` > 透传 `aria-label` > 语言兜底文案；
@@ -235,7 +265,7 @@ const panelLabel = computed(() =>
     resolveLabelName(props.label, attrs['aria-label'], fallbackLabel.value))
 
 /** 区间已选时的隐藏语义后缀（进入可访问名，不进入可见布局） */
-const rangeHint = computed(() => (isRange.value && rangeModel.value
+const rangeHint = computed(() => ((isRange.value && rangeModel.value) || (isGranularRange.value && granularRangeModel.value)
     ? `（${messages.value.datePicker.rangeStart} / ${messages.value.datePicker.rangeEnd}）`
     : ''))
 
@@ -273,7 +303,7 @@ function onDateUpdate(value: Date | null): void {
 
 /** 按粒度归一化：月份 → 当月 1 日 00:00；年份 → 1 月 1 日 00:00（本地时区） */
 function normalizeGranular(value: Date): Date {
-    return isYear.value
+    return granularUsesYear.value
         ? new Date(value.getFullYear(), 0, 1, 0, 0, 0, 0)
         : new Date(value.getFullYear(), value.getMonth(), 1, 0, 0, 0, 0)
 }
@@ -282,6 +312,35 @@ function onGranularUpdate(value: Date): void {
     model.value = normalizeGranular(value)
     if (props.closeOnSelect) {
         open.value = false
+    }
+}
+
+/** 月 / 年区间：两端按粒度归一化并排序；清除时写回 `null` */
+function onGranularRangeUpdate(value: DatePickerRange | null): void {
+    if (!value) {
+        model.value = null
+        if (props.closeOnSelect) {
+            open.value = false
+        }
+        return
+    }
+
+    const first = normalizeGranular(value[0])
+    const second = normalizeGranular(value[1])
+    model.value = first.getTime() <= second.getTime() ? [first, second] : [second, first]
+    if (props.closeOnSelect) {
+        open.value = false
+    }
+}
+
+/** 月 / 年面板统一出口：单值写回 `Date`，区间写回 `[Date, Date] | null` */
+function onMonthYearPanelUpdate(value: Date | DatePickerRange | null): void {
+    if (isGranularRange.value) {
+        onGranularRangeUpdate(value as DatePickerRange | null)
+        return
+    }
+    if (value instanceof Date) {
+        onGranularUpdate(value)
     }
 }
 
@@ -302,7 +361,7 @@ function onRangeUpdate(value: DatePickerRange | null): void {
 // `showTime` 与 range / month / year 不兼容：粒度不含时间层，忽略而非静默降级
 let warnedTimeIgnored = false
 watchEffect(() => {
-    if (warnedTimeIgnored || !props.showTime || (!isRange.value && !isGranular.value)) {
+    if (warnedTimeIgnored || !props.showTime || (!isRange.value && !isGranular.value && !isGranularRange.value)) {
         return
     }
     warnedTimeIgnored = true
@@ -335,9 +394,10 @@ watchEffect(() => {
                 type="button"
                 class="caomei-date-picker"
                 :class="rootClass"
-                :data-range="isRange || undefined"
+                :data-range="isRange || isGranularRange || undefined"
                 :data-granular="isGranular || undefined"
-                :data-show-time="showTime && !isRange && !isGranular || undefined"
+                :data-granular-range="isGranularRange || undefined"
+                :data-show-time="showTime && !isRange && !isGranular && !isGranularRange || undefined"
                 :aria-label="triggerLabel"
                 :aria-invalid="invalid || undefined"
                 :disabled="disabled"
@@ -372,15 +432,16 @@ watchEffect(() => {
                 @escape-key-down="markEscapeClose"
             >
                 <MonthYearPanel
-                    v-if="isGranular"
-                    :mode="isYear ? 'year' : 'month'"
-                    :model-value="singleDate"
+                    v-if="isGranular || isGranularRange"
+                    :mode="granularUsesYear ? 'year' : 'month'"
+                    :range="isGranularRange"
+                    :model-value="isGranularRange ? granularRangeModel : singleDate"
                     :min-value="minValue"
                     :max-value="maxValue"
                     :disabled="disabled"
                     :readonly="readonly"
                     :locale="resolvedLocale"
-                    @update:model-value="onGranularUpdate"
+                    @update:model-value="onMonthYearPanelUpdate"
                 />
                 <CalendarPanel
                     v-else-if="!isRange"
@@ -413,7 +474,7 @@ watchEffect(() => {
                     @update:model-value="onRangeUpdate"
                 />
                 <div
-                    v-if="showTime && !isRange && !isGranular"
+                    v-if="showTime && !isRange && !isGranular && !isGranularRange"
                     class="caomei-date-picker__time"
                 >
                     <TimeInput
@@ -451,6 +512,10 @@ watchEffect(() => {
 
 :where(.caomei-date-picker[data-granular]) {
     --caomei-date-picker-default-width: 13rem;
+}
+
+:where(.caomei-date-picker[data-granular-range]) {
+    --caomei-date-picker-default-width: 18rem;
 }
 
 .caomei-date-picker {

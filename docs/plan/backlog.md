@@ -89,13 +89,9 @@
 
 > 来源：[国际化、组件缺口与移动端调研](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §4（2026-11-18）。用户裁定「组件缺口后续列入计划完善」——本组只登记候选，**不立即启动、不分配阶段编号**。Reka 2.11.0 实测已导出对应 primitive（§4.1），封装成本主要在样式与文档。
 
-> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。**2026-11-26 登记 Phase 45 的 5 个组件**按用户指定的快速开发期方向取重要度 4、紧急度 2（无硬时点），象限为**排期**；**当前唯一在册候选 `Combobox` 因与 `AutoComplete` 的能力边界未评估，记 2 / 1（延后）**，边界评估确认存在不可替代用例后再按排期重估。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
+> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
 
-> **在册候选 1 条（`Combobox`）**：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45、Editable / TagGroup / TreeVirtualizer / Picker / Sticky 已于 2026-11-27 登记 Phase 46（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) / [Phase 46 登记批次](../design/governance/2026-11-27-phase46-registration.md) §2）；`Collapsible` 与 `DatePicker` 月 / 年范围已于 2026-11-29 登记 Phase 47。本表只保留尚未进入阶段的候选。
-
-| 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
-|------|------|------|:-:|:-:|:-:|
-| `Combobox`（可搜索选择） | [第三十二轮评估](../design/governance/2026-11-29-next-stage-scope-evaluation-32.md) N4 | **仅登记，不实现**：Reka `ComboboxRoot` 可封装，但与 `CaomeiAutoComplete`（可搜索输入 + 选项）能力可能重叠。**触发条件 = 先完成与 `AutoComplete` / `Select` 的边界评估，确认存在不可替代用例** | 2 | 1 | 延后 |
+> **本组暂无在册候选**：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45、Editable / TagGroup / TreeVirtualizer / Picker / Sticky 已于 2026-11-27 登记 Phase 46（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) / [Phase 46 登记批次](../design/governance/2026-11-27-phase46-registration.md) §2）；`Collapsible` 与 `DatePicker` 月 / 年范围已于 2026-11-29 登记 Phase 47；`Combobox` 已于 2026-11-30 登记 Phase 48（见[Phase 48 登记批次](../design/governance/2026-11-30-phase48-registration.md) §2）。
 
 - **不建议纳入**：App Shell（`container` / `aside` / `header`）与 `Overlay` / `Fab` / `List`（结论见 §3）；业务件（`address-*` / `coupon-*` / `contact-*`）与 `TreeTable` / `Knob` / `OrganizationChart`（见 [组件设计 §6](../design/components.md)）。
 - **Sticky / SafeArea**：`Sticky` 已于 2026-11-27 登记 Phase 46 M7（按组件实现）；`SafeArea` 已于 2026-11-20 登记 Phase 38 M1-1 / M1-2，均不在本表重复。

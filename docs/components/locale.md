@@ -70,7 +70,7 @@ import {
 | `inputNumber` | `increase` `decrease` | InputNumber |
 | `inputOtp` | `cellLabel` | InputOtp |
 | `message` | `close` | Message |
-| `multiSelect` | `open` `remove` `empty` `clear` | MultiSelect |
+| `multiSelect` | `open` `remove` `empty` `clear` | MultiSelect、Combobox |
 | `navBar` | `label` `back` | NavBar |
 | `pagination` | `label` `first` `previous` `next` `last` `page` `rowsPerPage` | Paginator |
 | `password` | `show` `hide` `prompt` `weak` `medium` `strong` | Password |

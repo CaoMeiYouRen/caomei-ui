@@ -29,6 +29,7 @@ export const caomeiComponents = [
     'CaomeiChart',
     'CaomeiCard',
     'CaomeiCollapsible',
+    'CaomeiCombobox',
     'CaomeiCarousel',
     'CaomeiCarouselSlide',
     'CaomeiCascader',

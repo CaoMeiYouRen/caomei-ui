@@ -27,6 +27,7 @@ import {
     CaomeiCol,
     CaomeiCollapsible,
     CaomeiColorPicker,
+    CaomeiCombobox,
     CaomeiConfirmDialog,
     CaomeiContextMenu,
     CaomeiContextMenuContent,
@@ -271,6 +272,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiCheckboxGroup', root: CaomeiCheckboxGroup, definition: { components: { CaomeiCheckboxGroup }, template: '<CaomeiCheckboxGroup label="多选" :options="options" />', setup: () => ({ options }) } },
     { name: 'CaomeiCol', root: CaomeiCol, definition: { components: { CaomeiCol }, template: '<CaomeiCol :span="12">内容</CaomeiCol>' } },
     { name: 'CaomeiColorPicker', root: CaomeiColorPicker, definition: { components: { CaomeiColorPicker }, template: '<CaomeiColorPicker label="颜色" />' } },
+    { name: 'CaomeiCombobox', root: CaomeiCombobox, requiredSelectors: ['[role="combobox"]'], definition: { components: { CaomeiCombobox }, template: '<CaomeiCombobox label="水果" :options="options" />', setup: () => ({ options }) } },
     { name: 'CaomeiConfirmDialog', root: CaomeiConfirmDialog, definition: ConfirmHost },
     { name: 'CaomeiDataTable', root: CaomeiDataTable, definition: { components: { CaomeiDataTable }, template: '<CaomeiDataTable :columns="columns" :data="rows" row-key="name" row-group-mode="subheader" group-rows-by="type" expandable-row-groups />', setup: () => ({ columns, rows }) }, requiredSelectors: ['.caomei-data-table__row-group-toggle'] },
     { name: 'CaomeiDataView', root: CaomeiDataView, definition: { components: { CaomeiDataView }, template: '<CaomeiDataView :items="[1, 2]"><template #list="{ items }"><p>{{ items.length }}</p></template></CaomeiDataView>' } },
@@ -639,4 +641,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 98
+export const A11Y_FIXTURE_BUDGET = 99

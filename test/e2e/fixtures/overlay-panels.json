@@ -12,6 +12,11 @@
             "panel": ".caomei-multi-select__content"
         },
         {
+            "name": "combobox",
+            "trigger": "#overlay-combobox .caomei-combobox",
+            "panel": ".caomei-combobox__content"
+        },
+        {
             "name": "auto-complete",
             "trigger": "#overlay-auto-complete .caomei-auto-complete",
             "panel": ".caomei-auto-complete__content"

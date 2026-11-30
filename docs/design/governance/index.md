@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-11-30-phase48-m2-1-combobox.md](./2026-11-30-phase48-m2-1-combobox.md)：**Phase 48 M2-1：`Combobox` 实现与测试**。封装 Reka `ComboboxRoot` 的单值可搜索组合框（受控 `OptionValue | null`、过滤、空态、禁用、清除、表单校验）；能力边界按「提交语义」与 `Select` / `MultiSelect` / `AutoComplete` 划清，多值与自由文本分别由既有组件承担。验证：单测 21 例 + a11y 106 例。
 - [2026-11-30-phase48-m1-gate-red-dots.md](./2026-11-30-phase48-m1-gate-red-dots.md)：**Phase 48 M1：门禁既有红点清理**。逐条记录 4 条既有红点的根因判定与处置（`hit-target` 复合宿主口径、`responsive` 极矮视口探针高、`capture:styles` radio 行盒漂移、画廊 Popconfirm 浮层根类名）。当前状态：M1（4/4）已收口（各条结论见该记录对应小节）。
 - [2026-11-30-phase48-registration.md](./2026-11-30-phase48-registration.md)：**Phase 48 登记批次（门禁红点清理、Combobox 与可选 peer 构建链补证）**。用户 2026-11-30 就第三十三轮评估裁定 D1 = C / D2 = 全部 4 条红点 / D3 = 本阶段不发布 / D4 = 直接实现 `Combobox` / D5 = 未进入阶段的新提名登记 Backlog（N1–N5 实际全部进入阶段，无需入池）。**3 条主线 / 7 条原子条目**（构成对账 4 + 2 + 1 = 7）；`Combobox` 从 Backlog §1.11 移出，候选池 26 → 25。范围与验收口径见本记录 §1 / §2。
 - [2026-11-30-next-stage-scope-evaluation-33.md](./2026-11-30-next-stage-scope-evaluation-33.md)：**下一阶段范围评估（第三十三轮）**。基线 `35205dcc`（Phase 47 已归档、无进行中阶段，`latest` 1.5.0）；在册候选 26 条 + 本轮新提名 N1–N5（门禁红点 4 条 + 可选 peer 构建链补证）。给出 A / B / C 三案主线草案（C 推荐：质量收口 + `Combobox` 边界评估与实现 + `1.6.0` 发布 + peer 补证），并列出 D1–D5 待用户裁定项；**未登记阶段、未分配编号**。**Review Gate**：见本记录 §6。

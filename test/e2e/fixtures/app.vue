@@ -82,6 +82,7 @@ import {
     CaomeiInputNumber,
     CaomeiInputOtp,
     CaomeiMessage,
+    CaomeiCombobox,
     CaomeiMultiSelect,
     CaomeiNavBar,
     CaomeiPaginator,
@@ -411,6 +412,10 @@ const overlayContextMenuItems = [
 ]
 const overlaySelectValue = ref<string | null>(null)
 const overlayMultiValue = ref<string[]>([])
+const overlayComboboxValue = ref<string | null>(null)
+const comboboxSm = ref<string | null>(null)
+const comboboxMd = ref<string | null>(null)
+const comboboxLg = ref<string | null>(null)
 const overlayAutoValue = ref<string>()
 const overlayColorValue = ref('#60a5fa')
 const overlayDateValue = ref<Date | null>(null)
@@ -1456,6 +1461,14 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     <div id="overlay-multi-select">
                         <CaomeiMultiSelect
                             v-model="overlayMultiValue"
+                            :options="panelOptions"
+                            placeholder="全部仓库"
+                            label="扫描仓库"
+                        />
+                    </div>
+                    <div id="overlay-combobox">
+                        <CaomeiCombobox
+                            v-model="overlayComboboxValue"
                             :options="panelOptions"
                             placeholder="全部仓库"
                             label="扫描仓库"
@@ -4325,6 +4338,52 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 label="无内核图表"
                 :option="{}"
             />
+        </section>
+        <!--
+          Combobox：三档尺寸 + 清除态 + 展开态 Tab 落点（追加在 `<main>` 末尾，
+          避免插到既有受检面之前挪动它们的亚像素位置）。
+        -->
+        <section id="combobox-form" class="fixture__case">
+            <div id="combobox-sm">
+                <CaomeiCombobox
+                    v-model="comboboxSm"
+                    :options="panelOptions"
+                    size="sm"
+                    placeholder="排序：小"
+                    label="排序：小"
+                    show-clear
+                />
+            </div>
+            <div id="combobox-md">
+                <CaomeiCombobox
+                    v-model="comboboxMd"
+                    :options="panelOptions"
+                    placeholder="排序：中"
+                    label="排序：中"
+                    show-clear
+                />
+            </div>
+            <div id="combobox-lg">
+                <CaomeiCombobox
+                    v-model="comboboxLg"
+                    :options="panelOptions"
+                    size="lg"
+                    placeholder="排序：大"
+                    label="排序：大"
+                    show-clear
+                />
+            </div>
+            <div id="combobox-disabled">
+                <CaomeiCombobox
+                    :options="panelOptions"
+                    label="排序：禁用"
+                    placeholder="禁用"
+                    disabled
+                />
+            </div>
+            <button id="combobox-next" type="button">
+                下一项
+            </button>
         </section>
     </main>
 </template>

@@ -13,6 +13,10 @@
  * - 已安装 peer 但未注入 kernel 时，产物保留裸说明符 `import('vue-echarts')`，浏览器无法解析；
  * - 已注入 kernel 时，内核进入消费方模块图并被正常打包，产物不再保留裸说明符。
  *
+ * 打包器覆盖：主路径用 **Vite/Rollup**；另用 **esbuild-only** 复验三条关键路径（不经过 Vite）。
+ * webpack 未纳入：本仓未安装 webpack，`pnpm dlx webpack-cli` 在非交互环境会要求安装 CLI；
+ * 结论与补测触发条件见治理记录 `2026-11-30-phase48-m3-1-optional-peer-builders.md`。
+ *
  * 用法：
  *   node scripts/release/check-optional-peer-consumer.mjs   # 任一断言不符 exit 1
  */
@@ -25,6 +29,7 @@ import { isDirectExecution } from '../shared/cli.mjs'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const VITE_BIN = join(REPO_ROOT, 'node_modules', '.bin', 'vite')
+const ESBUILD_BIN = join(REPO_ROOT, 'node_modules', '.bin', 'esbuild')
 
 /**
  * 消费方必需的依赖：`vue`（peer）+ 本包全部 `dependencies`（含 `qrcode`）。
@@ -61,6 +66,16 @@ function linkDependency(root, name) {
 
 function createConsumer({ useChart, withChart, injectKernel }) {
     const root = mkdtempSync(join(tmpdir(), 'caomei-ui-consumer-'))
+    try {
+        return populateConsumer(root, { useChart, withChart, injectKernel })
+    } catch (error) {
+        // 夹具创建失败也要清理临时目录
+        rmSync(root, { recursive: true, force: true })
+        throw error
+    }
+}
+
+function populateConsumer(root, { useChart, withChart, injectKernel }) {
     mkdirSync(join(root, 'node_modules'), { recursive: true })
     cpSync(join(REPO_ROOT, 'dist'), join(root, 'node_modules', 'caomei-ui'), { recursive: true })
     for (const dep of RUNTIME_DEPS) {
@@ -94,8 +109,10 @@ function build(root) {
 }
 
 function assertCase(label, { useChart, withChart, injectKernel }) {
-    const root = createConsumer({ useChart, withChart, injectKernel })
+    /** @type {string | undefined} */
+    let root
     try {
+        root = createConsumer({ useChart, withChart, injectKernel })
         const result = build(root)
         const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
         if (result.status !== 0) {
@@ -103,7 +120,53 @@ function assertCase(label, { useChart, withChart, injectKernel }) {
         }
         console.info(`[optional-peer] ${label}：构建成功（符合预期）`)
     } finally {
-        rmSync(root, { recursive: true, force: true })
+        if (root) {
+            rmSync(root, { recursive: true, force: true })
+        }
+    }
+}
+
+/**
+ * esbuild-only 消费方：不经过 Vite/Rollup，用 esbuild 直接打包同一个夹具。
+ *
+ * 与 Vite 用例同口径：「已安装但未注入」把待测 peer 标为 external 以证明产物保留裸说明符；
+ * 「未安装 + 使用」不 external（dist 若回归静态 import 会直接失败）；注入 kernel 时内核真实进入产物，
+ * 并断言产物不再保留裸说明符。
+ */
+function assertEsbuildCase(label, { useChart, withChart, injectKernel }) {
+    /** @type {string | undefined} */
+    let root
+    try {
+        root = createConsumer({ useChart, withChart, injectKernel })
+        const external = ['--external:vue', '--external:md-editor-v3', '--external:@vavt/*']
+        /*
+         * 只有「已安装但未注入 kernel」才 external 待测 peer：此时外部化是为了证明产物保留裸说明符。
+         * 「未安装 + 使用」不能 external——否则 esbuild 根本不解析该说明符，用例退化为同义反复；
+         * 不 external 时，dist 若回归为静态 import 会直接构建失败，运行期说明符则被保留。
+         */
+        if (useChart && withChart && !injectKernel) {
+            external.push('--external:vue-echarts', '--external:echarts')
+        }
+        const result = spawnSync(
+            ESBUILD_BIN,
+            ['main.js', '--bundle', '--format=esm', '--outfile=out.js', '--log-level=warning', ...external],
+            { cwd: root, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } },
+        )
+        const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
+        if (result.status !== 0) {
+            throw new Error(`esbuild ${label}：预期构建成功，实际失败\n${output}`)
+        }
+        if (injectKernel) {
+            const bundle = readFileSync(join(root, 'out.js'), 'utf8')
+            if (/from\s*["']vue-echarts["']/.test(bundle)) {
+                throw new Error(`esbuild ${label}：注入 kernel 后产物仍保留裸说明符 vue-echarts`)
+            }
+        }
+        console.info(`[optional-peer] esbuild ${label}：构建成功（符合预期）`)
+    } finally {
+        if (root) {
+            rmSync(root, { recursive: true, force: true })
+        }
     }
 }
 
@@ -113,6 +176,14 @@ export function runChecks() {
     assertCase('已安装 + 未使用', { useChart: false, withChart: true })
     assertCase('已安装 + 使用（未注入）', { useChart: true, withChart: true })
     assertCase('已安装 + 使用（注入 kernel）', {
+        useChart: true,
+        withChart: true,
+        injectKernel: true,
+    })
+    assertEsbuildCase('未安装 + 未使用', { useChart: false, withChart: false })
+    assertEsbuildCase('未安装 + 使用', { useChart: true, withChart: false })
+    assertEsbuildCase('已安装 + 使用（未注入）', { useChart: true, withChart: true })
+    assertEsbuildCase('已安装 + 使用（注入 kernel）', {
         useChart: true,
         withChart: true,
         injectKernel: true,

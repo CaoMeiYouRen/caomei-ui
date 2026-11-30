@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import {
     collectHitTargetProblems,
+    COMPOSITE_HOST,
     expectHitTargetGeometry,
     HIT_BOX,
     INSIDE_OFFSET,
@@ -81,12 +82,38 @@ test.describe('P0 不可见命中区', () => {
 
         expect(result.hits, '20px 按钮在横向 24px 采样点不应命中（否则探针无判别力）').toBe(0)
     })
+
+    test('负向对照：复合宿主视觉盒达到 24px 及以上时仍被判违规', async ({ page }) => {
+        await page.goto('/')
+
+        // 程序化造复合宿主：宽度超过命中区属正常（行盒内容），高度达到命中区则说明视觉盒被放大。
+        // 两档样本（24 / 32）用于发现阈值被整体放宽（只取 24 时改成 `> 30` 仍会通过）。
+        for (const height of [24, 32]) {
+            await page.evaluate((boxHeight) => {
+                const probe = document.createElement('div')
+                probe.className = 'caomei-hit-target probe-composite-host'
+                probe.style.cssText = `position: fixed; left: 8px; top: 8px; width: 68px; height: ${boxHeight}px; background: var(--caomei-color-bg)`
+                document.body.append(probe)
+            }, height)
+
+            try {
+                const failures = await collectHitTargetProblems(page, '.probe-composite-host', COMPOSITE_HOST)
+                expect(
+                    failures.some((failure) => failure.includes('宿主短边')),
+                    `复合宿主 ${height}px 高应被拦下（否则口径失去判别力）：${failures.join('；')}`,
+                ).toBe(true)
+            } finally {
+                await page.evaluate(() => document.querySelector('.probe-composite-host')?.remove())
+            }
+        }
+    })
 })
 
 /**
  * P1 目标族（表单控件盒，见[触摸目标实测复核记录 §4](../../../docs/design/governance/2026-10-16-phase25-m2-2-touch-target-audit.md) 的 P1 行）。
  *
- * `visualBox` 是**该族宿主的视觉盒上限**：命中区是不可见扩展，宿主必须保持原尺寸。
+ * `visualBox` 是**该族宿主的视觉盒判据**：命中区是不可见扩展，宿主必须保持原尺寸。
+ * 控件盒族给固定上限；RadioButton 根含标签文本，行盒高度随字体度量，用 `COMPOSITE_HOST`。
  * Chebyshev 配对只在族内进行（跨组件配对会把不同交互族的正常间距当成违规）。
  */
 const P1_FAMILIES = [
@@ -147,14 +174,16 @@ const P2_FAMILIES = [
         label: 'Breadcrumb 链接',
         selector: '#hit-p2-limited .caomei-breadcrumb__link.caomei-hit-target',
         min: 2,
-        visualBox: 18,
+        // 链接高是文本行盒（随字体度量），不是控件盒：只要求短边 < 24
+        visualBox: COMPOSITE_HOST,
     },
     {
         key: 'data-table-sort',
         label: 'DataTable 排序按钮',
         selector: '#hit-p2-limited .caomei-data-table__sort.caomei-hit-target',
         min: 3,
-        visualBox: 18,
+        // 排序按钮含表头文本：宽高都由内容行盒决定，不是控件盒
+        visualBox: COMPOSITE_HOST,
     },
     {
         key: 'select-clear',

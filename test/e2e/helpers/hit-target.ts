@@ -11,6 +11,19 @@ import { expect, type Page } from '@playwright/test'
 /** WCAG 2.5.8 最小命中区（与 `--caomei-hit-target-min` 默认值同源） */
 export const HIT_BOX = 24
 
+/**
+ * 复合宿主（含文本行盒）的视觉盒判据标记。
+ *
+ * 单选根节点、面包屑链接这类宿主的盒子由**内容**决定：宽随标签文本、高随字体行盒（`line-height`
+ * 取 `normal`，随浏览器与字体解析变化），不存在固定的「控件盒尺寸」契约。对他们套用控件盒上限
+ * （18px）会随字体度量漂移误报；判别力改由「宿主短边 < 24px」承载——命中区必须仍是不可见扩展，
+ * 而不是把视觉盒放大到命中区尺寸。
+ */
+export const COMPOSITE_HOST = 'host' as const
+
+/** 视觉盒判据：控件盒上限（px），或复合宿主标记（只按 `< HIT_BOX` 判定） */
+export type VisualBoxLimit = number | typeof COMPOSITE_HOST
+
 /** 方框内采样半径（仅供负向对照用例横向取点）：留 0.5px 余量，避免 DPR 取整把边界点判到框外 */
 export const INSIDE_OFFSET = HIT_BOX / 2 - 0.5
 
@@ -35,13 +48,16 @@ export const MIN_HIT_TARGETS_P2 = 6
 /**
  * P1 目标族的视觉盒上限：命中区是**不可见**扩展，视觉盒必须保持原尺寸。
  *
- * Switch 轨道 40×22（短边 22）与 Checkbox / RadioButton / Slider 滑柄 18 不同；
+ * Switch 轨道 40×22（短边 22）与 Checkbox / Slider 滑柄 18 不同；
  * ColorPicker 滑柄是 14px 内容盒 + 2px 边框 = 18px 边框盒（`box-sizing` 为默认 `content-box`）。
  * 逐族给上限；跨族用同一上限会把 Switch 的既有轨道尺寸当成违规。
+ *
+ * RadioButton 的宿主是含标签并集的根节点（宽随文本、高随字体行盒），不是控件盒，
+ * 故用 `COMPOSITE_HOST`：只要求短边 < 24px，控件本体的 18px 由指示器（采集装置）锁定。
  */
 export const P1_VISUAL_BOX = {
     checkbox: 18,
-    radio: 18,
+    radio: COMPOSITE_HOST,
     switch: 22,
     slider: 18,
     colorThumb: 18,
@@ -65,12 +81,13 @@ export const P1_VISUAL_BOX = {
  *
  * @param page 页面
  * @param selector 目标选择器（命中区宿主，通常是 `.caomei-hit-target`）
- * @param maxVisualBox 视觉盒上限：命中区是**不可见**扩展，视觉盒超过该值即失败（默认 18px）
+ * @param maxVisualBox 视觉盒判据：控件盒族的短边上限（px，默认 18）；复合宿主传 `COMPOSITE_HOST`，
+ *   此时只要求宿主短边 `< HIT_BOX`（命中区是不可见扩展，而不是把视觉盒放大）
  */
 export async function collectHitTargetProblems(
     page: Page,
     selector: string,
-    maxVisualBox = 18,
+    maxVisualBox: VisualBoxLimit = 18,
 ): Promise<string[]> {
     return page.evaluate(
         ({ targetSelector, visualBoxLimit, hitBox }) => {
@@ -101,7 +118,12 @@ export async function collectHitTargetProblems(
                     problems.push(`${label}：目标不可测量`)
                     continue
                 }
-                if (Math.min(rect.width, rect.height) > visualBoxLimit) {
+                if (visualBoxLimit === 'host') {
+                    const shortSide = Math.min(rect.width, rect.height)
+                    if (shortSide >= hitBox) {
+                        problems.push(`${label}：宿主短边 ${shortSide}px 应 < ${hitBox}px（命中区应是不可见扩展，而不是放大视觉盒）`)
+                    }
+                } else if (Math.min(rect.width, rect.height) > visualBoxLimit) {
                     problems.push(`${label}：视觉盒 ${rect.width}×${rect.height} 超过 ${visualBoxLimit}px（命中区应不可见）`)
                 }
 
@@ -163,14 +185,15 @@ export async function minHitTargetDistance(page: Page, selector: string): Promis
 /**
  * 组合断言：视觉盒不变 + 24×24 内命中 + 方框外不命中 + 相邻目标不重叠。
  *
- * @param maxVisualBox 该目标族的视觉盒上限（P1 的 Switch 轨道短边 22，不能套用 P0 的 18）
+ * @param maxVisualBox 该目标族的视觉盒判据（P1 的 Switch 轨道短边 22，不能套用 P0 的 18；
+ *   含文本行盒的复合宿主传 `COMPOSITE_HOST`）
  * @returns 受检目标数（调用方可据此断言下界）
  */
 export async function expectHitTargetGeometry(
     page: Page,
     selector: string,
     label: string,
-    maxVisualBox = 18,
+    maxVisualBox: VisualBoxLimit = 18,
 ): Promise<number> {
     const targetCount = await page.locator(selector).count()
     const failures = await collectHitTargetProblems(page, selector, maxVisualBox)

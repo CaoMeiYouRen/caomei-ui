@@ -40,7 +40,7 @@ caomei-hit-target caomei-radio-button #0：视觉盒 68×20 超过 18px（命中
 - RadioButton 的根、Breadcrumb 链接、DataTable 排序按钮改用 `COMPOSITE_HOST`；
 - 新增负向对照：程序化插入 68×24 命中区宿主，`COMPOSITE_HOST` 口径必须报「宿主短边」违规（否则新分支失去判别力）。原有「20px 普通按钮不通过探针」对照保留。
 
-控件本体的 18px 契约由采集装置的 `hit-form.radio-indicator` 锁定；根节点视觉盒由采集装置 `hit-form.radio` 与 `test:visual` 兜底。常驻用例「P1 目标是不可见扩展：宿主短边仍 < 24px」与新口径**同源**，不构成第二道锁（若需第二道锁，应在 P1 用例内显式断言指示器 18×18）。
+控件本体的 18px 契约由采集装置的 `hit-form.radio-indicator` 锁定；命中区 24×24 由 `hit-form.radio-hit` 锁定；根节点视觉盒由 `test:visual` 的 radio-button 截图与 e2e 的 `COMPOSITE_HOST`（短边 < 24）覆盖——`hit-form.radio` 的宿主宽高冻结项已由 **M1-3** 移除（见 §3，内容驱动盒子不构成契约）。常驻用例「P1 目标是不可见扩展：宿主短边仍 < 24px」与新口径**同源**，不构成第二道锁。
 
 ### 1.4 取证
 
@@ -74,3 +74,36 @@ caomei-hit-target caomei-radio-button #0：视觉盒 68×20 超过 18px（命中
 
 - 修复前：mobile 档 `capped 269 ≥ content 269` 失败。
 - 修复后：mobile / tablet / desktop 三档各 **1 passed**；探针读数（`capped`）三档均 < 269，`overflow-y: auto` 且 `scrollHeight > clientHeight`（滚动降级通道仍被覆盖）。
+
+## 3. M1-3 `capture:styles` radio 高度漂移
+
+### 3.1 现象
+
+`pnpm capture:styles` 在干净 HEAD 报：
+
+```text
+hit-form.radio | height | 基线=18px | 当前=20px
+```
+
+### 3.2 根因
+
+`hit-form.radio` 采样的是 **RadioButton 根节点**（含标签并集）的 `width` / `height`。该盒子的尺寸由内容决定：宽随标签文本、高取标签行盒（`line-height: normal`）。基线冻结于 `2026-11-14`（Chromium 158.0.8127.18，与当前一致），当时的运行环境把 14px 文本解析为 18px 行盒；本环境（`fc-match system-ui` → DejaVu Sans）解析为 20px。
+
+判定为**基线采样面错误**（把内容驱动的盒子当成视觉盒契约冻结），不是源码回归：`src/components/radio-group/radio-button.vue` 自 `8b2583b3` 无尺寸改动，`hit-form.radio-indicator`（控件本体 18×18）未漂移。
+
+### 3.3 处置
+
+1. **采样面**：`hit-form.radio` 的 `width` / `height` 冻结项移除（`capture.mjs` 以 `hitOnly` 标记跳过视觉盒、仅保留 `::after` 命中区），`hit-form.radio-hit` 与 `hit-form.radio-indicator` 保留；声明预算 `399 → 398`（`capture.test.mjs`，使受检面收窄在 diff 中显式可见）。不移交「重冻结为 20px」：那会把环境字体度量固化成契约，换机器 / 换字体即再次误报。
+2. **顺带确定化**（同装置、同一类「采样必须稳定」问题）：验证过程中观察到 `trigger.split-button-menu.closed` 的 `dump` 间歇多出 `aria-describedby`（6 次运行出现 2 次）。该属性指向仅在提示打开期挂载的浮层内容，存在与否取决于 focus / hover 定时器，不是触发器属性契约。处置：触发器属性快照统一剔除 `aria-describedby`（`VOLATILE_ATTR_NAMES`），触发器与提示的接线仍由 `aria-controls` / `data-state` 与组件单测覆盖。
+
+### 3.4 取证
+
+- 负向对照（控件本体仍被锁定）：临时把 `.caomei-radio-group--md` 的 `--caomei-radio-size` 由 18px 改为 20px → `capture:styles` 报 `hit-form.radio-indicator | width/height | 基线=18px | 当前=20px`，还原后恢复 0 差异。
+- 修复后 `pnpm capture:styles` **连续 3 次 0 差异**（398 项）；`vitest run test/capture/capture.test.mjs` 23 passed。
+- 基线 diff 仅含 `capturedAt`、`hit-form.radio` 移除、`trigger.split-button-menu.closed` 的 `aria-describedby` 移除（确定化后的关合态）。
+
+### 3.5 验收路径偏离与追认请求
+
+登记条目给的是「基线错误则重冻结 / 源码回归则修复」二选一。本条走的是**第一种的修正形态**：重冻结的同时移除「内容驱动盒子」这一条错误采样，而非把本地读到的 20px 写回基线。理由是可判定的：`capture:styles` 由周级回归（`.github/workflows/regression-weekly.yml`）在 `ubuntu-latest` 上执行，基线在 CI 同源环境冻结（18px）；本会话环境 `fc-match system-ui` 为 DejaVu Sans（20px）。若把 20px 写回基线，周级回归会在 CI 环境立刻反向漂移。
+
+同批的确定化（剔除 `aria-describedby`）也属公共装置改动，严格按登记记录 §4 应拆新条目。本轮按「同一时点只保留一个实现主责、不新增条目」的推进约束并入本条并在此留痕：**两项装置改动均需用户追认**；若用户要求按条目拆分，可把该两点回退或迁至后续条目，radio 的「移除错误采样」结论不依赖确定化改动。

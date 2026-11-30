@@ -1,5 +1,5 @@
 {
-    "capturedAt": "2026-11-14T21:02:54.624Z",
+    "capturedAt": "2026-11-30T10:58:13.590Z",
     "chromiumVersion": "158.0.8127.18",
     "viewport": "1280x800",
     "entries": {
@@ -1817,10 +1817,6 @@
             "width": "24px",
             "height": "24px"
         },
-        "hit-form.radio": {
-            "width": "68px",
-            "height": "18px"
-        },
         "hit-form.radio-hit": {
             "position": "absolute",
             "width": "24px",
@@ -2479,7 +2475,7 @@
             "dump": "BUTTON aria-controls=\"caomei-dropdown-menu-panel-v-*\" aria-expanded=\"true\" aria-haspopup=\"menu\" aria-label=\"更多操作\" class=\"caomei-split-button__menu caomei-button caomei-button--primary caomei-button--md\" data-grace-area-trigger=\"\" data-state=\"open\" id=\"reka-dropdown-menu-trigger-v-*\" type=\"button\""
         },
         "trigger.split-button-menu.closed": {
-            "dump": "BUTTON aria-describedby=\"reka-tooltip-content-v-*\" aria-expanded=\"false\" aria-haspopup=\"menu\" aria-label=\"更多操作\" class=\"caomei-split-button__menu caomei-button caomei-button--primary caomei-button--md\" data-grace-area-trigger=\"\" data-state=\"closed\" id=\"reka-dropdown-menu-trigger-v-*\" type=\"button\""
+            "dump": "BUTTON aria-expanded=\"false\" aria-haspopup=\"menu\" aria-label=\"更多操作\" class=\"caomei-split-button__menu caomei-button caomei-button--primary caomei-button--md\" data-grace-area-trigger=\"\" data-state=\"closed\" id=\"reka-dropdown-menu-trigger-v-*\" type=\"button\""
         },
         "panel.select": {
             "background-color": "rgb(247, 247, 248)"

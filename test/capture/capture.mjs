@@ -48,6 +48,14 @@ const SETTLE_MS = 250
  */
 const VOLATILE_ATTR_PATTERN = '-v-\\d+'
 
+/**
+ * 不进快照的属性名：`aria-describedby` 指向仅在提示打开期挂载的浮层内容，存在与否取决于
+ * focus / hover 定时器（同一关合态快照里时有时无，曾使 `trigger.split-button-menu.closed`
+ * 间歇报差异）。触发器与提示的接线由 `aria-controls` / `data-state` 与组件单测覆盖，
+ * 该瞬时属性不作为触发器属性快照的契约。
+ */
+const VOLATILE_ATTR_NAMES = ['aria-describedby']
+
 const SIZES = ['sm', 'md', 'lg']
 const TONES = ['neutral', 'primary', 'success', 'warning', 'danger']
 const BUTTON_VARIANTS = ['primary', 'secondary', 'ghost']
@@ -362,12 +370,16 @@ function buildStaticSamples() {
 
     /*
      * P1 命中区（表单控件盒）：视觉盒保持原尺寸 + `::after` 扩展到 ≥24×24。
-     * RadioButton 的宿主是根节点（含标签并集），视觉盒 width 随标签文本变化，故只冻结
-     * 高度语义的 `::after`；控件的 18px 视觉盒由 RadioButton 指示器另行锁定。
+     *
+     * RadioButton 单独处理：命中区宿主是含标签并集的根节点，宽随标签文本、高取标签行盒
+     * （`line-height: normal`，随运行环境字体度量变化），不构成可冻结的视觉盒契约——
+     * 冻结它会在字体解析不同的机器上误报（曾冻结 68×18，另一环境读作 68×20）。
+     * 只冻结 `::after` 的 24×24 命中区；控件本体 18px 由指示器键锁定。
      */
     const formHitTargets = [
         { key: 'checkbox', cap: 'checkbox:md', selector: '.caomei-checkbox__control' },
-        { key: 'radio', cap: 'stack:radio-group-invalid', selector: '.caomei-radio-button' },
+        /** `hitOnly`：宿主盒子由内容决定，只冻结 `::after` 命中区，不冻结视觉盒 */
+        { key: 'radio', cap: 'stack:radio-group-invalid', selector: '.caomei-radio-button', hitOnly: true },
         { key: 'switch', cap: 'switch:off', selector: '.caomei-switch' },
         { key: 'slider', cap: 'hit-form:slider', selector: '.caomei-slider__thumb' },
         { key: 'color-area', cap: 'hit-form:color', selector: '.caomei-color-picker__area-thumb' },
@@ -375,7 +387,9 @@ function buildStaticSamples() {
     ]
     for (const target of formHitTargets) {
         const selector = `[data-cap="${target.cap}"] ${target.selector}`
-        add(`hit-form.${target.key}`, selector, HIT_VISUAL_BOX_PROPS)
+        if (!target.hitOnly) {
+            add(`hit-form.${target.key}`, selector, HIT_VISUAL_BOX_PROPS)
+        }
         add(`hit-form.${target.key}-hit`, selector, HIT_PSEUDO_PROPS, { pseudo: '::after' })
     }
     add('hit-form.radio-indicator', '[data-cap="stack:radio-group-invalid"] .caomei-radio-button__indicator', HIT_VISUAL_BOX_PROPS)
@@ -632,7 +646,7 @@ async function collect(page, cdp, rootNodeId) {
     const readAttrs = async (key, selector) => {
         try {
             entries[key] = await page.evaluate(
-                ([target, volatilePattern]) => {
+                ([target, volatilePattern, volatileNames]) => {
                     const element = document.querySelector(target)
                     if (!element) {
                         return { __missing: target }
@@ -640,13 +654,15 @@ async function collect(page, cdp, rootNodeId) {
                     // 过滤无语义的 scoped 哈希（`data-v-*` 跨构建必然变化）；序列化为单属性对象，
                     // 否则 diff 会按字符串下标展开成上百条假差异。
                     const volatile = new RegExp(volatilePattern, 'g')
-                    const names = element.getAttributeNames().filter((name) => !name.startsWith('data-v-')).sort()
+                    const names = element.getAttributeNames()
+                        .filter((name) => !name.startsWith('data-v-') && !volatileNames.includes(name))
+                        .sort()
                     const dump = names
                         .map((name) => `${name}="${String(element.getAttribute(name)).replace(volatile, '-v-*')}"`)
                         .join(' ')
                     return { dump: `${element.tagName} ${dump}` }
                 },
-                [selector, VOLATILE_ATTR_PATTERN],
+                [selector, VOLATILE_ATTR_PATTERN, VOLATILE_ATTR_NAMES],
             )
         } catch (error) {
             errors.push(`${key}: ${String(error)}`)

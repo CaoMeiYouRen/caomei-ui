@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-01-phase49-registration.md](./2026-12-01-phase49-registration.md)：**Phase 49 登记批次（移动端组件文档补全与交互/装置收尾）**。用户就第三十四轮评估裁定 D1 = C（调整后登记）/ D2 不发布 / D3 延后且不再考虑 webpack / D4 全部移动可用组件分批 / D5 追认 capture 装置改动。**4 条主线 / 14 条原子条目**（构成对账 5 + 5 + 3 + 1 = 14）；移动端文档候选从 Backlog §1.5 移出、webpack 补测移入 §3 结论。范围与验收口径见本记录 §1 / §2。
 - [2026-12-01-next-stage-scope-evaluation-34.md](./2026-12-01-next-stage-scope-evaluation-34.md)：**下一阶段范围评估（第三十四轮）**。基线 `279a419a`（Phase 48 已归档、无进行中阶段，`latest` 1.5.0）；Backlog 在册 27 条、issue/PR/告警 0 条 open；补做第 52 轮长期任务收口复核。给出 A 发布收口 / B 质量与文档 / C 混合三案（C 推荐：发布 + 移动端文档 + webpack 补测 + 交互/装置收尾），列 D1–D5 待用户裁定；**未登记阶段、未分配编号**。
 - [2026-12-01-phase48-archive.md](./2026-12-01-phase48-archive.md)：**Phase 48 归档批次（门禁红点清理、Combobox 与可选 peer 构建链补证）**。7 条原子条目全部交付、本阶段不发布；Phase 48 入窗并迁出 Phase 43，主窗口压缩为 Phase 44 ~ Phase 48，`todo.md` 切到「当前无进行中阶段」，`roadmap` 与归档索引同批同步；webpack 补测与 capture 装置追认作为遗留。**Review Gate**：见该记录 §8。
 - [2026-11-30-phase48-m3-1-optional-peer-builders.md](./2026-11-30-phase48-m3-1-optional-peer-builders.md)：**Phase 48 M3-1：可选 peer 的 webpack / esbuild-only 构建链补证**。esbuild-only 三条路径（未安装 + 未使用 / 未安装 + 使用 / 注入 kernel）复验通过，产物不含裸说明符；webpack 因环境未安装且 dlx 非交互失败，本轮按「未验证」记录并给出补测触发条件（结论见该记录 §2 / §3）。

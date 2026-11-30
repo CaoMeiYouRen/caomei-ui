@@ -41,7 +41,6 @@
 |------|------|------|:-:|:-:|:-:|
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；触发条件：下游无障碍审计提出 | 2 | 1 | 延后 |
 | Toolbar 在 769–1023px 的容器收敛档 | 实测发现 | 与 ButtonGroup 同源的 md 档空档（换行 + `max-width: 100%` 均在 `@media (width <= 768px)` 内）；该区间内容超宽时同会溢出容器，本批夹具内容可容未致溢出；触发条件：出现真实溢出用例或用户裁定同档位补齐（口径与登记方式见[响应式设计 §2](../design/responsive.md)） | 2 | 1 | 延后 |
-| 组件页移动端适配说明补全 | 用户需求（2026-11-30） | 在 `/guide/mobile`、`/guide/mobile-readiness` 之外，为**每个可在移动端使用的组件页**补一节「移动端适配要点」（触摸目标与密度轴、断点收敛、软键盘 / 安全区、真机限制与已知边界）。**仅文档完善，不改组件行为**；工作量按组件页计、需分批推进。**触发条件 = 用户安排文档窗口**（分类调整已同批落地：新增「移动端组件」分组） | 2 | 1 | 延后 |
 | 软键盘遮挡 | [调研记录](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §5.4 第 4 条 | 库内 `visualViewport` 0 处；当前口径是靠布局与滚动降级，不做视口监听。**caomei-todo 文档未提出该诉求**，真机是否被遮挡未取证。触发条件 = 真机反馈或用户裁定启动评估 | 3 | 2 | 延后 |
 | Stepper 横向形态极窄容器下的排版退化 | 用户缺陷报告（2026-11-24，文档站窄视口） | 横向 3 步步骤条（文档站 `basic` 示例：描述 6 / 6 / 5 字，缺省 `md` 尺寸）在内容宽 270 / 310 / 340 / 430px（视口 320 / 360 / 390 / 480）下标题均塌成单字一行（实测 14 ~ 24px 宽），示例自绘的上一步 / 下一步按钮同时折两行；640 与 768 档（内容宽 590 / 686）恢复单行，中间区间未取样。320 / 360 档列表另有 18 / 7px 内部溢出，在文档站示例的列表滚动容器内可横向滚动（≤640 档 `overflow-x: auto`），页面级仍满足 `scrollWidth === innerWidth`。机制为 item 均分压缩（`flex: 1 1 0` + `min-width: 0`），具体分配未逐层取证。**用户裁定（2026-11-24）：暂不修复**，改为在 [Stepper 组件文档](../components/stepper.md) 写明「窄屏不推荐横向步骤条」。**触发条件 = 用户改判，或出现必须在视口 ≤ 480px（内容宽约 ≤ 430px）内展示横向步骤条的用例**。**复算** = `pnpm docs:build` + `pnpm docs:preview`，页面 `components/stepper`，Chromium 按上述六档量 `.caomei-stepper__title` 高度 / 行高 | 2 | 1 | 延后 |
 | 真机验收（iOS `dvh` 真实收缩 / 触摸滚动惯性 / OTP 自动填充） | Phase 42 M2 仅完成浏览器设备视口模拟（非真机），三项行为无真机执行 | **等待外部条件**：需设备或真机反馈后执行；本仓不设自研自动化 | 3 | 2 | 延后 |
@@ -56,7 +55,6 @@
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 来源：Phase 23 M5-1 follow-up（第八轮 N2）；现行守卫为**整文件 fail-closed**（`docs/**/examples/**` 出现 `http(s)://` 即判 `external-image-source` 失败），无法区分「图片源」与「合法非图片外链」。**触发条件 = 出现合法非图片外链用例**（如示例中引用外部 API / 文档链接）时需重新划面；**复算 = `pnpm docs:check:demo-external-images`**（受检面 363 个示例文件 / 下界 `MIN_SCANNED_EXAMPLES = 300`，含中英两侧示例目录覆盖断言）；取证与判定见[第八轮范围评估](../design/governance/2026-10-13-next-stage-scope-evaluation-8.md) §3.9 | 2 | 1 | 延后 |
-| 可选 peer 的 webpack 消费方补测 | Phase 48 M3-1（[取证记录](../design/governance/2026-11-30-phase48-m3-1-optional-peer-builders.md) §3） | esbuild-only 与 Vite 已证；webpack 因环境未安装、`pnpm dlx webpack-cli` 非交互失败而未取证。补测 = 在临时消费方夹具中复用三条路径断言（未安装 + 使用不 external / 已安装 + 未注入 external / 注入 kernel 产物无裸说明符）。**触发条件 = 下游 webpack 反馈，或用户批准临时 `webpack` + `webpack-cli` devDependency（仅取证用）** | 2 | 1 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | Phase 24 M2-1 归档后承接的**待触发检测义务**：`ubuntu-latest` 自 2026-10-19 起分批迁移 Ubuntu 26.04；检测点 = 周级 `e2e` 作业 `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后按重冻结 5 步执行视觉基线并留痕。**触发条件 = 该检测点命中** | 3 | 2 | 延后 |
 | `typescript` 7 升级（阻塞：工具链 API） | 来源：同上评估（2026-11-13）；当前 **6.0.3**，目标 **7.0.2**。实测 npm 包根导出仅 `version` / `unstable/*`，`createProgram`、`sys` 缺失；`vue-tsc` 3.3.14 入口依赖 `ts.run` / `ts.sys`。**2026-11-27 复核**：`typescript-eslint` 8.74.0 的 peer 上限为 `<6.1.0` 且运行期显式拒绝 TS 7（上游支持见其 pinned issue）；`vue-tsc` 官方答复须改用第三方 `typescript-native-bridge`（TS 6.0.3 fork + tsgo 检查器，经 `pnpm overrides` 覆盖）方可兼容。**触发条件 = `typescript-eslint` 解除 `<6.1.0` 上限且 `vue-tsc` 原生支持 TS 7 程序化 API**（或本仓裁定采用 bridge 方案并完成全量验证）；不设时间点，不做试运行分支 | 3 | 2 | 延后 |
 | `glob` 跨 major 覆盖（安全公告） | 来源：2026-11-04 依赖告警复核的 `pnpm audit` 新发现（GHSA-3g3m-2fjr-6pw4，moderate；Dependabot 未登记）。`glob >=9.0.0 <=14.0.1` 存在 ReDoS。**2026-11-26 复核**（`pnpm why glob`）：剩余受影响链仅 `js-beautify` → `glob@13.0.6`、`@vercel/nft` → `glob@13.0.7`；`commitizen` → 7.2.3 与 `@lint-md/cli` → **14.0.4** 均在公告区间外。覆盖到 14.0.2 属跨 major（模块形态 / 引擎要求变化）；**触发条件 = 上述两条链的上游支持 glob ≥ 14.0.2 且本仓 `lint:md` / `docs:build` / `test:nuxt-smoke` 全绿时**，未验证前不引入 override | 5 | 3 | 排期 |
@@ -123,3 +121,6 @@
 | `Sidebar`（侧边导航容器） | momei / dependfix 使用面（2026-09-22 取证） | **不纳入自研**：dependfix `apps/platform` 的单处用法可由 `CaomeiDrawer` 机械承接（`v-model:open` + `title` / `#header` + `position="right"`）；触发条件 = 出现 Drawer 语义不适配的用例 |
 | `ScrollPanel` 型滚动面板 | dependfix 迁移反馈（2026-09-22 取证） | **不纳入自研**：下游两处均为固定高度日志区，原生滚动容器 + CSS 即可覆盖；触发条件 = 出现视口检测 / 滚动条定制 / 虚拟滚动等原生无法覆盖的用例 |
 | 通用对话框服务 `useDialog` | 用户需求（历史候选） | **暂不实现**：触发条件 = 出现非组件上下文的命令式弹窗用例 |
+
+- **webpack 消费方兼容与补测**（用户 2026-12-01 裁定）：**不再考虑兼容 webpack**；esbuild-only 与 Vite 两条构建链已证，Phase 48 M3-1 的 webpack 侧不再补测、不引入 `webpack` devDependency，其补测触发条件自 2026-12-01 起失效。将来若有 webpack 下游强制需求，作为新条目重新评估。
+

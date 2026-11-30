@@ -337,8 +337,8 @@ describe('仓库不变量', () => {
         const result = await runDocsStructureCheck(PROJECT_ROOT)
         expect(result.pageCount).toBeGreaterThanOrEqual(150)
         expect(result.anchorLinks).toBeGreaterThanOrEqual(20)
-        // §11 登记表：6 个组件分组 + 2026-09-30 用户决策追加的「高级组件」= 7 组
-        expect(result.tableGroups).toBe(7)
+        // §11 登记表：8 组（6 个基础分组 + 移动端组件 + 高级组件）
+        expect(result.tableGroups).toBe(8)
         expect(result.componentEntries).toBeGreaterThanOrEqual(MIN_COMPONENT_ENTRIES)
         expect(result.sidebarIssues).toEqual([])
         expect(result.anchorIssues).toEqual([])

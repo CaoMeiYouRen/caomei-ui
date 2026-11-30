@@ -56,6 +56,15 @@ const POPCONFIRM_CONTENT = '.caomei-popconfirm'
  */
 const NON_ROOT_IN_STAGE = new Set(['Dialog', 'Popconfirm'])
 
+/**
+ * 视觉上不含文本的组件（输入型）：`toBeEmpty` 只判文本，输入框与图标不产生文本，
+ * 这类组件改为断言「关键控件存在」，与根类名断言共同证明真实渲染。
+ */
+const TEXTLESS_STAGE: Record<string, string> = {
+    // 输入型组件：stage 无文本，以关键控件是否存在证明真实渲染
+    Combobox: '.caomei-combobox input[role="combobox"]',
+}
+
 function toKebabCase(name: string): string {
     return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
@@ -85,7 +94,14 @@ for (const [locale, config] of Object.entries(LOCALES)) {
             for (const entry of entries) {
                 const card = page.locator(CARD).filter({ has: page.getByRole('link', { name: entry.name, exact: true }) })
                 await expect(card, `${entry.name} 卡应存在`).toHaveCount(1)
-                await expect(card.locator(STAGE).first(), `${entry.name} stage 应非空`).not.toBeEmpty()
+                if (TEXTLESS_STAGE[entry.name]) {
+                    await expect(
+                        card.locator(STAGE).first().locator(TEXTLESS_STAGE[entry.name]),
+                        `${entry.name} stage 应渲染关键控件`,
+                    ).toHaveCount(1)
+                } else {
+                    await expect(card.locator(STAGE).first(), `${entry.name} stage 应非空`).not.toBeEmpty()
+                }
                 if (NON_ROOT_IN_STAGE.has(entry.name)) {
                     continue
                 }

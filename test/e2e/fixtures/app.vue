@@ -4363,6 +4363,9 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     show-clear
                 />
             </div>
+            <button id="combobox-next" type="button">
+                下一项
+            </button>
             <div id="combobox-lg">
                 <CaomeiCombobox
                     v-model="comboboxLg"
@@ -4381,9 +4384,6 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     disabled
                 />
             </div>
-            <button id="combobox-next" type="button">
-                下一项
-            </button>
         </section>
     </main>
 </template>

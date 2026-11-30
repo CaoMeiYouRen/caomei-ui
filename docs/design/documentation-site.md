@@ -129,15 +129,15 @@ docs/
 
 ## 11. 组件分区与排序
 
-- `/components/` 侧栏按 **7 个组件分组**组织，组间顺序固定为本节表格自上而下的顺序（不采用「按使用频率」等主观口径；新增分组须先在本节登记，登记位置即最终位置）；组内按**英文组件名字母序**排列。
+- `/components/` 侧栏按 **8 个组件分组**组织，组间顺序固定为本节表格自上而下的顺序（不采用「按使用频率」等主观口径；新增分组须先在本节登记，登记位置即最终位置）；组内按**英文组件名字母序**排列。
 - 组内顺序的唯一依据是英文字母序——实现顺序、历史登记顺序、翻译先后均不参与定序；不设「同族微调」例外，如确需例外须先在本节登记为固定规则。
 - **已登记固定例外（同族相邻）**：`TimePicker` 紧随 `DatePicker`（2026-11-21 用户决策：时间 / 日期选择器同族相邻，按用途归入「选择器」并保持相邻）；除此之外仍按英文字母序。该例外同时约束中英侧栏、组件总览与画廊登记表，改动须先改本节。
 - 中英两侧侧栏使用同一分组划分与同一组件顺序：中文条目标题形如 `Button 按钮`，英文为 `Button`；组件概览的列表列序遵循同一顺序，翻译侧同步约定见 §10。
 - 分组划分（含英文分组名）以本表为准，实现落在 `docs/.vitepress/config.ts` 的中英两处 sidebar；新增组件时先定分组、再按字母序落在组内正确位置，本节与实现两处同步。
-- 本节范围限于 7 个组件分组；同侧栏内新增的非组件分组位置按下列固定顺序登记，登记位置即最终位置：
+- 本节范围限于 8 个组件分组；同侧栏内新增的非组件分组位置按下列固定顺序登记，登记位置即最终位置：
   1. **总览**（zh `总览` / en `Overview`，`/components/`）位于**最前**，是组件区的入口页；
-  2. **组件画廊**（zh `组件画廊` / en `Component Gallery`，`/components/showcase`）位于**总览之后、7 个组件分组之前**（2026-09-30 用户决策：由「仅总览页 + 指南侧栏入口」改为**进组件侧栏**，且入口唯一——指南侧栏的旧条目同批移除）；
-  3. **能力说明**（zh `能力说明` / en `Capabilities`，组合式 API / 图标 / 内建文案与语言）位于 7 个组件分组**之后**，不与组件页混排。
+  2. **组件画廊**（zh `组件画廊` / en `Component Gallery`，`/components/showcase`）位于**总览之后、8 个组件分组之前**（2026-09-30 用户决策：由「仅总览页 + 指南侧栏入口」改为**进组件侧栏**，且入口唯一——指南侧栏的旧条目同批移除）；
+  3. **能力说明**（zh `能力说明` / en `Capabilities`，组合式 API / 图标 / 内建文案与语言）位于 8 个组件分组**之后**，不与组件页混排。
 - 组件总览页（`/components/index.md`）的分组顺序与侧栏一致，并在末尾列出「能力说明」三页。
 - **设计区侧栏（`/design/`）范围**（跨区规则，登记于本节以保持「侧栏组成」单一载点）：只挂面向使用者的设计文档（「设计索引」~「文档与演示站」共 7 篇）。`docs/design/governance/` 下的治理记录 / 阶段评估 / 经验归档属**内部文档，不进侧栏**，统一经[治理索引](./governance/index.md)访问（设计索引页亦可进入）；新增设计文档按主题排入上述 7 篇之内，治理记录不回流侧栏（2026-09-30 用户决策）。本条的**归属与排序无机检**——`docs:check:structure` 的侧栏不变式只覆盖 `/components/` 侧栏，改动设计区侧栏须人工核对本节；条目**链接有效性**仍由 `docs:check:config-links` 覆盖。
 
@@ -145,13 +145,14 @@ docs/
 | --- | --- | --- |
 | 基础与布局 | Basics & Layout | Avatar、BackTop、Badge、Button、ButtonGroup、Card、Carousel、Cell、CellGroup、Col、Collapsible、Divider、Image、Row、SplitButton、Splitter、Sticky、Tag |
 | 表单输入 | Form Inputs | Checkbox、CheckboxGroup、Editable、FileUpload、FloatLabel、Form、Input、InputGroup、InputNumber、InputOtp、Password、RadioGroup、Rating、Slider、Switch、TagsInput、Textarea、Transfer |
-| 选择器 | Selectors | AutoComplete、Calendar、Cascader、ColorPicker、DatePicker、TimePicker、MultiSelect、Picker、Select、SelectButton、TagGroup、ToggleButton、TreeSelect |
+| 选择器 | Selectors | AutoComplete、Calendar、Cascader、ColorPicker、Combobox、DatePicker、TimePicker、MultiSelect、Picker、Select、SelectButton、TagGroup、ToggleButton、TreeSelect |
 | 反馈与浮层 | Feedback & Overlays | Alert、ConfirmDialog、ContextMenu、Dialog、Drawer、HoverCard、Message、Popconfirm、Popover、Toast、Tooltip、Tour |
-| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、QRCode、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、Watermark |
-| 导航与操作 | Navigation & Actions | Accordion、ActionSheet、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavBar、NavigationMenu、Stepper、Tabbar、Tabs、Toolbar |
-| 高级组件 | Advanced | Chart、RichTextEditor |
+| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、Watermark |
+| 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
+| 移动端组件 | Mobile Components | ActionSheet、NavBar、Tabbar |
+| 高级组件 | Advanced | Chart、QRCode、RichTextEditor |
 
-> 分组映射与决策背景（用户决策：6 分组 + 组内字母序）见 [2026-09-16 新需求评估记录](./governance/2026-09-16-new-requirements-evaluation.md)（附录 A 为当时的决策快照）。**2026-09-30 用户决策追加「高级组件 / Advanced」为第 7 组**（承载外部依赖内核类组件；当前仅 `RichTextEditor`），置于 6 个组件分组之后、能力说明之前。
+> 分组映射与决策背景（用户决策：6 分组 + 组内字母序）见 [2026-09-16 新需求评估记录](./governance/2026-09-16-new-requirements-evaluation.md)（附录 A 为当时的决策快照）。**2026-09-30 用户决策追加「高级组件 / Advanced」**（承载外部依赖内核类组件；2026-11-30 起 QRCode 归入本组），置于原有 6 组之后、能力说明之前；**2026-11-30 用户决策新增「移动端组件 / Mobile Components」**（ActionSheet / NavBar / Tabbar），插在「导航与操作」与「高级组件」之间——原第 7 组顺延为第 8 组。组件分组总数因此为 8。
 
 > **新增组件的登记面不止「§11 侧栏 / 组件总览页 / 画廊登记表」三项**：还有 [组件设计 §5](./components.md) 的组件清单（含「（已实现）」标记）。四项分别由 `docs:check:structure`（侧栏不变式）/ `check:components-overview`（总览页成员 ↔ §11）/ `check-showcase-registry`（画廊登记表）/ `check:design-catalog`（组件清单 §5 ↔ §11 成员集合与「（已实现）」标记，`governance:check` 链内）对账。**守卫边界**：`check:design-catalog` 只覆盖「§5 行 ↔ §11 成员」双向漂移；§11 新增的 Tier 1/2 组件不写入 §5（Tier 3 清单），该方向无机器可读映射，收口「新增组件」类条目时仍须人工确认 §5 是否应新增该行。
 

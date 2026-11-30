@@ -352,6 +352,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                                 { text: 'Calendar', link: '/en-US/components/calendar' },
                                 { text: 'Cascader', link: '/en-US/components/cascader' },
                                 { text: 'ColorPicker', link: '/en-US/components/color-picker' },
+                                { text: 'Combobox', link: '/en-US/components/combobox' },
                                 { text: 'DatePicker', link: '/en-US/components/date-picker' },
                                 { text: 'TimePicker', link: '/en-US/components/time-picker' },
                                 { text: 'MultiSelect', link: '/en-US/components/multi-select' },
@@ -391,7 +392,6 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                                 { text: 'Paginator', link: '/en-US/components/paginator' },
                                 { text: 'ProgressBar', link: '/en-US/components/progress-bar' },
                                 { text: 'ProgressSpinner', link: '/en-US/components/progress-spinner' },
-                                { text: 'QRCode', link: '/en-US/components/qrcode' },
                                 { text: 'Result', link: '/en-US/components/result' },
                                 { text: 'Skeleton', link: '/en-US/components/skeleton' },
                                 { text: 'Statistic', link: '/en-US/components/statistic' },
@@ -405,25 +405,31 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                             text: 'Navigation & Actions',
                             items: [
                                 { text: 'Accordion', link: '/en-US/components/accordion' },
-                                { text: 'ActionSheet', link: '/en-US/components/action-sheet' },
                                 { text: 'Anchor', link: '/en-US/components/anchor' },
                                 { text: 'Breadcrumb', link: '/en-US/components/breadcrumb' },
                                 { text: 'DropdownMenu', link: '/en-US/components/dropdown-menu' },
                                 { text: 'Menu', link: '/en-US/components/menu' },
                                 { text: 'Menubar', link: '/en-US/components/menubar' },
-                                { text: 'NavBar', link: '/en-US/components/nav-bar' },
                                 { text: 'NavigationMenu', link: '/en-US/components/navigation-menu' },
                                 { text: 'Stepper', link: '/en-US/components/stepper' },
-                                { text: 'Tabbar', link: '/en-US/components/tabbar' },
                                 { text: 'Tabs', link: '/en-US/components/tabs' },
                                 { text: 'Toolbar', link: '/en-US/components/toolbar' },
                             ],
                         },
                         {
-                            // 第 7 组：外部依赖内核类组件（2026-09-30 用户决策，见 documentation-site §11）
+                            text: 'Mobile Components',
+                            items: [
+                                { text: 'ActionSheet', link: '/en-US/components/action-sheet' },
+                                { text: 'NavBar', link: '/en-US/components/nav-bar' },
+                                { text: 'Tabbar', link: '/en-US/components/tabbar' },
+                            ],
+                        },
+                        {
+                            // 第 8 组：外部依赖内核类与二维码等进阶组件（组序见 documentation-site §11）
                             text: 'Advanced',
                             items: [
                                 { text: 'Chart', link: '/en-US/components/chart' },
+                                { text: 'QRCode', link: '/en-US/components/qrcode' },
                                 { text: 'RichTextEditor', link: '/en-US/components/rich-text-editor' },
                             ],
                         },
@@ -594,6 +600,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                         { text: 'Calendar 日历', link: '/components/calendar' },
                         { text: 'Cascader 级联选择', link: '/components/cascader' },
                         { text: 'ColorPicker 颜色选择器', link: '/components/color-picker' },
+                        { text: 'Combobox 组合框', link: '/components/combobox' },
                         { text: 'DatePicker 日期选择器', link: '/components/date-picker' },
                         { text: 'TimePicker 时间选择器', link: '/components/time-picker' },
                         { text: 'MultiSelect 多选选择器', link: '/components/multi-select' },
@@ -633,7 +640,6 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                         { text: 'Paginator 分页', link: '/components/paginator' },
                         { text: 'ProgressBar 进度条', link: '/components/progress-bar' },
                         { text: 'ProgressSpinner 加载指示', link: '/components/progress-spinner' },
-                        { text: 'QRCode 二维码', link: '/components/qrcode' },
                         { text: 'Result 结果页', link: '/components/result' },
                         { text: 'Skeleton 骨架屏', link: '/components/skeleton' },
                         { text: 'Statistic 统计数值', link: '/components/statistic' },
@@ -647,25 +653,31 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                     text: '导航与操作',
                     items: [
                         { text: 'Accordion 折叠面板', link: '/components/accordion' },
-                        { text: 'ActionSheet 操作面板', link: '/components/action-sheet' },
                         { text: 'Anchor 锚点导航', link: '/components/anchor' },
                         { text: 'Breadcrumb 面包屑', link: '/components/breadcrumb' },
                         { text: 'DropdownMenu 下拉菜单', link: '/components/dropdown-menu' },
                         { text: 'Menu 导航菜单', link: '/components/menu' },
                         { text: 'Menubar 菜单栏', link: '/components/menubar' },
-                        { text: 'NavBar 导航栏', link: '/components/nav-bar' },
                         { text: 'NavigationMenu 导航菜单', link: '/components/navigation-menu' },
                         { text: 'Stepper 步骤条', link: '/components/stepper' },
-                        { text: 'Tabbar 标签栏', link: '/components/tabbar' },
                         { text: 'Tabs 选项卡', link: '/components/tabs' },
                         { text: 'Toolbar 工具条', link: '/components/toolbar' },
                     ],
                 },
                 {
-                    // 第 7 组：外部依赖内核类组件（2026-09-30 用户决策，见 documentation-site §11）
+                    text: '移动端组件',
+                    items: [
+                        { text: 'ActionSheet 操作面板', link: '/components/action-sheet' },
+                        { text: 'NavBar 导航栏', link: '/components/nav-bar' },
+                        { text: 'Tabbar 标签栏', link: '/components/tabbar' },
+                    ],
+                },
+                {
+                    // 第 8 组：外部依赖内核类与二维码等进阶组件（组序见 documentation-site §11）
                     text: '高级组件',
                     items: [
                         { text: 'Chart 图表', link: '/components/chart' },
+                        { text: 'QRCode 二维码', link: '/components/qrcode' },
                         { text: 'RichTextEditor 富文本编辑器', link: '/components/rich-text-editor' },
                     ],
                 },

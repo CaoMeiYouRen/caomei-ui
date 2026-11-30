@@ -52,6 +52,7 @@
 - [Calendar 日历](./calendar)：月历选择组件（封装 Reka UI Calendar primitive），用于在页面内直接选择日期。对外统一使用原生 `Date`。
 - [Cascader 级联选择](./cascader)：从多级树形选项中选择一条完整路径，支持展开、清除与 `changeOnSelect`。
 - [ColorPicker 颜色选择器](./color-picker)：颜色选择器由色块触发按钮与浮层面板组成，面板内提供饱和度 / 明度区域、色相滑条与十六进制输入框；组合 Reka UI 的 ColorArea / ColorSlider / ColorField primitive，预设色板为自建单选组（`radiogroup` + `aria-checked`；Reka `ColorSwatchPicker` 未采用，见[设计规范 §7](../design/design-spec.md)）。
+- [Combobox 组合框](./combobox)：输入即可筛选的单值组合框，模型只能取自 `options`；关闭态显示选中项文本，支持清除、禁用与失败态。
 - [DatePicker 日期选择器](./date-picker)：由触发按钮与日历面板组合的日期选择器：点击触发器展开日历，选中后按 `dateFormat` 展示。对外统一使用原生 `Date`。
 - [TimePicker 时间选择器](./time-picker)：用于录入一天内的时间，支持内联输入 / 滚轮弹层（`mode`）、默认含秒并补 0（`showSeconds` / `pad`）、12 / 24 小时制、步进与时间区间。
 - [MultiSelect 多选选择器](./multi-select)：多选选择器基于 Reka UI `Combobox` 封装，支持多选、`v-model` 数组、已选项标签与输入过滤。展开后可直接输入关键字筛选本地选项。
@@ -87,7 +88,6 @@
 - [Paginator 分页](./paginator)：分页用于在数据分片间切换，基于 Reka UI Pagination 封装。
 - [ProgressBar 进度条](./progress-bar)：进度条用于展示确定的进度值或不确定的等待状态，基于 Reka UI Progress 封装，与 ProgressSpinner 同源。
 - [ProgressSpinner 加载指示](./progress-spinner)：加载指示器用于表示正在进行的异步操作，基于 Reka UI Progress 封装（不确定进度）。
-- [QRCode 二维码](./qrcode)：把文本或链接编码为二维码，支持容错级别、静区、配色与居中图标；编码器 `qrcode` 为直接依赖（随本库安装，未使用该组件时被摇树丢弃），失败时清空旧图并给出提示。
 - [Result 结果页](./result)：结果页用于承载操作或页面的最终结果，支持语义状态与 403 / 404 / 500，并提供下一步操作区。
 - [Skeleton 骨架屏](./skeleton)：骨架屏用于在内容加载完成前占位，降低布局跳动并提示加载状态。为纯样式自建组件，不依赖外部 primitive。
 - [Statistic 统计数值](./statistic)：大号数值展示，支持精度、千分位、前后缀与加载态；空值与非法输入降级为占位，不做数字滚动动画。
@@ -99,22 +99,26 @@
 ## 导航与操作
 
 - [Accordion 折叠面板](./accordion)：折叠面板将内容分节收纳，点击标题逐项展开 / 收起，基于 Reka UI Accordion 封装。
-- [ActionSheet 操作面板](./action-sheet)：从底部弹出的操作列表，以 Drawer 的底部抽屉组合实现；支持分组、危险项、取消项与选择后关闭。
 - [Anchor 锚点导航](./anchor)：把标题索引为目录，滚动时高亮当前章节，点击平滑跳转；支持窗口 / 自定义滚动容器、嵌套缩进、受控激活项与 hash 同步。
 - [Breadcrumb 面包屑](./breadcrumb)：面包屑展示当前页面的层级位置，容器为 `nav` + 有序列表，末级经 `aria-current` 标记当前页。
 - [DropdownMenu 下拉菜单](./dropdown-menu)：下拉菜单由触发器展开一组操作，支持分组、禁用、勾选、单选与分隔线，基于 Reka UI DropdownMenu 封装。
 - [Menu 导航菜单](./menu)：导航菜单用于组织页面级导航（侧栏 / 顶栏），采用 disclosure 导航结构，支持方向键序列与子菜单就地展开。
 - [Menubar 菜单栏](./menubar)：桌面式横向菜单栏，一组触发器共享弹出菜单、同一时刻只展开一个；支持受控展开、方向键 / Home / End / Esc 与禁用条目。
-- [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
 - [NavigationMenu 导航菜单](./navigation-menu)：站点级导航菜单，一组触发器共享内容视口，悬停 / 点击切换展开、切换不跳动；内容用 `#content` 插槽，当前页链接映射 `aria-current`。
 - [Stepper 步骤条](./stepper)：步骤条展示多步流程的进度，并在步骤之间导航。基于 Reka UI Stepper（稳定 primitive）封装，采用与 Tabs 一致的组合式 API。
-- [Tabbar 标签栏](./tabbar)：移动端顶层视图切换的展示层，维护 `v-model` 选中值与 `aria-current`；不接 vue-router、不做页面切换。
 - [Tabs 选项卡](./tabs)：选项卡在一组同级内容间切换，同一时刻只展示一个面板，基于 Reka UI Tabs 封装。
 - [Toolbar 工具条](./toolbar)：工具条用于将一组操作控件组织为单一键盘导航区域，基于 Reka UI Toolbar 封装，由 `CaomeiToolbar` 与 `CaomeiToolbarButton` / `CaomeiToolbarLink` / `CaomeiToolbarSeparator` / `CaomeiToolbarToggleGroup` / `CaomeiToolbarToggleItem` 组合使用。
+
+## 移动端组件
+
+- [ActionSheet 操作面板](./action-sheet)：从底部弹出的操作列表，以 Drawer 的底部抽屉组合实现；支持分组、危险项、取消项与选择后关闭。
+- [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
+- [Tabbar 标签栏](./tabbar)：移动端顶层视图切换的展示层，维护 `v-model` 选中值与 `aria-current`；不接 vue-router、不做页面切换。
 
 ## 高级组件
 
 - [Chart 图表](./chart)：图表封装用于渲染 ECharts 图表，`option` 原样透传、容器自适应、内核按需加载并在缺失时降级为占位；`vue-echarts` 与 `echarts` 为**可选 peer 依赖**（**使用前须先安装**）。
+- [QRCode 二维码](./qrcode)：把文本或链接编码为二维码，支持容错级别、静区、配色与居中图标；编码器 `qrcode` 为直接依赖（随本库安装，未使用该组件时被摇树丢弃），失败时清空旧图并给出提示。
 - [RichTextEditor 富文本编辑器](./rich-text-editor)：富文本编辑器是 `md-editor-v3` 的轻量封装，`v-model` 绑定 Markdown 源，暗色与语言跟随宿主状态自动联动；内核为可选 peer 依赖、按需加载（**使用前须先安装 `md-editor-v3`**）。
 
 ## 能力说明

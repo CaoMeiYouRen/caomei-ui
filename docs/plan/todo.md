@@ -9,8 +9,8 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | M1 门禁既有红点清理 | 4 / 4 | 已闭环 | 待补 | Pass | 4 → 0 |
-| M2 `Combobox` 直接实现 | 1 / 2 | 进行中 | 待补 | Pass | 2 → 1 |
-| M3 可选 peer 构建链补证 | 0 / 1 | 未开始 | — | — | 1 → 0 |
+| M2 `Combobox` 直接实现 | 2 / 2 | 已闭环 | 待补 | Pass | 2 → 0 |
+| M3 可选 peer 构建链补证 | 1 / 1 | 已闭环 | 待补 | Pass | 1 → 0 |
 
 尚未进入阶段的候选见 [Backlog](./backlog.md)，周期性治理见 [长期任务](./recurring.md)，发布节奏与授权见 [发布指南](../guide/release.md) §1。
 
@@ -23,8 +23,8 @@
 | M1-3 | 门禁既有红点清理 | `capture:styles` radio 高度漂移 | 已交付 |
 | M1-4 | 门禁既有红点清理 | 画廊 Popconfirm 根类名断言 | 已交付 |
 | M2-1 | `Combobox` 直接实现 | 实现与测试 | 已交付 |
-| M2-2 | `Combobox` 直接实现 | 文档与 E2E | 待执行 |
-| M3-1 | 可选 peer 构建链补证 | webpack / esbuild-only 取证 | 待执行 |
+| M2-2 | `Combobox` 直接实现 | 文档与 E2E | 已交付 |
+| M3-1 | 可选 peer 构建链补证 | webpack / esbuild-only 取证 | 已交付 |
 
 ## 未完成项汇总
 

@@ -156,6 +156,18 @@
         }
     },
     {
+        "name": "Combobox",
+        "group": {
+            "zh": "选择器",
+            "en": "Selectors"
+        },
+        "example": "combobox/basic.vue",
+        "description": {
+            "zh": "输入即可筛选的单值组合框，模型只能取自选项集合。",
+            "en": "A single-select combobox that filters as you type; the value always comes from the option set."
+        }
+    },
+    {
         "name": "DatePicker",
         "group": {
             "zh": "选择器",
@@ -336,18 +348,6 @@
         }
     },
     {
-        "name": "NavBar",
-        "group": {
-            "zh": "导航与操作",
-            "en": "Navigation & Actions"
-        },
-        "example": "nav-bar/basic.vue",
-        "description": {
-            "zh": "路由级页头：返回、标题与尾部操作，可选吸顶与安全区；不接 vue-router。",
-            "en": "A route-level header with back, title and trailing actions, optional stickiness and safe area; no vue-router dependency."
-        }
-    },
-    {
         "name": "Tabs",
         "group": {
             "zh": "导航与操作",
@@ -357,6 +357,18 @@
         "description": {
             "zh": "在一组同级内容间切换，同一时刻只展示一个面板。",
             "en": "Switches between sibling panels, showing one at a time."
+        }
+    },
+    {
+        "name": "NavBar",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "nav-bar/basic.vue",
+        "description": {
+            "zh": "路由级页头：返回、标题与尾部操作，可选吸顶与安全区；不接 vue-router。",
+            "en": "A route-level header with back, title and trailing actions, optional stickiness and safe area; no vue-router dependency."
         }
     },
     {

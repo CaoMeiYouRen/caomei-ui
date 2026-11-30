@@ -35,6 +35,7 @@
 | [phase-40.md](./todo-archive-phases-40.md) | Phase 40（国际化收口、P1 组件广度与 `1.4.0` 发布、规划载体收口） |
 | [phase-41.md](./todo-archive-phases-41.md) | Phase 41（表单校验、日期形态扩展、移动端能力补齐与治理收尾） |
 | [phase-42.md](./todo-archive-phases-42.md) | Phase 42（发布收口、浏览器模拟移动验收、治理收尾与 P2 / 宽屏基线） |
+| [phase-43.md](./todo-archive-phases-43.md) | Phase 43（下游覆盖兼容、语义收口与 Tree / TreeSelect） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 

@@ -371,7 +371,7 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
                     >
                         <button
                             type="button"
-                            class="caomei-time-picker__trigger caomei-time-picker__wheel-trigger"
+                            class="caomei-time-picker__trigger caomei-time-picker__trigger--peek caomei-time-picker__wheel-trigger"
                             :aria-label="accessibleName ?? hourLabel"
                             :aria-describedby="hasDescription ? descriptionId : undefined"
                         >
@@ -481,14 +481,28 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 
 /*
   段位布局：输入与滚轮显示共用同一组宽度 / 对齐，避免同一字段在三种模式下数字位置漂移。
-  段位只占内容宽，剩余空间留给右缘的滚轮入口。
+  段位占据整行并居中：有无右缘滚轮入口（chevron）时文本都不再贴左，
+  也让「输入（无入口）」与「滚轮 / 输入 + 滚轮」三种模式视觉一致。
 */
 .caomei-time-picker__segments {
-    display: inline-flex;
-    flex-shrink: 0;
+    display: flex;
+    flex: 1;
     align-items: center;
+    justify-content: center;
     min-width: 0;
     gap: var(--caomei-time-picker-segment-gap, 0);
+}
+
+/*
+  输入 + 滚轮模式的入口改为绝对定位在右缘：它不再占用段位的 flex 空间，
+  三种模式的段位起点因此一致；段位在整行居中，无箭头时也不再贴左。
+*/
+.caomei-time-picker__trigger--peek {
+    position: absolute;
+    right: var(--caomei-time-picker-padding-inline, var(--caomei-space-2));
+    width: var(--caomei-time-picker-trigger-size, 1.5rem);
+    height: var(--caomei-time-picker-trigger-size, 1.5rem);
+    margin: 0;
 }
 
 .caomei-time-picker__segment {

@@ -164,6 +164,7 @@ function onDayPeriodChange(event: Event): void {
 <template>
     <div
         class="caomei-time-input"
+        :class="{'caomei-time-input--disabled': disabled, 'caomei-time-input--readonly': readonly}"
         role="group"
         :aria-label="timeLabel"
     >
@@ -227,53 +228,81 @@ function onDayPeriodChange(event: Event): void {
 </template>
 
 <style scoped>
+/*
+  与 `TimePicker` 的字段外观对齐：一个外壳承载全部段位，段位自身无边框，
+  冒号与数字在同一行居中；日期面板里不再出现「多个小输入框」的拼接形态。
+*/
 .caomei-time-input {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--caomei-space-1);
-}
-
-.caomei-time-input__field,
-.caomei-time-input__period {
     box-sizing: border-box;
-    height: var(--caomei-control-height-sm);
-    padding: 0 var(--caomei-space-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--caomei-space-1);
+    width: 100%;
+    min-height: var(--caomei-control-height-sm);
+    padding-inline: var(--caomei-space-2);
     border: 1px solid var(--caomei-color-control-border);
-    border-radius: var(--caomei-radius-sm);
+    border-radius: var(--caomei-radius-md);
     background: var(--caomei-color-bg);
     color: var(--caomei-color-text);
     font-family: var(--caomei-font-sans);
-    font-size: var(--caomei-font-size-sm);
+    font-size: var(--caomei-font-size-md);
     font-variant-numeric: tabular-nums;
 }
 
-.caomei-time-input__field {
-    width: 3.25rem;
-    text-align: center;
-}
-
-.caomei-time-input__period {
-    padding: 0 var(--caomei-space-2);
-    cursor: pointer;
-}
-
-.caomei-time-input__field:focus-visible,
-.caomei-time-input__period:focus-visible {
+.caomei-time-input:focus-within {
     border-color: var(--caomei-color-primary);
-    outline: 2px solid color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
-    outline-offset: 1px;
 }
 
-.caomei-time-input__field:disabled,
-.caomei-time-input__period:disabled {
+.caomei-time-input--disabled {
     cursor: not-allowed;
     background: var(--caomei-color-bg-elevated);
     opacity: var(--caomei-disabled-opacity);
 }
 
-.caomei-time-input__field[readonly],
-.caomei-time-input__period[aria-readonly='true'] {
+.caomei-time-input--readonly {
     background: var(--caomei-color-bg-elevated);
+}
+
+.caomei-time-input__field,
+.caomei-time-input__period {
+    box-sizing: border-box;
+    height: calc(var(--caomei-control-height-sm) - 2px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+}
+
+.caomei-time-input__field {
+    width: 2rem;
+    text-align: center;
+}
+
+.caomei-time-input__field:focus-visible,
+.caomei-time-input__period:focus-visible {
+    border-radius: var(--caomei-radius-sm);
+    outline: 2px solid var(--caomei-color-primary);
+    outline-offset: -1px;
+}
+
+.caomei-time-input__field:disabled,
+.caomei-time-input__period:disabled {
+    cursor: not-allowed;
+}
+
+.caomei-time-input__period {
+    width: var(--caomei-time-input-period-width, 3.25rem);
+    padding-inline: var(--caomei-space-1);
+    text-align: center;
+    cursor: pointer;
+}
+
+.caomei-time-input__period[aria-readonly='true'] {
+    cursor: default;
 }
 
 .caomei-time-input__separator {

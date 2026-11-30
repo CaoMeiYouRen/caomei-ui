@@ -30,6 +30,7 @@ const {
     selectedIndex,
     optionId,
     onScroll,
+    onWheel,
     onOptionClick,
     onKeydown,
 } = useWheelColumn({
@@ -63,6 +64,7 @@ const interactive = computed(() => !props.disabled && !props.readonly)
         :aria-readonly="readonly || undefined"
         :tabindex="interactive ? 0 : -1"
         @scroll.passive="onScroll"
+        @wheel="onWheel"
         @keydown="onKeydown"
     >
         <button

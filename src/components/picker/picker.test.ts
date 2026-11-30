@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
-import { WHEEL_SETTLE_MS } from '../_shared/use-wheel-column'
+import { WHEEL_SETTLE_MS, WHEEL_STEP_RESET_MS } from '../_shared/use-wheel-column'
 import type { PickerColumn } from './types'
 import { CaomeiPicker } from './index'
 
@@ -181,6 +181,142 @@ describe('CaomeiPicker 键盘与循环', () => {
         await columns()[0].trigger('keydown', { key: 'Home' })
         await settle()
         expect(model.value[0]).toBe('zj')
+    })
+})
+
+describe('CaomeiPicker 滚轮步进', () => {
+    it('滚轮一格只前进一项，不跳过中间项', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 100 })
+        await settle()
+
+        expect(model.value[0]).toBe('js')
+    })
+
+    it('连续两格推进两项', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 100 })
+        await columns()[0].trigger('wheel', { deltaY: 100 })
+        await settle()
+
+        expect(model.value[0]).toBe('gd')
+    })
+
+    it('触控板小增量累积到阈值后只推进一项', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 15 })
+        await columns()[0].trigger('wheel', { deltaY: 15 })
+        await settle()
+        expect(model.value[0], '未达阈值不应推进').toBe('zj')
+
+        await columns()[0].trigger('wheel', { deltaY: 15 })
+        await settle()
+        expect(model.value[0]).toBe('js')
+    })
+
+    it('超过重置窗口后增量重新计步', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 15 })
+        vi.advanceTimersByTime(WHEEL_STEP_RESET_MS + 10)
+        await columns()[0].trigger('wheel', { deltaY: 15 })
+        await settle()
+
+        expect(model.value[0], '两次小增量分属不同窗口，累计不足以推进').toBe('zj')
+    })
+
+    it('loop 开启时滚轮在末项回绕到首项', async () => {
+        const { model, columns } = mountPicker({ initial: ['gd', 'hz'], loop: true })
+        await settle()
+
+        // 末项居中时已处于 maxScrollTop：loop 必须在边界放行之前回绕
+        const column = columns()[0].element
+        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 252 })
+        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'scrollTop', { configurable: true, writable: true, value: 72 })
+
+        await columns()[0].trigger('wheel', { deltaY: 100 })
+        await settle()
+
+        expect(model.value[0]).toBe('zj')
+    })
+
+    it('行模式的滚轮增量按像素归一（Firefox 一行也能前进一项）', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 3, deltaMode: 1 })
+        await settle()
+
+        expect(model.value[0]).toBe('js')
+    })
+
+    it('到达边界后继续朝外滚不拦截页面滚动', async () => {
+        const { columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        const column = columns()[0].element
+        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 252 })
+        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'scrollTop', { configurable: true, writable: true, value: 0 })
+
+        const event = new WheelEvent('wheel', { deltaY: -100, cancelable: true })
+        column.dispatchEvent(event)
+
+        expect(event.defaultPrevented).toBe(false)
+    })
+
+    it('ctrl + 滚轮（缩放）与横向手势不推进', async () => {
+        const { model, columns } = mountPicker({ initial: ['zj', 'hz'] })
+        await settle()
+
+        await columns()[0].trigger('wheel', { deltaY: 100, ctrlKey: true })
+        await columns()[0].trigger('wheel', { deltaY: 0, deltaX: 100 })
+        await settle()
+
+        expect(model.value[0]).toBe('zj')
+    })
+
+    it('父级夹取模型后列心重新对齐到最终值', async () => {
+        const model = ref<(string | number)[]>(['zj', 'hz'])
+        const Host = defineComponent({
+            setup: () => () => h(CaomeiPicker, {
+                columns: COLUMNS,
+                modelValue: model.value,
+                'onUpdate:modelValue': () => {
+                    // 模拟时间轮的 min/max 夹取：越界落点被拉回中间项
+                    model.value = ['js', 'hz']
+                },
+            }),
+        })
+        const wrapper = mount(Host, { attachTo: document.body })
+        mountedWrappers.push(wrapper)
+        await settle()
+
+        await wrapper.findAll('.caomei-picker__column')[0].trigger('wheel', { deltaY: 100 })
+        await settle()
+
+        expect(model.value[0]).toBe('js')
+        expect(wrapper.findAll('.caomei-picker__column')[0].element.scrollTop).toBe(36)
+    })
+
+    it('disabled / readonly 时滚轮不推进', async () => {
+        for (const flag of ['disabled', 'readonly'] as const) {
+            const { model, columns } = mountPicker({ initial: ['zj', 'hz'], [flag]: true })
+            await settle()
+
+            await columns()[0].trigger('wheel', { deltaY: 100 })
+            await settle()
+
+            expect(model.value, `${flag} 状态不写回`).toEqual(['zj', 'hz'])
+        }
     })
 })
 

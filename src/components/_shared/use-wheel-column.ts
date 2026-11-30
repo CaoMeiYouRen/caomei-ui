@@ -12,7 +12,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type
  * - **吸附**：`scroll-snap-type: y mandatory` 由样式承担，逻辑只负责「停下后取最近项」；
  * - **动量收敛**：滚动事件不断重置 140ms 计时器，最后一次滚动后取 `scrollTop / 行高` 的四舍五入值；
  * - **程序化对齐**：写入 `scrollTop` 后置 200ms 忽略窗口，避免对齐产生的 scroll 事件被当成用户选择；
- * - **循环**：`loop` 只作用于键盘与点击（首尾相接）；**滚动不产生无限滚动**——无限滚动需要在
+ * - **循环**：`loop` 作用于键盘、点击与滚轮步进（首尾相接）；**触摸拖动 / 自由滚动不产生无限滚动**——无限滚动需要在
  *   首尾复制多份选项，会让 `scrollTop` 与当前项语义脱耦，故不做（文档已写明）。
  */
 
@@ -28,6 +28,15 @@ export const WHEEL_SCROLL_IGNORE_MS = 200
 /** 动量收敛的静默窗口（毫秒）：最后一次滚动后等待该时长再判定落点 */
 export const WHEEL_SETTLE_MS = 140
 
+/**
+ * 滚轮增量阈值（px）：鼠标一格约 100px、触控板一次手势只有几 px，统一归一为「一次换一项」。
+ * 不按原始 `deltaY` 滚动，否则一格滚轮会跳过中间项（3 项列表里只能选出首 / 末项）。
+ */
+export const WHEEL_STEP_PX = 40
+
+/** 滚轮增量累积的重置窗口（毫秒）：超过该时长未继续滚动则重新计步 */
+export const WHEEL_STEP_RESET_MS = 200
+
 export interface UseWheelColumnOptions {
     /** 选项列表（响应式来源） */
     options: () => WheelColumnOption[]
@@ -39,7 +48,7 @@ export interface UseWheelColumnOptions {
     readonly?: () => boolean
     /** 行高兜底（元素未布局时使用，默认 36px） */
     itemHeightFallback?: number
-    /** 首尾相接（键盘与点击） */
+    /** 首尾相接（键盘、点击与滚轮步进） */
     loop?: () => boolean
     /** 值变化回调 */
     onChange: (value: string | number) => void
@@ -52,6 +61,7 @@ export interface UseWheelColumnReturn {
     optionId: (index: number) => string
     scrollToIndex: (index: number) => void
     onScroll: () => void
+    onWheel: (event: WheelEvent) => void
     selectIndex: (index: number) => void
     onOptionClick: (index: number) => void
     onKeydown: (event: KeyboardEvent) => void
@@ -161,6 +171,64 @@ export function useWheelColumn(options: UseWheelColumnOptions): UseWheelColumnRe
         scrollToIndex(index)
     }
 
+    let wheelAccumulator = 0
+    let wheelResetTimer: ReturnType<typeof setTimeout> | undefined
+
+    /**
+     * 滚轮：按「一项一步」推进，而不是让浏览器按原始增量滚动。
+     *
+     * 桌面滚轮一格通常 ≈ 100px，而列表行高只有 36px 左右，交给原生滚动会一次跨过多个选项
+     * （3 项列表里几乎只能落在首 / 末项）。这里累积增量到阈值后只移动一项，触控板的小增量
+     * 同样归一；触摸拖动不产生 `wheel` 事件，仍走原生滚动 + 吸附。
+     */
+    function onWheel(event: WheelEvent): void {
+        if (!interactive.value || event.ctrlKey) {
+            return
+        }
+        // 横向手势留给页面滚动
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+            return
+        }
+        // 滚轮 / 触控板的增量单位不同：行模式与页模式先归一为像素，否则 Firefox 一行只前进几像素
+        let unit = 1
+        if (event.deltaMode === 1) {
+            unit = 16
+        } else if (event.deltaMode === 2) {
+            unit = columnEl.value?.clientHeight ?? 100
+        }
+        const delta = event.deltaY * unit
+        const wraps = options.loop?.() ?? false
+        // 已到边界且继续朝外滚：放行给页面，避免内联滚轮形成滚动陷阱；
+        // 开启 loop 时边界处仍需回绕，故只在非循环列上做边界放行
+        const el = columnEl.value
+        if (!wraps && el && el.scrollHeight > el.clientHeight) {
+            const atStart = el.scrollTop <= 0
+            const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1
+            if ((delta < 0 && atStart) || (delta > 0 && atEnd)) {
+                return
+            }
+        }
+        event.preventDefault()
+        wheelAccumulator += delta
+        if (wheelResetTimer !== undefined) {
+            clearTimeout(wheelResetTimer)
+        }
+        wheelResetTimer = setTimeout(() => {
+            wheelAccumulator = 0
+            wheelResetTimer = undefined
+        }, WHEEL_STEP_RESET_MS)
+        if (Math.abs(wheelAccumulator) < WHEEL_STEP_PX) {
+            return
+        }
+        const last = options.options().length - 1
+        if (last < 0) {
+            return
+        }
+        const direction = wheelAccumulator > 0 ? 'forward' : 'back'
+        wheelAccumulator = 0
+        selectIndex(wrapIndex(selectedIndex.value + (direction === 'forward' ? 1 : -1), last, direction, wraps))
+    }
+
     function onOptionClick(index: number): void {
         columnEl.value?.focus()
         selectIndex(index)
@@ -194,6 +262,11 @@ export function useWheelColumn(options: UseWheelColumnOptions): UseWheelColumnRe
         selectIndex(next)
     }
 
+    /*
+     * 模型变化后按最终值重新对齐：写入方可能夹取（如时间轮 `minValue` / `maxValue`），
+     * 若跳过对齐，列心会停在越界项而高亮停在夹取值，直到下次滚动才自纠。
+     * 滚动落点写回同下标时 `scrollTop` 不变，不会与手势抢位。
+     */
     watch(
         () => options.modelValue(),
         () => {
@@ -218,7 +291,12 @@ export function useWheelColumn(options: UseWheelColumnOptions): UseWheelColumnRe
         })
     })
 
-    onBeforeUnmount(clearSettleTimer)
+    onBeforeUnmount(() => {
+        if (wheelResetTimer !== undefined) {
+            clearTimeout(wheelResetTimer)
+        }
+        clearSettleTimer()
+    })
 
     return {
         columnEl,
@@ -227,6 +305,7 @@ export function useWheelColumn(options: UseWheelColumnOptions): UseWheelColumnRe
         optionId,
         scrollToIndex,
         onScroll,
+        onWheel,
         selectIndex,
         onOptionClick,
         onKeydown,

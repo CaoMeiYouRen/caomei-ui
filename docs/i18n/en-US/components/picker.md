@@ -13,7 +13,7 @@ A general wheel picker: one or more columns of options scroll inside a fixed-hei
 
 ## Multiple columns and looping
 
-Columns scroll independently (no cascading reset); with `loop` the arrow keys and clicks wrap between the first and last option.
+Columns scroll independently (no cascading reset); with `loop` the arrow keys, clicks and wheel steps wrap between the first and last option.
 
 <demo
     vue="../examples/picker/multi.vue"
@@ -24,9 +24,9 @@ Columns scroll independently (no cascading reset); with `loop` the arrow keys an
 
 - **Snapping and momentum**: `scroll-snap-type: y mandatory` handles the visual snap; the logic takes `round(scrollTop / rowHeight)` 140ms after scrolling stops, which is also the path for touch inertia.
 - **Programmatic alignment**: changing the value scrolls the selected row to the centre and ignores scroll events for the next 200ms so alignment is never mistaken for a user choice.
-- **Loop boundary**: `loop` applies to **keyboard and clicks** only (wrap-around); scrolling is not infinite, because infinite scrolling requires duplicated option sets at both ends and decouples `scrollTop` from the current value.
+- **Loop boundary**: `loop` applies to **keyboard, clicks and wheel steps** (wrap-around); touch dragging / free scrolling is not infinite, because infinite scrolling requires duplicated option sets at both ends and decouples `scrollTop` from the current value.
 - **Keyboard**: each column is a `role="listbox"` and a single Tab stop; `↑` / `↓` move one row, `PageUp` / `PageDown` five, `Home` / `End` jump to the ends.
-- **Disabled and read-only**: `disabled` / `readonly` stop settle detection, keyboard and clicks.
+- **Disabled and read-only**: `disabled` / `readonly` stop settle detection, keyboard, clicks and wheel steps.
 - **Row height contract**: `itemHeight` (36 by default) must match the CSS row height (`--caomei-picker-item-height` derives from the prop), otherwise landing positions drift.
 
 ## Props

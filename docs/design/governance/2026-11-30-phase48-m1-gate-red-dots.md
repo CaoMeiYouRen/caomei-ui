@@ -107,3 +107,28 @@ hit-form.radio | height | 基线=18px | 当前=20px
 登记条目给的是「基线错误则重冻结 / 源码回归则修复」二选一。本条走的是**第一种的修正形态**：重冻结的同时移除「内容驱动盒子」这一条错误采样，而非把本地读到的 20px 写回基线。理由是可判定的：`capture:styles` 由周级回归（`.github/workflows/regression-weekly.yml`）在 `ubuntu-latest` 上执行，基线在 CI 同源环境冻结（18px）；本会话环境 `fc-match system-ui` 为 DejaVu Sans（20px）。若把 20px 写回基线，周级回归会在 CI 环境立刻反向漂移。
 
 同批的确定化（剔除 `aria-describedby`）也属公共装置改动，严格按登记记录 §4 应拆新条目。本轮按「同一时点只保留一个实现主责、不新增条目」的推进约束并入本条并在此留痕：**两项装置改动均需用户追认**；若用户要求按条目拆分，可把该两点回退或迁至后续条目，radio 的「移除错误采样」结论不依赖确定化改动。
+
+## 4. M1-4 画廊 Popconfirm 根类名断言
+
+### 4.1 现象
+
+`pnpm test:e2e:gallery` 的中 / 英两个「登记项全部真实渲染且根类名存在」用例失败：
+
+```text
+Popconfirm 根类名应存在于 stage 内
+Expected: 1, Received: 0
+```
+
+### 4.2 根因
+
+断言口径与组件形态不一致。画廊用例对每个登记项断言「stage 内存在组件根类名」，用以证明预览真实渲染了该组件；但 `Popconfirm` 的根节点就是确认面板（`PopoverContent`），经 portal 挂载，**关闭态根本不渲染**——卡片 stage 里只有触发按钮。`Dialog` 早已是同一形态的登记例外，并另配「开启后出现且 Portal 到卡片之外」的交互用例，Popconfirm 只是没有同步登记。
+
+### 4.3 处置
+
+1. `NON_ROOT_IN_STAGE` 加入 `Popconfirm`，注释改为「Dialog / Popconfirm 面板都经 portal 挂载，关闭态不进入卡片 DOM，由各自开启态用例覆盖」。
+2. 新增交互用例「Popconfirm 卡开启后确认面板出现且 Portal 到卡片之外」：先断言初始无 `.caomei-popconfirm`，再点击卡片内触发器（中 / 英触发器文案分别为「删除项目」/「Delete project」），断言恰有一个可见面板、挂在 `body` 下且 `closest('.caomei-showcase__card') === null`。与 Dialog 用例同构，避免「例外登记后不再受检」。
+
+### 4.4 取证
+
+- 修复前：中 / 英用例各报 `Popconfirm 根类名应存在于 stage 内`。
+- 修复后：`pnpm test:e2e:gallery` **15 passed**（含中 / 英 Popconfirm 开启态用例、Dialog 用例与 docs-theme-isolation）。

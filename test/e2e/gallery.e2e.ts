@@ -11,7 +11,7 @@ import { expect, test } from '@playwright/test'
  * 1. 登记项全部真实渲染（stage 非空）且非浮层组件的根类名存在；
  * 2. 四档视口无横向溢出、网格列数符合；
  * 3. 卡片链接 locale 前缀正确且 HTTP 200；
- * 4. Dialog 卡开启后面板出现且 Portal 到卡片之外（body）。
+ * 4. Dialog / Popconfirm 卡开启后浮层面板出现且 Portal 到卡片之外（body）。
  *
  * 事实源为登记表（`showcase-registry.json`）——期望卡片数 / 根类名 / 分组标题均由其派生，
  * 避免在用例里另立清单。断言的是 `docs:build` 产物（配置见 `playwright.gallery.config.ts`）。
@@ -29,8 +29,8 @@ const entries = JSON.parse(
 ) as RegistryEntry[]
 
 const LOCALES = {
-    zh: { page: '/components/showcase', prefix: '', triggerLabel: '打开对话框' },
-    en: { page: '/en-US/components/showcase', prefix: '/en-US', triggerLabel: 'Open dialog' },
+    zh: { page: '/components/showcase', prefix: '', triggerLabel: '打开对话框', popconfirmTrigger: '删除项目' },
+    en: { page: '/en-US/components/showcase', prefix: '/en-US', triggerLabel: 'Open dialog', popconfirmTrigger: 'Delete project' },
 } as const
 
 /** 四档视口的期望网格列数（V 阶段实测：960px 起侧栏展开，2 列需 ≥576px 内容宽） */
@@ -48,9 +48,13 @@ const CARD_LINK = '.caomei-showcase__name'
 const PREVIEW = '.caomei-showcase__preview'
 const GROUP_TITLE = '.caomei-showcase__group-title'
 const DIALOG_CONTENT = '.caomei-dialog__content'
+const POPCONFIRM_CONTENT = '.caomei-popconfirm'
 
-/** 未开启时 stage 内渲染的是触发按钮（非自身根类），由 Dialog 交互用例覆盖 */
-const NON_ROOT_IN_STAGE = new Set(['Dialog'])
+/**
+ * 未开启时 stage 内渲染的是触发按钮（非自身根类），由各自的开启态交互用例覆盖：
+ * Dialog 面板与 Popconfirm 确认面板都经 portal 挂载，关闭态不进入卡片 DOM。
+ */
+const NON_ROOT_IN_STAGE = new Set(['Dialog', 'Popconfirm'])
 
 function toKebabCase(name: string): string {
     return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
@@ -249,6 +253,26 @@ for (const [locale, config] of Object.entries(LOCALES)) {
                     .catch(() => undefined)
                 await cdp.detach()
             }
+        })
+
+        test('Popconfirm 卡开启后确认面板出现且 Portal 到卡片之外', async ({ page }) => {
+            await openGallery(page, config.page)
+
+            await expect(page.locator(POPCONFIRM_CONTENT), '初始不应渲染确认面板').toHaveCount(0)
+
+            const card = page.locator(CARD).filter({ has: page.getByRole('link', { name: 'Popconfirm', exact: true }) })
+            await card.getByRole('button', { name: config.popconfirmTrigger }).click()
+
+            const content = page.locator(POPCONFIRM_CONTENT)
+            await expect(content, '开启后应渲染一个确认面板').toHaveCount(1)
+            await expect(content).toBeVisible()
+
+            const portal = await content.evaluate((element) => ({
+                inBody: document.body.contains(element),
+                insideCard: element.closest('.caomei-showcase__card') !== null,
+            }))
+            expect(portal.inBody, '确认面板应挂在 body 下').toBe(true)
+            expect(portal.insideCard, '确认面板应 Portal 到卡片之外').toBe(false)
         })
 
         test('Dialog 卡开启后面板出现且 Portal 到卡片之外', async ({ page }) => {

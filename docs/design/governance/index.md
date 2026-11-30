@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-11-30-next-stage-scope-evaluation-33.md](./2026-11-30-next-stage-scope-evaluation-33.md)：**下一阶段范围评估（第三十三轮）**。基线 `35205dcc`（Phase 47 已归档、无进行中阶段，`latest` 1.5.0）；在册候选 26 条 + 本轮新提名 N1–N5（门禁红点 4 条 + 可选 peer 构建链补证）。给出 A / B / C 三案主线草案（C 推荐：质量收口 + `Combobox` 边界评估与实现 + `1.6.0` 发布 + peer 补证），并列出 D1–D5 待用户裁定项；**未登记阶段、未分配编号**。**Review Gate**：见本记录 §6。
 - [2026-11-30-phase47-archive.md](./2026-11-30-phase47-archive.md)：**Phase 47 归档批次（门禁收口、可选 peer 内核注入与两个新功能）**。13 条原子条目全部交付、本阶段不发布；`todo-archive` 入窗并迁出 Phase 42，主窗口压缩为 Phase 43 ~ Phase 47，`todo.md` 切到「当前无进行中阶段」，`roadmap` §1 / 阶段表与归档索引同批同步。记录同时落定 2026-11-30 发布口径收紧：周更、最小间隔 5 天、仅周末决策、任何发包执行前须最终授权（含安全更新）；当前 `1.5.0` 于 2026-11-29 发布，最早可发布日 2026-12-04。**Review Gate**：见本记录 §8。
 - [2026-11-30-phase47-m3-3-editor-kernel.md](./2026-11-30-phase47-m3-3-editor-kernel.md)：**Phase 47 M3-3：RichTextEditor 族内核注入改造与文档**。`CaomeiRichTextEditor` 新增 `kernel` 注入，注入时使用消费方 `MdEditor` 与 `config`，缺省回退运行期说明符；中英组件页同步安装 / 样式 / 降级语义，夹具与示例改为注入内核；rich-text-editor-overflow 与 preset-contrast（含 RTE）desktop 通过。
 - [2026-11-30-phase47-m3-2-chart-kernel.md](./2026-11-30-phase47-m3-2-chart-kernel.md)：**Phase 47 M3-2：Chart 族内核注入改造与文档**。`CaomeiChart` 新增 `kernel` 注入，注入时使用消费方 `VChart` 并由消费方引入样式与语言包，缺省回退运行期说明符；中英组件页同步安装 / 样式 / 语言语义，夹具与 3 个双语示例改为注入内核，新增未注入失败占位 E2E；chart / chart-theme / preset-contrast 三档 desktop 通过。

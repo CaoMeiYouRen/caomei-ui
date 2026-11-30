@@ -34,7 +34,7 @@ import {
  * 可见边时不再介入，故「无条件完整可见」不作为验收标准，增强候选见仓库 backlog）。窄屏下硬性要求
  * 「完全在滚动区外」的分支被触发，避免该口径静默失去覆盖。
  *
- * **自驱视口探针**（用例内 `setViewportSize` 到 200px 宽 / 420px 高）只随**全量档**运行：其视口由用例
+ * **自驱视口探针**（用例内 `setViewportSize` 到 `NARROW_PROBE_WIDTH` × `SHORT_PROBE_HEIGHT`）只随**全量档**运行：其视口由用例
  * 自身设定、不随矩阵档变化，重复承载只会把 DPR 取整造成的刀刃差异带进来（已有用例注释声明「刀刃敏感」）；
  * 矩阵扩面档（`playwright.config.ts` 的 `only: 'responsive'`）承载矩阵敏感用例，不重复承载自驱探针。
  *
@@ -67,11 +67,16 @@ function resolvedDialogBreakpointPercent(viewportWidth: number): number | undefi
 }
 
 /**
- * 上限生效路径的合成探针尺寸：三档验收视口下面板（224×239）的可用空间上限恒不生效，
- * 故「上限生效 + 滚动降级」路径由探针用例承担——宽探针低于内容宽（224px）、高探针低于内容高（239px）。
+ * 上限生效路径的合成探针尺寸：三档验收视口下面板的可用空间上限恒不生效，
+ * 故「上限生效 + 滚动降级」路径由探针用例承担——宽探针低于内容宽（224px）、高探针低于内容高。
+ *
+ * 高探针取 240px：日期面板自然内容高约 269px（含边框，随语言与字体度量小幅变化）。若探针高只略低于
+ * 验收视口（曾取 420px），触发器被滚到顶端时下方可用高可达约 380px，与内容高同值时上限不生效，
+ * 用例失去判别力（既有红点即此）。240px 下无论面板向哪一侧翻转，最大可用高（视口 − 触发器行高 − 偏移）
+ * 仍显著小于 269px，上限必然生效。
  */
 const NARROW_PROBE_WIDTH = 200
-const SHORT_PROBE_HEIGHT = 420
+const SHORT_PROBE_HEIGHT = 240
 
 /** §2 的 sm 档：≤640px 时 sm 规则命中，且窄于 md 档 */
 const SM_BREAKPOINT = 640
@@ -560,6 +565,12 @@ test.describe('含日历面板：可用宽上限生效路径', () => {
         const contentHeight = (await boxOf(panel)).height
         await page.keyboard.press('Escape')
         await expect(panel).toBeHidden()
+
+        // 判别力不变量：内容高必须高于探针视口，否则上限不可能生效（失败信息指向探针常量，而不是组件回归）
+        expect(
+            contentHeight,
+            `日期面板自然内容高 ${contentHeight}px 应大于极矮探针高 ${SHORT_PROBE_HEIGHT}px（否则本用例失去判别力，需调低探针高）`,
+        ).toBeGreaterThan(SHORT_PROBE_HEIGHT)
 
         // 2. 合成极矮视口后重新打开：点击会把触发器滚入视口，popper 按新视口的可用高收敛
         await page.setViewportSize({ width: 390, height: SHORT_PROBE_HEIGHT })

@@ -46,3 +46,31 @@ caomei-hit-target caomei-radio-button #0：视觉盒 68×20 超过 18px（命中
 
 - `pnpm exec playwright test test/e2e/hit-target.e2e.ts`：mobile / tablet / desktop 三档各 **8 passed**。
 - 负向对照（复合宿主 24px 高、20px 普通按钮）两例均通过。
+
+## 2. M1-2 `responsive` 极矮视口面板边界
+
+### 2.1 现象
+
+`test/e2e/responsive.e2e.ts`「极矮视口下面板收敛到可用高且内容可纵向滚动可达」在 mobile 档失败：
+
+```text
+探针视口下未触发可用高上限（面板高 269 ≥ 内容高 269），本用例失去判别力
+```
+
+### 2.2 根因
+
+探针口径而非组件缺陷。用例在验收视口（390×844）量得日期面板自然内容高 269px，随后把视口压到 420px 再打开面板，期望 Reka 写入的可用高上限生效。但「可用高」取决于触发器在视口中的位置与面板翻转方向：
+
+- 触发器被滚到顶端时，面板向下展开，下方可用高约 `420 − 触发器行高 − 偏移 ≈ 380px`，大于 269px，上限不生效；
+- 触发器靠下时面板向上展开，可用高被压到 ~186px，上限生效。
+
+同一 420px 探针高下实测过两种结果：mobile 档读到 capped = 269（未触发，红），tablet / desktop 档读到 capped = 186（触发，绿）——差别就在触发器滚动位置与面板翻转方向。
+
+### 2.3 处置
+
+`SHORT_PROBE_HEIGHT` 由 420 改为 **240**。判据：日期面板自然高约 269px；240px 视口下无论面板向哪一侧翻转，最大可用高（视口 − 触发器行高 − 偏移）都显著小于 269px，上限必然生效，用例判别力不再依赖滚动位置。断言本身不改（`capped.height < contentHeight` + 视口内 + 纵向滚动可达）。
+
+### 2.4 取证
+
+- 修复前：mobile 档 `capped 269 ≥ content 269` 失败。
+- 修复后：mobile / tablet / desktop 三档各 **1 passed**；探针读数（`capped`）三档均 < 269，`overflow-y: auto` 且 `scrollHeight > clientHeight`（滚动降级通道仍被覆盖）。

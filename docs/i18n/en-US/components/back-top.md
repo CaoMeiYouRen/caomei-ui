@@ -57,4 +57,10 @@ BackTop is a persistent back-to-top button: it appears in the bottom-right corne
 
 > See [Migration from PrimeVue](/en-US/guide/primevue-migration) for the general process and pitfalls.
 
+## Mobile
+
+- The button is `position: fixed` in the bottom-right corner, with offsets from `--caomei-back-top-right` / `--caomei-back-top-bottom` plus the safe-area tokens (`--caomei-safe-area-*`), the same at 320 / 390 / 768.
+- Its size comes from `--caomei-back-top-size` (2.5rem, 40px by default), already above the 24px hit-area floor; `data-density="touch"` does not change it.
+- Known boundary: the three widths were not measured individually; per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="back-top" />

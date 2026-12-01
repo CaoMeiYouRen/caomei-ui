@@ -96,4 +96,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the panel width is `max(trigger width, content width)` capped by the available width, with long options truncated by an ellipsis; at 768 the panel `min-width` matches the trigger (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The panel width converges from the popper's available width, so it always stays inside the viewport and needs no extra container constraint on narrow screens.
+- The control min-height uses `--caomei-auto-complete-min-height` (falling back to `--caomei-control-height-md`) and the type size `--caomei-font-size-md`, both larger with `data-density="touch"`; the clear button keeps a ≥24×24 hit area through an invisible extension (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="auto-complete" />

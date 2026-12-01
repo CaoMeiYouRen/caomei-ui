@@ -57,4 +57,10 @@ BackTop 是常驻页面的回顶按钮：滚动超过阈值后出现在右下角
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 按钮 `position: fixed` 固定在视口右下，偏移由 `--caomei-back-top-right` / `--caomei-back-top-bottom` 叠加安全区 token（`--caomei-safe-area-*`），320 / 390 / 768 三档一致。
+- 尺寸取 `--caomei-back-top-size`（默认 2.5rem，40px），已超过 24px 命中区下限；`data-density="touch"` 不改变其尺寸。
+- 已知边界：三档未单独实测；逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="back-top" />

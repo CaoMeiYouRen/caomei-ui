@@ -81,4 +81,11 @@ Body-text contrast (14px regular, WCAG AA requires ≥ 4.5:1) is verified cell b
 | Always emits `role="alert"` | **No `role`** by default (static tier); switch to `CaomeiMessage` when announcements are needed |
 | `v-alert type="error"` etc. | Mapped to `tone` as above |
 
+## Mobile
+
+- At 320 / 390 / 768 all three follow the container: there is no narrow-screen rule of its own, the width is `100%` of the consumer's container and overflow is constrained by it (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The layout is a horizontal flex: the icon and close button never shrink, while the body fills the remaining width and wraps, so narrow screens do not overflow horizontally.
+- Type size uses `--caomei-message-font-size` (falling back to `--caomei-font-size-md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: the three widths were not measured individually.
+
 <ComponentApi name="alert" />

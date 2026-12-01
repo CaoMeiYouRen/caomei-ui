@@ -99,4 +99,11 @@ PrimeVue v4 的 Accordion 为四件组合，本库合并为两件：
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：宽度由使用方容器决定，超出部分由容器约束（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 触发器为 `width: 100%` 的整行按钮，窄屏下命中面随行高铺满容器宽度；面板内容随容器折行，组件内不做横向滚动。
+- 字号取 `--caomei-font-size-md`；需要更大触控密度时在祖先元素设置 `data-density="touch"`，触发器与正文一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：三档未单独实测，窄屏可读性取决于使用方容器宽度，建议在 320 档自测关键页。
+
 <ComponentApi name="accordion" />

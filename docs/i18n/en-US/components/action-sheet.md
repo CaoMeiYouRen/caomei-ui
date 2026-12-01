@@ -46,4 +46,10 @@ Each group may carry a `label`; items accept `value` / `description` / `danger` 
 
 > The table lists common override hooks, not every variable; other `--caomei-action-sheet-*` variables can be overridden too.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the panel is a Drawer with `position="bottom"`, its height is `min(90dvh, 420px)`, and the body scrolls vertically when the items overflow (see "Focus and scrolling" above).
+- The bottom panel stays inside the viewport and adds the safe-area offsets, so landscape and notched devices are not covered by the gesture area; the cancel item stays visible.
+- Item min-height uses `--caomei-action-sheet-item-min-height` (falling back to `--caomei-control-height-lg` + `space-1`) and the item type size uses `--caomei-font-size-md` (the group title uses `sm`); with `data-density="touch"` both grow (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)); per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="action-sheet" />

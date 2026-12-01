@@ -98,4 +98,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档面板宽取 `max(触发器宽, 内容宽)` 且不超过可用宽，长选项省略号截断；768 档面板 `min-width` 与触发器对齐（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 面板宽度由 popper 可用宽驱动收敛，始终落在视口内，窄屏无需额外容器约束。
+- 控件最小高度取 `--caomei-auto-complete-min-height`（回退 `--caomei-control-height-md`）、字号取 `--caomei-font-size-md`，`data-density="touch"` 下控件盒与字号一并放大；清除按钮以不可见扩展维持 ≥24×24 命中区（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="auto-complete" />

@@ -83,4 +83,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the avatar is a fixed-size box (`--caomei-avatar-size`, 24 / 32 / 40px by the `size` tier) that does not scale with the viewport (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- There is no narrow-screen rule of its own: position, spacing and cropping come from the consumer's container, and `shape` / `fit` behave the same at all three widths.
+- Touch target: the avatar itself is not interactive; the hit area comes from the outer element (list item, Cell, button), and `data-density="touch"` does not change its size.
+
 <ComponentApi name="avatar" />

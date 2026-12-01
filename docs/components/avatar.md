@@ -83,4 +83,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：头像为定尺寸方盒（`--caomei-avatar-size`，按 `size` 档取 24 / 32 / 40px），不随视口缩放（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 无专属窄屏规则：位置、间距与裁切由使用方容器决定，`shape` / `fit` 在三档一致。
+- 触摸目标：头像本身不是交互元素，命中面由外层（列表项、Cell、按钮）承担；`data-density="touch"` 不改变其尺寸。
+
 <ComponentApi name="avatar" />

@@ -81,4 +81,11 @@
 | 恒输出 `role="alert"` | 默认**不渲染 `role`**（静态档）；需要播报时改用 `CaomeiMessage` |
 | `v-alert type="error"` 等 | 同上映射到 `tone` |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：宽度 `100%` 由使用方容器决定，超出部分由容器约束（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 布局为横向 flex：图标与关闭按钮不压缩，正文占满剩余宽度并自动折行，窄屏不横向溢出。
+- 字号取 `--caomei-message-font-size`（回退 `--caomei-font-size-md`），`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：三档未单独实测。
+
 <ComponentApi name="alert" />

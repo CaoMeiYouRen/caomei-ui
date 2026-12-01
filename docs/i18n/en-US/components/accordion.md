@@ -99,4 +99,11 @@ PrimeVue v4 composes the accordion from four components; this library merges the
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 all three widths follow the container: there is no narrow-screen rule of its own, the width comes from the consumer's container and overflow is constrained by it (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The trigger is a full-width button, so on narrow screens its hit area spans the container width with the row height; panel content wraps with the container and the component never scrolls horizontally on its own.
+- Type size uses `--caomei-font-size-md`; for a larger touch density set `data-density="touch"` on an ancestor and the trigger and body scale together (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: the three widths were not measured individually; narrow-screen legibility depends on the consumer's container width, so test the key pages at 320.
+
 <ComponentApi name="accordion" />

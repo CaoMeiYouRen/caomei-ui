@@ -46,4 +46,10 @@
 
 > 表为常用覆盖钩子，非穷举；其余 `--caomei-action-sheet-*` 变量同样可直接覆盖。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：面板由 Drawer `position="bottom"` 承载，高度 `min(90dvh, 420px)`，条目超出时正文纵向滚动（见上文「焦点与滚动」）。
+- 底部面板落在视口内，偏移叠加安全区 token，横屏与刘海机型不被手势区遮挡；取消项常驻可点。
+- 条目最小高度取 `--caomei-action-sheet-item-min-height`（回退 `--caomei-control-height-lg` + `space-1`）、条目字号取 `--caomei-font-size-md`（分组标题为 `sm`），`data-density="touch"` 下条目与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）；逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="action-sheet" />

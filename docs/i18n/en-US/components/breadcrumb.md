@@ -56,4 +56,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `#item` / `#separator` slots | Item content goes in the default slot; the separator is configured via the `separator` prop (**no separator slot**) |
 | `home` (Home icon item) | Put an icon inside the first `CaomeiBreadcrumbItem` (`@lucide/vue`) |
 
+## Mobile
+
+- At 320 / 390 / 768 the same: with many levels the item text is truncated on one line inside the container (`--caomei-breadcrumb-label-max-width`, 100% by default) instead of overflowing horizontally.
+- Link hit areas keep the invisible extension described under "Long text truncation and tooltip" (≥24×24, `--caomei-hit-target-min`, the P2 row-height-limited targets are delivered), so touch devices need nothing extra.
+- Type size uses `--caomei-breadcrumb-font-size` (falling back to `--caomei-font-size-md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)); per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="breadcrumb" />

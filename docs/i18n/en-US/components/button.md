@@ -152,4 +152,11 @@ Truncation prerequisite: the text element is single-line (`nowrap` + `overflow: 
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration) (**trap table additions**: Button icon-only shape, `iconPosition` ignored when `iconOnly`, `iconOnly` requires `label`).
 
+## Mobile
+
+- At 320 / 390 / 768 the button follows its container, with no narrow-screen rule of its own: the width comes from the consumer's container or from the `block` form (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- When a label does not fit on narrow screens it is truncated on one line by default; enable `wrap` for the full label, which then wraps to the available width while `min-height` keeps the size-tier height (see "Text wrapping" above).
+- Height and type size use the control tokens, so with `data-density="touch"` the height (52px tier) and type size both grow (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: the three widths were not measured individually.
+
 <ComponentApi name="button" />

@@ -60,4 +60,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随内容自适应：徽标为行内元素，尺寸由 `--caomei-badge-height`（默认 20px，`dot` 形态更小）与字号决定，不随视口缩放。
+- 多字符自动撑为胶囊且 `white-space: nowrap`，徽标本身不换行、不设宽度上限；需要在窄容器内裁切时由使用方容器约束（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 字号取 `--caomei-badge-font-size`（回退 `--caomei-font-size-sm`），`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="badge" />

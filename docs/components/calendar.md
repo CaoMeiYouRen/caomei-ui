@@ -49,4 +49,10 @@ PrimeVue v4 的 `Calendar`（`DatePicker` 的历史别名，两者为同一组�
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：内联日历为 `inline-block` 内容定宽（约 198×213），不随视口缩放，也没有面板内滚动降级——浮层 + 滚动降级由 [DatePicker](./date-picker) 承担。
+- 日期格边长取 `--caomei-control-height-sm`（默认 28px）、格内字号取 `--caomei-font-size-sm`，月份标题取 `--caomei-font-size-md`；`data-density="touch"` 下边长（36px）与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：容器宽 < 198px 时会撑出容器——使用方需保证容器 ≥ 198px 或自行约束宽度；未暴露多月份配置。
+
 <ComponentApi name="calendar" />

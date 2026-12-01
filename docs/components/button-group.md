@@ -48,4 +48,10 @@ PrimeVue 的 `ButtonGroup` 与本组件同为**拼接容器**（PrimeVue 侧 pro
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：组内横向滚动，成员不裁切、不压缩；横向滚动在 `≤1024` 生效，桌面档单行不滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 组内不做折行改写：换行会破坏拼接边框与圆角，超出部分改为可滚动可达；需要整体换行时由外层 Toolbar 承担。
+- 已知边界：769–1023 为 md 档空档，组内滚动在该区间同样生效。
+
 <ComponentApi name="button-group" />

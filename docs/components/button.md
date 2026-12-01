@@ -152,4 +152,11 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)（**陷阱表新增**：Button 纯图标形态、`iconPosition` 失效、`iconOnly` 必填 `label`）。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：宽度由使用方容器或 `block` 形态决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 窄屏文案放不下时默认单行省略；需要完整文案时开 `wrap`，按可用宽度折行并由 `min-height` 保住尺寸档高度（见上文「文本换行」）。
+- 高度与字号取控件档 token，`data-density="touch"` 下按钮高度（52px 档）与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：三档未单独实测。
+
 <ComponentApi name="button" />

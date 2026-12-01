@@ -96,4 +96,10 @@ PrimeVue 的 `Panel` 与 `Card` 均由本库的 `CaomeiCard` 承载：
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器自适应：卡片为块级元素，宽度由使用方容器决定，无专属窄屏规则（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 内边距按 `padding` 档位取 space token；内容（文字、表格、代码块）的折行与横向滚动由内容自身承担，卡片不做内部裁切。
+- `data-density="touch"` 不改变卡片外宽与内边距，但根节点字号取 `--caomei-font-size-md` 会随档位放大，内容高度可随之变化。
+
 <ComponentApi name="card" />

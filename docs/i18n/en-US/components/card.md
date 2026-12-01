@@ -96,4 +96,10 @@ Both PrimeVue's `Panel` and `Card` map to this library's `CaomeiCard`:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the card follows its container: it is a block element whose width comes from the consumer's container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Padding comes from the `padding` tier's space tokens; wrapping and horizontal scrolling of the content (text, tables, code blocks) belong to the content itself, and the card never crops it.
+- `data-density="touch"` does not change the card's outer width or padding, but the root type size uses `--caomei-font-size-md` and grows with the tier, so the content height can change.
+
 <ComponentApi name="card" />

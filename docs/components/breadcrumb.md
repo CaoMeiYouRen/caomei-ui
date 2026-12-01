@@ -56,4 +56,10 @@
 | `#item` / `#separator` 插槽 | 项内容走默认插槽；分隔符经 `separator` prop 定制（**未提供分隔符插槽**） |
 | `home`（Home 图标项） | 首个 `CaomeiBreadcrumbItem` 内自行放图标（`@lucide/vue`） |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：层级多时项文本在容器内单行省略（上限 `--caomei-breadcrumb-label-max-width`，默认 100%），不横向溢出。
+- 链接命中区沿用上文「长文本截断与提示」的不可见扩展（≥24×24，`--caomei-hit-target-min`，P2 行高受限目标已交付），触摸设备无需额外处理。
+- 字号取 `--caomei-breadcrumb-font-size`（回退 `--caomei-font-size-md`），`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）；逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="breadcrumb" />

@@ -49,4 +49,10 @@ PrimeVue v4's `Calendar` (a historical alias of `DatePicker` — the same compon
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the inline calendar is an `inline-block` with a content-driven width (about 198×213) that does not scale with the viewport, and it has no scroll fallback inside a panel — the overlay and scrolling belong to [DatePicker](/en-US/components/date-picker).
+- Day cell edges use `--caomei-control-height-sm` (28px by default), the cell type size `--caomei-font-size-sm`, and the month heading `--caomei-font-size-md`; with `data-density="touch"` the edges (36px) and type size grow together (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: a container narrower than 198px overflows — keep it at least 198px wide or constrain the width yourself; no multi-month configuration is exposed.
+
 <ComponentApi name="calendar" />

@@ -48,4 +48,10 @@ PrimeVue's `ButtonGroup` and this component are both **concatenation containers*
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the members scroll horizontally inside the group rather than being cropped or squeezed; the scroll applies up to 1024px, while the desktop tier stays on one line without scrolling (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The group never wraps: wrapping would break the joined borders and radii, so overflow becomes reachable by scrolling instead; a Toolbar is what wraps the whole group.
+- Known boundary: 769–1023 is an md-tier gap where the in-group scroll also applies.
+
 <ComponentApi name="button-group" />

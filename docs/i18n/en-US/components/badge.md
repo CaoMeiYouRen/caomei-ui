@@ -60,4 +60,10 @@ Providing the default slot switches to overlay mode, positioning the badge at th
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the badge follows its content: it is an inline element whose size comes from `--caomei-badge-height` (20px by default, smaller for `dot`) and its type size, and it does not scale with the viewport.
+- Multiple characters widen it to a pill with `white-space: nowrap`; the badge itself never wraps and has no width cap, so constrain the width on the consumer's container when it must be clipped on narrow screens (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Type size uses `--caomei-badge-font-size` (falling back to `--caomei-font-size-sm`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="badge" />

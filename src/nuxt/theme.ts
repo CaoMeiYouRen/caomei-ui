@@ -37,12 +37,51 @@ export interface CaomeiThemeVariable {
     value: string
 }
 
-/** 解析主题配置为 CSS 变量列表；未知别名抛出明确错误。 */
+/** 合法 CSS 变量名：`--` 开头，仅含 ASCII 字母、数字、连字符与下划线（与 CSS 自定义属性名同形）。 */
+const CSS_VARIABLE_NAME_RE = /^--[A-Za-z0-9_-]+$/u
+
+/**
+ * 值中禁止出现的字符与序列：声明 / 规则分隔符 `;` `{` `}`、转义符 `\`、注释边界 `/*` 与换行。
+ *
+ * 这些字符一旦进入 `:root { … }` 的声明体，就能提前闭合声明或规则、注入额外 CSS；
+ * `\` 虽不能直接闭合声明（CSS 转义结果仍属同一 token），但会绕开本校验的字符面，故一并拒绝。
+ */
+const UNSAFE_THEME_VALUE_RE = /[;{}\\\r\n]|\/\*/u
+
+/** 校验变量名；不合法时 fail-closed（不回显值）。 */
+function assertVariableName(name: string): void {
+    if (CSS_VARIABLE_NAME_RE.test(name)) {
+        return
+    }
+    throw new Error(
+        `[caomei-ui] 非法的主题 token 名：${name}。`
+        + 'CSS 变量名须以 `--` 开头，仅含字母、数字、连字符与下划线。',
+    )
+}
+
+/** 校验变量值；含可闭合声明 / 注入规则的字符时 fail-closed。 */
+function assertVariableValue(value: string, key: string): void {
+    if (UNSAFE_THEME_VALUE_RE.test(value)) {
+        throw new Error(
+            `[caomei-ui] 非法的主题 token 值：${key} 含 CSS 分隔符（\`;\` / \`{\` / \`}\`）、`
+            + '转义符、注释符或换行，拒绝写入（值不回显）。',
+        )
+    }
+}
+
+/**
+ * 解析主题配置为 CSS 变量列表。
+ *
+ * - 未知别名抛出明确错误；
+ * - 变量名不合法或值含 `;` `{` `}` `\` `/*` 与换行时抛出错误，避免配置注入 CSS 声明。
+ */
 export function resolveThemeVariables(theme: Record<string, string> = {}): CaomeiThemeVariable[] {
     const variables: CaomeiThemeVariable[] = []
 
     for (const [key, value] of Object.entries(theme)) {
         if (key.startsWith('--')) {
+            assertVariableName(key)
+            assertVariableValue(value, key)
             variables.push({ name: key, value })
             continue
         }
@@ -56,6 +95,7 @@ export function resolveThemeVariables(theme: Record<string, string> = {}): Caome
             )
         }
 
+        assertVariableValue(value, key)
         variables.push({ name, value })
     }
 

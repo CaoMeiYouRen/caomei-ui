@@ -48,6 +48,53 @@ describe('resolveThemeVariables', () => {
             expect(themeCss).toContain(`${target}:`)
         }
     })
+
+    it('合法的 CSS 值原样放行', () => {
+        const values = [
+            'rgb(0 0 0 / .5)',
+            'clamp(1rem, 2vw, 2rem)',
+            '\'Inter\', system-ui, sans-serif',
+            '#fff !important',
+            'var(--caomei-color-bg)',
+        ]
+        for (const value of values) {
+            expect(resolveThemeVariables({ primary: value })).toEqual([
+                { name: '--caomei-color-primary', value },
+            ])
+        }
+    })
+
+    it('值含可闭合声明的字符时拒绝（防止注入额外 CSS）', () => {
+        const payloads = [
+            'red}\nbody{background:url(https://evil.example/x)',
+            'red; color: blue',
+            'red}',
+            'red{',
+            'red\\3b color: blue',
+            'red /* hidden',
+            'red\nbody',
+        ]
+        for (const payload of payloads) {
+            expect(() => resolveThemeVariables({ primary: payload })).toThrow(/非法的主题 token 值：primary/)
+        }
+    })
+
+    it('别名值同样经过校验', () => {
+        expect(() => resolveThemeVariables({ radius: '4px; }' })).toThrow(/非法的主题 token 值：radius/)
+    })
+
+    it('以 `--` 开头但含非法字符的变量名被拒绝', () => {
+        const keys = ['--caomei color', '--caomei:color', '--', '--caomei/*x*/', '--变量']
+        for (const key of keys) {
+            expect(() => resolveThemeVariables({ [key]: '1' })).toThrow(/非法的主题 token 名/)
+        }
+    })
+
+    it('大写与下划线的变量名仍被接受', () => {
+        expect(resolveThemeVariables({ '--Caomei-Custom_1': '1' })).toEqual([
+            { name: '--Caomei-Custom_1', value: '1' },
+        ])
+    })
 })
 
 describe('renderThemeCss', () => {
@@ -57,5 +104,9 @@ describe('renderThemeCss', () => {
 
     it('无配置时返回空字符串', () => {
         expect(renderThemeCss({})).toBe('')
+    })
+
+    it('注入载荷不进入产物', () => {
+        expect(() => renderThemeCss({ primary: 'red}\nbody{display:none' })).toThrow(/非法的主题 token 值/)
     })
 })

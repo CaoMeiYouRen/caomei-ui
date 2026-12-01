@@ -103,7 +103,7 @@
   - `[data-theme="dark"]` 属性；
   - 系统跟随（`prefers-color-scheme: dark`）：需在根元素显式加 `data-scheme="auto"`。
 - 预设：根元素 `data-preset="minimal"` / `"caomei"` / `"momei"` / `"sakura"` / `"forest"` / `"ink"`；**缺省即 `minimal`（极简）**——未指定与显式 `minimal` 渲染逐值一致，见 [设计规范 §5](./design-spec.md)。
-- Nuxt 模块可配置 `darkMode: 'class' | 'media' | false`（`media` 时模块写入 `data-scheme="auto"` 跟随系统），并可用 `theme` 覆盖 token，详见[架构设计 §5](./architecture.md)。
+- Nuxt 模块可配置 `darkMode: 'class' | 'media' | false`（`media` 时模块写入 `data-scheme="auto"` 跟随系统），并可用 `theme` 覆盖 token，详见[架构设计 §5](./architecture.md)；`theme` 的键名与值经受 fail-closed 校验——值含 `;` / `{` / `}`、反斜杠、注释符或换行时构建报错，防止配置注入额外 CSS 声明。
 - 提供 `useTheme()` composable 管理当前主题与切换。
 
 ## 4. 消费者定制

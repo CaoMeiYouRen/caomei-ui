@@ -85,6 +85,8 @@ export default defineConfig({
 
 若自定义品牌色会作为实底或底色承载文字 / 图标，需同时覆盖对应 tone 的 `-solid` 与 `-foreground`（如 `primary-solid` / `primary-foreground`）（详见 [主题与样式 §4](/design/theming)）。
 
+Nuxt 模块的 `theme` 选项等价于上述 CSS 覆盖，但会对键名与值做 fail-closed 校验：值中含 `;` / `{` / `}`、反斜杠、注释符或换行时构建立即报错，避免配置注入额外的 CSS 声明。
+
 详见 [主题与样式](/design/theming)。
 
 ## 下一步

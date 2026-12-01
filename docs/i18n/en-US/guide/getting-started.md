@@ -85,6 +85,8 @@ Override CSS variables:
 
 If the custom brand colour is used as a solid or soft background behind text/icons, override the matching `-solid` and `-foreground` for that tone (e.g. `primary-solid` / `primary-foreground`) as well (see [Theming and styles §4](/design/theming), Chinese).
 
+The Nuxt module's `theme` option is equivalent to the CSS overrides above, but validates keys and values fail-closed: a value containing `;`, `{`, `}`, a backslash, a comment marker or a newline aborts the build, so configuration cannot inject extra CSS declarations.
+
 See [Theming and styles](/design/theming) (Chinese) for details.
 
 ## Next steps

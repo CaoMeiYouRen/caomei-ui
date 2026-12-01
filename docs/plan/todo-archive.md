@@ -2,7 +2,7 @@
 
 本文档归档已完成阶段的原子条目与验收结论。当前阶段完成后，从 [todo.md](./todo.md) 迁入此处。
 
-> **主窗口口径（2026-11-29 更新）**：主窗口只保留**归档索引**（Phase 0 ~ Phase 43，逐阶段一行摘要 + 深度归档链接）与**近线阶段窗口**（**当前为 Phase 44 ~ Phase 48 共 5 块**，目标窗口 5 个；`docs:check:line-count` 读数见本页校验输出，须 ≤ warn 400）；更早阶段的完整归档块迁入**深度归档**目录 [`archive/`](./archive/)，收录范围分别为 [phase-00-06.md](./archive/todo-archive-phases-00-06.md)（Phase 0 ~ 6）、[phase-07-12.md](./archive/todo-archive-phases-07-12.md)（Phase 7 第一阶段 ~ Phase 12）、[phase-13-17.md](./archive/todo-archive-phases-13-17.md)（Phase 13 ~ 17）、[phase-18.md](./archive/todo-archive-phases-18.md)（Phase 18）、[phase-19.md](./archive/todo-archive-phases-19.md)（Phase 19）、[phase-20.md](./archive/todo-archive-phases-20.md)（Phase 20）、[phase-21.md](./archive/todo-archive-phases-21.md)（Phase 21）、[phase-22.md](./archive/todo-archive-phases-22.md)（Phase 22）、[phase-23.md](./archive/todo-archive-phases-23.md)（Phase 23）、[phase-24.md](./archive/todo-archive-phases-24.md)（Phase 24）、[phase-25.md](./archive/todo-archive-phases-25.md)（Phase 25）、[phase-26.md](./archive/todo-archive-phases-26.md)（Phase 26）、[phase-27.md](./archive/todo-archive-phases-27.md)（Phase 27）、[phase-28.md](./archive/todo-archive-phases-28.md)（Phase 28）、[phase-29.md](./archive/todo-archive-phases-29.md)（Phase 29）、[phase-30.md](./archive/todo-archive-phases-30.md)（Phase 30）、[phase-31.md](./archive/todo-archive-phases-31.md)（Phase 31）、[phase-32.md](./archive/todo-archive-phases-32.md)（Phase 32）、[phase-33.md](./archive/todo-archive-phases-33.md)（Phase 33）、[phase-34.md](./archive/todo-archive-phases-34.md)（Phase 34）、[phase-35.md](./archive/todo-archive-phases-35.md)（Phase 35）、[phase-36-37.md](./archive/todo-archive-phases-36-37.md)（Phase 36 ~ 37）、[phase-38.md](./archive/todo-archive-phases-38.md)（Phase 38）、[phase-39.md](./archive/todo-archive-phases-39.md)（Phase 39）、[phase-40.md](./archive/todo-archive-phases-40.md)（Phase 40）、[phase-41.md](./archive/todo-archive-phases-41.md)（Phase 41）、[phase-42.md](./archive/todo-archive-phases-42.md)（Phase 42）、[phase-43.md](./archive/todo-archive-phases-43.md)（Phase 43）。**主窗口累计超过 `docs:check:line-count` 的 warn 阈值（400 行）时，把最早的阶段块迁入深度归档（链接深度机械调整，另含同目录 `./` → `../` 修正，正文不改写）**；该阈值由 `docs:check:line-count` 驱动——2026-11-15 Phase 34 入窗后 **397 行**；2026-11-16 Phase 35 入窗并迁出 Phase 28 ~ Phase 30 后 **311 行**；2026-11-19 Phase 37 入窗并迁出 Phase 31 后 **363 行**；2026-11-20 Phase 38 入窗并迁出 Phase 32 后 **374 行**（同日规则段 +3 行后检查器读数 **377 行**）；2026-11-21 Phase 39 入窗并迁出 Phase 33 后 **384 行**；2026-11-21 Phase 40 入窗并迁出 Phase 34 后 **378 行**；**2026-11-23 Phase 41 入窗并迁出 Phase 35 后 400 行**（`docs:check:line-count` 值，恰在 warn 400 边界内）；**2026-11-24 Phase 42 入窗并迁出 Phase 36 / Phase 37 后 371 行**（`docs:check:line-count` 值，迁出前 419 行，越过 warn 400）；**2026-11-25 Phase 43 入窗并迁出 Phase 38 后 379 行**；**2026-11-26 Phase 44 入窗并迁出 Phase 39 后 375 行**（`docs:check:line-count` 值；主窗口回到 Phase 40 ~ Phase 44 五块）；**2026-11-27 Phase 45 入窗并迁出 Phase 40 后 389 行**（`docs:check:line-count` 值；主窗口回到 Phase 41 ~ Phase 45 五块）；**2026-11-29 Phase 46 入窗并迁出 Phase 41 后（当轮未记录读数）**；**2026-11-30 Phase 47 入窗并迁出 Phase 42 后 373 行**（主窗口为 Phase 43 ~ Phase 47 五块）；**2026-12-01 Phase 48 入窗并迁出 Phase 43 后 367 行**（`docs:check:line-count` 值；主窗口为 Phase 44 ~ Phase 48 五块）。**深度归档不改变权威**：阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存主窗口迁出的原始正文。
+> **主窗口口径（2026-11-29 更新）**：主窗口只保留**归档索引**（Phase 0 ~ Phase 44，逐阶段一行摘要 + 深度归档链接）与**近线阶段窗口**（**当前为 Phase 45 ~ Phase 49 共 5 块**，目标窗口 5 个；`docs:check:line-count` 读数见本页校验输出，须 ≤ warn 400）；更早阶段的完整归档块迁入**深度归档**目录 [`archive/`](./archive/)，收录范围分别为 [phase-00-06.md](./archive/todo-archive-phases-00-06.md)（Phase 0 ~ 6）、[phase-07-12.md](./archive/todo-archive-phases-07-12.md)（Phase 7 第一阶段 ~ Phase 12）、[phase-13-17.md](./archive/todo-archive-phases-13-17.md)（Phase 13 ~ 17）、[phase-18.md](./archive/todo-archive-phases-18.md)（Phase 18）、[phase-19.md](./archive/todo-archive-phases-19.md)（Phase 19）、[phase-20.md](./archive/todo-archive-phases-20.md)（Phase 20）、[phase-21.md](./archive/todo-archive-phases-21.md)（Phase 21）、[phase-22.md](./archive/todo-archive-phases-22.md)（Phase 22）、[phase-23.md](./archive/todo-archive-phases-23.md)（Phase 23）、[phase-24.md](./archive/todo-archive-phases-24.md)（Phase 24）、[phase-25.md](./archive/todo-archive-phases-25.md)（Phase 25）、[phase-26.md](./archive/todo-archive-phases-26.md)（Phase 26）、[phase-27.md](./archive/todo-archive-phases-27.md)（Phase 27）、[phase-28.md](./archive/todo-archive-phases-28.md)（Phase 28）、[phase-29.md](./archive/todo-archive-phases-29.md)（Phase 29）、[phase-30.md](./archive/todo-archive-phases-30.md)（Phase 30）、[phase-31.md](./archive/todo-archive-phases-31.md)（Phase 31）、[phase-32.md](./archive/todo-archive-phases-32.md)（Phase 32）、[phase-33.md](./archive/todo-archive-phases-33.md)（Phase 33）、[phase-34.md](./archive/todo-archive-phases-34.md)（Phase 34）、[phase-35.md](./archive/todo-archive-phases-35.md)（Phase 35）、[phase-36-37.md](./archive/todo-archive-phases-36-37.md)（Phase 36 ~ 37）、[phase-38.md](./archive/todo-archive-phases-38.md)（Phase 38）、[phase-39.md](./archive/todo-archive-phases-39.md)（Phase 39）、[phase-40.md](./archive/todo-archive-phases-40.md)（Phase 40）、[phase-41.md](./archive/todo-archive-phases-41.md)（Phase 41）、[phase-42.md](./archive/todo-archive-phases-42.md)（Phase 42）、[phase-43.md](./archive/todo-archive-phases-43.md)（Phase 43）、[phase-44.md](./archive/todo-archive-phases-44.md)（Phase 44）。**主窗口累计超过 `docs:check:line-count` 的 warn 阈值（400 行）时，把最早的阶段块迁入深度归档（链接深度机械调整，另含同目录 `./` → `../` 修正，正文不改写）**；该阈值由 `docs:check:line-count` 驱动——2026-11-15 Phase 34 入窗后 **397 行**；2026-11-16 Phase 35 入窗并迁出 Phase 28 ~ Phase 30 后 **311 行**；2026-11-19 Phase 37 入窗并迁出 Phase 31 后 **363 行**；2026-11-20 Phase 38 入窗并迁出 Phase 32 后 **374 行**（同日规则段 +3 行后检查器读数 **377 行**）；2026-11-21 Phase 39 入窗并迁出 Phase 33 后 **384 行**；2026-11-21 Phase 40 入窗并迁出 Phase 34 后 **378 行**；**2026-11-23 Phase 41 入窗并迁出 Phase 35 后 400 行**（`docs:check:line-count` 值，恰在 warn 400 边界内）；**2026-11-24 Phase 42 入窗并迁出 Phase 36 / Phase 37 后 371 行**（`docs:check:line-count` 值，迁出前 419 行，越过 warn 400）；**2026-11-25 Phase 43 入窗并迁出 Phase 38 后 379 行**；**2026-11-26 Phase 44 入窗并迁出 Phase 39 后 375 行**（`docs:check:line-count` 值；主窗口回到 Phase 40 ~ Phase 44 五块）；**2026-11-27 Phase 45 入窗并迁出 Phase 40 后 389 行**（`docs:check:line-count` 值；主窗口回到 Phase 41 ~ Phase 45 五块）；**2026-11-29 Phase 46 入窗并迁出 Phase 41 后（当轮未记录读数）**；**2026-11-30 Phase 47 入窗并迁出 Phase 42 后 373 行**（主窗口为 Phase 43 ~ Phase 47 五块）；**2026-12-01 Phase 48 入窗并迁出 Phase 43 后 367 行**；**2026-12-01 Phase 49 入窗并迁出 Phase 44 后 370 行**（`docs:check:line-count` 值；主窗口为 Phase 45 ~ Phase 49 五块）。**深度归档不改变权威**：阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存主窗口迁出的原始正文。
 
 ## 归档格式
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 归档索引（Phase 0 ~ Phase 43）
+## 归档索引（Phase 0 ~ Phase 44）
 
 > 完整归档块见「深度归档」列；阶段交付摘要如下（每行一行，细节以深度归档与治理记录为准）。
 
@@ -72,66 +72,9 @@
 | Phase 41 | 2026-11-23 | 表单校验、日期形态扩展、移动端能力补齐与治理收尾（不发布） | [phase-41](./archive/todo-archive-phases-41.md) |
 | Phase 42 | 2026-11-24 | 发布收口、浏览器模拟移动验收、治理收尾与 P2 / 宽屏基线（不发布） | [phase-42](./archive/todo-archive-phases-42.md) |
 | Phase 43 | 2026-11-24 ~ 11-25 | 下游覆盖兼容、语义收口与 Tree / TreeSelect；3 条主线 / 10 条原子条目（发布收口移出，不发布） | [phase-43](./archive/todo-archive-phases-43.md) |
+| Phase 44 | 2026-11-25 ~ 11-26 | 新组件批次：Tour 引导、QRCode 二维码、ContextMenu 右键菜单、Splitter 分栏、Anchor 锚点导航 | [phase-44](./archive/todo-archive-phases-44.md) |
 
 ---
-
-## Phase 44：新组件批次（引导、二维码与布局交互）（**2026-11-26 完成并归档；本阶段不发布**）
-
-- 时间：2026-11-25 用户就[第二十九轮范围评估](../design/governance/2026-11-25-next-stage-scope-evaluation-29.md)后裁定「开始规划下阶段待办、本阶段不发布、时间估算不可靠」并登记；2026-11-25 ~ 11-26 交付 **5 条主线 / 10 条原子条目**并完成阶段归档（用户指令「完成所有条目后归档并推送，然后检查 CI 状态，修复问题」）。
-- 范围与授权：**Tour 2 / QRCode 2 / ContextMenu 2 / Splitter 2 / Anchor 2**，构成对账 **2 + 2 + 2 + 2 + 2 = 10**；本阶段**不发布**（`latest` 维持 `1.4.0`，`1.5.0` 发布收口留在 [Backlog](./backlog.md) §1.6「已决策待窗口」，2026-11-29 之前不列入规划）。范围与验收口径的唯一载体见 [Phase 44 登记批次](../design/governance/2026-11-25-phase44-registration.md) §1 / §2；归档对账见 [Phase 44 归档批次](../design/governance/2026-11-26-phase44-archive.md)。
-- 非目标：不发布、不做 Carousel / Watermark / Menubar / NavigationMenu / HoverCard、不做国际化二期 / RTL / `xl` 断点与宽屏基线 / 真机验收、不处理质量与治理存量（只登记 Backlog）、不做破坏性 API 与自动发布、除 `qrcode` 可选 peer 外不新增运行时依赖。
-
-### M1 Tour 引导（2 条）
-
-- **M1-1 核心与定位**（`e1ab4a65`，经 PR #74 合入）：自研全视口遮罩挖空 + 贴目标卡片；`steps` 驱动、`v-model:current` 受控、上一步 / 下一步 / 跳过 / 完成事件；滚动 / resize 重算、Escape 关闭并按「关闭瞬间焦点归属」归还；新增共享滚动锁（先测宽后隐藏滚动条 + `body` padding 补偿）。RG R1 `deep` Reject → R2 `standard` Reject → R3 `quick` Pass。
-- **M1-2 文档 / locale 与回归**（`65057520`）：中英组件页 + 4 组双语示例、§11 / 侧栏 / 总览 / 组件设计 §5 登记面、`tour.e2e.ts`（遮罩覆盖、经典 15px 滚动条补偿、挖空对齐、滚动跟随、Esc 归焦、缺失降级）。RG R1 `standard` Reject → R2 `quick` Pass → R3 `quick` Pass。
-
-### M2 QRCode 二维码（2 条）
-
-- **M2-1 实现与可选 peer**（`22e49857`）：`CaomeiQRCode`（尺寸 / 容错 / 静区 / 前后景色 / 图标 / 插槽）；`qrcode` 可选 peer（peer + optional + devDependency + external + 许可）；异步编码请求序号防乱序、失败清空旧图并 `role="alert"`；新增消费方 fixture 实测四路径并据此改写可选 peer 口径。RG R1 `deep` Reject → R2 `standard` Reject → R3 `quick` Pass。
-- **M2-2 文档 / peer 说明**（`f3655364`）：中英组件页 + 3 组双语示例、peer 安装说明，并统一 README / Chart / RichTextEditor / 架构文档的既有错误口径；`9636f7fa` 修正示例外链守卫漏检。RG R1 `standard` Reject → R2 `quick` Pass。
-
-### M3 ContextMenu 右键菜单（2 条）
-
-- **M3-1 实现与浮层接线**（`e5ecb6bb`）：封装 Reka ContextMenu（右键 / 触屏长按），数据条目支持图标 / 快捷键 / 危险 / 禁用 / command，另提供 Group / Label / Item / Separator；复用浮层隔离与受控开合；面板档位登记 E2E 清单（10 → 11）。RG R1 `standard` Pass。
-- **M3-2 文档 / 回归**（`e90e232e`）：中英组件页 + 3 组双语示例；焦点归还改为组件自持（pointerdown 捕获 + 中性判定重试，消费方已接管则不抢回）；E2E 覆盖左键不打开、禁用项、触屏长按、Esc 归焦与背景隔离。RG R1 `standard` Reject → R2 `quick` Pass → R3 `quick` Pass。
-
-### M4 Splitter 分栏（2 条）
-
-- **M4-1 实现**（`9e525e0d`）：封装 Reka SplitterGroup / Panel / ResizeHandle；水平 / 垂直、min / max、collapsible、键盘 10% 调整；`v-model:layout` 受控（初值应用、外部写入应用、钳制回写），对 Reka 不发布局事件的 Enter 折叠按 `data-panel-size` 回读兜底。RG R1 `standard` Reject → R2 `standard` Reject → R3 `standard` Pass。
-- **M4-2 文档 / 回归**（`caefa7db`）：中英组件页 + 4 组双语示例；E2E 覆盖 3px 分隔线与 13px 命中区、拖拽总和不变、键盘 10%、Enter 折叠回写、禁用无效与无横向溢出。RG R1 `standard` Pass → R2 `quick` Pass。
-
-### M5 Anchor 锚点导航（2 条）
-
-- **M5-1 实现**（`6287b52d`）：自研 scroll-spy；容器 / 窗口两种滚动源、`v-model:active` 受控、层级缩进、点击对齐判定线（容器只滚容器）、`pushState` 与 `hashchange` 同步、异常与畸形 hash 兜底、目标缺失保留原生锚点。RG R1 `standard` Reject → R2 `quick` Pass。
-- **M5-2 文档 / 回归**（`0365c0a8`）：中英组件页 + 3 组双语示例；E2E 覆盖容器判定线与边界、点击只滚容器、落点双侧对齐（10–14px）与后退回上一节；补「外部写入不滚动」「修饰键放行」单测。RG R1 `standard` Reject → R2 `quick` Pass。
-
-### 阶段总结
-
-- **5 条主线 / 10 条原子条目全部交付**；本阶段不发布，`latest` 维持 `1.4.0`。
-- **提交对账**：执行窗口 `git log --oneline --no-merges d7cddd66..0365c0a8` → **20**（10 条交付 + 9 条 `docs(plan)` 状态同步 + 1 条示例外链修复）；归档提交另计。
-- **质量门**：`pnpm test` **209 文件 / 3901 例**；`typecheck` / `typecheck:docs` / `lint:css:check` / `lint:md:check` / `docs:check` / `docs:build` / `governance:check` / `build` / `check:build` / `check:resolver` / `check:nuxt` / `check:optional-peer` 全绿；定向 E2E：tour 9/9、overlay-stacking 2/2、context-menu 8 passed / 1 skipped、splitter 9/9、anchor 6/6。
-- **长期任务**：本阶段不发布，周级门槛复核留给发布窗口。
-- **wisdom 蒸馏**：`.session/wisdom.md` 活跃 10 条（< 阈值 20，不蒸馏）。
-
-### 回扫口径（三段式）
-
-- **机检面**：`check:governance-records` / `check:planning-numbers` / `check:stage-counts`（无进行中阶段分支）/ `check:stage-progress`（跳过）/ `check:archive-rg-counts` / `check:governance-counts` / `check:archive-index` / `check:design` / `docs:check` / `governance:check` 全绿。
-- **人工面**：`todo.md`（清空阶段状态句 / 条目表 / 进度表）/ `roadmap.md`（§1 当前态、Phase 44 行与 §5）/ `todo-archive.md`（本块入窗、Phase 39 迁出、主窗口口径句与行数）/ `archive/index.md`（phase-39 行、文件表与迁出时点）/ `governance/index.md`（归档记录行）逐处核过；`.session` 两份文件同批切到「无进行中阶段」。
-- **未处理面**：历史治理记录中指向 `docs/plan/todo.md` 的时点陈述按既有边界不回改；本批无新增失效指针。
-
-### 未覆盖边界
-
-- **发布**：本阶段不发布，`1.5.0` 发布收口（门槛复核 / 发布 / 发布后校验 / 下游回收）未执行。
-- **可选 peer 结构边界**：未安装 peer 时无论是否使用都会构建期失败（chart / editor / qrcode 同构），组件内降级只覆盖运行期加载失败。
-- **真机验收**：触摸长按 / 拖拽 / OTP 自动填充仅浏览器设备视口模拟，无真机执行。
-- **测试密度**：Splitter 指针拖拽仅有 E2E 像素断言；Tour 多实例并存、Anchor 多实例 hashchange 互扰未单列用例。
-
-### 遗留与后续候选
-
-- **`1.5.0` 发布收口**：留在 Backlog「已决策待窗口」，2026-11-29 之前不列入规划，等待窗口与用户授权。
-- **可选 peer 改进**：让「未安装且未使用」也能构建（拆子路径 / 运行期说明符 / 提依赖三选一）已登记 Backlog 排期象限，需用户裁定。
-- 其余条件触发候选见 [Backlog](./backlog.md)；启动需用户明确授权。
 
 ## Phase 45：新组件第二批（轮播、水印与菜单交互）（**2026-11-27 完成并归档；本阶段不发布**）
 
@@ -364,3 +307,63 @@
 - 组件页「移动端适配要点」补全已登记 [Backlog §1.5](./backlog.md)（仅文档，待文档窗口）。
 - 发布等待 2026-12-05 / 06 周末窗口并由用户最终授权；安全更新例外同样须授权。
 - 其余候选见 [Backlog](./backlog.md)。
+
+## Phase 49：移动端组件文档补全与交互/装置收尾（**2026-12-01 完成并归档；本阶段不发布**）
+
+- 时间：2026-12-01 用户就[第三十四轮范围评估](../design/governance/2026-12-01-next-stage-scope-evaluation-34.md) §5 裁定 **D1 = C（调整后登记）**、**D2 = 本阶段不发布**、**D3 = 延后且不再考虑兼容 webpack**、**D4 = 全部移动可用组件分批**、**D5 = 追认 capture 装置改动**后登记；同日交付 **4 条主线 / 14 条原子条目**，用户指令「开始归档」后完成阶段归档。范围与验收口径的唯一载体见 [Phase 49 登记批次](../design/governance/2026-12-01-phase49-registration.md) §1 / §2，归档动作见 [Phase 49 归档批次](../design/governance/2026-12-01-phase49-archive.md)。
+- 范围与授权：移动端文档批次 1–12（每批 6 个组件页 / 12 文件，覆盖矩阵 72 行）+ 指南与总览交叉 1 + `both` 模式重叠修复 1，构成对账 **5 + 5 + 3 + 1 = 14**；本阶段**不发布**。
+- 非目标：发布、webpack 兼容与补测（用户裁定不再考虑，结论见 [Backlog](./backlog.md) §3）、RTL / 国际化二期、手势件、`xl` 断点、破坏性 API、Tailwind / UnoCSS、新增组件、修改下游仓库。
+
+### M1 移动端文档：批次 1–5（5 条）
+
+- **M1-1 批次 1**（`45434b19`）：accordion / action-sheet / alert / auto-complete / avatar / back-top 六页补「移动端适配」小节，中英同步；回填矩阵 avatar / back-top 两行（定尺寸 / 固定定位）。RG R1 `quick` Pass（2 warning 收口）。
+- **M1-2 批次 2**（`1fbacfbb`）：badge / breadcrumb / button / button-group / calendar / card 六页同上；按源码回填矩阵 calendar 行（内联定宽、无面板滚动降级）。RG R1 Reject → R2 Pass。
+- **M1-3 批次 3**（`d1a387db`）：cascader / cell / cell-group / chart / checkbox / checkbox-group 六页同上；回填矩阵 cascader / checkbox / checkbox-group 三行并同步英文矩阵六行。RG R1 Pass → 收口确认 Pass。
+- **M1-4 批次 4**（`5a50161f`）：col / color-picker / confirm-dialog / data-view / date-picker 五页补节，`data-table` 既有小节更名为「移动端适配」；回填矩阵 col / confirm-dialog / dialog 三行。RG R1 Reject → R2 Pass。
+- **M1-5 批次 5**（`e3c05ac3`）：descriptions / divider / dropdown-menu / empty 四页补节，`dialog` / `drawer` 既有小节更名；RG R1 Reject → R2 Pass。
+
+### M2 移动端文档：批次 6–10（5 条）
+
+- **M2-1 批次 6**（`3d5c7384`）：float-label / image / input / input-group 四页补节，`file-upload` / `form` 更名；RG R1 Reject → R2 Pass。
+- **M2-2 批次 7**（`93c44766`）：input-number / input-otp / menu / message / multi-select / nav-bar 六页同上；回填矩阵 input-otp 行。RG R1 Reject → R2 Pass。
+- **M2-3 批次 8**（`279ec1d7`）：paginator / password / popconfirm / progress-bar / progress-spinner 五页补节，`popover` 更名；RG R1 Reject → R2 Pass。
+- **M2-4 批次 9**（`657fb600`）：radio-group / rating / result / rich-text-editor / row / select 六页同上；回填矩阵 row 行断点生效档。RG R1 Reject → R2 Pass。
+- **M2-5 批次 10**（`a22517cc` + 补漏 `d84855f0`）：skeleton / slider / split-button / stepper / switch 五页补节，`switch` 更名；回填矩阵 slider / switch 两行。行号映射偏差（应含 select-button、实做 tabbar）在补漏提交中修正：`select-button` 既有窄屏小节改写为「移动端适配」并回填矩阵第 55 行。RG R1 Reject → R2 Pass；补漏 R1 Reject → R2 Pass。
+
+### M3 移动端文档：批次 11–12 与指南交叉（3 条）
+
+- **M3-1 批次 11**（`401cae9e`）：tag / tags-input / textarea / time-picker 四页补节，`tabs` 更名；回填矩阵 tag / tags-input / textarea / toolbar 行。RG R1 Reject → R2 Pass。
+- **M3-2 批次 12**（`2d344daa`）：timeline / toast / toggle-button / toolbar / tooltip / transfer 六页同上；回填矩阵 toolbar / toast / transfer 行。RG R1 Reject → R2 Pass。
+- **M3-3 指南与总览交叉**（`5326a848`）：移动端指南新增「按组件查看适配要点」小节，矩阵「相关」补反向入口，中英同步；组件总览只做反向核对未改动。RG R1 Reject → R2 Pass。
+
+### M4 交互与装置收尾（1 条）
+
+- **M4-1 `both` 模式右缘重叠修复**（`a9a2e853`）：`both` 为滚轮入口预留右侧空间（入口宽 + `space-1`），末段与入口的重叠由实测 7px 收窄为 7px 间隙；几何门禁按模式拆分段位起点断言，新增「末段右缘 ≤ 入口左缘」与预留量断言（负向对照注入 `padding-inline-end: 0` 必失败）；测试规范与组件页同步；`input` / `wheel` 与视觉基线不受影响。RG R1 `standard` Pass。
+
+### 阶段总结
+
+- **4 条主线 / 14 条原子条目全部交付**；本阶段不发布，`latest` 维持 `1.5.0`。
+- **提交对账**：执行窗口 `git log --oneline f250fd53..da885417` → **18**（15 条交付提交 = 14 条条目，M2-5 含批次 10 补漏；另 3 条规划状态同步）；归档批次提交另计。
+- **质量门**：`docs:check` 全链（links / structure / config-links / i18n-parity 109 对 / version / interpolation / example-refs / showcase / demo-external-images / line-count / i18n）、`lint:check`、`lint:css:check`、`lint:md:check`、`typecheck`、`governance:check` 全绿；定向：`test:e2e:geometry` 8/8、`time-picker.test.ts` 20/20；CI（head `da885417`）Test & Build / Quality / Visual / Interactive E2E / Deploy / Security Alerts 全 success。
+- **Review Gate**：逐条 14 条（含批次 10 补漏）均取得 `Pass`，其中 12 条经历一次 `Reject` 后于 R2 关闭；归档批次 RG 见 [Phase 49 归档批次](../design/governance/2026-12-01-phase49-archive.md) §8。
+- **长期任务**：本阶段不发布，周级门槛复核留给发布窗口。
+- **wisdom 蒸馏**：`.session/wisdom.md` 活跃 13 条（< 阈值 20，不蒸馏）。
+
+### 回扫口径（三段式）
+
+- **机检面**：`check:governance-records` / `check:planning-numbers` / `check:stage-counts`（无进行中阶段分支）/ `check:stage-progress`（跳过）/ `check:archive-rg-counts` / `check:archive-sections` / `check:archive-index` / `check:governance-counts` / `docs:check` / `governance:check` 全绿。
+- **人工面**：`todo.md`（清空阶段状态句 / 进度表 / 条目表）/ `roadmap.md`（§1 当前态、Phase 49 行与 §5）/ `todo-archive.md`（本块入窗、Phase 44 迁出、主窗口口径句与行数）/ `archive/index.md`（phase-44 行与迁出时点）/ `governance/index.md`（归档记录行）逐处核过；`.session` 两份文件同批切到「无进行中阶段」。
+- **未处理面**：历史治理记录中指向 `docs/plan/todo.md` 的时点陈述按既有边界不回改；本批无新增失效指针。
+
+### 未覆盖边界
+
+- **真机验收**：iOS `dvh`、触摸滚动惯性、OTP 自动填充与触摸拖拽仍无真机执行（候选见 [Backlog](./backlog.md) §1.5）。
+- **`both` + 12h / 分钟档 / 窄屏几何**：几何门禁只覆盖默认含秒档的 `both`，其余组合未做断言（夹具无对应组合）。
+- **移动端文档覆盖集合**：矩阵 72 行以外的 21 个新组件页（`anchor` / `carousel` / `tree` 等）不在本阶段判定集合，按登记口径并入下一轮文档窗口。
+- **跨内核**：Firefox / Safari 的滚轮步进与面板定位未实机取证。
+
+### 遗留与后续候选
+
+- **矩阵模板口径存量**：`badge` / `radio-group` / `rating` / `password` 等行仍保留「width:100% / 默认 max-width token」模板表述，M3-3 未逐行清扫，列入下一轮组件总览反向核对观察项。
+- **真机与跨内核取证**、`xl` 断点、国际化二期 / RTL 等候选见 [Backlog](./backlog.md)。
+- **发布窗口**：`1.5.0` 于 2026-11-29 发布，最早可发布日 2026-12-04，须用户最终授权。

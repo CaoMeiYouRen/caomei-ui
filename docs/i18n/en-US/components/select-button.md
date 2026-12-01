@@ -53,9 +53,11 @@ Use the `#option` slot to customize each option's content (such as icon + text);
     ssg="true"
 />
 
-## Narrow-screen behaviour
+## Mobile
 
-Below 768px the options wrap by content width and share the remaining space within each row (widths are no longer strictly equal); the container grows with the number of rows so wrapped options are never clipped. The desktop form is a single row of equal-width segments. See matrix #8 in [Responsive design](/design/responsive) (Chinese).
+- At 320 / 390 / 768: at `≤768` the options wrap by content width and share the remaining space per row (widths are no longer strictly equal), and the container grows with the rows so wrapped options are never clipped; desktop stays a single row of equal-width segments (matrix #8, see [Responsive design](/design/responsive)).
+- The member's min-height uses `--caomei-select-button-item-min-height` (the control height minus the 2px border per `size` tier; the `sm` / `lg` tiers declare it in their tier rules, so overriding the variable only affects `md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: options are `white-space: nowrap`, so a label of about 35 characters widens the root box at 320 and causes page-level horizontal overflow (the root's `overflow: hidden` only clips inside), so use realistic labels or constrain the width yourself.
 
 ## Form integration
 

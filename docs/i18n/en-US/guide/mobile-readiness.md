@@ -68,7 +68,7 @@
 | `rich-text-editor` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `row` | Breakpoint span/offset/order overrides | same (sm wins) | same (md tier) | Narrow tiers override wide ones | — | §3 #18 |
 | `select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
-| `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | single line, equal width | Wrap + auto height | Very long options still overflow at 320 | §3 #8 |
+| `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | Wraps and shares the row (≤768) | Wrap + auto height; desktop one line of equal widths | Very long options still overflow at 320 | §3 #8 |
 | `skeleton` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
 | `slider` | width:100%, 120px track floor | same | same | Follows the container | Track overflows under a 120px container | §3 #14 / #16 |
 | `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |

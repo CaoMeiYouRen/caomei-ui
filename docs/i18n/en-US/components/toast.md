@@ -151,6 +151,12 @@ Toast styles are based on CSS variables and kept low-specificity for easy overri
 - `foreground` toasts (default) are announced as `assertive`; `background` toasts as `polite`.
 - The Provider's toast queue and auto-increment sequence are created per instance and not shared at module level, so no state leaks across requests during SSR; the viewport has no visible content until a toast is enqueued.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the container is `position: fixed` with width `min(24rem, 100% − 2 × offset)`, narrowing to the viewport on small screens (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Its max height is `100vh − 2 × offset`, switching to `100dvh` minus the safe areas under `@supports (height: 100dvh)` so the address bar does not make it jump; the body scrolls inside the container when it overflows.
+- Known boundary: the three widths were not measured individually.
+
 ## Migration from PrimeVue
 
 | PrimeVue | This component |

@@ -23,6 +23,11 @@ Each `CaomeiTimelineItem` accepts `title` / `content` / `timestamp` / `tone` / `
 - Dots and icons are decorative and `aria-hidden`; the timestamp, title and body are read in DOM order.
 - Use `label` to name the timeline; without it the list semantics remain.
 
+## Mobile
+
+- At 320 / 390 / 768 the timeline follows its container, with no narrow-screen rule of its own: it is a vertical flex and item width comes from the consumer's container, with long text wrapping inside the item (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- `data-density="touch"` changes neither the node nor the connector size; the three widths were not measured individually.
+
 ## Boundary with Steps
 
 - `Timeline` presents **events that happened** in time order, without a mandatory completion state.

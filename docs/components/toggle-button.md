@@ -64,6 +64,12 @@
 
 本组件不提供原生表单提交能力（Reka UI Toggle 在表单内生成的隐藏输入语义不完整）；需要参与表单提交的开关请使用 Switch 或 Checkbox。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：按钮高度取 `--caomei-toggle-button-height`（按 `size` 档映射控件高度 token），宽度由内容与容器决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- `data-density="touch"` 下高度与字号随档位放大（触摸档 36 / 44 / 52px，见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：三档未单独实测。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

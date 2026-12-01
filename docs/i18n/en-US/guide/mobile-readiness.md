@@ -81,11 +81,11 @@
 | `textarea` | width:100%, capped by the container | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `time-picker` | Panel converges to available width / height, scrollable | same | same | Portal panel converges to available size | — | §3 #25 |
 | `timeline` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `toast` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
+| `toast` | Fixed overlay, width min(24rem, 100% − 2×offset) | same | same | Max height 100dvh − 2×offset (minus safe areas), content scrolls inside | Not measured separately | No dedicated rule |
 | `toggle-button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `toolbar` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Wraps (≤768); group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
 | `tooltip` | Panel max-width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
-| `transfer` | Stacks vertically (two columns → one) | stacked | two columns | Single column ≤640 + actions in a row | — | §3 #22 |
+| `transfer` | Stacks vertically (two columns → one) | stacked | two columns | Single column ≤640 + actions in a row; lists keep 10–16rem internal scroll | — | §3 #22 |
 
 ## Known gaps and usage advice
 

@@ -63,6 +63,12 @@
 | `CaomeiToolbarToggleGroup` | `type`（`single` / `multiple`）、`disabled`、`name`、`required`、`label` | 开关分组容器，`v-model` 绑定选中值；方向随工具条 |
 | `CaomeiToolbarToggleItem` | `value`（必填）、`disabled`、`label` | 开关条目，`value` 需与组模型对应 |
 
+## 移动端适配
+
+- 320 / 390 / 768：横向形态在 `≤768` 允许换行（`flex-wrap: wrap` + `max-width: 100%`，三类区内部同样换行），桌面单行；成员 `flex-shrink: 0` 不压缩（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 拼接型成员（`CaomeiButtonGroup` / `CaomeiSplitButton`）换行会破坏拼接边框与圆角，组内改为横向滚动（`≤1024`），由成员自身承担（§3 #7）。
+- 已知边界：769–1023 为 md 档空档，该区间不触发换行，需使用方约束内容宽度；纵向形态（`--vertical`）不预设换行。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

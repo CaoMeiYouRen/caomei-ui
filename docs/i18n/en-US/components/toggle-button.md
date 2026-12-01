@@ -64,6 +64,12 @@ The pressed state is determined by `v-model`; `disabled` disables interaction.
 
 This component does not provide native form submission (the hidden input Reka UI Toggle generates inside a form has incomplete semantics); for a switch that participates in form submission, use Switch or Checkbox.
 
+## Mobile
+
+- At 320 / 390 / 768 the control follows its container, with no narrow-screen rule of its own: the height comes from `--caomei-toggle-button-height` (mapped to the control-height token by the `size` tier) and the width from the content and container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- With `data-density="touch"` the height and type size grow with the tier (36 / 44 / 52px at touch density; see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: the three widths were not measured individually.
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

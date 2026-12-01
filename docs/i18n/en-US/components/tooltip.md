@@ -112,6 +112,11 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-tooltip-trigger-padding` | `0` | Trigger padding (reset by default) |
 | `--caomei-tooltip-trigger-radius` | `--caomei-radius-sm` | Trigger corner radius |
 
+## Mobile
+
+- At 320 / 390 / 768 the panel `max-width` is `min(20rem, available width)` and always stays inside the viewport; long text wraps (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- On touch devices do not rely on hover tooltips alone: offer visible text for the same information or use Popover; the panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Overflow tooltips
 
 `CaomeiTooltipText` wraps "an element plus an overflow tooltip" into one box: the tooltip appears only when the content does not fit, and stays completely silent otherwise (no `aria-describedby` on the element). It only provides the wiring and a measurable box — **truncation is up to the consumer**: declare `white-space: nowrap` plus a fixed width / `max-width` and `overflow: hidden` + `text-overflow: ellipsis` yourself.

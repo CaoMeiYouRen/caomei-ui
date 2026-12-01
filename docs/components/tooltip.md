@@ -112,6 +112,11 @@ Provider 另有**独有**项 `skipDelayDuration`（缺省 `300`）：从一个�
 | `--caomei-tooltip-trigger-padding` | `0` | 触发器内边距（缺省已复位） |
 | `--caomei-tooltip-trigger-radius` | `--caomei-radius-sm` | 触发器圆角 |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档面板 `max-width` 取 `min(20rem, 可用宽)`，始终落在视口内；长文案自动折行（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 触摸设备上不要只依赖悬停提示：为同一信息提供可见文案或改用 Popover；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 ## 文本溢出提示
 
 `CaomeiTooltipText` 把「元素 + 溢出提示」封装成一个盒子：内容装不下时显示提示，装得下时完全静默（元素上不会出现 `aria-describedby`）。它只负责接线与可测量的盒子，**是否截断由使用方决定**——须自行声明 `white-space: nowrap` + 定宽 / `max-width` + `overflow: hidden` + `text-overflow: ellipsis`。

@@ -151,6 +151,12 @@ toast.clear()
 - `foreground`（默认）提示以 `assertive` 播报，`background` 以 `polite` 播报。
 - Provider 的提示队列与自增序列随实例创建，不在模块级共享，因此 SSR 下不会跨请求泄漏状态；未入队时视口无可见内容。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：容器 `position: fixed`，宽度 `min(24rem, 100% − 2 × offset)`，窄屏按视口内收（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 高度上限 `100vh − 2 × offset`，`@supports (height: 100dvh)` 时改用 `100dvh` 并扣除安全区，地址栏收展不跳动；正文溢出在容器内滚动。
+- 已知边界：三档未单独实测。
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | 本组件 |

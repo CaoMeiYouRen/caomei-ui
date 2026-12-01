@@ -29,6 +29,11 @@ Transfer moves items between a source list and a target list and is commonly use
 - Each item is a native checkbox + text and is keyboard operable; move buttons are regular `button`s with `aria-label`.
 - Search inputs use the native `search` type and carry accessible names.
 
+## Mobile
+
+- At 320 / 390 / 768: at `≤640` the two-pane layout stacks (`grid-template-columns: 1fr`) with the actions laid out horizontally, while above 641 it stays two panes side by side (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- On narrow screens the single pane's width follows the container while each list keeps its 10–16rem height and scrolls inside; the horizontal actions stay tappable, and `data-density="touch"` grows the control height and type size (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Boundary with DataTable selection
 
 - `Transfer` is for **moving a set between two lists** (source → target).

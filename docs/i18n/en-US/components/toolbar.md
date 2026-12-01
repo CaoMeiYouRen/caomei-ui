@@ -63,6 +63,12 @@ The `#start` / `#center` / `#end` slots split the toolbar into left / center / r
 | `CaomeiToolbarToggleGroup` | `type` (`single` / `multiple`), `disabled`, `name`, `required`, `label` | Toggle group container; `v-model` binds the selected value; orientation follows the toolbar |
 | `CaomeiToolbarToggleItem` | `value` (required), `disabled`, `label` | Toggle item; `value` must correspond to the group model |
 
+## Mobile
+
+- At 320 / 390 / 768 the horizontal form may wrap at `≤768` (`flex-wrap: wrap` + `max-width: 100%`, and each of the three sections wraps too), staying on one line on desktop; members keep `flex-shrink: 0` (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Joined members (`CaomeiButtonGroup` / `CaomeiSplitButton`) would break their joined borders and radii if wrapped, so they scroll inside the group instead (up to 1024px; matrix #7).
+- Known boundary: 769–1023 is an md-tier gap where wrapping does not trigger and the consumer must constrain the content width; the vertical form (`--vertical`) sets no wrapping.
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

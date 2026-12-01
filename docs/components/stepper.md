@@ -69,6 +69,7 @@
 
 - 根元素渲染 `role="group"`，由 Reka 提供 `aria-current` 与步骤状态语义；可访问名优先级为 `label` > 透传 `aria-label` > 本地化「步骤」文案。
 - 触发器渲染为 `button`，支持 `Enter` / 空格激活；`linear` 模式下不可跳步的触发器带 `disabled` 与 `data-disabled`。
+- 自 Reka UI 2.12 起，标题与描述共同构成触发器的可访问名（`aria-labelledby` 同时指向两者）；描述不再单独走 `aria-describedby`。
 - 焦点环使用 `:focus-visible`，并遵循 `prefers-reduced-motion`。
 
 ## 样式定制

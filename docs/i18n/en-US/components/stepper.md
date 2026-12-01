@@ -69,6 +69,7 @@ Besides the root component API below, each part of the compound component has on
 
 - The root renders `role="group"`, and Reka provides `aria-current` and step-state semantics; the accessible name resolves as `label` > forwarded `aria-label` > the localized "Steps" text.
 - Triggers render as `button` and support `Enter` / Space; in `linear` mode, non-reachable triggers carry `disabled` and `data-disabled`.
+- Since Reka UI 2.12 the title and description together form the trigger's accessible name (`aria-labelledby` points at both); the description no longer uses `aria-describedby` separately.
 - The focus ring uses `:focus-visible` and respects `prefers-reduced-motion`.
 
 ## Style customization

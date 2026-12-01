@@ -360,6 +360,18 @@
         }
     },
     {
+        "name": "InfiniteScroll",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "infinite-scroll/basic.vue",
+        "description": {
+            "zh": "滚动到底部自动加载下一页，支持加载中、加载完毕与失败重试。",
+            "en": "Loads the next page when the list reaches the bottom, with loading, finished and retry states."
+        }
+    },
+    {
         "name": "NavBar",
         "group": {
             "zh": "移动端组件",
@@ -369,6 +381,18 @@
         "description": {
             "zh": "路由级页头：返回、标题与尾部操作，可选吸顶与安全区；不接 vue-router。",
             "en": "A route-level header with back, title and trailing actions, optional stickiness and safe area; no vue-router dependency."
+        }
+    },
+    {
+        "name": "PullRefresh",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "pull-refresh/basic.vue",
+        "description": {
+            "zh": "在滚动容器顶部下拉触发刷新，刷新态受控，失败与完成统一回弹。",
+            "en": "Pull down at the top of a scroll container to refresh, with a controlled state and a shared rebound path."
         }
     },
     {

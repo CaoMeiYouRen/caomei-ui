@@ -91,6 +91,7 @@ import {
     CaomeiPopover,
     CaomeiPopoverContent,
     CaomeiPopoverTrigger,
+    CaomeiPullRefresh,
     CaomeiPopconfirm,
     CaomeiRadioButton,
     CaomeiRadioGroup,
@@ -994,6 +995,22 @@ const swipeSide = ref<'start' | 'end' | null>(null)
 const swipeAction = ref('')
 const swipeOpenUpdates = ref(0)
 const swipeInnerClicks = ref(0)
+
+/**
+ * PullRefresh 用例（见 `test/e2e/pull-refresh.e2e.ts`）：触屏下拉 / 滚动边界 / 回弹。
+ */
+const pullRefreshRefreshing = ref(false)
+const pullRefreshCount = ref(0)
+const pullRefreshScrollTop = ref(0)
+
+function onPullRefresh(): void {
+    pullRefreshCount.value += 1
+    pullRefreshRefreshing.value = false
+}
+
+function onPullRefreshScroll(event: Event): void {
+    pullRefreshScrollTop.value = (event.currentTarget as HTMLElement | null)?.scrollTop ?? 0
+}
 
 function startTour(): void {
     tourCurrent.value = 0
@@ -4448,10 +4465,55 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 <output id="swipe-action-inner-count">{{ swipeInnerClicks }}</output>
             </div>
         </section>
+        <!--
+          PullRefresh（供触屏下拉 E2E 使用）：固定高度滚动容器 + 刷新计数。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="pull-refresh" class="fixture__case">
+            <CaomeiPullRefresh
+                id="pull-refresh-host"
+                v-model:refreshing="pullRefreshRefreshing"
+                :threshold="60"
+                class="pull-refresh-fixture"
+                @refresh="onPullRefresh"
+                @scroll="onPullRefreshScroll"
+            >
+                <div class="pull-refresh-fixture__body">
+                    <div
+                        v-for="index in 20"
+                        :key="index"
+                        class="pull-refresh-fixture__row"
+                    >
+                        任务 {{ index }}
+                    </div>
+                </div>
+            </CaomeiPullRefresh>
+            <output id="pull-refresh-count">{{ pullRefreshCount }}</output>
+            <output id="pull-refresh-refreshing">{{ pullRefreshRefreshing }}</output>
+            <output id="pull-refresh-scroll-top">{{ pullRefreshScrollTop }}</output>
+        </section>
     </main>
 </template>
 
 <style scoped>
+/* PullRefresh 夹具：固定高度滚动容器 */
+.pull-refresh-fixture {
+    max-height: 160px;
+    border: 1px solid var(--caomei-color-border);
+}
+
+.pull-refresh-fixture__body {
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+}
+
+.pull-refresh-fixture__row {
+    padding: 6px 12px;
+    border-radius: var(--caomei-radius-sm);
+    background: var(--caomei-color-bg-elevated);
+}
+
 /* SwipeAction 夹具：动作按钮保持移动端可操作尺寸（≥44×44） */
 .swipe-action-fixture__action {
     min-width: 72px;

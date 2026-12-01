@@ -161,6 +161,10 @@ export const LAYOUT_TRANSITIONS = {
         properties: ['top', 'font-size'],
         reason: '浮动标签收放（单标签、覆盖钩子已公开）',
     },
+    'src/components/pull-refresh/pull-refresh.vue': {
+        properties: ['height'],
+        reason: '下拉指示区高度（单条、短时长，reduced-motion 下关闭）',
+    },
 }
 
 /**

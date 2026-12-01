@@ -4,11 +4,11 @@
 
 ## 生成口径
 
-- 行 = **已登记矩阵页**（当前 **73 行**），不含总览 `index`、`composables`、`icons`、`locale`、`showcase`；另有 21 个新组件页（`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`）尚未纳入本矩阵，按后续文档窗口补齐。
+- 行 = **已登记矩阵页**（当前 **75 行**），不含总览 `index`、`composables`、`icons`、`locale`、`showcase`；另有 21 个新组件页（`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`）尚未纳入本矩阵，按后续文档窗口补齐。
 - 数据来源 = **§3 行为模式登记 + 组件源码核对**；未单独实测的项在「已知边界」列显式标注，不写成实测结论。
 - 三档视口：320（sm 档内部点）/ 390（移动矩阵档）/ 768（平板矩阵档）；桌面（≥1024）只在该行有差异时标注。
-- 分类计数：**57 行**有 §3 登记的模式（依据列给模式号）、**16 行**无专属规则（随容器收敛）；原 7 行「源码有规则、§3 未登记」已于 2026-11-23 补登到 §3 #22 ~ #26。Toast 的高度上限（`100vh` / `100dvh`）与 Image 预览层的 `90vw` / `90vh` 不构成独立行为模式（其余视口相对尺寸已登记为 #1 / #2 / #20），随[移动端与响应式](./mobile.md)的 `dvh` 口径与安全区 token 处理。
-- 与登记估算的口径差异：登记按「页面级移动说明」估算 30 + 41 = 71；本表按「§3 模式 + 源码核对」逐页落位，已登记 76 行（Phase 50 新增 SwipeAction / PullRefresh / InfiniteScroll / DragSort）；未纳入的 21 页见上条。两种口径不是同一集合，差异说明见文末。
+- 分类计数：**59 行**有 §3 登记的模式（依据列给模式号）、**16 行**无专属规则（随容器收敛）；原 7 行「源码有规则、§3 未登记」已于 2026-11-23 补登到 §3 #22 ~ #26。Toast 的高度上限（`100vh` / `100dvh`）与 Image 预览层的 `90vw` / `90vh` 不构成独立行为模式（其余视口相对尺寸已登记为 #1 / #2 / #20），随[移动端与响应式](./mobile.md)的 `dvh` 口径与安全区 token 处理。
+- 与登记估算的口径差异：登记按「页面级移动说明」估算 30 + 41 = 71；本表按「§3 模式 + 源码核对」逐页落位，已登记 75 行（Phase 50 新增 SwipeAction / PullRefresh / InfiniteScroll）；未纳入的 21 页见上条。两种口径不是同一集合，差异说明见文末。
 
 ## 矩阵
 
@@ -47,6 +47,7 @@
 | `file-upload` | 文件名 min-width:0 + 省略号 | 同左 | 同左 | 长文本省略 | — | §3 #13 |
 | `float-label` | 宽 100%，随容器；无 max-width | 同左 | 同左 | 随容器 | — | §3 #14（口径 · §3 未逐条登记） |
 | `form` | 宽 100%，随容器；无 max-width | 同左 | 同左 | 随容器 | — | §3 #14（口径 · §3 未逐条登记） |
+| `infinite-scroll` | 哨兵进入视口触发加载；状态区随内容 | 同左 | 同左 | 不接管滚动：滚动容器由使用方提供 | 未单独实测 | §3 #10（手势层外） |
 | `image` | 随容器自适应 | 同左 | 同左 | 随容器 | — | §3 #15 |
 | `input` | 宽 100%，随容器；无 max-width | 同左 | 同左 | 随容器 | — | §3 #14 / #16 |
 | `input-group` | 宽 100%，随容器；无 max-width | 同左 | 同左 | 随容器 | — | §3 #14（口径 · §3 未逐条登记） |
@@ -62,6 +63,7 @@
 | `popover` | 面板 max-width = min(20rem, 可用宽)，可滚动 | 同左 | 同左 | portal 面板按可用宽收敛 | — | §3 #23 |
 | `progress-bar` | 随容器收敛 | 随容器收敛 | 随容器收敛 | 无专属窄屏规则：宽度随容器，超出由使用方容器约束 | 未单独实测 | 无专属规则 |
 | `progress-spinner` | 随容器收敛 | 随容器收敛 | 随容器收敛 | 无专属窄屏规则：宽度随容器，超出由使用方容器约束 | 未单独实测 | 无专属规则 |
+| `pull-refresh` | 根为滚动容器，下拉距离夹取到 `max` | 同左 | 同左 | 离开顶部即交还原生滚动；`overscroll-behavior-y: contain` | 未单独实测 | §3 #10（手势层） |
 | `radio-group` | 块级 flex，宽度随容器；选项按内容排布 | 同左 | 同左 | 随容器；可选按钮组横向模式按 `row wrap` 换行 | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `rating` | 行内盒：按图标尺寸 × 数量排布，不随容器拉伸 | 同左 | 同左 | 随内容；窄容器下图标不缩 | — | §3 #14（口径 · §3 未逐条登记） |
 | `result` | 随容器收敛 | 随容器收敛 | 随容器收敛 | 无专属窄屏规则：宽度随容器，超出由使用方容器约束 | 未单独实测 | 无专属规则 |

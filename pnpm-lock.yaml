@@ -1269,11 +1269,6 @@ packages:
     peerDependencies:
       vue: '>=3.0.1'
 
-  '@lucide/vue@1.82.0':
-    resolution: {integrity: sha512-Wd9UJqVTF1Q0RxEseQfD/46dBXLAgbRXdx1LI0XZTcoIWSAkjQRz7OC7b+fhl8t+tMwlH9U24WYLG6hX/zKO3Q==}
-    peerDependencies:
-      vue: '>=3.0.1'
-
   '@mapbox/node-pre-gyp@2.0.3':
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
     engines: {node: '>=18'}
@@ -9236,10 +9231,6 @@ snapshots:
       mdast-util-mdx: 2.0.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
-
-  '@lucide/vue@1.82.0(vue@3.5.46(typescript@6.0.3))':
-    dependencies:
-      vue: 3.5.46(typescript@6.0.3)
 
   '@lucide/vue@1.82.0(vue@3.5.46(typescript@6.0.3))':
     dependencies:

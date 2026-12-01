@@ -64,6 +64,7 @@ import {
 | `datePicker` | `label` `range` `rangeStart` `rangeEnd` `time` `hour` `minute` `second` `prevYear` `nextYear` | DatePicker |
 | `dialog` | `label` `close` | Dialog |
 | `drawer` | `label` `close` | Drawer |
+| `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
 | `image` | `label` `preview` `close` | Image |
 | `input` | `clear` | Input |
@@ -73,10 +74,12 @@ import {
 | `multiSelect` | `open` `remove` `empty` `clear` | MultiSelect、Combobox |
 | `navBar` | `label` `back` | NavBar |
 | `pagination` | `label` `first` `previous` `next` `last` `page` `rowsPerPage` | Paginator |
+| `infiniteScroll` | `loading` `finished` `error` `retry` | InfiniteScroll |
 | `password` | `show` `hide` `prompt` `weak` `medium` `strong` | Password |
 | `progress` | `loading` `bar` | ProgressBar / ProgressSpinner / AutoComplete / DataTable / DataView |
 | `qrcode` | `label` `loading` `loadFailed` | QRCode |
 | `rating` | `label` `readonlyLabel` `valueLabel` | Rating |
+| `pullRefresh` | `pulling` `release` `refreshing` | PullRefresh |
 | `richTextEditor` | `loading` `loadFailed` | RichTextEditor |
 | `select` | `clear` | Select |
 | `slider` | `thumb` `minimum` `maximum` | Slider |
@@ -84,6 +87,7 @@ import {
 | `splitter` | `resize` | Splitter |
 | `stepper` | `label` | Stepper |
 | `tag` | `close` | Tag |
+| `swipeAction` | `startLabel` `endLabel` | SwipeAction |
 | `table` | `empty` `selectAll` `selectRow` `expandRowGroup` `collapseRowGroup` `expandRow` `collapseRow` `columnResize` | DataTable |
 | `tabbar` | `label` | Tabbar |
 | `tagsInput` | `clear` | TagsInput |
@@ -125,16 +129,16 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | Locale | Native name | Distribution | Key coverage | Review status |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Pre-registered | 123 / 123 | Source |
-| `en-US` | English | Pre-registered | 123 / 123 | Not separately reviewed |
-| `zh-TW` | 繁體中文 | Subpath | 123 / 123 | Reviewed |
-| `ja-JP` | 日本語 | Subpath | 123 / 123 | Reviewed |
-| `ko-KR` | 한국어 | Subpath | 123 / 123 | Reviewed |
-| `es-ES` | Español | Subpath | 123 / 123 | Not reviewed |
-| `fr-FR` | Français | Subpath | 123 / 123 | Not reviewed |
-| `de-DE` | Deutsch | Subpath | 123 / 123 | Not reviewed |
-| `ru-RU` | Русский | Subpath | 123 / 123 | Not reviewed |
-| `pt-BR` | Português (Brasil) | Subpath | 123 / 123 | Not reviewed |
+| `zh-CN` | 简体中文 | Pre-registered | 135 / 135 | Source |
+| `en-US` | English | Pre-registered | 135 / 135 | Not separately reviewed |
+| `zh-TW` | 繁體中文 | Subpath | 135 / 135 | Reviewed |
+| `ja-JP` | 日本語 | Subpath | 135 / 135 | Reviewed |
+| `ko-KR` | 한국어 | Subpath | 135 / 135 | Reviewed |
+| `es-ES` | Español | Subpath | 135 / 135 | Not reviewed |
+| `fr-FR` | Français | Subpath | 135 / 135 | Not reviewed |
+| `de-DE` | Deutsch | Subpath | 135 / 135 | Not reviewed |
+| `ru-RU` | Русский | Subpath | 135 / 135 | Not reviewed |
+| `pt-BR` | Português (Brasil) | Subpath | 135 / 135 | Not reviewed |
 
 > Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two five locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
 

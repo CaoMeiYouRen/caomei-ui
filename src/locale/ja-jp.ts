@@ -129,6 +129,26 @@ const jaJP: CaomeiLocaleMessages = {
         loading: '読み込み中',
         bar: '進捗',
     },
+    infiniteScroll: {
+        loading: '読み込み中',
+        finished: 'これ以上ありません',
+        error: '読み込みに失敗しました',
+        retry: 'タップして再試行',
+    },
+    pullRefresh: {
+        pulling: '下に引いて更新',
+        release: '離して更新',
+        refreshing: '更新中…',
+    },
+    dragSort: {
+        moveUp: '上へ移動',
+        moveDown: '下へ移動',
+        moved: '{position} 番目に移動しました',
+    },
+    swipeAction: {
+        startLabel: '行頭の操作',
+        endLabel: '行末の操作',
+    },
     richTextEditor: {
         loading: 'エディターを読み込み中…',
         loadFailed: 'エディターの読み込みに失敗しました。md-editor-v3 がインストールされているか確認してください。',

@@ -372,6 +372,18 @@
         }
     },
     {
+        "name": "SwipeAction",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "swipe-action/basic.vue",
+        "description": {
+            "zh": "列表行左右滑动展开行首 / 行尾动作，带方向锁定、阈值回弹与键盘展开兜底。",
+            "en": "Reveal start or end actions by swiping a row, with direction locking, threshold rebound and a keyboard fallback."
+        }
+    },
+    {
         "name": "RichTextEditor",
         "group": {
             "zh": "高级组件",

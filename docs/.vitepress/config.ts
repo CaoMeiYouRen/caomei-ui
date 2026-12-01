@@ -421,6 +421,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                             items: [
                                 { text: 'ActionSheet', link: '/en-US/components/action-sheet' },
                                 { text: 'NavBar', link: '/en-US/components/nav-bar' },
+                                { text: 'SwipeAction', link: '/en-US/components/swipe-action' },
                                 { text: 'Tabbar', link: '/en-US/components/tabbar' },
                             ],
                         },
@@ -669,6 +670,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                     items: [
                         { text: 'ActionSheet 操作面板', link: '/components/action-sheet' },
                         { text: 'NavBar 导航栏', link: '/components/nav-bar' },
+                        { text: 'SwipeAction 滑动操作', link: '/components/swipe-action' },
                         { text: 'Tabbar 标签栏', link: '/components/tabbar' },
                     ],
                 },

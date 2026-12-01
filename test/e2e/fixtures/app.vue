@@ -113,6 +113,7 @@ import {
     CaomeiStepperSeparator,
     CaomeiStepperTitle,
     CaomeiStepperTrigger,
+    CaomeiSwipeAction,
     CaomeiSwitch,
     CaomeiTagsInput,
     CaomeiTabs,
@@ -983,6 +984,16 @@ const tourMissingSteps = [
  */
 const collapsibleOpen = ref(false)
 const collapsibleUpdates = ref(0)
+
+/**
+ * SwipeAction 用例（见 `test/e2e/swipe-action.e2e.ts`）：
+ * 基本开合、阈值回弹、取消、键盘聚焦展开与动作事件。
+ */
+const swipeOpen = ref(false)
+const swipeSide = ref<'start' | 'end' | null>(null)
+const swipeAction = ref('')
+const swipeOpenUpdates = ref(0)
+const swipeInnerClicks = ref(0)
 
 function startTour(): void {
     tourCurrent.value = 0
@@ -4385,10 +4396,73 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 />
             </div>
         </section>
+        <!--
+          SwipeAction（供滑动操作 E2E 使用）：受控开合输出 + 两侧动作按钮。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="swipe-action" class="fixture__case">
+            <CaomeiSwipeAction
+                id="swipe-action-basic"
+                v-model:open="swipeOpen"
+                :open-side="swipeSide ?? undefined"
+                :threshold="40"
+                :action-width="72"
+                @update:open-side="swipeSide = $event"
+                @action="swipeAction = $event.side"
+                @update:open="swipeOpenUpdates += 1"
+            >
+                <div class="fixture__row">
+                    <button
+                        id="swipe-action-inner"
+                        type="button"
+                        @click="swipeInnerClicks += 1"
+                    >
+                        行内按钮
+                    </button>
+                    滑动操作任务行
+                </div>
+                <template #start>
+                    <button
+                        id="swipe-action-start"
+                        class="swipe-action-fixture__action"
+                        type="button"
+                    >
+                        完成
+                    </button>
+                </template>
+                <template #end>
+                    <button
+                        id="swipe-action-end"
+                        class="swipe-action-fixture__action"
+                        type="button"
+                    >
+                        删除
+                    </button>
+                </template>
+            </CaomeiSwipeAction>
+            <div class="fixture__row">
+                <output id="swipe-action-open">{{ swipeOpen }}</output>
+                <output id="swipe-action-side">{{ swipeSide ?? '' }}</output>
+                <output id="swipe-action-action">{{ swipeAction }}</output>
+                <output id="swipe-action-updates">{{ swipeOpenUpdates }}</output>
+                <output id="swipe-action-inner-count">{{ swipeInnerClicks }}</output>
+            </div>
+        </section>
     </main>
 </template>
 
 <style scoped>
+/* SwipeAction 夹具：动作按钮保持移动端可操作尺寸（≥44×44） */
+.swipe-action-fixture__action {
+    min-width: 72px;
+    min-height: 44px;
+    border: 0;
+    background: var(--caomei-color-bg-elevated);
+    color: var(--caomei-color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
 .watermark-fixture__content {
     display: flex;
     align-items: center;

@@ -129,6 +129,26 @@ const ptBR: CaomeiLocaleMessages = {
         loading: 'Carregando',
         bar: 'Progresso',
     },
+    infiniteScroll: {
+        loading: 'Carregando…',
+        finished: 'Não há mais itens',
+        error: 'Falha ao carregar',
+        retry: 'Toque para tentar novamente',
+    },
+    pullRefresh: {
+        pulling: 'Puxe para atualizar',
+        release: 'Solte para atualizar',
+        refreshing: 'Atualizando…',
+    },
+    dragSort: {
+        moveUp: 'Mover para cima',
+        moveDown: 'Mover para baixo',
+        moved: 'Movido para a posição {position}',
+    },
+    swipeAction: {
+        startLabel: 'Ações no início',
+        endLabel: 'Ações no fim',
+    },
     richTextEditor: {
         loading: 'Carregando editor…',
         loadFailed: 'Falha ao carregar o editor. Verifique se o md-editor-v3 está instalado.',

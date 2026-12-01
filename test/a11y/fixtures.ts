@@ -130,6 +130,7 @@ import {
     CaomeiStepperTitle,
     CaomeiStepperTrigger,
     CaomeiSubMenu,
+    CaomeiSwipeAction,
     CaomeiSwitch,
     CaomeiTabbar,
     CaomeiTabbarItem,
@@ -452,6 +453,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
         },
         requiredSelectors: ['.caomei-action-sheet', '.caomei-action-sheet__cancel'],
     },
+    { name: 'CaomeiSwipeAction', root: CaomeiSwipeAction, definition: { components: { CaomeiSwipeAction }, template: '<CaomeiSwipeAction :open="true" :action-width="72"><div>任务内容</div><template #start><button type="button">完成</button></template><template #end><button type="button">删除</button></template></CaomeiSwipeAction>' } },
     { name: 'CaomeiEmpty', root: CaomeiEmpty, definition: { components: { CaomeiEmpty }, template: '<CaomeiEmpty title="还没有任何项目" description="创建第一个项目后，它会出现在这里。" />' } },
     {
         name: 'CaomeiEditable',
@@ -641,4 +643,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 99
+export const A11Y_FIXTURE_BUDGET = 100

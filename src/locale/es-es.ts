@@ -129,6 +129,26 @@ const esES: CaomeiLocaleMessages = {
         loading: 'Cargando',
         bar: 'Progreso',
     },
+    infiniteScroll: {
+        loading: 'Cargando…',
+        finished: 'No hay más elementos',
+        error: 'Error al cargar',
+        retry: 'Toca para reintentar',
+    },
+    pullRefresh: {
+        pulling: 'Desliza para actualizar',
+        release: 'Suelta para actualizar',
+        refreshing: 'Actualizando…',
+    },
+    dragSort: {
+        moveUp: 'Subir',
+        moveDown: 'Bajar',
+        moved: 'Movido a la posición {position}',
+    },
+    swipeAction: {
+        startLabel: 'Acciones iniciales',
+        endLabel: 'Acciones finales',
+    },
     richTextEditor: {
         loading: 'Cargando editor…',
         loadFailed: 'No se pudo cargar el editor. Asegúrate de que md-editor-v3 esté instalado.',

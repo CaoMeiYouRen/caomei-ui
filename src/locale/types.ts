@@ -152,9 +152,29 @@ export interface CaomeiLocaleMessages {
         medium: string
         strong: string
     }
+    dragSort: {
+        moveUp: string
+        moveDown: string
+        moved: string
+    }
+    infiniteScroll: {
+        loading: string
+        finished: string
+        error: string
+        retry: string
+    }
+    swipeAction: {
+        startLabel: string
+        endLabel: string
+    }
     progress: {
         loading: string
         bar: string
+    }
+    pullRefresh: {
+        pulling: string
+        release: string
+        refreshing: string
     }
     richTextEditor: {
         loading: string

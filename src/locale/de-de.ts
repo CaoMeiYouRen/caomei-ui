@@ -129,6 +129,26 @@ const deDE: CaomeiLocaleMessages = {
         loading: 'Wird geladen',
         bar: 'Fortschritt',
     },
+    infiniteScroll: {
+        loading: 'Wird geladen…',
+        finished: 'Keine weiteren Einträge',
+        error: 'Laden fehlgeschlagen',
+        retry: 'Zum Wiederholen tippen',
+    },
+    pullRefresh: {
+        pulling: 'Zum Aktualisieren ziehen',
+        release: 'Zum Aktualisieren loslassen',
+        refreshing: 'Aktualisieren…',
+    },
+    dragSort: {
+        moveUp: 'Nach oben',
+        moveDown: 'Nach unten',
+        moved: 'An Position {position} verschoben',
+    },
+    swipeAction: {
+        startLabel: 'Aktionen am Anfang',
+        endLabel: 'Aktionen am Ende',
+    },
     richTextEditor: {
         loading: 'Editor wird geladen…',
         loadFailed: 'Editor konnte nicht geladen werden. Stelle sicher, dass md-editor-v3 installiert ist.',

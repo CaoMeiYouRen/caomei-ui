@@ -129,6 +129,26 @@ const ruRU: CaomeiLocaleMessages = {
         loading: 'Загрузка',
         bar: 'Прогресс',
     },
+    infiniteScroll: {
+        loading: 'Загрузка…',
+        finished: 'Больше нет элементов',
+        error: 'Не удалось загрузить',
+        retry: 'Нажмите для повтора',
+    },
+    pullRefresh: {
+        pulling: 'Потяните для обновления',
+        release: 'Отпустите для обновления',
+        refreshing: 'Обновление…',
+    },
+    dragSort: {
+        moveUp: 'Переместить вверх',
+        moveDown: 'Переместить вниз',
+        moved: 'Перемещено на позицию {position}',
+    },
+    swipeAction: {
+        startLabel: 'Действия в начале',
+        endLabel: 'Действия в конце',
+    },
     richTextEditor: {
         loading: 'Загрузка редактора…',
         loadFailed: 'Не удалось загрузить редактор. Убедитесь, что md-editor-v3 установлен.',

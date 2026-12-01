@@ -113,6 +113,7 @@
 
 - [ActionSheet 操作面板](./action-sheet)：从底部弹出的操作列表，以 Drawer 的底部抽屉组合实现；支持分组、危险项、取消项与选择后关闭。
 - [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
+- [SwipeAction 滑动操作](./swipe-action)：列表行左右滑动展开行首 / 行尾动作，手势有方向锁定与阈值回弹；动作按钮常驻 DOM，键盘聚焦即展开。
 - [Tabbar 标签栏](./tabbar)：移动端顶层视图切换的展示层，维护 `v-model` 选中值与 `aria-current`；不接 vue-router、不做页面切换。
 
 ## 高级组件

@@ -129,6 +129,26 @@ const enUS: CaomeiLocaleMessages = {
         loading: 'Loading',
         bar: 'Progress',
     },
+    infiniteScroll: {
+        loading: 'Loading…',
+        finished: 'No more items',
+        error: 'Failed to load',
+        retry: 'Tap to retry',
+    },
+    pullRefresh: {
+        pulling: 'Pull to refresh',
+        release: 'Release to refresh',
+        refreshing: 'Refreshing…',
+    },
+    dragSort: {
+        moveUp: 'Move up',
+        moveDown: 'Move down',
+        moved: 'Moved to position {position}',
+    },
+    swipeAction: {
+        startLabel: 'Start actions',
+        endLabel: 'End actions',
+    },
     richTextEditor: {
         loading: 'Loading editor…',
         loadFailed: 'Failed to load the editor. Make sure md-editor-v3 is installed.',

@@ -140,6 +140,7 @@ export const caomeiComponents = [
     'CaomeiStepperTitle',
     'CaomeiStepperTrigger',
     'CaomeiSubMenu',
+    'CaomeiSwipeAction',
     'CaomeiSwitch',
     'CaomeiTabbar',
     'CaomeiTabbarItem',

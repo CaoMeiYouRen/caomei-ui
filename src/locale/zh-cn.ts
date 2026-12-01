@@ -129,6 +129,26 @@ const zhCN: CaomeiLocaleMessages = {
         loading: '加载中',
         bar: '进度',
     },
+    infiniteScroll: {
+        loading: '加载中',
+        finished: '没有更多了',
+        error: '加载失败',
+        retry: '点击重试',
+    },
+    pullRefresh: {
+        pulling: '下拉刷新',
+        release: '松开刷新',
+        refreshing: '正在刷新…',
+    },
+    dragSort: {
+        moveUp: '上移',
+        moveDown: '下移',
+        moved: '已移动到第 {position} 项',
+    },
+    swipeAction: {
+        startLabel: '行首操作',
+        endLabel: '行尾操作',
+    },
     richTextEditor: {
         loading: '正在加载编辑器…',
         loadFailed: '编辑器加载失败，请确认已安装 md-editor-v3',

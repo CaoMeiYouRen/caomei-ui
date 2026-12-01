@@ -64,6 +64,7 @@ import {
 | `datePicker` | `label` `range` `rangeStart` `rangeEnd` `time` `hour` `minute` `second` `prevYear` `nextYear` | DatePicker |
 | `dialog` | `label` `close` | Dialog |
 | `drawer` | `label` `close` | Drawer |
+| `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
 | `image` | `label` `preview` `close` | Image |
 | `input` | `clear` | Input |
@@ -73,10 +74,12 @@ import {
 | `multiSelect` | `open` `remove` `empty` `clear` | MultiSelect、Combobox |
 | `navBar` | `label` `back` | NavBar |
 | `pagination` | `label` `first` `previous` `next` `last` `page` `rowsPerPage` | Paginator |
+| `infiniteScroll` | `loading` `finished` `error` `retry` | InfiniteScroll |
 | `password` | `show` `hide` `prompt` `weak` `medium` `strong` | Password |
 | `progress` | `loading` `bar` | ProgressBar / ProgressSpinner / AutoComplete / DataTable / DataView |
 | `qrcode` | `label` `loading` `loadFailed` | QRCode |
 | `rating` | `label` `readonlyLabel` `valueLabel` | Rating |
+| `pullRefresh` | `pulling` `release` `refreshing` | PullRefresh |
 | `richTextEditor` | `loading` `loadFailed` | RichTextEditor |
 | `select` | `clear` | Select |
 | `slider` | `thumb` `minimum` `maximum` | Slider |
@@ -84,6 +87,7 @@ import {
 | `splitter` | `resize` | Splitter |
 | `stepper` | `label` | Stepper |
 | `tag` | `close` | Tag |
+| `swipeAction` | `startLabel` `endLabel` | SwipeAction |
 | `table` | `empty` `selectAll` `selectRow` `expandRowGroup` `collapseRowGroup` `expandRow` `collapseRow` `columnResize` | DataTable |
 | `tabbar` | `label` | Tabbar |
 | `tagsInput` | `clear` | TagsInput |
@@ -125,16 +129,16 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | 语言标识 | 本地名称 | 分发形态 | 键覆盖 | 复核状态 |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | 预注册 | 123 / 123 | 基准 |
-| `en-US` | English | 预注册 | 123 / 123 | 未单独复核 |
-| `zh-TW` | 繁體中文 | 子路径 | 123 / 123 | 已复核 |
-| `ja-JP` | 日本語 | 子路径 | 123 / 123 | 已复核 |
-| `ko-KR` | 한국어 | 子路径 | 123 / 123 | 已复核 |
-| `es-ES` | Español | 子路径 | 123 / 123 | 未复核 |
-| `fr-FR` | Français | 子路径 | 123 / 123 | 未复核 |
-| `de-DE` | Deutsch | 子路径 | 123 / 123 | 未复核 |
-| `ru-RU` | Русский | 子路径 | 123 / 123 | 未复核 |
-| `pt-BR` | Português (Brasil) | 子路径 | 123 / 123 | 未复核 |
+| `zh-CN` | 简体中文 | 预注册 | 135 / 135 | 基准 |
+| `en-US` | English | 预注册 | 135 / 135 | 未单独复核 |
+| `zh-TW` | 繁體中文 | 子路径 | 135 / 135 | 已复核 |
+| `ja-JP` | 日本語 | 子路径 | 135 / 135 | 已复核 |
+| `ko-KR` | 한국어 | 子路径 | 135 / 135 | 已复核 |
+| `es-ES` | Español | 子路径 | 135 / 135 | 未复核 |
+| `fr-FR` | Français | 子路径 | 135 / 135 | 未复核 |
+| `de-DE` | Deutsch | 子路径 | 135 / 135 | 未复核 |
+| `ru-RU` | Русский | 子路径 | 135 / 135 | 未复核 |
+| `pt-BR` | Português (Brasil) | 子路径 | 135 / 135 | 未复核 |
 
 > 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 5 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。
 

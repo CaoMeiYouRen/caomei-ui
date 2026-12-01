@@ -129,6 +129,26 @@ const koKR: CaomeiLocaleMessages = {
         loading: '로딩 중',
         bar: '진행률',
     },
+    infiniteScroll: {
+        loading: '불러오는 중',
+        finished: '더 이상 없습니다',
+        error: '불러오기 실패',
+        retry: '탭하여 다시 시도',
+    },
+    pullRefresh: {
+        pulling: '당겨서 새로고침',
+        release: '놓아서 새로고침',
+        refreshing: '새로고침 중…',
+    },
+    dragSort: {
+        moveUp: '위로 이동',
+        moveDown: '아래로 이동',
+        moved: '{position}번째로 이동했습니다',
+    },
+    swipeAction: {
+        startLabel: '행 시작 작업',
+        endLabel: '행 끝 작업',
+    },
     richTextEditor: {
         loading: '에디터 불러오는 중…',
         loadFailed: '에디터를 불러오지 못했습니다. md-editor-v3 설치 여부를 확인하세요.',

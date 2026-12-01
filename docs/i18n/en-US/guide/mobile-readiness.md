@@ -4,11 +4,11 @@
 
 ## How this table is built
 
-- Rows = every component page under `docs/components/` (**72 rows**, excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`).
+- Rows = **registered matrix pages** (currently **73 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. Another 21 newer component pages (`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) are not in this matrix yet and will be added in a later documentation window.
 - Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **56 rows** carry a §3 pattern (Source gives the number) and **16 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
-- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and yields 72 (NavBar is the 72nd page added in Phase 41). The two sets differ; see the note at the end.
+- Counts: **57 rows** carry a §3 pattern (Source gives the number) and **16 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
+- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 73 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort); the 21 pages above are not included. The two sets differ; see the note at the end.
 
 ## Matrix
 
@@ -20,7 +20,7 @@
 | `auto-complete` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
 | `avatar` | Fixed size (24 / 32 / 40px tiers), does not scale with the viewport | same | same | Fixed-size element: position and spacing follow the container | — | §3 #15 |
 | `back-top` | Fixed bottom-right, size from the button token | same | same | Fixed overlay: offsets add the safe-area tokens | Not measured separately | No dedicated rule |
-| `badge` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
+| `badge` | Inline box: content width plus a minimum (sm / md are 16 / 20px, lg uses the control height-sm token); does not scale with the viewport | same | same | Laid out by content | Overflows by content in an extremely narrow container; never shrinks text | §3 #15 |
 | `breadcrumb` | Hit area ≥24×24 (visual box unchanged) | same | — | Invisible extension | P0 / P1 / P2 delivered | §3 #16 |
 | `button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `button-group` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
@@ -45,25 +45,25 @@
 | `dropdown-menu` | Panel ≤ available width; long options ellipsized | same | content-driven (min-width 9rem) | Panel stays within available width | — | §3 #3 |
 | `empty` | Title / description wrap, no horizontal overflow | same | same | Only padding tightens | — | §3 #21 |
 | `file-upload` | File name min-width:0 + ellipsis | same | same | Long text ellipsized | — | §3 #13 |
-| `float-label` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
-| `form` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `float-label` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `form` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `image` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `input` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16 |
-| `input-group` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
-| `input-number` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 |
+| `input` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14 / #16 |
+| `input-group` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `input-number` | Width 100%, default cap `--caomei-input-number-max-width` (12rem) | same | same; touch density removes the cap | Stops stretching past the cap; fills the container under `data-density="touch"` | — | §3 #14 |
 | `input-otp` | width:100%, capped by the container | same | same | Follows the container (wraps when over-wide) | — | §3 #14（口径 · §3 未逐条登记） |
 | `menu` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `message` | Adapts to the container | same | same | Follows the container | — | §3 #15 / #16 |
 | `multi-select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
 | `nav-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `paginator` | Wraps automatically | same | single line | Wraps | — | §3 #11 |
-| `password` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `password` | Field width 100%, follows the container | same | same | Follows the container; no viewport max-width token | — | §3 #14（口径 · §3 未逐条登记） |
 | `popconfirm` | Panel width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
 | `popover` | Panel max-width = min(20rem, available width), scrollable | same | same | Portal panel converges to available width | — | §3 #23 |
 | `progress-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `progress-spinner` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `radio-group` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
-| `rating` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `radio-group` | Block-level flex; width follows the container, options laid out by content | same | same | Follows the container; the optional button group wraps (`row wrap`) | — | §3 #14 / #16（口径 · §3 未逐条登记） |
+| `rating` | Inline box: icons laid out by size × count; does not stretch | same | same | By content; icons keep their size in narrow containers | — | §3 #14（口径 · §3 未逐条登记） |
 | `result` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `rich-text-editor` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `row` | Breakpoint span/offset/order overrides | same (sm wins) | same (md tier) | Narrow tiers override wide ones | — | §3 #18 |
@@ -73,6 +73,7 @@
 | `slider` | width:100%, 120px track floor | same | same | Follows the container | Track overflows under a 120px container | §3 #14 / #16 |
 | `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
 | `stepper` | Compresses with the container (no auto direction) | same | equal-width horizontal | Consumer switches to vertical | No automatic direction change; degrades in very narrow containers (not fixed for now, see Backlog §1.5) | §3 #10 |
+| `swipe-action` | Content follows the horizontal gesture; action width comes from the content | same | same | Vertical scrolling wins: an axis rejection hands control back to the page; keyboard focus opens the side | Not measured separately | §3 #10 (gesture layer) |
 | `switch` | Fixed 40×22 visual box with a ≥24×24 hit area | same | same | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `tabs` | List scrolls horizontally | same | single line | Horizontal scroll | — | §3 #12 |

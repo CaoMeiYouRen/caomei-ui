@@ -125,7 +125,7 @@
 
 ### 搜索栏（SearchBar 配方）
 
-搜索栏由 `Input` + `InputGroup` + `Button` 组合而成，库内**不提供** SearchBar 组件（组件化留待第二处真实复用取证）。四条路径必须都有去处：清除、取消、提交、空态。
+搜索栏由 `Input` + `InputGroup` + `Button` 组合而成，库内**不提供** SearchBar 组件（组件化留待第二处真实复用取证；`SearchBar` 已按 2026-12-01 裁定进入重新评估批次，见 [Backlog §1.5](../plan/backlog.md)）。四条路径必须都有去处：清除、取消、提交、空态。
 
 <demo
     vue="../examples/mobile/search-bar.vue"

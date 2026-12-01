@@ -32,13 +32,13 @@ function optionElements(wrapper: ReturnType<typeof mount>): NodeListOf<HTMLEleme
     if (controlsId) {
         const panel = document.getElementById(controlsId)
         if (panel) {
-            return panel.querySelectorAll<HTMLElement>('[role="option"]')
+            return panel.querySelectorAll<HTMLElement>('[role="option"]:not(.caomei-auto-complete__empty)')
         }
     }
     // 回退：面板在 wrapper 内（非 Portal 模式）
     const panelInWrapper = wrapper.find('[role="listbox"]')
     if (panelInWrapper.exists()) {
-        return panelInWrapper.element.querySelectorAll<HTMLElement>('[role="option"]')
+        return panelInWrapper.element.querySelectorAll<HTMLElement>('[role="option"]:not(.caomei-auto-complete__empty)')
     }
     return document.querySelectorAll<HTMLElement>('[role="option"]')
 }
@@ -482,6 +482,10 @@ describe('CaomeiAutoComplete', () => {
         await expectSettled(() => {
             expect(optionElements(filtered)).toHaveLength(0)
         })
+        // 2.12 起空态也是 `role="option"`，但标记 aria-disabled 且不计入可选项
+        const empty = document.querySelector('.caomei-auto-complete__empty')
+        expect(empty?.getAttribute('role')).toBe('option')
+        expect(empty?.getAttribute('aria-disabled')).toBe('true')
 
         filtered.unmount()
 

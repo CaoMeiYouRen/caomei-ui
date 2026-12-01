@@ -10,7 +10,7 @@ import { computed, inject, ref } from 'vue'
 import { CaomeiIcon } from '../../icons'
 import CaomeiDropdownMenuItem from './dropdown-menu-item.vue'
 import CaomeiDropdownMenuSeparator from './dropdown-menu-separator.vue'
-import { triggerElementKey } from '../_shared/trigger-element'
+import { openStateKey, triggerElementKey } from '../_shared/trigger-element'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { DropdownMenuContentProps, DropdownMenuModelItem } from './types'
 
@@ -18,8 +18,13 @@ defineOptions({ name: 'CaomeiDropdownMenuContent', inheritAttrs: false })
 
 const contentRef = ref<{ $el?: unknown } | null>(null)
 const triggerRef = inject(triggerElementKey, null)
+const openState = inject(openStateKey, null)
 
-const { release, sync } = useOpenStateIsolation(contentRef, () => [triggerRef?.value])
+const { release, sync } = useOpenStateIsolation(
+    contentRef,
+    () => [triggerRef?.value],
+    openState ? (): boolean => openState.value : undefined,
+)
 
 const props = withDefaults(defineProps<DropdownMenuContentProps>(), {
     side: 'bottom',

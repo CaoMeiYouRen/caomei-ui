@@ -1,4 +1,4 @@
-import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
+import { DOMWrapper, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { computed, nextTick } from 'vue'
 import { expectSettled } from '../../../test/helpers/settle'
@@ -18,8 +18,7 @@ afterEach(() => {
 })
 
 async function flush() {
-    await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 function mountPicker(

@@ -1,4 +1,4 @@
-import { DOMWrapper, mount } from '@vue/test-utils'
+import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { computed, defineComponent, nextTick, ref } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { caomeiLocaleCodeKey, caomeiLocaleKey } from '../../composables/use-locale'
@@ -28,7 +28,7 @@ describe('CaomeiDatePicker 打开态隔离', () => {
 
         const wrapper = mountPicker()
         await wrapper.get('.caomei-date-picker').trigger('click')
-        await nextTick()
+        await flushPromises()
 
         expect(background.hasAttribute('inert')).toBe(true)
         expect(background.getAttribute('aria-hidden')).toBe('true')

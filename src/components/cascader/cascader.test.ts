@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { CascaderValue } from './types'
@@ -47,8 +47,7 @@ function mountCascader(initial: CascaderValue[] = [], extra: Record<string, unkn
 
 async function open(wrapper: ReturnType<typeof mountCascader>['wrapper']): Promise<void> {
     await wrapper.get('.caomei-cascader__trigger').trigger('click')
-    await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 describe('CaomeiCascader', () => {

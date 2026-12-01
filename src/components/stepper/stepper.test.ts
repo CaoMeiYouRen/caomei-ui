@@ -105,7 +105,7 @@ describe('CaomeiStepper', () => {
         expect(wrapper.findAll('.caomei-stepper__separator')).toHaveLength(2)
     })
 
-    it('无描述步骤不输出悬空 aria-describedby，有描述时指向描述元素', async () => {
+    it('无描述步骤不输出悬空 aria-describedby；标题与描述共同构成可访问名', async () => {
         const wrapper = mount(CaomeiStepper, {
             props: { defaultValue: 1 },
             attachTo: document.body,
@@ -139,13 +139,21 @@ describe('CaomeiStepper', () => {
 
         const triggers = wrapper.findAll('.caomei-stepper__trigger')
         expect(triggers[0].attributes('aria-describedby')).toBeUndefined()
+        const titleId = triggers[0].attributes('aria-labelledby')
+        expect(titleId).toBeTruthy()
+        expect(document.getElementById(titleId as string)?.textContent).toContain('账户')
 
-        const describedBy = triggers[1].attributes('aria-describedby')
-        expect(describedBy).toBeTruthy()
-        expect(document.getElementById(describedBy as string)?.textContent).toContain('补充资料')
+        // Reka 2.12：描述并入可访问名，不再单独作为 aria-describedby
+        expect(triggers[1].attributes('aria-describedby')).toBeUndefined()
+        const labelledBy = triggers[1].attributes('aria-labelledby')
+        expect(labelledBy).toBeTruthy()
+        const references = (labelledBy as string).split(/\s+/)
+        expect(references).toHaveLength(2)
+        expect(document.getElementById(references[0])?.textContent).toContain('资料')
+        expect(document.getElementById(references[1])?.textContent).toContain('补充资料')
     })
 
-    it('无标题步骤不输出悬空 aria-labelledby，有标题时指向标题元素', async () => {
+    it('无标题步骤以描述命名，有标题时指向标题元素', async () => {
         const wrapper = mount(CaomeiStepper, {
             props: { defaultValue: 1 },
             attachTo: document.body,
@@ -177,8 +185,10 @@ describe('CaomeiStepper', () => {
         await flush()
 
         const triggers = wrapper.findAll('.caomei-stepper__trigger')
-        expect(triggers[0].attributes('aria-labelledby')).toBeUndefined()
-        expect(triggers[0].attributes('aria-describedby')).toBeTruthy()
+        const descriptionId = triggers[0].attributes('aria-labelledby')
+        expect(descriptionId).toBeTruthy()
+        expect(document.getElementById(descriptionId as string)?.textContent).toContain('仅描述')
+        expect(triggers[0].attributes('aria-describedby')).toBeUndefined()
 
         const labelledBy = triggers[1].attributes('aria-labelledby')
         expect(labelledBy).toBeTruthy()
@@ -212,7 +222,7 @@ describe('CaomeiStepper', () => {
         expect(wrapper.findAll('.caomei-stepper__trigger')[0].attributes('aria-describedby')).toBe('external-hint')
     })
 
-    it('运行时增删描述时 aria-describedby 随之出现与消失', async () => {
+    it('运行时增删描述时 aria-labelledby 的引用目标随之出现与消失', async () => {
         const showDescription = ref(true)
         const wrapper = mount(CaomeiStepper, {
             props: { defaultValue: 1 },
@@ -240,15 +250,17 @@ describe('CaomeiStepper', () => {
         await flush()
 
         const trigger = () => wrapper.findAll('.caomei-stepper__trigger')[0]
-        expect(trigger().attributes('aria-describedby')).toBeTruthy()
+        const descriptionIds = () => (trigger().attributes('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
+        expect(descriptionIds()).toHaveLength(2)
 
         showDescription.value = false
         await flush()
-        expect(trigger().attributes('aria-describedby')).toBeUndefined()
+        // 标题仍在：可访问名只保留标题引用，不产生悬空引用
+        expect(descriptionIds()).toHaveLength(1)
 
         showDescription.value = true
         await flush()
-        expect(trigger().attributes('aria-describedby')).toBeTruthy()
+        expect(descriptionIds()).toHaveLength(2)
     })
 
     it('SSR 直出不带引用型属性（水合后建立，服务端 HTML 无悬空引用）', async () => {

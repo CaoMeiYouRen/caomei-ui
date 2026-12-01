@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PopoverContent, PopoverPortal } from 'reka-ui'
 import { inject, ref } from 'vue'
-import { triggerElementKey } from '../_shared/trigger-element'
+import { openStateKey, triggerElementKey } from '../_shared/trigger-element'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { PopoverContentProps } from './types'
 
@@ -17,8 +17,13 @@ const emit = defineEmits<{
 
 const contentRef = ref<{ $el?: unknown } | null>(null)
 const triggerRef = inject(triggerElementKey, null)
+const openState = inject(openStateKey, null)
 
-const { release, sync } = useOpenStateIsolation(contentRef, () => [triggerRef?.value])
+const { release, sync } = useOpenStateIsolation(
+    contentRef,
+    () => [triggerRef?.value],
+    openState ? (): boolean => openState.value : undefined,
+)
 
 /** 先同步隔离面，再把事件交给复合层（如 Popconfirm 聚焦确认按钮）。 */
 function onOpenAutoFocus(event: Event): void {

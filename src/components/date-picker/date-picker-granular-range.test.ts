@@ -1,4 +1,4 @@
-import { DOMWrapper, mount } from '@vue/test-utils'
+import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CaomeiDatePicker } from './index'
@@ -21,7 +21,7 @@ describe('CaomeiDatePicker selectionMode="month-range" / "year-range"', () => {
     async function openPicker(props: Record<string, unknown>) {
         const wrapper = mountPicker(props)
         await wrapper.get('.caomei-date-picker').trigger('click')
-        await nextTick()
+        await flushPromises()
         return wrapper
     }
 

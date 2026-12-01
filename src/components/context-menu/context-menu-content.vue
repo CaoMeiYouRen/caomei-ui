@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ContextMenuContent, ContextMenuPortal } from 'reka-ui'
-import { computed, inject, ref } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { CaomeiIcon } from '../../icons'
-import { onBeforeUnmount, onMounted } from 'vue'
-import { panelElementKey, triggerElementKey } from '../_shared/trigger-element'
+import { openStateKey, panelElementKey, triggerElementKey } from '../_shared/trigger-element'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import CaomeiContextMenuItem from './context-menu-item.vue'
 import CaomeiContextMenuSeparator from './context-menu-separator.vue'
@@ -18,13 +17,19 @@ const props = withDefaults(defineProps<ContextMenuContentProps>(), {
 
 const contentRef = ref<{ $el?: unknown } | null>(null)
 const triggerRef = inject(triggerElementKey, null)
+const openState = inject(openStateKey, null)
 const panelEl = inject(panelElementKey, null)
 
-onMounted(() => {
+/** 内容为异步组件：`$el` 在动态导入完成后才就绪，故在内容挂载事件与下一拍各补一次 */
+function updatePanelEl(): void {
     const element = contentRef.value?.$el
     if (panelEl && element instanceof HTMLElement) {
         panelEl.value = element
     }
+}
+
+onMounted(() => {
+    void nextTick(updatePanelEl)
 })
 
 onBeforeUnmount(() => {
@@ -33,7 +38,17 @@ onBeforeUnmount(() => {
     }
 })
 
-const { release, sync } = useOpenStateIsolation(contentRef, () => [triggerRef?.value])
+const { release, sync } = useOpenStateIsolation(
+    contentRef,
+    () => [triggerRef?.value],
+    openState ? (): boolean => openState.value : undefined,
+)
+
+/** 先记录面板根，再交给隔离逻辑重算 */
+function onOpenAutoFocus(): void {
+    updatePanelEl()
+    sync()
+}
 
 const items = computed(() => props.model ?? [])
 
@@ -50,7 +65,7 @@ function onModelSelect(item: ContextMenuModelItem, event: Event): void {
             :loop="loop"
             :force-mount="forceMount"
             class="caomei-context-menu__content"
-            @open-auto-focus="sync"
+            @open-auto-focus="onOpenAutoFocus"
             @close-auto-focus="release"
         >
             <template

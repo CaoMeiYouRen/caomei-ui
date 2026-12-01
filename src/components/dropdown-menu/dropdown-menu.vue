@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DropdownMenuRoot } from 'reka-ui'
 import { provide, ref } from 'vue'
-import { triggerElementKey } from '../_shared/trigger-element'
+import { openStateKey, triggerElementKey } from '../_shared/trigger-element'
 import type { DropdownMenuProps } from './types'
 
 // 根为逻辑容器（Reka DropdownMenuRoot 不渲染 DOM），不继承 attrs；
@@ -17,6 +17,7 @@ const open = defineModel<boolean>('open', { default: false })
 /** 触发器元素：由 CaomeiDropdownMenuTrigger 写入，内容组件读取以保留为隔离面的第二根 */
 const triggerEl = ref<HTMLElement | null>(null)
 provide(triggerElementKey, triggerEl)
+provide(openStateKey, open)
 </script>
 
 <template>

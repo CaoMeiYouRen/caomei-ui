@@ -1,6 +1,5 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
 import { CaomeiTreeSelect } from './index'
 
 interface Item {
@@ -18,8 +17,7 @@ const tree: Item[] = [
 ]
 
 async function flush(): Promise<void> {
-    await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 function field(): HTMLButtonElement {

@@ -10,6 +10,14 @@ import type { InjectionKey, Ref } from 'vue'
 export const triggerElementKey: InjectionKey<Ref<HTMLElement | null>> = Symbol('caomeiTriggerElement')
 
 /**
+ * 浮层开合态：根组件 provide，内容组件读取。
+ *
+ * 用途：打开态隔离优先按根组件的 `open` 同步回退，而不是只看内容根的 `data-state`。
+ * Reka 2.12 的内容为异步组件，`data-state` 要等动态导入完成才可观察，关闭回退会被拖后。
+ */
+export const openStateKey: InjectionKey<Readonly<Ref<boolean>>> = Symbol('caomeiOpenState')
+
+/**
  * 打开前的焦点元素：由浮层触发器在 `pointerdown` 捕获阶段写入（此时浏览器尚未因后续
  * mousedown 改变焦点），根组件在打开时读取并用于关闭后的焦点归还。
  */

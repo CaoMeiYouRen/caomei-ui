@@ -12,9 +12,9 @@ const { theme } = useData()
 pnpm add caomei-ui
 ```
 
-> 当前最新版本为 **v{{ theme.version }}**（样式入口为 `caomei-ui/theme.css`；破坏性形态变更与下游修复指引见[版本与兼容策略](./version-policy.md)）。1.x 起遵循语义化版本兼容承诺（破坏性变更仅随 `major` 发布，冻结面与弃用政策见该页）；组件库以 Vue 3.5+ 作为 peer 依赖。规划与进展见 [路线图](../plan/roadmap.md)。
+> 当前最新版本为 **v{{ theme.version }}**（样式入口为 `caomei-ui/theme.css`；破坏性形态变更与下游修复指引见[版本与兼容策略](./version-policy.md)）。1.x 起遵循语义化版本兼容承诺（破坏性变更仅随 `major` 发布，冻结面与弃用政策见该页）；组件库以 Vue 3.5 作为 peer 依赖（具体下限见 `package.json` 的 `peerDependencies.vue`）。规划与进展见 [路线图](../plan/roadmap.md)。
 
-Vue 3.5+ 需在项目中自行安装。此外**部分组件带可选 peer 依赖**：`CaomeiRichTextEditor` → `md-editor-v3`、`CaomeiChart` → `vue-echarts` + `echarts`（`CaomeiQRCode` 的 `qrcode` 编码器已是**直接依赖**，随本库安装，不使用该组件时会被摇树丢弃）。`pnpm add` 不会强制拉取它们，公共类型面也不引用；未安装时构建不再失败（加载器使用运行期说明符），但**浏览器使用需由消费方导入内核与样式，并通过 `kernel` 传入**（示例见对应组件页）。
+Vue 3.5.x 需在项目中自行安装（下限见 peer 声明）。此外**部分组件带可选 peer 依赖**：`CaomeiRichTextEditor` → `md-editor-v3`、`CaomeiChart` → `vue-echarts` + `echarts`（`CaomeiQRCode` 的 `qrcode` 编码器已是**直接依赖**，随本库安装，不使用该组件时会被摇树丢弃）。`pnpm add` 不会强制拉取它们，公共类型面也不引用；未安装时构建不再失败（加载器使用运行期说明符），但**浏览器使用需由消费方导入内核与样式，并通过 `kernel` 传入**（示例见对应组件页）。
 
 需要本地联调时，下游项目也可通过[本地联调](./local-linking.md)消费本地构建产物。
 

@@ -1,4 +1,4 @@
-import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
+import { DOMWrapper, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { computed, nextTick, ref } from 'vue'
 import { caomeiLocaleKey } from '../../composables/use-locale'
@@ -12,7 +12,7 @@ afterEach(() => {
 
 async function flush() {
     await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 function mountSplit(

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, nextTick, vShow, withDirectives } from 'vue'
@@ -20,7 +20,7 @@ function getPanel(): HTMLElement | null {
 async function openByFocus(element: HTMLElement): Promise<void> {
     element.dispatchEvent(new FocusEvent('focus'))
     await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 /** 指针进入走 Provider 的延迟（默认 700ms），故需轮询等待面板出现 */

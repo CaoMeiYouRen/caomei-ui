@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import {
@@ -99,15 +99,13 @@ describe('CaomeiPopover 打开态隔离', () => {
 
         const wrapper = mountPopover()
         await wrapper.get('button').trigger('click')
-        await nextTick()
-        await nextTick()
+        await flushPromises()
 
         expect(background.hasAttribute('inert')).toBe(true)
         expect(background.getAttribute('aria-hidden')).toBe('true')
 
         await wrapper.get('button').trigger('keydown', { key: 'Escape' })
-        await nextTick()
-        await nextTick()
+        await flushPromises()
         expect(background.hasAttribute('inert')).toBe(false)
 
         wrapper.unmount()
@@ -124,16 +122,14 @@ describe('CaomeiPopover 锁定背景', () => {
         const wrapper = mountPopover(rootProps, contentProps)
 
         ;(getTrigger() as HTMLElement).click()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
         await flushMacroTask()
         // 前置：派发前后续断言都以「确实已展开」为基线，避免未打开时空转通过
         expect(getContent(), '派发前面板应已展开').not.toBeNull()
 
         document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
         await flushMacroTask()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
         await nextTick()
         return wrapper
     }
@@ -179,8 +175,7 @@ describe('CaomeiPopover', () => {
         const wrapper = mountPopover()
 
         ;(getTrigger() as HTMLElement).click()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
 
         const trigger = getTrigger() as HTMLElement
         const content = getContent() as HTMLElement
@@ -211,8 +206,7 @@ describe('CaomeiPopover', () => {
 
         expect(getContent()).not.toBeNull()
         ;(document.querySelector('.caomei-popover__close') as HTMLElement).click()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
 
         expect(open.value).toBe(false)
         expect(getTrigger()?.getAttribute('aria-expanded')).toBe('false')
@@ -226,8 +220,7 @@ describe('CaomeiPopover', () => {
         await nextTick()
 
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-        await nextTick()
-        await nextTick()
+        await flushPromises()
 
         expect(open.value).toBe(false)
         expect(getTrigger()?.getAttribute('aria-expanded')).toBe('false')

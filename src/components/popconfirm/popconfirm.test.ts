@@ -1,11 +1,11 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { CaomeiPopconfirm } from './index'
 
 async function flush(): Promise<void> {
     await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 const mounted: ReturnType<typeof mount>[] = []

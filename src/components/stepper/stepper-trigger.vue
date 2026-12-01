@@ -33,20 +33,26 @@ const forwardedAttrs = computed<Record<string, unknown>>(() => {
 })
 
 /**
- * 关联目标缺席时条件输出引用型属性：Reka 无条件绑定 `aria-describedby` / `aria-labelledby`，
- * 而目标只在 `CaomeiStepperDescription` / `CaomeiStepperTitle` 渲染时落 DOM，缺席即悬空引用。
- * 使用方显式提供的非空取值优先（与库内「显式 > 派生」口径一致）。
+ * 关联目标缺席时条件输出引用型属性：目标只在 `CaomeiStepperTitle` / `CaomeiStepperDescription`
+ * 渲染时落 DOM，缺席即悬空引用。使用方显式提供的非空取值优先（与库内「显式 > 派生」口径一致）。
  *
- * 已知取舍（SSR）：在位计数在挂载期登记，服务端渲染恒为 0——含描述步骤的服务端 HTML 也不带
- * `aria-describedby` / `aria-labelledby`，关联在水合后建立。服务端与客户端首帧一致（均省略）故无
- * hydration mismatch；描述本身在触发器内容内、可读性不受影响。原始 HTML 永不产生悬空引用。
+ * Reka 2.12 起把描述并入触发器的可访问名（`aria-labelledby` 同时指向标题与描述 id），
+ * `aria-describedby` 只在使用方另行提供 `aria-label` / `aria-labelledby` 时输出。这里不再
+ * 强制拆回旧语义，只在**两个目标都缺席**时清空 `aria-labelledby`、描述缺席时清空
+ * `aria-describedby`，既保留上游命名，又避免悬空引用。
+ *
+ * 已知取舍（SSR）：在位计数在挂载期登记，服务端渲染恒为 0——服务端 HTML 也不带
+ * `aria-labelledby` / `aria-describedby`，关联在水合后建立。服务端与客户端首帧一致（均省略）故无
+ * hydration mismatch；标题与描述本身在触发器内容内、可读性不受影响。原始 HTML 永不产生悬空引用。
  */
 const idrefBinds = computed<Record<string, string | undefined>>(() => {
     const binds: Record<string, string | undefined> = {}
-    if (!isExplicit(attrs['aria-describedby']) && (presence?.description ?? 0) === 0) {
+    const hasTitle = (presence?.title ?? 0) > 0
+    const hasDescription = (presence?.description ?? 0) > 0
+    if (!isExplicit(attrs['aria-describedby']) && !hasDescription) {
         binds['aria-describedby'] = undefined
     }
-    if (!isExplicit(attrs['aria-labelledby']) && (presence?.title ?? 0) === 0) {
+    if (!isExplicit(attrs['aria-labelledby']) && !hasTitle && !hasDescription) {
         binds['aria-labelledby'] = undefined
     }
     return binds

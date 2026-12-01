@@ -1,6 +1,6 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, h, nextTick, ref } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import { TooltipRoot } from 'reka-ui'
 import {
     CaomeiTooltip,
@@ -108,7 +108,7 @@ describe('CaomeiTooltip', () => {
 
     it('展开时面板输出 role=tooltip，触发器经 aria-describedby 关联描述元素', async () => {
         const { wrapper } = mountControlled(true)
-        await nextTick()
+        await flushPromises()
 
         const trigger = getTrigger() as HTMLElement
         const description = getDescription()
@@ -123,7 +123,7 @@ describe('CaomeiTooltip', () => {
 
     it('不构成焦点陷阱：展开不移动焦点、面板不是对话框语义', async () => {
         const { wrapper } = mountControlled(true)
-        await nextTick()
+        await flushPromises()
 
         const content = getContent() as HTMLElement
         expect(content.getAttribute('role')).not.toBe('dialog')
@@ -139,7 +139,7 @@ describe('CaomeiTooltip', () => {
         const wrapper = mountTooltip({ open: false, 'onUpdate:open': vi.fn() })
 
         ;(getTrigger() as HTMLElement).focus()
-        await nextTick()
+        await flushPromises()
 
         expect(wrapper.findComponent(CaomeiTooltip).emitted('update:open')?.[0]).toEqual([true])
 
@@ -148,11 +148,11 @@ describe('CaomeiTooltip', () => {
 
     it('Escape 关闭面板', async () => {
         const { wrapper, open } = mountControlled(true)
-        await nextTick()
+        await flushPromises()
 
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-        await nextTick()
-        await nextTick()
+        await flushPromises()
+        await flushPromises()
 
         expect(open.value).toBe(false)
         expect(getTrigger()?.getAttribute('data-state')).toBe('closed')
@@ -177,8 +177,8 @@ describe('CaomeiTooltip', () => {
         )), { attachTo: document.body })
 
         ;(getTrigger() as HTMLElement).focus()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
+        await flushPromises()
 
         expect(getContent()).toBeNull()
 
@@ -187,7 +187,7 @@ describe('CaomeiTooltip', () => {
 
     it('side 与 align 传到面板 data 属性', async () => {
         const { wrapper } = mountControlled(true, { side: 'bottom', align: 'start' })
-        await nextTick()
+        await flushPromises()
 
         const content = getContent() as HTMLElement
         expect(content.getAttribute('data-side')).toBe('bottom')
@@ -198,7 +198,7 @@ describe('CaomeiTooltip', () => {
 
     it('ariaLabel 覆盖描述元素的可访问内容', async () => {
         const { wrapper } = mountControlled(true, { ariaLabel: '更多说明' })
-        await nextTick()
+        await flushPromises()
 
         expect(getDescription()?.textContent).toBe('更多说明')
 
@@ -218,7 +218,7 @@ describe('CaomeiTooltip', () => {
                 ],
             },
         )), { attachTo: document.body })
-        await nextTick()
+        await flushPromises()
 
         expect(document.querySelector('svg.caomei-tooltip__arrow')).not.toBeNull()
 
@@ -235,7 +235,7 @@ describe('CaomeiTooltip', () => {
 
     it('unstyled 为 true 时不再合并内建外观类，但接线保持', async () => {
         const wrapper = mountCustomTrigger({ unstyled: true })
-        await nextTick()
+        await flushPromises()
 
         const trigger = getCustomTrigger()
         expect(trigger.classList.contains('caomei-tooltip__trigger')).toBe(false)
@@ -247,7 +247,7 @@ describe('CaomeiTooltip', () => {
 
     it('强制挂载时关闭状态也渲染面板', async () => {
         const wrapper = mountTooltip({}, { forceMount: true })
-        await nextTick()
+        await flushPromises()
 
         expect(getContent()).not.toBeNull()
         expect(getContent()?.getAttribute('data-state')).toBe('closed')
@@ -306,8 +306,8 @@ describe('CaomeiTooltipProvider', () => {
         }), { attachTo: document.body })
 
         ;(getTrigger() as HTMLElement).focus()
-        await nextTick()
-        await nextTick()
+        await flushPromises()
+        await flushPromises()
 
         expect(getContent()).toBeNull()
 
@@ -329,7 +329,7 @@ describe('CaomeiTooltipProvider', () => {
                 ],
             },
         })
-        await nextTick()
+        await flushPromises()
 
         expect(getContent()).not.toBeNull()
         expect(getDescription()?.textContent).toBe('提示内容')

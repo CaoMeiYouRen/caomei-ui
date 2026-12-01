@@ -72,6 +72,8 @@ describe('CaomeiInputOtp', () => {
 
     it('粘贴整串验证码时分发到各格', async () => {
         const wrapper = mountOtp({ length: 4 })
+        // 输入格在挂载后的异步刷新中登记，未登记时粘贴会被静默忽略
+        await nextTick()
         const event = new Event('paste', { bubbles: true, cancelable: true }) as Event & {
             clipboardData?: { getData: (type: string) => string }
         }

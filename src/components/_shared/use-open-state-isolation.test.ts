@@ -61,6 +61,36 @@ function createDataStateHarness(): { Comp: Component, state: Ref<string> } {
     return { Comp, state }
 }
 
+/**
+ * 异步内容载体：模拟 Reka 2.12 的 `defineAsyncComponent` 浮层——打开当拍内容根尚不存在，
+ * `contentRef` 在后续刷新才被写入。
+ */
+function createDelayedContentHarness(openSource: boolean): { Comp: Component, open: Ref<boolean>, mounted: Ref<boolean> } {
+    const open = ref(true)
+    const mounted = ref(false)
+    // 模拟 Reka 2.12：挂载当拍已有稳定的异步包装实例，`$el` 先为注释占位、解析后只改 `$el`
+    const asyncInstance: { $el?: unknown } = { $el: document.createComment('async-content') }
+    const contentRef: Ref<{ $el?: unknown } | null> = ref(asyncInstance)
+    const Comp = defineComponent({
+        setup() {
+            useOpenStateIsolation(contentRef, () => [], openSource ? () => open.value : undefined)
+            return () => h('div', { class: 'host' }, [
+                h('div', { class: 'outside' }, 'outside'),
+                mounted.value
+                    ? h('div', {
+                        class: 'panel',
+                        'data-state': 'open',
+                        ref: (element) => {
+                            asyncInstance.$el = element
+                        },
+                    })
+                    : null,
+            ])
+        },
+    })
+    return { Comp, open, mounted }
+}
+
 describe('useOpenStateIsolation', () => {
     it('自持打开态：挂载即展开时也隔离背景并保留额外根', async () => {
         const { Comp, open } = createOpenHarness()
@@ -98,6 +128,49 @@ describe('useOpenStateIsolation', () => {
         open.value = false
         // 同步回退：焦点归还发生在同一刷新内，等 tick 才能观察到就会晚于归还
         expect(outside.hasAttribute('inert')).toBe(false)
+
+        wrapper.unmount()
+    })
+
+    it('自持打开态：内容根异步出现时仍补隔离，移除时回退', async () => {
+        const { Comp, mounted } = createDelayedContentHarness(true)
+        const wrapper = mount(Comp, { attachTo: document.body })
+        const outside = wrapper.get('.outside').element as HTMLElement
+
+        await nextTick()
+        await nextTick()
+        // 前置：内容尚未挂载时不得误隔离
+        expect(outside.hasAttribute('inert')).toBe(false)
+
+        mounted.value = true
+        await nextTick()
+        await nextTick()
+
+        expect(outside.hasAttribute('inert')).toBe(true)
+
+        mounted.value = false
+        await nextTick()
+        await nextTick()
+
+        expect(outside.hasAttribute('inert')).toBe(false)
+
+        wrapper.unmount()
+    })
+
+    it('无自持打开态：内容根异步出现后绑定 data-state 监听', async () => {
+        const { Comp, mounted } = createDelayedContentHarness(false)
+        const wrapper = mount(Comp, { attachTo: document.body })
+        const outside = wrapper.get('.outside').element as HTMLElement
+
+        await nextTick()
+        await nextTick()
+        expect(outside.hasAttribute('inert')).toBe(false)
+
+        mounted.value = true
+        await nextTick()
+        await nextTick()
+
+        expect(outside.hasAttribute('inert')).toBe(true)
 
         wrapper.unmount()
     })

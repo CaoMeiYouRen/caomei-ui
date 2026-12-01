@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { computed, createSSRApp, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -439,7 +439,7 @@ describe('CaomeiPaginator 内建提示', () => {
     async function openTooltip(element: Element): Promise<string | null> {
         element.dispatchEvent(new FocusEvent('focus'))
         await nextTick()
-        await nextTick()
+        await flushPromises()
         const panel = document.querySelector('.caomei-tooltip__content[data-state*="open"]')
         return panel?.querySelector('[role="tooltip"]')?.textContent?.trim() ?? null
     }

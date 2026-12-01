@@ -1,4 +1,4 @@
-import { mount, type VueWrapper } from '@vue/test-utils'
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, nextTick, ref } from 'vue'
@@ -29,7 +29,7 @@ function getPanel(): HTMLElement | null {
 async function openByFocus(element: HTMLElement): Promise<void> {
     element.dispatchEvent(new FocusEvent('focus'))
     await nextTick()
-    await nextTick()
+    await flushPromises()
 }
 
 const mounted: VueWrapper[] = []

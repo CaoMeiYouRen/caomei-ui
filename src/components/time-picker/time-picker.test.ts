@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DOMWrapper, mount } from '@vue/test-utils'
+import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import { CaomeiTimePicker } from './index'
@@ -213,7 +213,7 @@ describe('CaomeiTimePicker 选择模式', () => {
         expect(wrapper.get('.caomei-time-picker__wheel-text').text()).toBe('09:30:00')
 
         await wrapper.get('.caomei-time-picker__trigger--fill').trigger('click')
-        await nextTick()
+        await flushPromises()
         const content = getWheelContent()
         expect(content.findAll('[role="listbox"]')).toHaveLength(3)
 
@@ -230,7 +230,7 @@ describe('CaomeiTimePicker 选择模式', () => {
         })
 
         await wrapper.get('.caomei-time-picker__trigger--fill').trigger('click')
-        await nextTick()
+        await flushPromises()
         const content = getWheelContent()
         const hourColumn = content.get('[role="listbox"][aria-label="时"]')
 
@@ -274,7 +274,7 @@ describe('CaomeiTimePicker 选择模式', () => {
             attachTo: document.body,
         })
         await wrapper.get('.caomei-time-picker__trigger--fill').trigger('click')
-        await nextTick()
+        await flushPromises()
         const content = getWheelContent()
         const columns = content.findAll('[role="listbox"]')
         expect(columns).toHaveLength(4)
@@ -290,7 +290,7 @@ describe('CaomeiTimePicker 选择模式', () => {
             attachTo: document.body,
         })
         await wrapper.get('.caomei-time-picker__trigger--fill').trigger('click')
-        await nextTick()
+        await flushPromises()
         const minuteColumn = getWheelContent().get('[role="listbox"][aria-label="分"]')
         await optionByText(minuteColumn, '45').trigger('click')
 

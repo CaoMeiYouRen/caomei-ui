@@ -65,7 +65,7 @@ The item-by-item list, recomputation commands and rationale are in the [freeze f
 ## Pinning recommendations
 
 - Pin the **exact version** when you need a stable baseline (write `"caomei-ui": "<target version>"` without `^` / `~`), and read that version's `BREAKING CHANGES` before upgrading.
-- Only use a range (`~` / `^`) once compatibility is confirmed; Vue 3.5+ is a peer dependency and must be installed by the consuming project.
+- Only use a range (`~` / `^`) once compatibility is confirmed; Vue 3.5 is a peer dependency (see `peerDependencies.vue` in `package.json` for the lower bound) and must be installed by the consuming project.
 - For pre-release versions, pin an exact version or the `next` dist-tag; do not mix them with `latest`.
 - After upgrading, at least re-run the downstream `typecheck` and `build`; the cross-version downstream regression mechanism is described in the [roadmap](/plan/roadmap).
 - The release-side upgrade impact assessment (`BREAKING` / consumer-visible non-`BREAKING` / internal only) and upgrade-note requirements are in the [release guide §10.1](./release.md); non-frozen surfaces still need disclosure.

@@ -287,6 +287,9 @@ test.describe('协作主链路（单层）', () => {
         const marginRightBefore = await page.evaluate(
             () => Number.parseFloat(getComputedStyle(document.body).marginRight) || 0,
         )
+        const paddingRightBefore = await page.evaluate(
+            () => Number.parseFloat(getComputedStyle(document.body).paddingRight) || 0,
+        )
 
         await page.locator(DIALOG_OPEN).click()
         await expect(page.locator(DIALOG_CONTENT)).toBeVisible()
@@ -297,13 +300,12 @@ test.describe('协作主链路（单层）', () => {
 
         const whileOpen = await boxOf(probe)
         /*
-          in-flow 探针的期望位移按 Reka 的两项补偿推导（`useBodyScrollLock`）：
-          ① 滚动条占位消失 ⇒ 内容可用宽 +sw；② `body.padding-right = sw` ⇒ 抵消 ①；
-          ③ `body.margin-right` 被置 0 ⇒ 内容宽再增加「打开前的 margin-right」（默认 UA 8px）。
-          故补偿生效时期望宽度变化 = `scrollbar > 0 ? marginRightBefore : 0`，位置不变。
-          若 ② 缺失，宽度会多出 sw；若 ③ 缺失，宽度会少 marginRightBefore —— 都以 1px 上界判出。
+          Reka 2.12 起 `useBodyScrollLock` 的默认补偿改为「只加 padding、不再动 margin」：
+          ① 滚动条占位消失 ⇒ 内容可用宽 +sw；② `body.padding-right` 在原值上叠加 sw ⇒ 抵消 ①；
+          ③ `body.margin-right` 保持打开前取值（不再置 0）。
+          故补偿生效时期望宽度变化 = 0，位置不变；若 ② 叠加缺失，宽度会多出 sw。
         */
-        const expectedWidthShift = scrollbar > 0 ? marginRightBefore : 0
+        const expectedWidthShift = 0
         expect(
             Math.abs(whileOpen.x - before.x),
             `打开后水平位移（${whileOpen.x - before.x}）应 ≤ ${TOLERANCE}px`,
@@ -315,12 +317,12 @@ test.describe('协作主链路（单层）', () => {
 
         const openPadding = await bodyState(page).then((state) => state.paddingRight)
         if (scrollbar > 0) {
-            expect(openPadding, '有滚动条时必须按实测宽度补偿 padding-right').toBe(`${scrollbar}px`)
-            // ③ 的机制断言：Reka 在补偿时把 body 的 margin-right 置 0
+            expect(openPadding, '有滚动条时必须在原 padding-right 上叠加实测宽度').toBe(`${paddingRightBefore + scrollbar}px`)
+            // 2.12 的机制断言：margin-right 保持打开前取值，不再被置 0
             expect(
-                await page.evaluate(() => getComputedStyle(document.body).marginRight),
-                '补偿时 body margin-right 应被置 0',
-            ).toBe('0px')
+                await page.evaluate(() => Number.parseFloat(getComputedStyle(document.body).marginRight) || 0),
+                '补偿时 body margin-right 应保持打开前取值',
+            ).toBe(marginRightBefore)
         } else {
             expect(openPadding, '无滚动条占位时不应写入补偿值').toBe(initial.paddingRight)
         }
@@ -337,7 +339,6 @@ test.describe('协作主链路（单层）', () => {
     test('C3 单层：bodyLock Select 单独取锁并在关闭后复位', async ({ page }) => {
         const initial = await bodyState(page)
         const scrollbar = await scrollbarWidth(page)
-
         // 无模态父层：取锁行为与对话框的锁相互独立，这里单独验证「取锁」一侧
         await openSelectByPointer(page, page.locator(LOCKED_SELECT_PAGE), '页面级 bodyLock Select')
         await expect.poll(
@@ -347,6 +348,8 @@ test.describe('协作主链路（单层）', () => {
         if (scrollbar > 0) {
             await expect.poll(
                 () => bodyState(page).then((state) => state.paddingRight),
+                // 夹具 body 的 padding-right 基线为 0，故此处与 2.11 的等值断言等价；
+                // 2.12「原值叠加」语义由 C3 Dialog 的 margin-right 保持判据间接覆盖。
                 { message: 'bodyLock Select 应按实测滚动条宽补偿 padding-right' },
             ).toBe(`${scrollbar}px`)
         }
@@ -761,7 +764,6 @@ test.describe('残留与滚动锁栈（多层）', () => {
 
     test('C3 栈：Dialog + Select（bodyLock）逐层释放滚动锁', async ({ page }) => {
         const initial = await bodyState(page)
-        const scrollbar = await scrollbarWidth(page)
         const probe = page.locator(GEOMETRY_PROBE)
         await probe.scrollIntoViewIfNeeded()
         const before = await boxOf(probe)
@@ -783,11 +785,16 @@ test.describe('残留与滚动锁栈（多层）', () => {
         ).toBe('hidden')
 
         const whileOpen = await boxOf(probe)
-        const expectedWidthShift = scrollbar > 0 ? marginRightBefore : 0
+        // 2.12：padding 在打开前的取值上叠加滚动条宽，margin 不变 ⇒ 两层锁定期间宽度变化为 0
+        const expectedWidthShift = 0
         expect(
             Math.abs(whileOpen.x - before.x),
             '两层锁定期间 in-flow 内容不应发生位移',
         ).toBeLessThanOrEqual(TOLERANCE)
+        expect(
+            await page.evaluate(() => Number.parseFloat(getComputedStyle(document.body).marginRight) || 0),
+            '两层锁定期间 body margin-right 应保持打开前取值',
+        ).toBe(marginRightBefore)
         expect(
             Math.abs(whileOpen.width - before.width - expectedWidthShift),
             `两层锁定期间的宽度变化应等于补偿推导值 ${expectedWidthShift}px（±${TOLERANCE}）`,

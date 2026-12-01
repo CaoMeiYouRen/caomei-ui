@@ -99,6 +99,8 @@ describe('CaomeiTagsInput', () => {
 
     it('点击标签删除按钮移除该标签并抛出 removeTag', async () => {
         const wrapper = mountTags({ modelValue: ['React', 'Vue'] })
+        // Reka 的 CollectionSlot 在 watch（异步 flush）中赋值，删除按钮需等一拍照常登记
+        await nextTick()
 
         await wrapper.findAll('.caomei-tags-input__tag-remove')[0].trigger('click')
 
@@ -260,6 +262,7 @@ describe('CaomeiTagsInput', () => {
     it('有标签时输出 data-filled，清空后移除（FloatLabel 上浮契约）', async () => {
         const wrapper = mountTags({ modelValue: ['React'] })
         expect(wrapper.attributes('data-filled')).toBe('true')
+        await nextTick()
 
         await wrapper.findAll('.caomei-tags-input__tag-remove')[0].trigger('click')
         expect(wrapper.attributes('data-filled')).toBeUndefined()

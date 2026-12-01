@@ -14,7 +14,7 @@
 |----|------|---------------------------|
 | 语言 | TypeScript（严格） | — |
 | 框架 | Vue 3 | 3.5.42 |
-| primitives | Reka UI | 2.10.4（peer `vue >= 3.4.0`） |
+| primitives | Reka UI | 2.12.0（peer `vue >= 3.5.22`） |
 | 构建 | tsdown | 0.23.0 |
 | 表格 | @tanstack/vue-table | 9.2.4 |
 | 图标 | @lucide/vue | 1.45.0 |

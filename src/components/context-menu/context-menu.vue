@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ContextMenuRoot } from 'reka-ui'
 import { provide, ref, watch } from 'vue'
-import { openFocusElementKey, panelElementKey, triggerElementKey } from '../_shared/trigger-element'
+import { openFocusElementKey, openStateKey, panelElementKey, triggerElementKey } from '../_shared/trigger-element'
 import type { ContextMenuProps } from './types'
 
 // 根为逻辑容器（Reka ContextMenuRoot 不渲染 DOM），不继承 attrs。
@@ -76,6 +76,7 @@ watch(open, (value) => {
 /** 触发区元素：由 CaomeiContextMenuTrigger 写入，内容组件读取以保留为隔离面的第二根 */
 const triggerEl = ref<HTMLElement | null>(null)
 provide(triggerElementKey, triggerEl)
+provide(openStateKey, open)
 
 /** 打开前焦点元素：触发器在 pointerdown 捕获阶段写入（右键会先把焦点挪到 body） */
 const openFocusEl = ref<HTMLElement | null>(null)

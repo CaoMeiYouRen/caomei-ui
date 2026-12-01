@@ -73,7 +73,7 @@
 }
 ```
 
-## 移动端与窄屏
+## 移动端适配
 
 - 开关视觉盒默认 40×22（`--caomei-switch-width` / `--caomei-switch-height` 可覆盖），命中区经 `.caomei-hit-target` 扩展到 ≥24×24（视觉盒不变）；窄屏不需要额外放大。
 - 开关本身保留 `role="switch"` 与 `aria-checked`；需要「点击文字也能切换」时把文字放进可点击的 label 或自行包一层（组件不渲染可见标签）。

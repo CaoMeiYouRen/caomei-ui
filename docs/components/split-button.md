@@ -57,4 +57,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：组内横向滚动（`≤1024`），桌面档单行不滚动；成员不折行、不裁切（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 与 `CaomeiButtonGroup` 共用拼接布局：换行会破坏拼接边框与圆角，超出部分以横向滚动可达。
+- 已知边界：769–1023 为 md 档空档，组内滚动在该区间同样生效。
+
 <ComponentApi name="split-button" />

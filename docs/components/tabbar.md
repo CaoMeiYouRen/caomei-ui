@@ -59,4 +59,10 @@
 
 > 表为常用覆盖钩子，非穷举；其余 `--caomei-tabbar-*` 变量同样可直接覆盖。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：条目高度下限取 `--caomei-tabbar-item-min-height`（回退 `--caomei-control-height-lg`，桌面 44px / 触摸密度 52px），标签栏按条目均分、不横向溢出（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 文案单行截断（`min-width: 0` + 省略号）；底部内边距叠加 `--caomei-safe-area-bottom`，全面屏不被手势区遮挡。
+- `data-density="touch"` 下条目高度与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="tabbar" />

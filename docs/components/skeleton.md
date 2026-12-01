@@ -71,4 +71,9 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器自适应：宽度默认 `100%`（`--caomei-skeleton-width` 可覆盖），高度取 `height` prop，缺省回退 `1em`（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 骨架块以 `aria-hidden="true"` 对读屏隐藏，加载状态须由使用方声明；`data-density="touch"` 不改变骨架尺寸。
+
 <ComponentApi name="skeleton" />

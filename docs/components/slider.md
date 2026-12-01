@@ -99,4 +99,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档 `width: 100%`，并带 `--caomei-slider-min-width`（默认 120px）下限——容器可用宽不足时轨道会撑出，请先保证容器宽度（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 滑柄视觉盒 18px，命中区经 `caomei-hit-target` 扩展到 ≥24×24（P1 已交付），触摸拖拽不受影响。
+- 触摸密度不改变滑柄与轨道尺寸（高度、轨道 6px、滑柄 18px 均为固定 token）；触摸可用性由 `caomei-hit-target` 提供的 ≥24×24 命中区保障。
+
 <ComponentApi name="slider" />

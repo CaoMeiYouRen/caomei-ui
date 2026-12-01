@@ -99,4 +99,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the slider is `width: 100%` with a `--caomei-slider-min-width` floor (120px by default), so a narrower container makes the track overflow — keep the container wide enough (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The thumb's visual box is 18px and its hit area extends to ≥24×24 via `caomei-hit-target` (delivered with P1), so touch dragging is unaffected.
+- Touch density changes neither the thumb nor the track size (the height, the 6px track and the 18px thumb are fixed tokens); touch usability comes from the ≥24×24 hit area provided by `caomei-hit-target`.
+
 <ComponentApi name="slider" />

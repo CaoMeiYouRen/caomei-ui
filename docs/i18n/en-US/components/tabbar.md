@@ -59,4 +59,10 @@ Disabled items cannot be clicked and do not emit `update:modelValue`; `badge` ov
 
 > The table lists common override hooks, not every variable; other `--caomei-tabbar-*` variables can be overridden too.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the item's min-height comes from `--caomei-tabbar-item-min-height` (falling back to `--caomei-control-height-lg`, 44px on desktop / 52px at touch density), and the bar divides the width evenly without horizontal overflow (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Labels truncate on one line (`min-width: 0` + ellipsis); the bottom padding adds `--caomei-safe-area-bottom`, so full-screen devices are not covered by the gesture area.
+- With `data-density="touch"` the item height and type size grow together (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="tabbar" />

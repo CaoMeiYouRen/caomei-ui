@@ -57,4 +57,10 @@ The menu side is controlled by `menuSide` (default `bottom`) and `menuAlign` (de
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the members scroll horizontally inside the group (up to 1024px), while the desktop tier stays on one line without scrolling; members neither wrap nor get cropped (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- It shares the joined layout of `CaomeiButtonGroup`: wrapping would break the joined borders and radii, so overflow becomes reachable by scrolling.
+- Known boundary: 769–1023 is an md-tier gap where the in-group scroll also applies.
+
 <ComponentApi name="split-button" />

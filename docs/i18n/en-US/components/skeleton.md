@@ -71,4 +71,9 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the skeleton follows its container: the width defaults to `100%` (overridable with `--caomei-skeleton-width`) and the height comes from the `height` prop, falling back to `1em` (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The block is hidden from screen readers with `aria-hidden="true"`, so the consumer must announce the loading state; `data-density="touch"` does not change the skeleton size.
+
 <ComponentApi name="skeleton" />

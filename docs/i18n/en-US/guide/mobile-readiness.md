@@ -70,10 +70,10 @@
 | `select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
 | `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | single line, equal width | Wrap + auto height | Very long options still overflow at 320 | §3 #8 |
 | `skeleton` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `slider` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16 |
+| `slider` | width:100%, 120px track floor | same | same | Follows the container | Track overflows under a 120px container | §3 #14 / #16 |
 | `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
 | `stepper` | Compresses with the container (no auto direction) | same | equal-width horizontal | Consumer switches to vertical | No automatic direction change; degrades in very narrow containers (not fixed for now, see Backlog §1.5) | §3 #10 |
-| `switch` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
+| `switch` | Fixed 40×22 visual box with a ≥24×24 hit area | same | same | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `tabs` | List scrolls horizontally | same | single line | Horizontal scroll | — | §3 #12 |
 | `tag` | Adapts to the container | same | same | Follows the container | — | §3 #15 / #16 |

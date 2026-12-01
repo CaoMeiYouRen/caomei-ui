@@ -125,4 +125,10 @@ PrimeVue v4 composes the Stepper from a root plus several helper components; thi
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the horizontal form compresses with its container and never switches to vertical on its own; pass `orientation="vertical"` when vertical is needed (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- At 768 the steps share the width evenly; in very narrow containers titles collapse into one-character lines, an accepted trade-off (see Backlog §1.5).
+- With `data-density="touch"` the type size grows with the tier (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="stepper" />

@@ -125,4 +125,10 @@ PrimeVue v4 的 Stepper 由根容器与多个组合件构成，本库采用同�
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 横向形态随容器压缩，不内建自动转纵向；需要纵向时由使用方传 `orientation="vertical"`（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 768 档为均宽横向；极窄容器下标题会塌成单字多行，属已登记的取舍（见 [Backlog §1.5](../plan/backlog.md)）。
+- `data-density="touch"` 下字号随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="stepper" />

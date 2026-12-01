@@ -46,6 +46,12 @@
 - 预览入口为常规 `button`，可访问名取内建「预览图片」文案（`#indicatoricon` 只替换内容、不改变可访问名）；遮罩为模态对话框（`role="dialog"` + `aria-modal`），标题取内建「图片预览」文案，放大图沿用 `alt`。
 - 键盘可 Tab 聚焦入口、Enter / Space 打开；焦点在遮罩内循环，Esc / 关闭按钮 / 点击遮罩关闭后焦点回到入口。`preview` 由真转假时遮罩同步收回。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器自适应：图片宽度由使用方容器决定，`fit` 控制裁剪方式，不随视口缩放（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 预览层在窄屏以 `90vw` × `90vh` 为上限并扣除安全区，`@supports (height: 100dvh)` 时改用 `90dvh`，地址栏收展不跳动。
+- 已知边界：主图按 `fit` 裁切；预览图固定 `object-fit: contain`，等比缩放留白、不裁切；`data-density="touch"` 不改变组件尺寸。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

@@ -22,6 +22,12 @@ Switch the size with `size`; supports `sm` / `md` / `lg`.
 
 On touch devices, set `data-density="touch"` on an ancestor to enlarge control heights and font sizes in that subtree. The density axis is orthogonal to the `size` tiers; see [Touch density axis](/en-US/guide/mobile#touch-density-axis-and-size-overrides).
 
+## Mobile
+
+- At 320 / 390 / 768 the field is `width: 100%` and its cap comes from the consumer's container or `max-width` (see "Sizes" above), with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- At touch density the control height and type size grow to 44px / 16px, which avoids page zoom when the field is focused on iOS (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- The field shell's hit area fills the control's content height (the P1 inline-row targets are delivered) while the visual box is unchanged.
+
 ## States
 
 `disabled` disables, `readonly` makes it read-only, and `invalid` marks a validation failure (maps to `aria-invalid`).

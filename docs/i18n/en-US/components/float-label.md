@@ -50,6 +50,12 @@ The floating state relies on the CSS `:has()` selector and requires Chrome 105+ 
 - The label stays a semantic `<label>` associated with the field via `for`; the `over` variant sets `pointer-events: none` so it does not block text selection.
 - The focused label uses the primary theme colour; `aria-invalid` or the field's `invalid` state switches it to the danger colour.
 
+## Mobile
+
+- Label placement follows the variant: `over` (default) centers inside the control when empty and floats above the field on focus or with a value, while `in` keeps it at the top of the field; the field is `width: 100%` with its cap from the consumer's container, and long labels wrap (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The input row's min-height uses `--caomei-float-label-in-min-height` (falling back to `--caomei-control-height-lg`, 44px on desktop), so narrow screens do not squeeze the control box.
+- With `data-density="touch"` the control height (52px tier) and type size (16px) grow, independently of this component (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

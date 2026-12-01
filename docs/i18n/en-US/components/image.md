@@ -46,6 +46,12 @@ With `preview`, the image becomes clickable once it has loaded: clicking opens a
 - The preview trigger is a plain `button` whose accessible name comes from the built-in "Preview image" text (the `#indicatoricon` slot only replaces the content, not the name); the overlay is a modal dialog (`role="dialog"` + `aria-modal`) titled with the built-in "Image preview" text, and the enlarged image reuses `alt`.
 - Keyboard: Tab focuses the trigger, Enter / Space opens it; focus cycles inside the overlay, and after closing via Escape / the close button / the overlay it returns to the trigger. Setting `preview` back to false collapses an open overlay.
 
+## Mobile
+
+- At 320 / 390 / 768 the image follows its container: the width comes from the consumer's container and `fit` controls cropping, with no scaling by the viewport (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- On narrow screens the overlay is capped at `90vw` × `90vh` minus the safe areas, switching to `90dvh` under `@supports (height: 100dvh)` so the address bar does not make it jump.
+- Known boundary: the main image is cropped by `fit`, while the preview image is fixed to `object-fit: contain` and scales down with letterboxing instead of cropping; `data-density="touch"` does not change the component size.
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

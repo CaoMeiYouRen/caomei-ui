@@ -50,6 +50,12 @@
 - 标签仍为语义化 `<label>`，通过 `for` 与字段关联；`over` 变体下标签设 `pointer-events: none` 以免遮挡文本选择。
 - 聚焦态标签使用主题主色；`aria-invalid` 或字段的 `invalid` 态会切换为危险色。
 
+## 移动端适配
+
+- 标签位置随变体：`over`（默认）在空值时居中于控件内、聚焦或有值后上浮到字段上方，`in` 常驻字段顶部；字段 `width: 100%`，宽度上限由使用方容器决定，长标签随容器折行（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 输入行最小高度取 `--caomei-float-label-in-min-height`（回退 `--caomei-control-height-lg`，桌面 44px），窄屏不压缩控件盒。
+- `data-density="touch"` 下控件高度（52px 档）与字号（16px）放大，与本组件正交（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

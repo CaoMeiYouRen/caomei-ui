@@ -42,6 +42,12 @@ Any form control can be a member, for example a select plus an action button:
 - The container is layout-only and does not change members' semantics, focus order or ARIA attributes.
 - For icon-only buttons, provide an accessible name (for example `Button`'s `label`).
 
+## Mobile
+
+- At 320 / 390 / 768 the group is `width: 100%`: members keep their content width (`flex-shrink: 0`), while input members take the remaining space with `flex: 1 1 auto` + `width: 1%` and drop their own `max-width` (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The group never wraps and builds no group-level overflow scroll: on very narrow containers the input area shrinks first while prefix / suffix buttons keep their content width.
+- With `data-density="touch"` the members' height and type size grow with the tier (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

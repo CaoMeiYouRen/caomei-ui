@@ -70,7 +70,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > The component only handles selection and list management; chunking, resumable upload, progress and server errors are implemented in the application layer.
 
-## Mobile and narrow screens
+## Mobile
 
 - File names always converge with `min-width: 0` and an ellipsis, so they never break the container on narrow screens either; on touch devices put the upload area inside a `data-density="touch"` subtree (the basic button reaches 44px with the step, while the advanced drop zone height comes from its padding).
 - Drag and drop is unavailable on touch devices (no drag events), so make sure the "choose file" button stays visible and tappable.

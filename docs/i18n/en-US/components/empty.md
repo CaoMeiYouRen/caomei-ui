@@ -40,6 +40,11 @@ The title defaults to the locale's "No data" text; the description and `#action`
 - The title is plain text and adds no heading level; pass a real heading through `#title` when heading semantics are needed.
 - The action area only carries consumer-provided buttons; the component adds no focus logic.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the title, description and actions wrap via `overflow-wrap: anywhere` and `max-width: 100%` keeps them from overflowing horizontally (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Narrow screens only tighten the whitespace, leaving the icon size and text hierarchy unchanged within the same `size` tier; the title size uses `--caomei-empty-title-size` (`sm` maps to `md`, while `md` / `lg` and the default fallback map to `lg`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Style customization
 
 | Variable | Default | Description |

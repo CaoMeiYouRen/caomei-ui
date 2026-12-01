@@ -48,6 +48,12 @@ Descriptions present read-only fields as label / value pairs, typically in the b
 - The bordered look does not change semantics; `span` only affects visual layout, not DOM order.
 - The value area may contain links or buttons; the component does not take over their focus.
 
+## Mobile
+
+- At 320 / 390 a single column is enforced (`≤640`); at 768 at most 2 columns (`≤1024` drops to 2); above 1024 the `columns` configuration applies (see "Responsive behavior and long content" above).
+- In the single-column tier a cross-column item `span` becomes a full row, so no implicit columns or horizontal overflow appear; label and value text wrap with the container.
+- `data-density="touch"` changes no column count; per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 ## Style customization
 
 | Variable | Default | Description |

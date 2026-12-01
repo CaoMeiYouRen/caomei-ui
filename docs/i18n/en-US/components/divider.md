@@ -32,6 +32,12 @@ With a default slot the content is shown in the middle of the line; `align` cont
 - Renders `role="separator"` with `aria-orientation`.
 - The content slot is for the horizontal orientation only; vertical dividers do not render content.
 
+## Mobile
+
+- At 320 / 390 / 768 the divider follows its container, with no narrow-screen rule of its own: a horizontal divider's width comes from the parent container, and a vertical one's height from the content or container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Spacing between the divider and the text content uses space tokens; the component has no `@media` branch, so narrow screens apply no narrowing or wrapping rewrite. `data-density="touch"` changes neither thickness nor spacing.
+- Known boundary: the three widths were not measured individually.
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

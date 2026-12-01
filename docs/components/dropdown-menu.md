@@ -91,6 +91,12 @@
 - 键盘：触发器上 `Enter` / 空格 / `ArrowDown` 打开并聚焦首个条目；条目间用 `ArrowUp` / `ArrowDown` 移动，`Home` / `End` 跳转，`Enter` / 空格选中，`Esc` 关闭并把焦点还给触发器。
 - 默认 `modal: false` 为非模态：不禁用外部交互、不锁定页面滚动、不圈定焦点（`Tab` 可移出菜单），避免滚动条消失引起布局跳动（见[主题与样式设计 §5.1](../design/theming.md#_5-1-浮层滚动锁与布局稳定性)）；传入 `modal` 时锁定页面滚动、圈定焦点并隐藏背景。
 
+## 移动端适配
+
+- 320 / 390 / 768：面板宽取 popper 可用宽上限，`min-width` 以 `min(9rem, 可用宽)` 同步收敛，长选项文本省略号截断（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 面板不超出可用宽，窄屏始终落在视口内；菜单项不折行，超长文案以省略号收尾。
+- 菜单项字号取 `--caomei-font-size-md`，`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

@@ -91,6 +91,12 @@ The default `modal: false` is non-modal: it does not lock page scroll, does not 
 - Keyboard: on the trigger, `Enter` / Space / `ArrowDown` opens and focuses the first item; between items use `ArrowUp` / `ArrowDown` to move, `Home` / `End` to jump, `Enter` / Space to select, and `Esc` to close and return focus to the trigger.
 - The default `modal: false` is non-modal: it does not disable outside interaction, lock page scroll or trap focus (`Tab` can move out of the menu), avoiding layout shift from the disappearing scrollbar (see [Theming and styles §5.1](/design/theming#_5-1-浮层滚动锁与布局稳定性), Chinese); passing `modal` locks page scroll, traps focus and hides the background.
 
+## Mobile
+
+- At 320 / 390 / 768 the panel is capped by the popper's available width and its `min-width` converges with `min(9rem, available width)`, so long option labels are truncated with an ellipsis (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The panel never exceeds the available width and always stays inside the viewport on narrow screens; items never wrap and overlong labels end with an ellipsis.
+- Item type size uses `--caomei-font-size-md`, which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

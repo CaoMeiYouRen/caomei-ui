@@ -131,4 +131,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)（**陷阱表新增**：Select `#value` 插槽、`#value` 与 `#option` 分离、`iconOnly` 时忽略 `iconPosition`）。
 
+## 移动端适配
+
+- 320 / 390 / 768：面板宽取 `max(触发器宽, 内容宽)` 且不超过可用宽，768 档 `min-width` 与触发器对齐，长选项省略号截断（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 字段默认 `width: 100%` 并带 `--caomei-select-max-width` 上限，窄屏可在字段外层覆盖为 `none`；清除按钮命中区经 `caomei-hit-target` 维持 ≥24×24（P0 已交付）。
+- 展开默认不锁页面滚动（`bodyLock` 默认 `false`），移动端背景仍可滚动，需要锁定时传 `body-lock`；`data-density="touch"` 下控件高度与字号放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="select" />

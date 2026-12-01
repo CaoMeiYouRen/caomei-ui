@@ -113,4 +113,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档纵向排列（`flex-direction: column`），宽度随容器，无专属窄屏规则（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 单选项控件盒命中区经 `caomei-hit-target` 维持 ≥24×24（P1 已交付），视觉盒不变；长文案随行折行。
+- 字号取 `--caomei-radio-font-size`，`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="radio-group" />

@@ -71,4 +71,10 @@ Rating 用于收集或展示分值：默认 5 颗星、整星步进，可开启�
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随内容排布（`inline-flex`），整行宽度由使用方容器决定，无专属窄屏规则（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 星级图标取 `--caomei-rating-icon-size`（按 `size` 档映射字号 token），`data-density="touch"` 下随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：星标按钮的命中面由图标尺寸决定，未做不可见命中区扩展；触摸设备建议使用 `lg` 档（图标 24px，`data-density="touch"` 下 27px），`md` 档默认 16px / 触摸 18px 均不足 24px。
+
 <ComponentApi name="rating" />

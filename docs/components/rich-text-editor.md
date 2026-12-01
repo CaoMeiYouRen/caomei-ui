@@ -68,4 +68,10 @@
 
 > **已知差异（有意）**：本组件以 `md-editor-v3` 为内核，与 `mavon-editor` 的工具栏项、快捷键与渲染细节不完全一致；迁移时以本组件页的 props 表为准。PrimeVue 未提供 Markdown 编辑器组件，故无 PrimeVue 映射项。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档 `width: 100%` + `min-width: 0`：编辑器内核工具栏为 `nowrap`，`min-width: 0` 是窄屏不撑破容器的承重声明（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 无专属窄屏规则：工具栏溢出由内核自身处理，编辑区高度由使用方容器决定；`data-density="touch"` 不改变编辑器尺寸。
+- 已知边界：三档未单独实测。
+
 <ComponentApi name="rich-text-editor" />

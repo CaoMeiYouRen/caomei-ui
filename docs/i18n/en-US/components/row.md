@@ -28,6 +28,12 @@ The gutter is built on the CSS Grid `gap`: spacing appears only between adjacent
 
 `align` maps to CSS `align-items` and controls how items align along the cross axis (block axis by default): `start` / `center` / `end` / `stretch` (default) / `baseline`.
 
+## Mobile
+
+- At 320 / 390 / 768 the child columns' breakpoint props take over: `sm` / `md` / `lg` are the viewport width caps 640 / 768 / 1024px and narrower tiers override wider ones (at 390 `sm` wins, at 768 `md` wins); the row itself only carries `gap`.
+- The `gutter` never shrinks, so its total horizontal width must stay below the container width, otherwise the grid overflows — reduce the gutter by breakpoint on narrow screens or make the columns full width (see "Column gutter" above).
+- `data-density="touch"` changes neither the column count nor the gutter; per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 ## Style customization
 
 Styles are based on CSS variables and kept low-specificity for easy overriding:

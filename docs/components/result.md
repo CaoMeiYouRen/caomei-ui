@@ -57,4 +57,10 @@
 
 内容以 `overflow-wrap: anywhere` 折行，320px 视口下不裁切、不产生横向滚动。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档内边距恒定：组件无 `@media`，内边距只随 `size` 档位或 `--caomei-result-padding` 变化；`min-width: 0` 与 `max-width: 100%` 保证不撑破窄容器（逐档口径见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 标题与描述随容器折行，不横向溢出；`data-density="touch"` 下字号随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 已知边界：三档未单独实测。
+
 <ComponentApi name="result" />

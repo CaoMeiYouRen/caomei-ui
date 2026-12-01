@@ -57,4 +57,10 @@ A result page carries the final outcome of an action (success, failure, forbidde
 
 Content wraps with `overflow-wrap: anywhere` and never clips or scrolls horizontally at 320px.
 
+## Mobile
+
+- At 320 / 390 / 768 the padding is constant: the component has no `@media` and its padding only changes with the `size` tier or `--caomei-result-padding`; `min-width: 0` and `max-width: 100%` keep it from breaking a narrow container (per-width criteria in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Title and description wrap with the container instead of overflowing horizontally; the type size grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: the three widths were not measured individually.
+
 <ComponentApi name="result" />

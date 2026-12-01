@@ -113,4 +113,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the group is a vertical column (`flex-direction: column`) whose width follows the container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The radio control box keeps a ≥24×24 hit area via `caomei-hit-target` (delivered with P1) while the visual box is unchanged; long labels wrap.
+- Type size uses `--caomei-radio-font-size`, which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="radio-group" />

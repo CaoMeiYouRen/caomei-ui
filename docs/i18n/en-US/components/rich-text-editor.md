@@ -69,4 +69,10 @@ A downstream project currently uses `mavon-editor`, which required five manual c
 
 > **Known intentional difference**: this component is backed by `md-editor-v3`, so toolbar items, shortcuts and rendering details are not identical to `mavon-editor`; use this page's props table as the reference when migrating. PrimeVue ships no Markdown editor component, so there is no PrimeVue mapping entry.
 
+## Mobile
+
+- At 320 / 390 / 768 the editor is `width: 100%` + `min-width: 0`: the kernel toolbar is `nowrap`, so `min-width: 0` is the load-bearing declaration that keeps narrow screens from breaking the container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- There is no narrow-screen rule of its own: toolbar overflow is handled inside the kernel and the editor height comes from the consumer's container; `data-density="touch"` does not change the editor size.
+- Known boundary: the three widths were not measured individually.
+
 <ComponentApi name="rich-text-editor" />

@@ -71,4 +71,10 @@ An unrated field has the model `0`, so while interactive and with `name` present
 
 > See [Migrating from PrimeVue](/en-US/guide/primevue-migration) for the flow and common pitfalls.
 
+## Mobile
+
+- At 320 / 390 / 768 the rating is laid out by content (`inline-flex`) and the row width comes from the consumer's container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Star icons use `--caomei-rating-icon-size` (mapped to a font-size token by the `size` tier) and grow with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Known boundary: a star button's hit area is its icon size with no invisible extension, so touch devices should use the `lg` tier (24px icons, 27px under `data-density="touch"`); the `md` tier is 16px by default and 18px at touch density, both short of 24px.
+
 <ComponentApi name="rating" />

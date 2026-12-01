@@ -28,6 +28,12 @@
 
 `align` 映射 CSS `align-items`，用于同一行内各项的交叉轴（默认纵向）对齐，取值 `start` / `center` / `end` / `stretch`（默认）/ `baseline`。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档由子列的断点 prop 覆盖：`sm` / `md` / `lg` 对应视口宽度上限 640 / 768 / 1024px，窄档覆盖宽档（390 由 `sm` 生效，768 由 `md` 生效）；行本身只承担 `gap`。
+- `gutter` 不参与收缩，其横向总宽须小于容器宽，否则撑出横向溢出——窄屏请按断点减小 `gutter` 或让列单列铺满（见上文「列间距」）。
+- `data-density="touch"` 不改变栏数与间距，逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 ## 样式定制
 
 样式基于 CSS variables，保持低特异性便于覆盖：

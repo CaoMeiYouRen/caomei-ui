@@ -131,4 +131,10 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration) (**trap table additions**: Select `#value` slot, `#value` vs `#option` separation, `iconOnly` ignores `iconPosition`).
 
+## Mobile
+
+- At 320 / 390 / 768 the panel width is `max(trigger width, content width)` capped by the available width, with the 768 tier aligning the panel `min-width` to the trigger and long options truncated by an ellipsis (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The field is `width: 100%` with a `--caomei-select-max-width` cap that narrow screens can override to `none` on the field wrapper; the clear button keeps a ≥24×24 hit area via `caomei-hit-target` (delivered with P0).
+- Opening does not lock page scroll by default (`bodyLock` defaults to `false`), so the background still scrolls on mobile — pass `body-lock` to lock it; the control height and type size grow with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="select" />

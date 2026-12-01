@@ -95,4 +95,10 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：portal 面板 `max-width` / `max-height` 取 popper 可用宽高（变量缺失时不设固定上限），空间不足时面板内滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 字段 `width: 100%`，默认宽度只保留时 / 分 / 秒的内容宽度（`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`），窄屏不撑破所在列。
+- `data-density="touch"` 放大高度与字号、默认内容宽度不变；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="time-picker" />

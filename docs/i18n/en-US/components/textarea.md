@@ -68,4 +68,10 @@ Besides `update:modelValue`, it also provides `focus`, `blur` and `change`; `foc
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the field is `width: 100%` capped by the consumer's container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- With `autoResize` the height follows the content and no scrollbar appears (`rows` is the initial min-height), while the upper bound comes from a `max-height` on the consumer; narrow screens get no horizontal scroll.
+- With `data-density="touch"` the min-height and type size grow (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="textarea" />

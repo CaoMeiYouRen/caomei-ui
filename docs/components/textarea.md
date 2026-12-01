@@ -68,4 +68,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档 `width: 100%`，上限由使用方容器决定，无专属窄屏规则（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 开启 `autoResize` 后高度随内容增长、不出现滚动条（`rows` 为初始最小高度），封顶由使用方叠加 `max-height`；窄屏不产生横向滚动。
+- `data-density="touch"` 下最小高度与字号放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="textarea" />

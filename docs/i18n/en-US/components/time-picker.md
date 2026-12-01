@@ -95,4 +95,10 @@ The touch density axis still scales height and font size; the default content wi
 
 > See [Migration from PrimeVue](/en-US/guide/primevue-migration) for the general process and pitfalls.
 
+## Mobile
+
+- At 320 / 390 / 768 the portal panel's `max-width` / `max-height` come from the popper's available width and height (with no fixed cap when that variable is absent), and the panel scrolls inside when space is short (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The field is `width: 100%` and its default width only keeps the content width of hours / minutes / seconds (override `--caomei-time-picker-max-width` with `100%` to fill, or `none` to remove the cap and fall back to the content width), so narrow screens do not break the column.
+- `data-density="touch"` grows the height and type size while the default content width stays the same; the panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="time-picker" />

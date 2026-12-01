@@ -67,4 +67,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随内容自适应：标签为 `inline-flex`，高度取 `--caomei-tag-height`（回退控件档 token），父容器约束宽度时组件自身单行省略并悬停提示全文（`--caomei-tag-label-max-width` 可收紧上限）（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 关闭按钮经 `caomei-hit-target` 维持 ≥24×24（P0 已交付），视觉盒不变；标签文本 `white-space: nowrap`，组件内不换行、不滚动。
+- 字号取 `--caomei-tag-font-size`，`data-density="touch"` 下随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="tag" />

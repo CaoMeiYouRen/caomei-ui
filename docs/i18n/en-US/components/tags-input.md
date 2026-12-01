@@ -91,4 +91,10 @@ The field is `width: 100%` with no width cap; constrain it at the usage site wit
 
 > For the workflow, common pitfalls and the per-component index see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the field is `width: 100%` capped by the consumer's container; tags wrap via `flex-wrap: wrap` with a row gap of `space-1` plus 2px so adjacent ≥24×24 hit areas do not overlap (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The tag remove and clear buttons keep a ≥24×24 hit area via `caomei-hit-target` (delivered with P0), so narrow screens do not squeeze the field.
+- The control height and type size grow with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="tags-input" />

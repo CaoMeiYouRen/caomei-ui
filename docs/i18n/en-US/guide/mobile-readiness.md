@@ -76,14 +76,14 @@
 | `switch` | Fixed 40×22 visual box with a ≥24×24 hit area | same | same | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `tabs` | List scrolls horizontally | same | single line | Horizontal scroll | — | §3 #12 |
-| `tag` | Adapts to the container | same | same | Follows the container | — | §3 #15 / #16 |
-| `tags-input` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
-| `textarea` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `tag` | Content-sized (inline) | same | same | No wrapping or scrolling; truncates on one line with a hover tooltip when the parent constrains the width | — | §3 #15 / #16 |
+| `tags-input` | width:100%, capped by the container | same | same | Follows the container (tags wrap) | — | §3 #14 / #16（口径 · §3 未逐条登记） |
+| `textarea` | width:100%, capped by the container | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `time-picker` | Panel converges to available width / height, scrollable | same | same | Portal panel converges to available size | — | §3 #25 |
 | `timeline` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `toast` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `toggle-button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `toolbar` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
+| `toolbar` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Wraps (≤768); group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
 | `tooltip` | Panel max-width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
 | `transfer` | Stacks vertically (two columns → one) | stacked | two columns | Single column ≤640 + actions in a row | — | §3 #22 |
 

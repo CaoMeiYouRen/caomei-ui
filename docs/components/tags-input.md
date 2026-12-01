@@ -93,4 +93,10 @@
 
 > 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档 `width: 100%`，上限由使用方容器决定；值片 `flex-wrap: wrap` 换行，行间距在 `space-1` 基础上 +2px，使相邻 ≥24×24 命中区不重叠（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 值片删除与清除按钮经 `caomei-hit-target` 维持 ≥24×24（P0 已交付），窄屏不压缩字段。
+- 控件高度与字号随 `data-density="touch"` 放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="tags-input" />

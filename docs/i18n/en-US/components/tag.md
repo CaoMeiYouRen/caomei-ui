@@ -67,4 +67,10 @@ When the label does not fit inside its container it is truncated to a single lin
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the tag follows its content: it is an `inline-flex` whose height comes from `--caomei-tag-height` (falling back to the control-tier token), and when the parent constrains the width the component truncates the label on one line and shows the full text on hover (`--caomei-tag-label-max-width` tightens the cap) (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The close button keeps a ≥24×24 hit area via `caomei-hit-target` (delivered with P0) while the visual box is unchanged; the label is `white-space: nowrap`, so the component never wraps or scrolls.
+- Type size uses `--caomei-tag-font-size`, which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="tag" />

@@ -134,4 +134,10 @@ confirmDialog.cancel() // 主动取消（解析为 false）
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390（`≤640`）对话框内收为 `100vw − 2 × space-4`；768 档沿用 `min(90vw, 400px)` 档位宽度；页脚放不下时换行（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 宽度上限取 `--caomei-confirm-dialog-width`（默认 400px）；覆盖该 token 时 `≤640` 仍按视口内收，不越出屏幕。
+- 操作按钮沿用 `CaomeiButton` 的控件档高度，`data-density="touch"` 下按钮与字号放大；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于对话框内容，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="confirm-dialog" />

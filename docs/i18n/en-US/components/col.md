@@ -46,4 +46,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-col-md-span` / `-offset` / `-order` | — | Overrides at viewport ≤ 768px |
 | `--caomei-col-lg-span` / `-offset` / `-order` | — | Overrides at viewport ≤ 1024px |
 
+## Mobile
+
+- At 320 / 390 / 768 the breakpoint props take over: `sm` / `md` / `lg` are the viewport width caps 640 / 768 / 1024px, and narrower tiers override wider ones (at 390 `sm` wins, at 768 `md` wins).
+- Without a breakpoint the 24-column desktop values stay in effect; the grid only overflows horizontally when the `gutter` is too large (not at the default `gutter` of 0), so reduce the gutter by breakpoint on narrow screens or make the column full width (`:sm="24"` at `≤640`, `:md="24"` at `≤768`; see [Row](/en-US/components/row#column-gutter)).
+- `data-density="touch"` changes neither the column count nor the gutter; per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="col" />

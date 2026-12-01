@@ -51,4 +51,10 @@ The model accepts `#rgb` / `#rrggbb` / `#rrggbbaa`, `rgb()` / `rgba()`, `hsl()` 
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the portal panel is `min(260px, available width)` wide and always stays inside the viewport; when the available width allows, all three widths use the 260px fixed panel (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The `inline` form switches to `min(260px, 100%)` and follows its container, so it never breaks out of a narrow parent.
+- Touch target: the trigger height uses `--caomei-control-height-md` and the hue thumb and area knob keep a ≥24×24 hit area through an invisible extension (delivered with P1); with `data-density="touch"` the trigger and type size grow; the panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="color-picker" />

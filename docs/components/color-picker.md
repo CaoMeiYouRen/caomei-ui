@@ -51,4 +51,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：portal 面板宽 `min(260px, 可用宽)`，始终落在视口内；可用宽足够时三档均为 260px 定宽（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- `inline` 形态改用 `min(260px, 100%)` 跟随容器，窄屏不撑破父级。
+- 触摸目标：触发按钮高度取 `--caomei-control-height-md`，色相滑柄与区域拖拽点的命中区经不可见扩展维持 ≥24×24（P1 已交付）；`data-density="touch"` 下按钮与字号一并放大；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="color-picker" />

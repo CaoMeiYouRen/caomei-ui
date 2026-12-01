@@ -367,7 +367,7 @@
 | `--caomei-data-table-pagination-justify` | `flex-end` | 分页容器主轴对齐（PrimeVue 默认居中，可设为 `center`） |
 | `--caomei-data-table-pagination-sticky-bg` | `--caomei-color-bg` | `scrollable` 下吸底分页器的背景色（避免滚动行从下方透出） |
 
-## 移动端与窄屏
+## 移动端适配
 
 - 表格在窄屏**横向滚动**（容器 `overflow-x: auto`），表头不换行；默认不冻结首列，需要时用冻结列配置。
 - 触摸设备可把表格放进 `data-density="touch"` 子树：单元格内边距不变，字号与行高随密度档放大。

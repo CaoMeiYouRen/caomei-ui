@@ -134,4 +134,10 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 (`≤640`) the dialog narrows to `100vw − 2 × space-4`; at 768 it keeps the `min(90vw, 400px)` tier width, with the footer wrapping when it does not fit (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The width cap comes from `--caomei-confirm-dialog-width` (400px by default); overriding it still narrows to the viewport at `≤640` instead of leaving the screen.
+- The action buttons reuse `CaomeiButton`'s control-tier height, and with `data-density="touch"` the buttons and type size grow; the dialog is portaled to `body`, so a density attribute on an ancestor does not reach its content — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="confirm-dialog" />

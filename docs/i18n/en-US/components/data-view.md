@@ -62,4 +62,10 @@ When `loading` is true the component shows the loading text and marks the root w
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 it follows the container with no narrow-screen rule of its own: item layout and grid column count come from the `#list` / `#grid` slot content (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The component only switches layouts and provides the header / footer slots; it builds no horizontal scroll or breakpoint of its own, so narrow-screen columns and gaps belong to the consumer's grid setup.
+- Known boundary: the three widths were not measured individually; `data-density="touch"` does not change the component's own size.
+
 <ComponentApi name="data-view" />

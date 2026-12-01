@@ -46,4 +46,10 @@
 | `--caomei-col-md-span` / `-offset` / `-order` | — | 视口 ≤ 768px 时覆盖 |
 | `--caomei-col-lg-span` / `-offset` / `-order` | — | 视口 ≤ 1024px 时覆盖 |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档由断点 prop 覆盖：`sm` / `md` / `lg` 对应视口宽度上限 640 / 768 / 1024px，窄档覆盖宽档（390 由 `sm` 生效，768 由 `md` 生效）。
+- 未传断点时保持 24 栏桌面取值；栅格本身只在 `gutter` 过大时撑出横向溢出（默认 `gutter` 为 0 时不会），窄屏请按断点减小间距，或让列单列铺满（`≤640` 用 `:sm="24"`、`≤768` 用 `:md="24"`，见 [Row 栅格行](./row#列间距)）。
+- `data-density="touch"` 不改变栏数与间距，逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="col" />

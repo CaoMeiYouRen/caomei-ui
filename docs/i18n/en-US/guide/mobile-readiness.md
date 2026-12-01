@@ -32,14 +32,14 @@
 | `chart` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `checkbox` | Fixed-size control box (16 / 18 / 20px tiers), laid out with content | same | same | Field width comes from the consumer’s container; hit area ≥24×24 | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `checkbox-group` | Vertical flex, width follows the container | same | same | Follows the container; options laid out by content | — | §3 #14（口径 · §3 未逐条登记） |
-| `col` | Breakpoint span/offset/order overrides | same (md step) | 24 columns default | Narrow steps override wide | — | §3 #18 |
+| `col` | Breakpoint span/offset/order overrides | same (sm wins) | same (md tier) | Narrow tiers override wide ones | — | §3 #18 |
 | `color-picker` | min(260px, available width) | 260px | 260px | Fixed panel narrows | — | §3 #5 |
-| `confirm-dialog` | Dialog narrows (100vw − 2×space-4) | min(90vw, 480/400px) | min(90vw, preset width) | Width follows the viewport; footer wraps | — | §3 #1 |
+| `confirm-dialog` | Dialog narrows (100vw − 2×space-4) | same | min(90vw, 400px) | Width follows the viewport; footer wraps | — | §3 #1 |
 | `data-table` | Container scrolls horizontally; header stays on one line | same | column widths | Horizontal scroll | Card layout is the consumer’s job | §3 #9 / #16 |
 | `data-view` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `date-picker` | Panel stays in the viewport, scroll fallback | same | content-sized | Available width / height + scroll | Inline calendar overflows under 198px container | §3 #6 |
 | `descriptions` | Forced single column ≤640 | Forced single column ≤640 | Multiple columns | Media query switches to one column | — | §3 #26 |
-| `dialog` | Dialog narrows (100vw − 2×space-4) | min(90vw, 480/400px) | min(90vw, preset width) | Width follows the viewport; footer wraps | — | §3 #1 / #17 |
+| `dialog` | Dialog narrows (100vw − 2×space-4) | same | min(90vw, preset width) | Width follows the viewport; footer wraps | — | §3 #1 / #17 |
 | `divider` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `drawer` | Inline min(90vw, size); block min(90vh, size) | same | same | Narrows by viewport ratio | — | §3 #2 |
 | `dropdown-menu` | Panel ≤ available width; long options ellipsized | same | content-driven (min-width 9rem) | Panel stays within available width | — | §3 #3 |

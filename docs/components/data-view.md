@@ -62,4 +62,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：条目排版与网格列数由 `#list` / `#grid` 插槽内容决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 组件只负责布局切换与页头 / 页脚插槽，不内建横向滚动或断点；窄屏的列数与间距由使用方的 grid 配置承担。
+- 已知边界：三档未单独实测；`data-density="touch"` 不改变组件自身尺寸。
+
 <ComponentApi name="data-view" />

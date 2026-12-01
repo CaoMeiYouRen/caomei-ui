@@ -136,4 +136,10 @@ PrimeVue v4 用单个 `DatePicker`（`Calendar` 为其历史别名）同时承�
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：portal 面板落在视口内，可用宽 / 高不足时面板内滚动降级；桌面档为内容定宽（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 触发器宽度与内容档封顶见上文「样式定制」的 `--caomei-date-picker-max-width`（日期 12rem / 含时间 15rem / 区间 18rem），窄屏不撑破所在列。
+- 已知边界：内联日历容器 < 198px 会撑出；控件高度与字号随 `data-density="touch"` 放大；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="date-picker" />

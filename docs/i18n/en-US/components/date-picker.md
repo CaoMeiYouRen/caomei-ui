@@ -135,4 +135,10 @@ PrimeVue v4 uses a single `DatePicker` (`Calendar` being its historical alias) f
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the portal panel stays inside the viewport and falls back to scrolling inside the panel when the available width / height is short; the desktop tier is content-width (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Trigger width and the content-tier cap are described under "Style customization" as `--caomei-date-picker-max-width` (date 12rem / with time 15rem / range 18rem), so narrow screens do not break the column.
+- Known boundary: an inline calendar container narrower than 198px overflows; the control height and type size grow with `data-density="touch"`; the panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="date-picker" />

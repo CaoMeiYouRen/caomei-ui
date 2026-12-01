@@ -103,4 +103,5 @@
 ## Related
 
 - [Responsive design §3 narrow-screen matrix](/design/responsive) (Chinese)
-- [Mobile and responsive](/en-US/guide/mobile)
+- [Mobile and responsive](/en-US/guide/mobile) — breakpoints, safe areas, the touch density axis and self-checks
+- [Mobile guide §Per-component adaptation notes](/en-US/guide/mobile#per-component-adaptation-notes) — enter per-component notes from the guide side

@@ -217,6 +217,15 @@ The three items below need real hardware: **executed as a browser device-viewpor
 
 **Boundaries found alongside the simulation (not a library issue)**: the same run found page-level horizontal overflow in the docs site at 320×568 (from the site's top bar and hamburger button), and source-code blocks on component example pages overflow at 360 / 390; the library's shell example has no horizontal overflow at those widths. Both belong to the docs site and the example surface and do not affect component behaviour or breakpoint semantics; readings and the probe method are in the [Phase 42 M2-1 record §5](/design/governance/2026-11-23-phase42-m2-1-simulated-mobile-verification) (Chinese), and this page does not restate the counts.
 
+## Per-component adaptation notes
+
+- To check narrow-screen behaviour component by component, use two entry points:
+
+  - The [mobile readiness matrix](./mobile-readiness.md) lists each component's 320 / 390 / 768 shapes, degradation strategy and known boundaries, row by row against its page.
+  - The 72 component pages covered by the matrix gained a "Mobile" section during the Phase 49 documentation window (new pages join the next one); those sections follow the matrix readings, while the touch-density axis and hit-area rules are described here.
+
+The [component overview](/en-US/components/) only indexes capabilities and usage and does not restate mobile rules; new components join the next documentation window to sync the matrix and their page.
+
 ## Related
 - [Mobile readiness matrix](./mobile-readiness.md) — per-page 320 / 390 / 768 shapes and gaps
 

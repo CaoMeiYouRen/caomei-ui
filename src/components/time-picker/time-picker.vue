@@ -505,6 +505,16 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
     margin: 0;
 }
 
+/*
+  「输入 + 滚轮」为入口预留右侧空间：入口绝对定位在字段右缘、不占段位空间，
+  段位若仍按整条内容宽居中，末段（秒）的可点击盒会伸到入口下方（默认档实测重叠 7px，
+  `component-geometry.e2e.ts` 现以「末段右缘 ≤ 入口左缘」守住）。预留入口宽 + gap 后
+  末段不再与入口重叠；仅 both 模式生效，input / wheel 的段位位置不变。
+*/
+.caomei-time-picker__field--both .caomei-time-picker__segments {
+    padding-inline-end: calc(var(--caomei-time-picker-trigger-size, 1.5rem) + var(--caomei-space-1));
+}
+
 .caomei-time-picker__segment {
     box-sizing: border-box;
     width: var(--caomei-time-picker-segment-width, 2.25rem);

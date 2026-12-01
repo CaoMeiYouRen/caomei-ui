@@ -12,7 +12,7 @@ import { expect, test, type Page } from '@playwright/test'
  * - Select / Input 作为宽度对照。
  *
  * 断言口径：
- * - 同一组件的所有模式字段宽 / 高 / 内边距 / 圆角 / 字号 / 段位宽度与起点一致；
+ * - 同一组件的所有模式字段宽 / 高 / 内边距 / 圆角 / 字号 / 段位宽度一致；段位起点在 input / wheel 严格一致，both 为滚轮入口让位（左移预留）且末段右缘不伸到入口下方；
  * - 滚轮入口贴字段右缘（按字段 padding 计算内容盒右缘）；
  * - 弹层以整条字段为锚点，两种滚轮模式的相对位置一致；
  * - 时间 / 日期默认宽度按内容封顶，不继承选择器家族的 20rem；
@@ -47,6 +47,8 @@ interface FieldMetric extends BoxMetric {
     /** 相邻段位盒边界（左段右缘 + 右段左缘的中点） */
     segmentBoundaries: number[]
     labelGap: number | null
+    /** both 模式滚轮入口左缘相对字段左缘的偏移；无入口时为 null */
+    triggerLeft: number | null
 }
 
 interface TriggerMetric extends BoxMetric {
@@ -65,6 +67,7 @@ async function measureTimeField(page: Page, rootSelector: string): Promise<Field
         const segments = [...field.querySelectorAll<HTMLElement>('.caomei-time-picker__segment')]
         const segmentRects = segments.map((element) => element.getBoundingClientRect())
         const separators = [...field.querySelectorAll<HTMLElement>('.caomei-time-picker__separator')]
+        const peekTrigger = field.querySelector<HTMLElement>('.caomei-time-picker__wheel-trigger')
         return {
             x: rect.x,
             y: rect.y,
@@ -77,6 +80,7 @@ async function measureTimeField(page: Page, rootSelector: string): Promise<Field
             segmentCount: segments.length,
             segmentWidths: segmentRects.map((segmentRect) => segmentRect.width),
             segmentOffsets: segmentRects.map((segmentRect) => segmentRect.x - rect.x),
+            triggerLeft: peekTrigger ? peekTrigger.getBoundingClientRect().x - rect.x : null,
             separatorCenters: separators.map((element) => {
                 const separatorRect = element.getBoundingClientRect()
                 return separatorRect.x + separatorRect.width / 2 - rect.x
@@ -194,7 +198,7 @@ test.describe('组件尺寸门禁', () => {
         expect(widths[0], '时间选择器应明显窄于普通选择器').toBeLessThan(select.width - 100)
     })
 
-    test('三种模式的字段高度 / 内边距 / 圆角 / 段位布局一致', async ({ page }) => {
+    test('三种模式的字段高度 / 内边距 / 圆角与段位布局符合约定', async ({ page }) => {
         const metrics = await Promise.all(
             Object.values(TIME_MODES).map((selector) => measureTimeField(page, selector)),
         )
@@ -213,8 +217,16 @@ test.describe('组件尺寸门禁', () => {
             for (const [segmentIndex, width] of metric.segmentWidths.entries()) {
                 expect(width, `${label}: 第 ${segmentIndex + 1} 段宽度应一致`).toBeCloseTo(base.segmentWidths[segmentIndex], 0)
             }
-            for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
-                expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应一致`).toBeCloseTo(base.segmentOffsets[segmentIndex], 0)
+            if (label === 'both') {
+                // 入口绝对定位于右缘且不占段位空间：both 为入口预留右侧空间，段位左移，
+                // 末段不再伸到入口下方（重叠时的实测量见 `time-picker.vue` 对应注释）。
+                for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
+                    expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应左移以让出入口`).toBeLessThan(base.segmentOffsets[segmentIndex])
+                }
+            } else {
+                for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
+                    expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应一致`).toBeCloseTo(base.segmentOffsets[segmentIndex], 0)
+                }
             }
             expect(metric.labelGap, `${label}: 标签与字段间距应一致`).toBeCloseTo(base.labelGap ?? 0, 0)
             expect(metric.labelGap, `${label}: 标签与字段间距应取 space-1（4px）`).toBeCloseTo(4, 0)
@@ -226,6 +238,23 @@ test.describe('组件尺寸门禁', () => {
                 ).toBeLessThanOrEqual(0.5)
             }
         }
+
+        const bothMetric = metrics[Object.keys(TIME_MODES).indexOf('both')]
+        const lastSegmentRight = (bothMetric.segmentOffsets.at(-1) ?? 0) + (bothMetric.segmentWidths.at(-1) ?? 0)
+        const bothTriggerLeft = bothMetric.triggerLeft
+        expect(bothTriggerLeft, 'both 模式应渲染滚轮入口').not.toBeNull()
+        if (bothTriggerLeft === null) {
+            return
+        }
+        expect(
+            bothTriggerLeft - lastSegmentRight,
+            'both 末段右缘不得伸到滚轮入口下方（重叠收窄）',
+        ).toBeGreaterThanOrEqual(0.5)
+        // 预留量 = 入口宽（24）+ gap（space-1 = 4）的一半；锚定它可防「过量预留」悄悄收窄数字区。
+        expect(
+            base.segmentOffsets[0] - bothMetric.segmentOffsets[0],
+            'both 段位左移量应为入口预留宽度的一半（14px）',
+        ).toBeCloseTo(14, 0)
     })
 
     test('滚轮入口贴字段右缘，两种滚轮模式一致', async ({ page }) => {

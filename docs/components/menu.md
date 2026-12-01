@@ -6,6 +6,8 @@
 
 `CaomeiMenu` 渲染 `nav` + `ul`；`CaomeiMenuItem` 传 `href` 时渲染链接、否则渲染按钮；当前页用 `current` 标记（映射 `aria-current="page"`）。
 
+> `href` 是原生属性、原样透传：组件不校验 URL scheme，来自用户输入或 CMS 的链接请在应用层消毒后再传入。
+
 <demo
     vue="../examples/menu/basic.vue"
     ssg="true"

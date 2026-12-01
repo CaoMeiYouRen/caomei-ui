@@ -27,6 +27,8 @@
 
 `as="button"` 时默认 `type="button"`，可用 `type` 切换为 `submit` / `reset`；`as="a"` 时透传 `href` 与 `target`。组件本身不绑定点击行为，选择、跳转与埋点由使用方在宿主元素上处理。
 
+> `href` 是原生属性、原样透传：组件不校验 URL scheme，来自用户输入或 CMS 的链接请在应用层消毒后再传入。
+
 ## 无障碍
 
 - 可点击行使用真实交互元素；`button` / `a` 自带键盘触达，不需要额外 `tabindex`。

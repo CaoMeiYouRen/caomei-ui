@@ -27,6 +27,8 @@ Title, description and the right-hand value are provided as props. The row heigh
 
 With `as="button"` the default `type` is `button`; set `type` to `submit` / `reset` when needed. With `as="a"` the `href` and `target` are forwarded. The component binds no click behaviour itself: selection, navigation and analytics stay on the host element.
 
+> `href` is a native attribute forwarded as-is: the component does not validate the URL scheme, so sanitize links from user input or a CMS in the application layer before passing them in.
+
 ## Accessibility
 
 - Clickable rows use real interactive elements; `button` / `a` are keyboard reachable without extra `tabindex`.

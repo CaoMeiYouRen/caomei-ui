@@ -6,6 +6,8 @@ A navigation menu organises page-level navigation (sidebars and top bars) using 
 
 `CaomeiMenu` renders a `nav` + `ul`; `CaomeiMenuItem` renders a link when `href` is given and a button otherwise; mark the current page with `current` (mapped to `aria-current="page"`).
 
+> `href` is a native attribute forwarded as-is: the component does not validate the URL scheme, so sanitize links from user input or a CMS in the application layer before passing them in.
+
 <demo
     vue="../examples/menu/basic.vue"
     ssg="true"

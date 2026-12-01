@@ -54,6 +54,7 @@ gh api --paginate "repos/<owner>/<repo>/code-scanning/alerts?state=dismissed&per
 
 - 组件对外输入（props）在必要时做运行时校验与类型收窄。
 - 不信任任何外部输入；禁止 `v-html` 直接渲染未清洗内容，除非内容已明确消毒。
+- 组件把 `href` / `src` 等原生属性原样透传，**不做 URL scheme 过滤**：不可信来源的链接（如 CMS / 用户资料里的 URL）须由消费方在应用层消毒后再传入，组件库不承担该职责。
 - 涉及工具函数处理用户输入时，必须做边界与类型校验。
 
 ## 4. 终端与脚本安全

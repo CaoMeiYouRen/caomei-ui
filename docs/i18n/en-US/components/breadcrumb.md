@@ -6,6 +6,8 @@ A breadcrumb shows where the current page sits in a hierarchy. Compose it with `
 
 `CaomeiBreadcrumbItem` renders a link when `href` is given; the last/current item omits `href` (rendering plain text) and adds `current`.
 
+> `href` is a native attribute forwarded as-is: the component does not validate the URL scheme, so sanitize links from user input or a CMS in the application layer before passing them in.
+
 <demo
     vue="../examples/breadcrumb/basic.vue"
     ssg="true"

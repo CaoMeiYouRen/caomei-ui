@@ -6,6 +6,8 @@
 
 `CaomeiBreadcrumbItem` 传 `href` 时渲染链接；末级当前页不传 `href`（渲染纯文本）并加 `current`。
 
+> `href` 是原生属性、原样透传：组件不校验 URL scheme，来自用户输入或 CMS 的链接请在应用层消毒后再传入。
+
 <demo
     vue="../examples/breadcrumb/basic.vue"
     ssg="true"

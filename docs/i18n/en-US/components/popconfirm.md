@@ -66,4 +66,10 @@ Spacing and font sizes inside the panel reuse `--caomei-space-*` / `--caomei-fon
 
 > See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process, common pitfalls and the per-component index.
 
+## Mobile
+
+- At 320 / 390 / 768 the panel is `min(20rem, available width)` wide, so it converges to the available width and always stays inside the viewport (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Long text wraps via `overflow-wrap: anywhere` without horizontal overflow; the confirm / cancel buttons reuse the button control-tier height.
+- The panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="popconfirm" />

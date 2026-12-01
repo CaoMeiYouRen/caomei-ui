@@ -67,4 +67,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the bar follows its container, with no narrow-screen rule of its own: the width defaults to `100%` (overridable with `--caomei-progress-bar-width`) and the height comes from the `size` tier (4 / 8 / 12px).
+- Narrow screens do not change the fill ratio (drawn as a percentage width); `data-density="touch"` does not change the track size.
+- Known boundary: the three widths were not measured individually, per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="progress-bar" />

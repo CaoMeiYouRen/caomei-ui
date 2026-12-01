@@ -76,4 +76,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：尺寸取 `--caomei-progress-spinner-size`（默认 24px），不随视口缩放。
+- 窄屏不影响旋转动画与可访问名；`data-density="touch"` 不改变其尺寸。
+- 已知边界：三档未单独实测，逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="progress-spinner" />

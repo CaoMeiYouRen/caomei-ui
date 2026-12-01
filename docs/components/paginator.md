@@ -96,4 +96,10 @@
 
 > 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 档控件自动换行，768 档单行（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）；页码控件最小宽度取 `--caomei-paginator-control-size`（默认 32px），换行后不压缩到不可点。
+- 「每页条数」选择器外层宽度取 `--caomei-paginator-rows-width`（默认 5rem），高度恒为 `--caomei-paginator-control-size`（32px，与页码控件等高）；`data-density="touch"` 下只放大字号（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 换行由 `flex-wrap: wrap` 承担，窄屏不产生横向滚动。
+
 <ComponentApi name="paginator" />

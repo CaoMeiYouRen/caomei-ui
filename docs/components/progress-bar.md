@@ -67,4 +67,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：宽度默认 `100%`（`--caomei-progress-bar-width` 可覆盖），高度按 `size` 档取 4 / 8 / 12px。
+- 窄屏不改变填充比例（按百分比宽度绘制）；`data-density="touch"` 不改变轨道尺寸。
+- 已知边界：三档未单独实测，逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)。
+
 <ComponentApi name="progress-bar" />

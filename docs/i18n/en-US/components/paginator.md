@@ -96,4 +96,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow, common pitfalls and the per-component index see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 the controls wrap automatically, while 768 stays on one line (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)); page controls keep a min width of `--caomei-paginator-control-size` (32px by default) so wrapping never squeezes them below a tappable size.
+- The rows-per-page selector's outer width uses `--caomei-paginator-rows-width` (5rem by default) while its height stays `--caomei-paginator-control-size` (32px, matching the page controls); `data-density="touch"` only increases the type size (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- Wrapping is handled by `flex-wrap: wrap`, so narrow screens get no horizontal scroll.
+
 <ComponentApi name="paginator" />

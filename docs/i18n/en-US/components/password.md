@@ -69,4 +69,9 @@ The toggle button uses built-in localized labels ("Show password" / "Hide passwo
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the field is `width: 100%` and its cap comes from the consumer's container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The clear button keeps a ≥24×24 hit area via `caomei-hit-target` (delivered with P0), while the reveal toggle is outside P0 and its hit area is its visual box; narrow screens do not squeeze the field, and `data-density="touch"` grows the control height and type size (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="password" />

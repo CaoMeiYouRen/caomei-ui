@@ -74,4 +74,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the spinner follows its container, with no narrow-screen rule of its own: its size comes from `--caomei-progress-spinner-size` (24px by default) and does not scale with the viewport.
+- Narrow screens change neither the spin animation nor the accessible name; `data-density="touch"` does not change its size.
+- Known boundary: the three widths were not measured individually, per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 <ComponentApi name="progress-spinner" />

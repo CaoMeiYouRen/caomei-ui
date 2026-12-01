@@ -66,4 +66,10 @@
 
 > 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档面板宽取 `min(20rem, 可用宽)`，按可用宽收敛并始终落在视口内（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 长文案以 `overflow-wrap: anywhere` 折行，不横向溢出；确认 / 取消按钮沿用按钮的控件档高度。
+- 面板经 Portal 挂到 `body`，祖先上的 `data-density` 不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="popconfirm" />

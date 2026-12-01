@@ -166,7 +166,7 @@
     "@vavt/cm-extension": "^2.0.0",
     "embla-carousel-vue": "8.6.0",
     "qrcode": "^1.5.4",
-    "reka-ui": "2.11.0"
+    "reka-ui": "2.12.0"
   },
   "devDependencies": {
     "@lint-md/cli": "^2.3.1",

@@ -37,9 +37,12 @@ test.afterEach(({ pageErrors }) => {
     expect(pageErrors, '页面不得产生 console error').toEqual([])
 })
 
-/** 标记当前处于 open 状态的目标，供后续读取动画名。 */
+/**
+ * 标记当前处于 open 状态的目标，供后续读取动画名。
+ * Reka 2.12 起浮层内容为异步组件，需轮询等待内容根挂载后再标记。
+ */
 async function markOpen(page: Page, selector: string): Promise<void> {
-    const marked = await page.evaluate((sel) => {
+    await expect.poll(async () => page.evaluate((sel) => {
         const element = [...document.querySelectorAll(sel)].find((node) => {
             const state = node.getAttribute('data-state')
             return state !== null && state !== 'closed'
@@ -49,8 +52,7 @@ async function markOpen(page: Page, selector: string): Promise<void> {
         }
         element.setAttribute('data-test-motion', 'open')
         return true
-    }, selector)
-    expect(marked, `${selector} 应存在 data-state="open" 的元素`).toBe(true)
+    }, selector), { message: `${selector} 应存在 data-state="open" 的元素` }).toBe(true)
 }
 
 async function animationNameOf(page: Page, selector: string): Promise<string> {

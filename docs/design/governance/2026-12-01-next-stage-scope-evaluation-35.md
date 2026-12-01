@@ -98,7 +98,7 @@
 - 用户裁定：**D1 = B（新组件第二批）/ D2 = 本阶段不发布 / D3 = 发布前适配并合并 / D4 = 先做下游三仓用量取证 / D5 = 随本阶段首批推送**。
 - **D6（第二批组件集）= 建议 3 条**（设置页字段组合 / `FilterBar` / `LocaleSwitcher`）。
 - **D6 后补充方向**：继续进行移动端组件增强，尽可能覆盖 caomei-todo 要用到的组件（参考微软 To Do）——左右滑动操作组件（收藏 / 删除可自定义）、拖拽排序列表、任务列表勾选；新组件先调研规划，若判断不应由组件实现可暂不实现。调研结论见 [移动端手势组件方向与 caomei-todo 需求调研](./2026-12-01-caomei-todo-mobile-component-research.md)。**后续裁定**：D7（改判）= `SwipeAction` 进库，移动端方向 = 手势组件支持增强（下拉刷新 / 上拉加载 / 左右拖拽切换）；**全部移动端组件（含 `PinchZoom` / `Signature` / `IndexBar` / `FloatingBubble` / `NoticeBar` / `SearchBar` / `NumberKeyboard` / `Grid` / `List`）重新评估，不再设「不纳入」**，刚需组件立即排期、不等 caomei-todo 开发 / D8 = 拖拽排序先出评估 / D9 = 勾选与 FAB 由业务方实现，不做示例。
-- 裁定后阶段构成（登记前口径，编号待登记时分配）：**手势基础层与移动端评估**（3 条：基础层契约 + 基础层测试 + `DragSort` 依赖 / 无障碍评估与其余移动端组件重新评估）/ **`SwipeAction`**（2–3 条：实现与单测 / 文档·示例·矩阵）/ **`PullRefresh` + `InfiniteScroll`·`LoadMore`**（4 条：两组件各「实现与单测 / 文档·示例·矩阵」）/ **`DragSort` 实现**（2–3 条：评估通过后实现与单测 / 文档·示例·矩阵）/ **存量组件移动端适配核验**（2 条）；5 主线 / 13–15 条，本阶段不发布。单组件按「实现 + 文档测试」两条拆分，避免单条越过 §5 的 10 文件 / 800 行上限；`SwipeNavigate` 在评估条内定契约，实现留待下一批次。`reka-ui` 2.12.0 适配因本阶段不发布而顺延（发布前再按 D3 插队）；`caomei-todo` 文档（2026-12-01 取得）中 `FR-TASK-08` 拖拽排序为 P0、§11.4 移动壳需要滑动与刷新，是 `DragSort` / `SwipeAction` / `PullRefresh` / `InfiniteScroll` 进入本阶段的直接依据。
+- 裁定后阶段构成（登记前口径，编号待登记时分配）：**手势基础层与移动端评估**（3 条：基础层契约 + 基础层测试 + `DragSort` 依赖 / 无障碍评估与其余移动端组件重新评估）/ **`SwipeAction`**（2–3 条：实现与单测 / 文档·示例·矩阵）/ **`PullRefresh` + `InfiniteScroll`·`LoadMore`**（4 条：两组件各「实现与单测 / 文档·示例·矩阵」）/ **`DragSort` 实现**（2–3 条：评估通过后实现与单测 / 文档·示例·矩阵）/ **存量组件移动端适配核验**（2 条）；5 主线 / 13–15 条，本阶段不发布。**执行期追加（2026-12-02）**：用户要求「`reka-ui` 2.12.0 适配还是得有」，登记后追加 M6（2 条），阶段构成变为 **6 主线 / 17 条**（3 + 3 + 4 + 3 + 2 + 2）；原 5 主线 / 13–15 条为 2026-12-01 时点值。单组件按「实现 + 文档测试」两条拆分，避免单条越过 §5 的 10 文件 / 800 行上限；`SwipeNavigate` 在评估条内定契约，实现留待下一批次。`caomei-todo` 文档（2026-12-01 取得）中 `FR-TASK-08` 拖拽排序为 P0、§11.4 移动壳需要滑动与刷新，是 `DragSort` / `SwipeAction` / `PullRefresh` / `InfiniteScroll` 进入本阶段的直接依据。
 - 取证已执行：三仓 `master` tarball 流式扫描（`gh api repos/CaoMeiYouRen/<repo>/tarball/master`，2026-12-01），读取库内组件使用与下游自研件；结论落 [下游组件用量取证](./2026-12-01-downstream-component-usage-survey.md)，新组件集须用户确认后登记。
 
 ## 6. 非目标与边界
@@ -110,7 +110,7 @@
 
 ## 7. 后续动作
 
-按 5.1 裁定执行：登记阶段（编号取当时最大编号 + 1，含手势基础层与评估、`SwipeAction`、`PullRefresh` + `InfiniteScroll`、`DragSort` 实现、存量适配核验）→ 同步 `todo.md` / `roadmap.md` / 治理索引 / `.session` → 首批推送 2 个既有提交并等 CI → 进入实现。`SwipeNavigate` 与其余移动端组件按评估结论分批；`reka-ui` 2.12.0 适配在发布前插队。
+按 5.1 裁定执行：登记阶段（编号取当时最大编号 + 1，含手势基础层与评估、`SwipeAction`、`PullRefresh` + `InfiniteScroll`、`DragSort` 实现、存量适配核验）→ 同步 `todo.md` / `roadmap.md` / 治理索引 / `.session` → 首批推送 2 个既有提交并等 CI → 进入实现。`SwipeNavigate` 与其余移动端组件按评估结论分批；`reka-ui` 2.12.0 适配 2026-12-02 由用户改判纳入本阶段（M6）。
 
 ## 8. Review Gate 与改进动作（2026-12-01）
 

@@ -160,6 +160,7 @@
     "check:resolver": "node scripts/release/check-resolver.run.mjs"
   },
   "dependencies": {
+    "@formkit/drag-and-drop": "0.9.0",
     "@internationalized/date": "3.12.4",
     "@lucide/vue": "^1.48.0",
     "@tanstack/vue-table": "9.3.1",

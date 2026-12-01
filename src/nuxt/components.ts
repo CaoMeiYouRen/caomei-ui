@@ -54,6 +54,7 @@ export const caomeiComponents = [
     'CaomeiDescriptionsItem',
     'CaomeiDialog',
     'CaomeiDivider',
+    'CaomeiDragSort',
     'CaomeiDrawer',
     'CaomeiDropdownMenu',
     'CaomeiDropdownMenuCheckboxItem',

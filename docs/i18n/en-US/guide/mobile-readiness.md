@@ -4,11 +4,11 @@
 
 ## How this table is built
 
-- Rows = **registered matrix pages** (currently **75 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. Another 21 newer component pages (`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) are not in this matrix yet and will be added in a later documentation window.
+- Rows = **registered matrix pages** (currently **76 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. Another 21 newer component pages (`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) are not in this matrix yet and will be added in a later documentation window.
 - Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **59 rows** carry a §3 pattern (Source gives the number) and **16 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
-- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 75 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll); the 21 pages above are not included. The two sets differ; see the note at the end.
+- Counts: **60 rows** carry a §3 pattern (Source gives the number) and **16 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
+- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 76 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort); the 21 pages above are not included. The two sets differ; see the note at the end.
 
 ## Matrix
 
@@ -43,6 +43,7 @@
 | `divider` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `drawer` | Inline min(90vw, size); block min(90vh, size) | same | same | Narrows by viewport ratio | — | §3 #2 |
 | `dropdown-menu` | Panel ≤ available width; long options ellipsized | same | content-driven (min-width 9rem) | Panel stays within available width | — | §3 #3 |
+| `drag-sort` | Width follows the container; move buttons do not shrink, handle compression is up to the slot content | same | same | Touch long-press starts dragging; keyboard uses the move buttons | Not measured separately | §3 #10 (gesture layer) |
 | `empty` | Title / description wrap, no horizontal overflow | same | same | Only padding tightens | — | §3 #21 |
 | `file-upload` | File name min-width:0 + ellipsis | same | same | Long text ellipsized | — | §3 #13 |
 | `float-label` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |

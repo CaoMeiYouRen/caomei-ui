@@ -420,6 +420,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                             text: 'Mobile Components',
                             items: [
                                 { text: 'ActionSheet', link: '/en-US/components/action-sheet' },
+                                { text: 'DragSort', link: '/en-US/components/drag-sort' },
                                 { text: 'InfiniteScroll', link: '/en-US/components/infinite-scroll' },
                                 { text: 'NavBar', link: '/en-US/components/nav-bar' },
                                 { text: 'PullRefresh', link: '/en-US/components/pull-refresh' },
@@ -671,6 +672,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                     text: '移动端组件',
                     items: [
                         { text: 'ActionSheet 操作面板', link: '/components/action-sheet' },
+                        { text: 'DragSort 拖拽排序', link: '/components/drag-sort' },
                         { text: 'InfiniteScroll 无限滚动', link: '/components/infinite-scroll' },
                         { text: 'NavBar 导航栏', link: '/components/nav-bar' },
                         { text: 'PullRefresh 下拉刷新', link: '/components/pull-refresh' },

@@ -44,6 +44,7 @@ import {
     CaomeiDescriptionsItem,
     CaomeiDialog,
     CaomeiDivider,
+    CaomeiDragSort,
     CaomeiDrawer,
     CaomeiDropdownMenu,
     CaomeiDropdownMenuCheckboxItem,
@@ -455,6 +456,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
         },
         requiredSelectors: ['.caomei-action-sheet', '.caomei-action-sheet__cancel'],
     },
+    { name: 'CaomeiDragSort', root: CaomeiDragSort, definition: { components: { CaomeiDragSort }, setup: () => ({ items: ['A', 'B'] }), template: '<CaomeiDragSort :model-value="items"><template #default="{ item }">{{ item }}</template></CaomeiDragSort>' } },
     { name: 'CaomeiInfiniteScroll', root: CaomeiInfiniteScroll, definition: { components: { CaomeiInfiniteScroll }, template: '<CaomeiInfiniteScroll :finished="true"><p>列表内容</p></CaomeiInfiniteScroll>' } },
     { name: 'CaomeiPullRefresh', root: CaomeiPullRefresh, definition: { components: { CaomeiPullRefresh }, template: '<CaomeiPullRefresh><p>可滚动内容</p></CaomeiPullRefresh>' } },
     { name: 'CaomeiSwipeAction', root: CaomeiSwipeAction, definition: { components: { CaomeiSwipeAction }, template: '<CaomeiSwipeAction :open="true" :action-width="72"><div>任务内容</div><template #start><button type="button">完成</button></template><template #end><button type="button">删除</button></template></CaomeiSwipeAction>' } },
@@ -647,4 +649,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 102
+export const A11Y_FIXTURE_BUDGET = 103

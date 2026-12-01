@@ -56,6 +56,7 @@ import {
     CaomeiDescriptionsItem,
     CaomeiDialog,
     CaomeiDivider,
+    CaomeiDragSort,
     CaomeiDrawer,
     CaomeiDropdownMenu,
     CaomeiDropdownMenuContent,
@@ -995,6 +996,16 @@ const swipeSide = ref<'start' | 'end' | null>(null)
 const swipeAction = ref('')
 const swipeOpenUpdates = ref(0)
 const swipeInnerClicks = ref(0)
+
+/**
+ * DragSort 用例（见 `test/e2e/drag-sort.e2e.ts`）：键盘上移 / 下移与触屏长按拖拽。
+ */
+const dragSortItems = ref([
+    { id: 'a', title: '任务 A' },
+    { id: 'b', title: '任务 B' },
+    { id: 'c', title: '任务 C' },
+])
+const dragSortOrder = computed(() => dragSortItems.value.map((item) => item.id).join(','))
 
 /**
  * PullRefresh 用例（见 `test/e2e/pull-refresh.e2e.ts`）：触屏下拉 / 滚动边界 / 回弹。
@@ -4466,6 +4477,24 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             </div>
         </section>
         <!--
+          DragSort（供拖拽排序 E2E 使用）：键盘按钮、触屏长按拖拽与顺序输出。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="drag-sort" class="fixture__case">
+            <CaomeiDragSort
+                id="drag-sort-list"
+                v-model="dragSortItems"
+                :item-key="(item) => (item as {id: string}).id"
+            >
+                <template #default="{index}">
+                    <div class="drag-sort-fixture__row">
+                        {{ dragSortItems[index]?.title }}
+                    </div>
+                </template>
+            </CaomeiDragSort>
+            <output id="drag-sort-order">{{ dragSortOrder }}</output>
+        </section>
+        <!--
           PullRefresh（供触屏下拉 E2E 使用）：固定高度滚动容器 + 刷新计数。
           追加在 `<main>` 末尾，避免改变既有受检面的位置。
         -->
@@ -4512,6 +4541,17 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     padding: 6px 12px;
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg-elevated);
+}
+
+/* DragSort 夹具：行高与拖拽目标 */
+.drag-sort-fixture__row {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--caomei-color-border);
+    border-radius: var(--caomei-radius-md);
+    background: var(--caomei-color-bg);
 }
 
 /* SwipeAction 夹具：动作按钮保持移动端可操作尺寸（≥44×44） */

@@ -360,6 +360,18 @@
         }
     },
     {
+        "name": "DragSort",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "drag-sort/basic.vue",
+        "description": {
+            "zh": "可拖拽排序的列表：触屏长按 + 桌面原生拖拽，并内置上移 / 下移按钮作为键盘替代。",
+            "en": "A sortable list with touch long-press and native desktop dragging, plus built-in move buttons as the keyboard alternative."
+        }
+    },
+    {
         "name": "InfiniteScroll",
         "group": {
             "zh": "移动端组件",

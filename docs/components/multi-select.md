@@ -108,4 +108,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：面板宽取 `max(触发器宽, 内容宽)` 且不超过可用宽，`min-width` 取 `min(触发器宽, 可用宽)`，长选项省略号截断（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 字段默认带 `20rem` 上限（`--caomei-multi-select-max-width` / `--caomei-select-max-width`），窄屏可覆盖为 `none` 铺满所在列；`data-density="touch"` 下该上限自动放开为 `none`，控件高度与字号放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+- 值片删除按钮经 `caomei-hit-target` 维持 ≥24×24（P0 已交付），多行值片行距 +2px 使相邻命中区不重叠。
+
 <ComponentApi name="multi-select" />

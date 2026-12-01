@@ -111,4 +111,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `@select` / `@open` / `@close` events | Items listen to the native `click`; expansion can be observed via `v-model:open` |
 | `ellipsis` / `popper-*` / `background-color` styling props | Style via CSS variables and class names; no ellipsis collapsing and no popup submenus |
 
+## Mobile
+
+- At 320 / 390 / 768 the menu follows its container, with no narrow-screen rule of its own: the width comes from the consumer's container and item labels are truncated on one line when they do not fit (`--caomei-menu-item-label-max-width`, 100% by default).
+- A leading icon from `#icon` is never truncated while the text still truncates on one line; the menu builds no horizontal scroll (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Type size uses `--caomei-font-size-md`, which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)); the three widths were not measured individually.
+
 <ComponentApi name="menu" />

@@ -78,4 +78,10 @@ The `sm` / `lg` steps override these variables inside `:where()`, so consumers c
 
 > See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process, common pitfalls and the per-component index.
 
+## Mobile
+
+- At 320 / 390 / 768 the container is `width: 100%` with `min-width: 0`, and cell width / height come from `--caomei-input-otp-cell-width` / `-height` (defaulting to `--caomei-control-height-md`, switching with the `sm` / `lg` tiers).
+- Cells are fixed-size with space-token gaps; `flex-wrap: wrap` makes an over-wide row wrap onto more lines and grow in height instead of overflowing horizontally (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- `autocomplete="one-time-code"` helps autofill from SMS or the clipboard; with `data-density="touch"` the cells (from the 44px tier) and type size grow together (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="input-otp" />

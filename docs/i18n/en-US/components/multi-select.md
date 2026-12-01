@@ -108,4 +108,10 @@ On touch devices, set `data-density="touch"` on an ancestor to enlarge control h
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the panel width is `max(trigger width, content width)` capped by the available width, and its `min-width` is `min(trigger width, available width)`, with long options truncated by an ellipsis (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The field keeps a `20rem` cap by default (`--caomei-multi-select-max-width` / `--caomei-select-max-width`) that narrow screens can override to `none` to fill the column; `data-density="touch"` releases that cap to `none` automatically and grows the control height and type size (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- The tag remove button keeps a ≥24×24 hit area via `caomei-hit-target` (delivered with P0), and multi-row tags add 2px row spacing so adjacent hit areas do not overlap.
+
 <ComponentApi name="multi-select" />

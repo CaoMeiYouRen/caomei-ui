@@ -111,4 +111,10 @@
 | `@select` / `@open` / `@close` 事件 | 项经原生 `click` 监听；展开态经 `v-model:open` 监听 |
 | `ellipsis` / `popper-*` / `background-color` 等外观项 | 外观经 CSS variables 与类名覆盖；无省略折叠与浮层弹出子菜单 |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：宽度由使用方容器决定，项标签放不下时单行省略（`--caomei-menu-item-label-max-width`，默认 100%）。
+- 由 `#icon` 提供的前置图标不参与截断，文本仍单行省略；菜单不产生横向滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 字号取 `--caomei-font-size-md`，`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）；三档未单独实测。
+
 <ComponentApi name="menu" />

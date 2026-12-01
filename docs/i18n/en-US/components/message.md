@@ -87,4 +87,10 @@ Colors come from the global semantic tokens: soft / outline / simple **text** us
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the message widens with its container: `width: 100%` with the width set by the consumer's container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The icon and close button never shrink, while the body fills the remaining width and wraps; the close button keeps a ≥24×24 hit area through an invisible extension (delivered with P0).
+- Type size uses `--caomei-message-font-size` (falling back to `--caomei-font-size-md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="message" />

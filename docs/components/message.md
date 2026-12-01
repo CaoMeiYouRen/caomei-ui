@@ -87,4 +87,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器放宽：`width: 100%`，宽度由使用方容器决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 图标与关闭按钮不压缩，正文占满剩余宽度并折行；关闭按钮以不可见扩展维持 ≥24×24 命中区（P0 已交付）。
+- 字号取 `--caomei-message-font-size`（回退 `--caomei-font-size-md`），`data-density="touch"` 下随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="message" />

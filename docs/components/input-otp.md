@@ -78,4 +78,10 @@
 
 > 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768：容器 `width: 100%` + `min-width: 0`，格子宽高取 `--caomei-input-otp-cell-width` / `-height`（默认 `--caomei-control-height-md`，`sm` / `lg` 档随之切换）。
+- 格子为定尺寸 + space token 间距；`flex-wrap: wrap` 让超宽时自动换行、行数增加则高度增长，不横向溢出（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- `autocomplete="one-time-code"` 便于从短信 / 剪贴板自动填充；`data-density="touch"` 下格子（44px 档起）与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="input-otp" />

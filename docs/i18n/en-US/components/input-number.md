@@ -90,4 +90,9 @@ Besides `update:modelValue` (committed on blur or Enter), it also provides `focu
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the field is `width: 100%` and its cap comes from `--caomei-input-number-max-width` or the consumer's container (see the width note above); with `data-density="touch"` that cap opens up to `none` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+- The number input shrinks first (`flex: 1` + `min-width: 0`) while the step buttons stay tappable (`flex-shrink: 0`), so narrow screens never crop them (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+
 <ComponentApi name="input-number" />

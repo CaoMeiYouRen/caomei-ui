@@ -51,7 +51,7 @@
 | `input` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16 |
 | `input-group` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `input-number` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 |
-| `input-otp` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `input-otp` | width:100%, capped by the container | same | same | Follows the container (wraps when over-wide) | — | §3 #14（口径 · §3 未逐条登记） |
 | `menu` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `message` | Adapts to the container | same | same | Follows the container | — | §3 #15 / #16 |
 | `multi-select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
@@ -66,7 +66,7 @@
 | `rating` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `result` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `rich-text-editor` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `row` | Breakpoint span/offset/order overrides | same (md step) | 24 columns default | Narrow steps override wide | — | §3 #18 |
+| `row` | Breakpoint span/offset/order overrides | same (sm wins) | same (md tier) | Narrow tiers override wide ones | — | §3 #18 |
 | `select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
 | `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | single line, equal width | Wrap + auto height | Very long options still overflow at 320 | §3 #8 |
 | `skeleton` | Adapts to the container | same | same | Follows the container | — | §3 #15 |

@@ -61,4 +61,10 @@ A route-level page header: back on the left, title in the middle, actions on the
 
 **Single statement**: `NavBar` is a **page-level** header (a `nav` landmark carrying back and the page title, one per page); `Toolbar` is a **component-level** action bar (`role="toolbar"`, a group of controls with arrow-key order, repeatable within a page). Use `NavBar` for page navigation and `Toolbar` for in-content action bars; do not substitute one for the other.
 
+## Mobile
+
+- At 320 / 390 / 768 the nav bar follows its container, with no narrow-screen rule of its own: the title is single-line truncated (`flex: 0 1 auto` + `max-width: 60%`) while the side containers (`flex: 1 1 0` + `min-width: 0`) narrow; with many actions it can still overflow, so the consumer's container constrains it (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The top padding adds `--caomei-safe-area-top`, so notched and landscape screens are not covered by the status bar; the back button's visual box is 44px (52px at touch density) with a ≥24×24 hit area (see "Accessibility" above).
+- Known boundary: the three widths were not measured individually.
+
 <ComponentApi name="nav-bar" />

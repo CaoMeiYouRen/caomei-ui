@@ -113,4 +113,10 @@ You can also use the pure functions `formatChartNumber` / `formatChartPercent` /
 
 **Known intentional differences**: ① the kernel differs (ECharts is not Chart.js), so **an `option` cannot be moved over as-is** — the configuration must be rewritten; ② chart types and components must be registered on demand by the consumer, this library registers none (bundle-size control); ③ this component performs no data transformation — `option` is forwarded verbatim. **Added by this library**: `autoresize` (on by default), `label`, `loading`, `group`, and the `initOptions` / `updateOptions` / `theme` escape hatches.
 
+## Mobile
+
+- At 320 / 390 / 768 the chart follows its container, with no narrow-screen rule of its own: `width: 100%` plus `min-width: 0` keeps the kernel from stretching a grid / flex item (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Its height comes from `--caomei-chart-height` (20rem by default) or the `height` prop and does not follow the viewport; the kernel's `autoresize` is on by default, so a narrower container re-lays it out at the new size.
+- Known boundary: the three widths were not measured individually; readability in very narrow containers depends on the chart type and the legend / axis configuration.
+
 <ComponentApi name="chart" />

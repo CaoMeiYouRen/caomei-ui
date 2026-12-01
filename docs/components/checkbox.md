@@ -101,4 +101,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：控件盒为定尺寸（`--caomei-checkbox-size`，16 / 18 / 20px 档）随内容排布；作为字段使用时外层宽度上限由使用方容器决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 命中区 ≥24×24：控件盒带 `caomei-hit-target` 不可见扩展（P1 已交付），视觉盒不变。
+- 字号取 `--caomei-checkbox-font-size`（回退 `--caomei-font-size-md`），`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="checkbox" />

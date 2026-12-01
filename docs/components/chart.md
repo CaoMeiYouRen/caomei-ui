@@ -113,4 +113,10 @@
 
 **已知差异（有意）**：① 内核不同（ECharts 不等于 Chart.js），**`option` 结构不可直接搬运**，迁移需重写配置；② 图表类型与组件必须由使用方按需注册，本库不代注册（体积控制）；③ 本组件不做数据格式转换，`option` 原样透传。**本库新增**：`autoresize`（默认开启）、`label`、`loading`、`group` 与 `initOptions` / `updateOptions` / `theme` 逃生舱。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档随容器收敛，无专属窄屏规则：图表 `width: 100%` + `min-width: 0`，作为 grid / flex 项时不会被内核撑破（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 高度取 `--caomei-chart-height`（默认 20rem）或 `height` prop，不随视口变化；内核 `autoresize` 默认开启，容器变窄时按新尺寸重算布局。
+- 已知边界：三档未单独实测；极窄容器下可读性取决于图表类型与图例 / 坐标轴配置。
+
 <ComponentApi name="chart" />

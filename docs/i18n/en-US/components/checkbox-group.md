@@ -75,4 +75,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the group is a vertical flex, its options are laid out by content, and the width comes from the consumer's container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The "select all" row and the option rows reuse the `CaomeiCheckbox` ≥24×24 hit area; long labels wrap instead of forcing a horizontal scroll, which the group does not build.
+- Type size uses `--caomei-checkbox-group-font-size` (falling back to `--caomei-font-size-md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="checkbox-group" />

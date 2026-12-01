@@ -35,4 +35,10 @@ Cascader selects one path from a multi-level option tree, commonly for region or
 - Use Cascader only for **two or more levels**; use `Select` for a single level.
 - Search filtering, remote loading and virtual scrolling are not built in; evaluate them separately when needed.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the column container is `max-width: min(40rem, 80vw)` and scrolls horizontally, and the panel follows the available width (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Columns never wrap: overflow scrolls inside the column container instead of squeezing columns to unreadable widths, while the panel as a whole stays inside the viewport.
+- Known boundary: whichever of `80vw` and the popper's available width is narrower wins, so many columns on very narrow screens rely on horizontal scrolling.
+
 <ComponentApi name="cascader" />

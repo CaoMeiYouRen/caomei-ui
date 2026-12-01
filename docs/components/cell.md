@@ -41,4 +41,10 @@
 | `--caomei-cell-padding-y` / `--caomei-cell-padding-x` | `--caomei-space-2` / `--caomei-space-3` | 行内边距 |
 | `--caomei-cell-gap` | `--caomei-space-3`（窄屏 `--caomei-space-2`） | 行内分区间距 |
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：行高下限取 `--caomei-cell-min-height`（回退 `--caomei-control-height-lg`，桌面 44px / 触摸密度 52px），整行即命中区（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 标题、描述与值单行截断（省略号），窄屏不横向溢出；标签栏的均分由 `CaomeiTabbar` 承担。
+- 需要更大触控密度时在祖先元素设置 `data-density="touch"`，行高与字号一并放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="cell" />

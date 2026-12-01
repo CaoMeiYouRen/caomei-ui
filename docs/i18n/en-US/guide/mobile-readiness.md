@@ -18,20 +18,20 @@
 | `action-sheet` | min(90dvh, 420px); body scrolls | same | same | Bottom panel + safe area | — | §3 #20 |
 | `alert` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `auto-complete` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
-| `avatar` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `back-top` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
+| `avatar` | Fixed size (24 / 32 / 40px tiers), does not scale with the viewport | same | same | Fixed-size element: position and spacing follow the container | — | §3 #15 |
+| `back-top` | Fixed bottom-right, size from the button token | same | same | Fixed overlay: offsets add the safe-area tokens | Not measured separately | No dedicated rule |
 | `badge` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
 | `breadcrumb` | Hit area ≥24×24 (visual box unchanged) | same | — | Invisible extension | P0 / P1 / P2 delivered | §3 #16 |
 | `button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `button-group` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
-| `calendar` | Panel stays in the viewport, scroll fallback | same | content-sized | Available width / height + scroll | Inline calendar overflows under 198px container | §3 #6 |
+| `calendar` | Inline, content-sized (about 198×213), does not scale with the viewport | same | same | No panel scroll fallback; overlay and scrolling belong to DatePicker | Overflows under a 198px container | §3 #6 |
 | `card` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `cascader` | Panel max-width = min(40rem, 80vw) | same | same | Converges to 80vw | — | §3 #24 |
+| `cascader` | Column container max-width = min(40rem, 80vw) with horizontal scroll | same | same | Converges to the available width (80vw applies to the column container) | — | §3 #24 |
 | `cell` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `cell-group` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `chart` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `checkbox` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
-| `checkbox-group` | width:100%, capped by the container | same | default max-width token | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
+| `checkbox` | Fixed-size control box (16 / 18 / 20px tiers), laid out with content | same | same | Field width comes from the consumer’s container; hit area ≥24×24 | — | §3 #14 / #16（口径 · §3 未逐条登记） |
+| `checkbox-group` | Vertical flex, width follows the container | same | same | Follows the container; options laid out by content | — | §3 #14（口径 · §3 未逐条登记） |
 | `col` | Breakpoint span/offset/order overrides | same (md step) | 24 columns default | Narrow steps override wide | — | §3 #18 |
 | `color-picker` | min(260px, available width) | 260px | 260px | Fixed panel narrows | — | §3 #5 |
 | `confirm-dialog` | Dialog narrows (100vw − 2×space-4) | min(90vw, 480/400px) | min(90vw, preset width) | Width follows the viewport; footer wraps | — | §3 #1 |

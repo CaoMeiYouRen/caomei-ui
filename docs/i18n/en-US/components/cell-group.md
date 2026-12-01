@@ -24,6 +24,12 @@ The container draws the dividers itself (`.caomei-cell-group__list > .caomei-cel
 - With a title the group exposes grouped-region semantics, so screen readers announce the group name.
 - The group itself is not focusable and does not intercept clicks; all interaction stays on the cells' host elements.
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the group only provides the container and dividers, while row height and truncation belong to the `CaomeiCell` rows (44px min-height / 52px at touch density); at `≤640` the group radius falls back to `--caomei-radius-sm` unless overridden.
+- Group title and border spacing use space tokens and do not overflow horizontally on narrow screens; vertical scrolling for many groups belongs to the page, since the group builds no scroll container.
+- `data-density="touch"` reaches every row through the tokens (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)); per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness).
+
 ## Style customization
 
 | Variable | Default | Description |

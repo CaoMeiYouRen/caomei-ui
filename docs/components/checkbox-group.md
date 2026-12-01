@@ -75,4 +75,10 @@
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 
+## 移动端适配
+
+- 320 / 390 / 768 三档一致：分组为纵向 flex，选项按内容排布，宽度由使用方容器决定（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 「全选」行与选项行沿用 `CaomeiCheckbox` 的 ≥24×24 命中区；长文案随行折行，分组不内建横向滚动。
+- 字号取 `--caomei-checkbox-group-font-size`（回退 `--caomei-font-size-md`），`data-density="touch"` 下随字号档放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
+
 <ComponentApi name="checkbox-group" />

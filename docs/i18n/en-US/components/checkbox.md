@@ -101,4 +101,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the control box is a fixed size (`--caomei-checkbox-size`, the 16 / 18 / 20px tiers) laid out with its content; used as a field, its outer width cap comes from the consumer's container (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Hit area ≥24×24: the control box carries the `caomei-hit-target` invisible extension (delivered with P1) while the visual box is unchanged.
+- Type size uses `--caomei-checkbox-font-size` (falling back to `--caomei-font-size-md`), which grows with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="checkbox" />

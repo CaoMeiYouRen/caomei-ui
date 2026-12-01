@@ -41,4 +41,10 @@ With `as="button"` the default `type` is `button`; set `type` to `submit` / `res
 | `--caomei-cell-padding-y` / `--caomei-cell-padding-x` | `--caomei-space-2` / `--caomei-space-3` | Row padding |
 | `--caomei-cell-gap` | `--caomei-space-3` (narrow: `--caomei-space-2`) | Gap between row areas |
 
+## Mobile
+
+- At 320 / 390 / 768 the same: the row's min-height comes from `--caomei-cell-min-height` (falling back to `--caomei-control-height-lg`, 44px on desktop / 52px at touch density), so the whole row is the hit area (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- Title, description and value are truncated on one line (ellipsis) so narrow screens do not overflow horizontally; even distribution in the tab bar belongs to `CaomeiTabbar`.
+- For a larger touch density set `data-density="touch"` on an ancestor and the row height and type size grow together (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
+
 <ComponentApi name="cell" />

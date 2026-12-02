@@ -22,7 +22,48 @@ const tasks = ref<Task[]>([
     >
         <template #default="{index}">
             <div class="drag-sort-demo__row">
-                <span class="drag-sort-demo__handle" aria-hidden="true">⋮⋮</span>
+                <span
+                    class="drag-sort-demo__handle"
+                    aria-hidden="true"
+                >
+                    <svg
+                        viewBox="0 0 16 16"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                    >
+                        <circle
+                            cx="6"
+                            cy="4"
+                            r="1.2"
+                        />
+                        <circle
+                            cx="10"
+                            cy="4"
+                            r="1.2"
+                        />
+                        <circle
+                            cx="6"
+                            cy="8"
+                            r="1.2"
+                        />
+                        <circle
+                            cx="10"
+                            cy="8"
+                            r="1.2"
+                        />
+                        <circle
+                            cx="6"
+                            cy="12"
+                            r="1.2"
+                        />
+                        <circle
+                            cx="10"
+                            cy="12"
+                            r="1.2"
+                        />
+                    </svg>
+                </span>
                 <span>{{ tasks[index]?.title }}</span>
             </div>
         </template>
@@ -42,7 +83,22 @@ const tasks = ref<Task[]>([
 }
 
 .drag-sort-demo__handle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-start: calc(var(--caomei-space-3) * -1);
     color: var(--caomei-color-text-muted);
-    letter-spacing: -2px;
+    cursor: grab;
+
+    /* 手柄内不接管滚动，长按拖拽才不会被浏览器滚动打断 */
+    touch-action: none;
+    user-select: none;
+}
+
+.drag-sort-demo__handle:active {
+    cursor: grabbing;
 }
 </style>

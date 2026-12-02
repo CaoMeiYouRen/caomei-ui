@@ -40,6 +40,11 @@ const tasks = [
 </template>
 
 <style scoped>
+.swipe-action-demo > li {
+    border-radius: var(--caomei-radius-md);
+    overflow: hidden;
+}
+
 .swipe-action-demo {
     display: grid;
     gap: var(--caomei-space-2);
@@ -56,7 +61,6 @@ const tasks = [
     min-height: 56px;
     padding: 0 var(--caomei-space-3);
     border: 1px solid var(--caomei-color-border);
-    border-radius: var(--caomei-radius-md);
     background: var(--caomei-color-bg);
 }
 

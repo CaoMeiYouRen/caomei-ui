@@ -38,6 +38,9 @@ Use `v-model:open` to own the state. When both slots are present, `open-side` de
 - **Action event**: clicking an action area emits `action` (`side` plus the original event) and closes by default; `auto-close="false"` keeps it open.
 - **Accessible names**: each action area is a `role="group"` with the default "Start actions / End actions" labels; `start-label` / `end-label` override them.
 - **Touch target**: action button size comes from the slot content; keep it at least 44×44 on mobile.
+- **Joined corners**: content and actions meet when open; apply the radius on the **outer wrapper** (the example puts `border-radius` + `overflow: hidden` on the `li` / component root) and keep the content row square, otherwise a seam appears.
+- **Text selection**: the root defaults to `user-select: none` so a mouse drag does not select text; set `user-select: text` explicitly on content that should stay selectable.
+- **Animation**: open / close uses a `transform` transition of `--caomei-motion-duration-fast` (120ms by default); no transition while dragging, and the final position decides the state on release. On desktop the browser fires an extra `click` after a mouse drag, which the component ignores for 350ms to avoid springing back immediately.
 
 ## Props
 

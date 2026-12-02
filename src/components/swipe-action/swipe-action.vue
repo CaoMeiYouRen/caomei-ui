@@ -115,6 +115,9 @@ watch(
 )
 
 const baseOffset = ref(0)
+/** 拖动后浏览器会补发一次 click：只在手势确实发生位移时记录，普通点击不进入抑制窗口 */
+const CLICK_SUPPRESS_MS = 350
+let lastDragEndAt = Number.NEGATIVE_INFINITY
 
 const gesture = useSwipeGesture({
     axis: 'horizontal',
@@ -130,6 +133,10 @@ const gesture = useSwipeGesture({
         offset.value = Math.min(max, Math.max(min, baseOffset.value + state.deltaX))
     },
     onEnd: (result) => {
+        // 普通点击也会走到这里（轴向未锁定、位移为 0），此时不能刷新抑制窗口，否则点击收起会永久失效
+        if (result.axis !== null || result.distance > 0) {
+            lastDragEndAt = performance.now()
+        }
         const target = baseOffset.value + result.deltaX
         const startTrigger = Math.min(props.threshold, hasStart.value ? startWidth.value : 0)
         const endTrigger = -Math.min(props.threshold, hasEnd.value ? endWidth.value : 0)
@@ -196,6 +203,10 @@ function onActionsClick(side: SwipeActionSide, event: MouseEvent): void {
  */
 function onRootClick(event: MouseEvent): void {
     if (!open.value) {
+        return
+    }
+    // 鼠标拖动结束后浏览器会补发 click：窗口内忽略，避免桌面端「滑开即弹回」
+    if (performance.now() - lastDragEndAt < CLICK_SUPPRESS_MS) {
         return
     }
     const target = event.target
@@ -289,6 +300,7 @@ onMounted(() => {
     overflow: hidden;
     width: 100%;
     min-width: 0;
+    user-select: none;
 }
 
 .caomei-swipe-action--disabled {

@@ -4,7 +4,7 @@ A sortable list container. Desktop uses native drag and drop and touch uses long
 
 ## Basic usage
 
-The default slot renders each item; `item-key` keeps item identity (provide it for object items). The move-up / move-down buttons are built in and do not need to be repeated in the slot.
+The default slot renders each item; `item-key` keeps item identity (provide it for object items). The move-up / move-down buttons are built in and do not need to be repeated in the slot. With `handle` configured, the six-dot handle on the left is the only drag entry point, with a 44×44 touch target; list items do not take part in text selection while dragging.
 
 <demo
     vue="../examples/drag-sort/basic.vue"
@@ -22,6 +22,8 @@ The default slot renders each item; `item-key` keeps item identity (provide it f
 
 - **Cross-container**: two containers with the same `group` can exchange items through the kernel; this stage has no cross-container E2E, so verify it in your target combination before relying on it.
 - **Touch**: long-press for `longPressDuration` (250ms by default) to drag; `handle` limits the drag handle and `ignore` excludes interactive elements such as buttons and inputs.
+- **Handle size**: with `handle` configured, the handle is the only drag entry point; keep its touch target at least 44×44 and set `touch-action: none` with `cursor: grab`. The example offsets a 44px handle with a negative margin so the row does not grow.
+- **Text selection**: list items default to `user-select: none` so a mouse drag does not select text; to keep text selectable, set `user-select: text` explicitly on that element (`ignore` only excludes the drag origin and does not restore selection).
 - **Auto scroll**: the kernel provides edge auto-scrolling; this stage only covers single-container sorting, so long-list auto-scroll is not separately verified.
 - **Controlled rollback**: handled by the consumer by default; with `rollbackOnReject` the component restores the external order when the parent does not write back within the same flush.
 

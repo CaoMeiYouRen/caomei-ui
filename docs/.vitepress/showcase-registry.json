@@ -396,6 +396,18 @@
         }
     },
     {
+        "name": "PinchZoom",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "pinch-zoom/basic.vue",
+        "description": {
+            "zh": "移动端图片查看器：双指捏合、放大后拖动、双击放大 / 复位，并提供缩放按钮与键盘兜底。",
+            "en": "A mobile image viewer with pinch zoom, drag when zoomed, double tap to zoom in / reset, zoom buttons and a keyboard fallback."
+        }
+    },
+    {
         "name": "PullRefresh",
         "group": {
             "zh": "移动端组件",

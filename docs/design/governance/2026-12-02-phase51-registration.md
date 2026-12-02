@@ -51,15 +51,15 @@
 
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
-| M2-1 | 实现与单测 | 双指缩放 + 拖动 + 双击复位；`min` / `max` / 受控 `scale`；缩放按钮与键盘 `+` / `-` / `0` 兜底；边界钳位与取消回弹；手势区域 `touch-action` 精确声明；SSR 下 setup 不访问 `window`；单测覆盖边界、取消、钳位、键盘、多指跟踪、第三指介入与 `pointercancel` | `src/components/pinch-zoom/`（`pinch-zoom.vue` / `types.ts` / `index.ts` / 单测）、`src/index.ts`、`src/locale/types.ts` + 10 语种、`src/nuxt/components.ts`、`test/a11y/fixtures.ts`、`docs/components/locale.md` + 英文版、`scripts/governance/check-locale-keys.test.mjs`（执行期补登：locale 结构守卫、Nuxt 零漂移、a11y 预算与 locale 台账互为契约，拆批无法各自保持全绿；实际 21 文件 / +975 −25，超 §5 建议阈值，属契约强制合并） | 无。**不直接复用** `useSwipeGesture` 的单指判定；只复用阈值 / 回弹 / 取消语义与 `touch-action` 约定，双指跟踪在组件内实现；不新增运行时依赖 |
-| M2-2 | 文档、示例、E2E 与矩阵 | 中英组件页 + 2 个双语示例 + 侧栏 / 总览 / 组件设计 §5 / 画廊 / a11y 夹具 / 矩阵行；Playwright 触屏捏合与按钮 / 键盘兜底用例；320 / 390 档通过 | `docs/components/pinch-zoom.md` / `docs/i18n/en-US/components/pinch-zoom.md` / `docs/examples/` / 登记面 / `test/e2e/` | M2-1 |
+| M2-1 | 实现与单测 | 双指缩放 + 拖动 + 双击放大 / 复位（`min` ↔ `doubleTapScale`）；`min` / `max` / 受控 `scale`；缩放按钮与键盘 `+` / `-` / `0` 兜底；边界钳位与取消回弹；手势区域 `touch-action` 精确声明；SSR 下 setup 不访问 `window`；单测覆盖边界、取消、钳位、键盘、多指跟踪、第三指介入与 `pointercancel` | `src/components/pinch-zoom/`（`pinch-zoom.vue` / `types.ts` / `index.ts` / 单测）、`src/index.ts`、`src/locale/types.ts` + 10 语种、`src/nuxt/components.ts`、`test/a11y/fixtures.ts`、`docs/components/locale.md` + 英文版、`scripts/governance/check-locale-keys.test.mjs`（执行期补登：locale 结构守卫、Nuxt 零漂移、a11y 预算与 locale 台账互为契约，拆批无法各自保持全绿；实际 21 文件 / +975 −25，超 §5 建议阈值，属契约强制合并） | 无。**不直接复用** `useSwipeGesture` 的单指判定；只复用阈值 / 回弹 / 取消语义与 `touch-action` 约定，双指跟踪在组件内实现；不新增运行时依赖 |
+| M2-2 | 文档、示例、E2E 与矩阵 | 中英组件页 + 2 个双语示例 + 侧栏 / 总览 / 组件设计 §5 / 画廊 / a11y 夹具 / 矩阵行；Playwright 触屏捏合与按钮 / 键盘兜底用例；320 / 390 档通过 | `docs/components/pinch-zoom.md` / `docs/i18n/en-US/components/pinch-zoom.md` / `docs/examples/pinch-zoom/` + 英文版 / 侧栏 / 总览 / §5 / §11 / 画廊 / 矩阵 / `test/e2e/`（执行期补登：侧栏 / 总览 / §5 / §11 / 画廊 / 矩阵 / 示例引用守卫互为双向集合，拆批必留红态；实际 21 文件 / +660 −12（不含本记录）、新增约 600 行，含矩阵计数守卫脚本与用例） | M2-1 |
 
 ### M3 `SwipeNavigate`（2 条，含触发判定）
 
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
 | M3-1 | 触发判定与实现 | 先按 [Phase 50 M1-3 契约](./2026-12-02-phase50-m1-3-mobile-component-reevaluation.md) §3 判定「页面级切换需求 + 壳层路由方案」是否满足：**满足**则实现容器 + 受控 `index`，距左右边缘 20px 内不启动、纵向占优放弃、上一页 / 下一页按钮与方向键、读屏播报页码，不接管路由与历史；**不满足**则只更新契约文档并回填 Backlog，条目标记「未实现（触发未满足）」并留痕 | `src/components/swipe-navigate/`（实现分支）/ `docs/design/governance/`（判定记录） | 无 |
-| M3-2 | 文档与 E2E（或契约文档） | **实现分支**：中英组件页 + 示例 + 矩阵行 + E2E（触屏滑动 / 键盘 / 边缘保护）；**未实现分支**：契约文档补齐冲突规则与触发条件，不写实现承诺 | `docs/components/swipe-navigate.md` 等 / `test/e2e/` / Backlog | M3-1 |
+| M3-2 | 文档与 E2E（或契约文档） | **实现分支**：中英组件页 + 示例 + 矩阵行 + E2E（触屏滑动 / 键盘 / 边缘保护）；**未实现分支**：契约文档补齐浏览器边缘 / 纵向滚动冲突与无障碍兜底（共存边界与触发条件已由 M3-1 落契约），不写实现承诺 | `docs/components/swipe-navigate.md` 等 / `test/e2e/` / Backlog | M3-1 |
 
 ### M4 移动端条件触发取证（1 条）
 

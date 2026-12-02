@@ -160,7 +160,11 @@ function onPointerDown(event: PointerEvent): void {
         lastTap = null
     }
     if (event.pointerType !== 'mouse') {
-        stageRef.value?.setPointerCapture(event.pointerId)
+        try {
+            stageRef.value?.setPointerCapture(event.pointerId)
+        } catch {
+            // 合成事件或指针已失效时捕获不可用：document 监听仍可承接移动
+        }
     }
 }
 

@@ -139,6 +139,7 @@
 | PullRefresh | 自建（复用 `useSwipeGesture`） | 无 | — | 滚动容器顶部下拉刷新：阈值 / 状态 / 受控刷新与失败回弹，离开顶部时交还原生滚动（**已实现**） |
 | InfiniteScroll | 自建（IntersectionObserver 哨兵） | 无 | — | 到达底部自动加载：`loading` / `finished` / `error` 三态、失败重试与自定义滚动根；不接管列表渲染（**已实现**） |
 | SwipeAction | 自建（复用 `useSwipeGesture`） | 无 | — | 列表行左右滑动展开行首 / 行尾动作：方向锁定、阈值回弹、受控开合、动作区键盘聚焦展开（**已实现**） |
+| PinchZoom | 自建（Pointer Events 双指跟踪） | 无 | — | 移动端图片查看器：双指缩放、放大后拖动、双击放大 / 复位、缩放按钮与键盘兜底、边界钳位与取消回弹（**已实现**） |
 
 Reka UI 还提供以下未纳入本清单的 primitive，可按需封装（清单以本地 `reka-ui` 导出为准）：ScrollArea（滚动面板已评估不自研，见 [Backlog §3](../plan/backlog.md)）、Separator（Divider 已自建，未采用）、PinInput、Field（字段 ARIA）、MonthPicker / YearPicker、Listbox。**候选取舍与优先级见 [Backlog §1.11](../plan/backlog.md)**：本清单只描述可用 primitive，不承载候选决策。
 

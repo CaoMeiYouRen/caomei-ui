@@ -89,6 +89,7 @@ import {
     CaomeiPaginator,
     CaomeiPassword,
     CaomeiPicker,
+    CaomeiPinchZoom,
     CaomeiPopover,
     CaomeiPopoverContent,
     CaomeiPopoverTrigger,
@@ -158,6 +159,9 @@ import ToastContrastDriver from './toast-contrast-driver.vue'
  * 新增 section 一律追加在末尾：`ScrollCase.entryFrom` 依赖 DOM 顺序（ButtonGroup 之前
  * 紧邻 Dialog 触发器），中间插入会破坏键盘用例。
  */
+
+/** 内联 SVG 占位图：夹具不依赖外部资源与构建期静态资源 */
+const pinchZoomSrc = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#93c5fd"/><circle cx="200" cy="150" r="80" fill="#1d4ed8"/></svg>')}`
 
 /**
  * 浮层面板用例：触发器定宽（section 的 `width: min(20rem, 100%)`，与组件的
@@ -4520,6 +4524,18 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             <output id="pull-refresh-count">{{ pullRefreshCount }}</output>
             <output id="pull-refresh-refreshing">{{ pullRefreshRefreshing }}</output>
             <output id="pull-refresh-scroll-top">{{ pullRefreshScrollTop }}</output>
+        </section>
+        <!--
+          PinchZoom（供图片缩放 E2E 使用）：手势区 + 三个缩放控件。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="pinch-zoom" class="fixture__case">
+            <CaomeiPinchZoom
+                id="pinch-zoom-basic"
+                :src="pinchZoomSrc"
+                alt="缩放示例图片"
+                :max="4"
+            />
         </section>
     </main>
 </template>

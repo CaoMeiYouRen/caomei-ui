@@ -4,11 +4,11 @@
 
 ## 生成口径
 
-- 行 = **已登记矩阵页**（当前 **76 行**），不含总览 `index`、`composables`、`icons`、`locale`、`showcase`；另有 21 个新组件页（`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`）尚未纳入本矩阵，按后续文档窗口补齐。
+- 行 = **已登记矩阵页**（当前 **77 行**），不含总览 `index`、`composables`、`icons`、`locale`、`showcase`；另有 21 个新组件页（`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`）尚未纳入本矩阵，按后续文档窗口补齐。
 - 数据来源 = **§3 行为模式登记 + 组件源码核对**；未单独实测的项在「已知边界」列显式标注，不写成实测结论。
 - 三档视口：320（sm 档内部点）/ 390（移动矩阵档）/ 768（平板矩阵档）；桌面（≥1024）只在该行有差异时标注。
-- 分类计数：**60 行**有 §3 登记的模式（依据列给模式号）、**16 行**无专属规则（随容器收敛）；原 7 行「源码有规则、§3 未登记」已于 2026-11-23 补登到 §3 #22 ~ #26。Toast 的高度上限（`100vh` / `100dvh`）与 Image 预览层的 `90vw` / `90vh` 不构成独立行为模式（其余视口相对尺寸已登记为 #1 / #2 / #20），随[移动端与响应式](./mobile.md)的 `dvh` 口径与安全区 token 处理。
-- 与登记估算的口径差异：登记按「页面级移动说明」估算 30 + 41 = 71；本表按「§3 模式 + 源码核对」逐页落位，已登记 76 行（Phase 50 新增 SwipeAction / PullRefresh / InfiniteScroll / DragSort）；未纳入的 21 页见上条。两种口径不是同一集合，差异说明见文末。
+- 分类计数：**60 行**有 §3 登记的模式（依据列给模式号）、**17 行**无专属规则（随容器收敛）；原 7 行「源码有规则、§3 未登记」已于 2026-11-23 补登到 §3 #22 ~ #26。Toast 的高度上限（`100vh` / `100dvh`）与 Image 预览层的 `90vw` / `90vh` 不构成独立行为模式（其余视口相对尺寸已登记为 #1 / #2 / #20），随[移动端与响应式](./mobile.md)的 `dvh` 口径与安全区 token 处理。
+- 与登记估算的口径差异：登记按「页面级移动说明」估算 30 + 41 = 71；本表按「§3 模式 + 源码核对」逐页落位，已登记 77 行（Phase 50 新增 SwipeAction / PullRefresh / InfiniteScroll / DragSort）；未纳入的 21 页见上条。两种口径不是同一集合，差异说明见文末。
 
 ## 矩阵
 
@@ -60,6 +60,7 @@
 | `nav-bar` | 随容器收敛 | 随容器收敛 | 随容器收敛 | 无专属窄屏规则：宽度随容器，超出由使用方容器约束 | 未单独实测 | 无专属规则 |
 | `paginator` | 自动换行 | 同左 | 单行 | 换行 | — | §3 #11 |
 | `password` | 字段宽 100%，随容器 | 同左 | 同左 | 随容器；无视口上限 token | — | §3 #14（口径 · §3 未逐条登记） |
+| `pinch-zoom` | 手势区随容器宽度，高度取 `--caomei-pinch-zoom-height`（默认 320px） | 同左 | 同左 | 手势区 `touch-action: none` 接管缩放与拖动；图片按容器 `max-width / max-height` 收缩 | 真实触屏手感未单独实测 | 无专属规则 |
 | `popconfirm` | 面板 width = min(20rem, 可用宽) | 同左 | 同左 | 按可用宽收敛 | — | §3 #23 |
 | `popover` | 面板 max-width = min(20rem, 可用宽)，可滚动 | 同左 | 同左 | portal 面板按可用宽收敛 | — | §3 #23 |
 | `progress-bar` | 随容器收敛 | 随容器收敛 | 随容器收敛 | 无专属窄屏规则：宽度随容器，超出由使用方容器约束 | 未单独实测 | 无专属规则 |
@@ -93,7 +94,7 @@
 
 ## 已知缺口与使用建议
 
-- 16 行「随容器收敛」的组件没有专属窄屏规则：窄屏下是否可读取决于使用方容器宽度，建议在 320 档自测关键页。
+- 17 行「随容器收敛」的组件没有专属窄屏规则：窄屏下是否可读取决于使用方容器宽度，建议在 320 档自测关键页。
 - 原 7 行「源码有规则、§3 未登记」的登记缺口已于 2026-11-23 补登到 §3：`transfer`（#22）、`popover` / `popconfirm` / `tooltip`（#23）、`cascader`（#24）、`time-picker`（#25）、`descriptions`（#26），依据列已改指模式号；此后新增组件页须同步本表，并在该组件有专属行为时补 §3。
 - 明确的设计内滚动：ButtonGroup / SplitButton / Tabs / DataTable（容器横向滚动，成员不裁切）。
 - 明确的使用方职责：DataTable 卡片化、Dialog 全屏、Stepper 方向转换、超长选项宽度。

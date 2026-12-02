@@ -4,11 +4,11 @@
 
 ## How this table is built
 
-- Rows = **registered matrix pages** (currently **76 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. Another 21 newer component pages (`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) are not in this matrix yet and will be added in a later documentation window.
+- Rows = **registered matrix pages** (currently **77 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. Another 21 newer component pages (`anchor` / `carousel` / `collapsible` / `combobox` / `context-menu` / `countdown` / `editable` / `hover-card` / `menubar` / `navigation-menu` / `picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) are not in this matrix yet and will be added in a later documentation window.
 - Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **60 rows** carry a §3 pattern (Source gives the number) and **16 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
-- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 76 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort); the 21 pages above are not included. The two sets differ; see the note at the end.
+- Counts: **60 rows** carry a §3 pattern (Source gives the number) and **17 rows** have no dedicated rule (follow the container); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
+- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 77 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort); the 21 pages above are not included. The two sets differ; see the note at the end.
 
 ## Matrix
 
@@ -60,6 +60,7 @@
 | `nav-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `paginator` | Wraps automatically | same | single line | Wraps | — | §3 #11 |
 | `password` | Field width 100%, follows the container | same | same | Follows the container; no viewport max-width token | — | §3 #14（口径 · §3 未逐条登记） |
+| `pinch-zoom` | Gesture area follows container width, height from `--caomei-pinch-zoom-height` (320px) | Same | Same | `touch-action: none` on the gesture area owns zoom and pan; the image shrinks to the container's `max-width / max-height` | Real touch feel not measured separately | No dedicated rule |
 | `popconfirm` | Panel width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
 | `popover` | Panel max-width = min(20rem, available width), scrollable | same | same | Portal panel converges to available width | — | §3 #23 |
 | `progress-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
@@ -93,7 +94,7 @@
 
 ## Known gaps and usage advice
 
-- The 16 "follows the container" rows have no dedicated narrow-screen rule: readability at narrow widths depends on your container, so self-test the key pages at 320.
+- The 17 "follows the container" rows have no dedicated narrow-screen rule: readability at narrow widths depends on your container, so self-test the key pages at 320.
 - The former 7 "source rule, not in §3" registration gaps were back-filled into §3 on 2026-11-23: `transfer` (#22), `popover` / `popconfirm` / `tooltip` (#23), `cascader` (#24), `time-picker` (#25) and `descriptions` (#26); the Source column now points at pattern numbers. Adding a component page from now on requires updating this table, and §3 when that component has a dedicated behaviour.
 - Intentional inner scrolling: ButtonGroup / SplitButton / Tabs / DataTable (container scrolls horizontally, members are never clipped).
 - Consumer responsibilities: DataTable card layout, full-screen Dialog, Stepper direction change, over-long option widths.

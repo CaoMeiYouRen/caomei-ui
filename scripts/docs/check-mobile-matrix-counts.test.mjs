@@ -14,7 +14,7 @@ const ZH_CONFIG = {
     total: /当前 \*\*(\d+) 行\*\*/,
     pattern: /\*\*(\d+) 行\*\*有 §3 登记的模式/,
     noRule: /\*\*(\d+) 行\*\*无专属规则/,
-    known: /- (\d+) 行「随容器收敛」/,
+    known: /- (\d+) 行(?:「随容器收敛」的组件|无专属窄屏规则)/,
     reconciliation: /已登记 (\d+) 行/,
     noRuleToken: /无专属规则/,
 }
@@ -27,7 +27,7 @@ const EN_CONFIG = {
     total: /currently \*\*(\d+) rows\*\*/,
     pattern: /\*\*(\d+) rows\*\* carry a §3 pattern/,
     noRule: /\*\*(\d+) rows\*\* have no dedicated rule/,
-    known: /- The (\d+) "follows the container" rows/,
+    known: /- The (\d+) (?:rows without a dedicated rule|"follows the container" rows)/,
     reconciliation: /registers (\d+) rows/,
     noRuleToken: /No dedicated rule/,
 }

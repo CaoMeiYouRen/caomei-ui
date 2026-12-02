@@ -37,9 +37,13 @@ overrides:
   # simple-git 覆盖与补丁已随 nuxt 4.6.3 移除：@nuxt/devtools 3.4.4 起不再依赖 simple-git
   "@humanfs/node": 0.16.8
   # GHSA-g3hv-75wg-m249 / CVE-2026-118764：minimatch < 11.0.1 的 ReDoS（开发作用域）
+  # GHSA-cf2h-pxjq-68xw：minimatch >= 11.0.0 <= 11.0.6 的 ReDoS（high，Dependabot #80）
   # commitizen 4.3.2 → glob 7.2.3 依赖 minimatch 3 的内部字段，不能跨 major 覆盖；该链保留 3.1.5 并留痕
-  minimatch@<11.0.1: ^11.0.1
+  minimatch@>=11.0.0 <11.0.7: ^11.0.9
   glob@7>minimatch: 3.1.5
+  # GHSA-25mm-r35j-6hgm（high）：tar >= 7.5.22 < 8.0.0 的路径处理问题（Dependabot #83，开发作用域）
+  # 传递链 nuxt 4.7.0 → nitropack → @vercel/nft → @mapbox/node-pre-gyp；上游尚未发布 7.x 修复版，覆盖到 8.0.x
+  tar@^7: ^8.0.5
   # GHSA-ghv9-86vm-4v8m（critical）：cross-spawn 7.0.x 在 Windows 上生成批处理时存在命令注入（修复版 7.1.0）。
   # 传递链 cross-env 10.1.0 / eslint 10.16.0 及插件链、execa 8.0.1 / 9.6.1，均为开发作用域，取 7.x 最新修复版
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
@@ -58,3 +62,4 @@ minimumReleaseAgeExclude:
   # 2026-11-15 起可尝试移除，判据 = `pnpm install` 不再自动回写该条且 lockfile 无变化
   - '@eslint/config-array@0.23.6'
   - eslint@10.15.0
+  - tar@8.0.5

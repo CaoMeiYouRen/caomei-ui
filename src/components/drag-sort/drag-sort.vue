@@ -150,6 +150,7 @@ const items = computed(() => values.value)
         :class="rootClass"
         :data-disabled="disabled || undefined"
         :data-group="group"
+        :data-handle="handle ? '' : undefined"
     >
         <div
             ref="parentRef"
@@ -247,6 +248,18 @@ const items = computed(() => values.value)
     gap: var(--caomei-space-2);
     min-width: 0;
     touch-action: manipulation;
+
+    /* 列表项默认不参与文本选择，避免鼠标拖动变成选中文本 */
+    user-select: none;
+    cursor: grab;
+}
+
+.caomei-drag-sort:where([data-handle]) .caomei-drag-sort__item {
+    cursor: default;
+}
+
+.caomei-drag-sort--disabled .caomei-drag-sort__item {
+    cursor: not-allowed;
 }
 
 .caomei-drag-sort__body {
@@ -296,6 +309,7 @@ const items = computed(() => values.value)
 
 /* 内核在拖拽中写入的默认类（可通过组件覆盖 token 调整观感） */
 .caomei-drag-sort :deep(.dragging) {
+    cursor: grabbing;
     opacity: var(--caomei-disabled-opacity);
 }
 

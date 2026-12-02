@@ -37,6 +37,7 @@
 | [phase-42.md](./todo-archive-phases-42.md) | Phase 42（发布收口、浏览器模拟移动验收、治理收尾与 P2 / 宽屏基线） |
 | [phase-43.md](./todo-archive-phases-43.md) | Phase 43（下游覆盖兼容、语义收口与 Tree / TreeSelect） |
 | [phase-44.md](./todo-archive-phases-44.md) | Phase 44（新组件批次：引导、二维码与布局交互） |
+| [phase-45.md](./todo-archive-phases-45.md) | Phase 45（新组件第二批：轮播、水印与菜单交互） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 
@@ -67,3 +68,4 @@
 - 2026-11-30（Phase 47 归档批次）：Phase 47 入窗（归档口径 6 条主线 / 13 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 43 ~ Phase 47** + 归档索引」，最早一块 Phase 42 迁入本目录 [phase-42.md](./todo-archive-phases-42.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写）。**批次口径载体见[治理记录](../../design/governance/2026-11-30-phase47-archive.md)**。
 - 2026-12-01（Phase 48 归档批次）：Phase 43 迁入本目录 [phase-43.md](./todo-archive-phases-43.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写）。**批次口径载体见[治理记录](../../design/governance/2026-12-01-phase48-archive.md)**。
 - 2026-12-01（Phase 49 归档批次）：Phase 49 入窗（4 条主线 / 14 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 45 ~ Phase 49** + 归档索引」，最早一块 Phase 44 迁入本目录 [phase-44.md](./todo-archive-phases-44.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写），迁出后主窗口 **370 行**。**批次口径载体见[治理记录](../../design/governance/2026-12-01-phase49-archive.md)**。
+- 2026-12-02（Phase 50 归档批次）：Phase 50 入窗（6 条主线 / 17 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 46 ~ Phase 50** + 归档索引」，最早一块 Phase 45 迁入本目录 [phase-45.md](./todo-archive-phases-45.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写）。**批次口径载体见[治理记录](../../design/governance/2026-12-02-phase50-archive.md)**。

@@ -554,3 +554,20 @@
 - [2026-09-12] [process] UI 验证证据须落盘到仓库内可提交位置或内联实测值（`dist/` 等被忽略） → docs/standards/testing.md
 - [2026-09-15] [pattern] Reka NumberField 展示上限若低于取整精度（`maximumFractionDigits < precision`），失焦回读会按上限截断模型；上限应取 `maxFractionDigits` 与 `precision` 的较大值（取代 2026-09-12 的「`precision` 不映射 `maximumFractionDigits`」） → docs/standards/development.md
 - [2026-09-15] [pitfall] 取整用的 `10 ** n` 在极大值上会溢出为 `Infinity` 并污染模型；`precision` 取值域应对齐 ES2023 Intl v3 之前的 `Intl.NumberFormat` 小数位上限（20），以消除旧运行时的 `RangeError`，取整前需做有限性守卫 → docs/standards/development.md
+
+## 2026-12-02 Phase 50 归档蒸馏
+
+> 活跃 12 条已迁出（归档摘要 12 行）；源活跃 20 条全部处置（compress 12 / remove 0 / keep 8）。
+
+- [2026-11-24] [process] **归档批次的两个计数陷阱**：提交对账区间左端应取上一批归档提交之后（`上一批..HEAD`，不含它本身）；RG 汇总的「N 条经历 Reject」要按 `todo-archive` 块内逐条 RG 行枚举，共批条目也算 1 条（否则括号列出的标识符个数会反证数字）。
+- [2026-11-25] [fact] **滚动条宽度必须在 `overflow: hidden` 之前测量**：一旦隐藏滚动条，`innerWidth - clientWidth` 立即归 0，补偿分支永不进入（表现为 in-flow 内容整体横移一个滚动条宽）。判别性单测须让 `clientWidth` 桩在 `overflow === 'hidden'` 时变宽，否则两种顺序都能通过。
+- [2026-11-25] [fact] **`flush: 'post'` 的回调里浮层已被 `v-if` 移除**：任何依赖 `overlay.isConnected` / `overlay.contains(activeElement)` 的判定在该阶段恒为假（守卫静默失效）。焦点归属须在移除前取样（`flush: 'pre'` watcher 或 `onBeforeUnmount`），并把「消费者接管焦点不被抢回」写成可失败的用例。
+- [2026-11-25] [env] **ESLint 10 + eslint-plugin-import 2.32 报告 import 顺序违规时会崩**（`sourceCode.getTokenOrCommentBefore is not a function`），表现为新文件 lint 直接 TypeError 而非可读报错。修法不是禁用规则，而是按默认分组排好：`./index` 属 `index` 组须排在同组 sibling 之后；多行具名导入的成员按 ASCII（大写在前）排序可避免触发修复路径。
+- [2026-11-26] [fact] **`vi.waitFor`（`expectSettled`）在 happy-dom 的连续用例中可能对 Reka 浮层挂载轮询失效**：同一文件里第一个用例能等到面板、后续用例 5s 超时，但组件 `open` 已为 true、面板也在 DOM 中——改用固定 `nextTick` 刷新即稳定。遇到「等待器超时但状态已正确」时先怀疑等待器，不要直接判定组件缺陷。
+- [2026-11-26] [fact] **右键菜单的焦点归还不能只依赖 Reka FocusScope**：右键会把不可聚焦目标上的焦点清到 `body`，FocusScope 记录的元素在打开期间又被隔离为 `inert`，归还常落到 `body`。可行做法 = 触发器在真实元素的 `pointerdown` 捕获阶段记录焦点（组件事件经 `inheritAttrs=false` 根会被丢弃），关闭后按「中性焦点」判定重试写入，消费方已接管时不抢回。
+- [2026-11-26] [process] **示例外链守卫按「已跟踪文件」扫描**：新示例在提交前未被 `git ls-files` 命中，`https://` 文本不会在 `docs:check` 阶段暴露，提交后全量测试才报错。示例条目收口前应 `git add` 或在提交后立刻复跑 `pnpm test`。
+- [2026-11-29] [fact] **规划载体的「状态词」与「小节标题」都不在机检面**：`docs:check:version` 只校验版本号字面量（状态词不覆盖），`docs-integrity` 的「孤立表格行」只查表内列数——发布后 `roadmap` §1 仍写「按发布流程执行中」、或在小节内新增第二张候选表而丢掉标题，两者都能全绿通过。人工回扫面须含「roadmap §1 状态句」与「每个小节的表头数量」，发布后回扫义务已写入发布指南 §5。
+- [2026-12-01] [fact] **绝对定位的浮层入口会把「重叠」藏进命中面**：TimePicker `both` 的滚轮入口 `position: absolute` 不占段位空间，三种模式段位起点因此一致，但末段（秒）的 36px 盒会伸到 24px 入口下方 7px——视觉上箭头不压字，指针却抢焦点。修法 = 只在 `both` 给段位预留 `padding-inline-end`（入口宽 + gap），几何门禁按模式拆分段位起点断言并新增「末段右缘 ≤ 入口左缘」+ 预留量断言；判别力以「注入 `padding-inline-end: 0` 必失败」的负向对照验证。
+- [2026-12-01] [process] **矩阵批次映射必须逐行枚举核对**：按「每 6 行一批」推进时凭印象指定成员（批次 10 取了 tabbar、漏了 select-button），审计只按调用方给的清单核对，错误清单会被照单放行。做法 = `awk` 抽行名 + `nl` 编号后按行号取批，报告里写明行号→组件名。
+- [2026-12-01] [process] **归档的人工面缺口机检兜不住**：「迁出时点日志」（`archive/index.md`）与「历次压缩序号」（`roadmap.md` §5）没有守卫；Phase 48 批次迁出 Phase 43 的日志与 §5 的二十二次 ~ 二十四次序号均漏记，靠归档审计才发现。收口时须三段对账：`archive/index.md` 迁出时点 ↔ `roadmap` §5 序号 ↔ 实际迁出批次记录；`roadmap` §5 的分片链接集合须与 `archive/index.md` 目标集合 SET-EQUAL（links 只查可达、不查完整）。
+- [2026-12-01] [fact] **Markdown 表格行多一个 `|` 会静默吞列**：`roadmap` 阶段表某行误加分隔符后变成 4 单元格，Markdown 渲染只输出 3 个 `<td>`，链接在文档站不可见，而 `docs:check:links` 仍全绿。改表行后按 `awk -F'|' '{print NF}'` 校验段数（3 单元格 = 5 段，含首尾空段）。

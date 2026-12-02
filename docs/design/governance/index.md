@@ -23,7 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
-- [2026-12-02-reka-ui-2-12-migration.md](./2026-12-02-reka-ui-2-12-migration.md)：**Reka UI 2.12.0 适配与迁移注意**。记录异步浮层内容根、Stepper 可访问名、滚动锁补偿语义、Combobox 空态与新 peer 下限的适配；Overlay E2E 与构建 / SSR 验证读数；PR #86 合并/关闭待用户授权。
+- [2026-12-02-reka-ui-2-12-migration.md](./2026-12-02-reka-ui-2-12-migration.md)：**Reka UI 2.12.0 适配与迁移注意**。记录异步浮层内容根、Stepper 可访问名、滚动锁补偿语义、Combobox 空态与新 peer 下限的适配；Overlay E2E 与构建 / SSR 验证读数；PR #86 已按授权关闭并注明本地等效提交。
 - [2026-12-02-phase50-m5-2-mobile-viewport-verification.md](./2026-12-02-phase50-m5-2-mobile-viewport-verification.md)：**Phase 50 M5-2：视口与真机核验（模拟，非真机）**。响应式 E2E 在 320 / 360 / 390 / 414 四档运行，命中区与几何 E2E 跑 390 档，并把 SwipeAction / DragSort 的移动档定向用例纳入；记录滚动 / 点击 / 浮层 / 输入四类结论与真机未覆盖项（iOS `dvh`、触摸惯性、OTP 自动填充、读屏与跨内核）。同时记录极矮视口探针由 240 调整为 220 的校准依据。
 - [2026-12-02-phase50-m1-2-dragsort-dependency-evaluation.md](./2026-12-02-phase50-m1-2-dragsort-dependency-evaluation.md)：**Phase 50 M1-2：`DragSort` 依赖与无障碍评估**。按五轴（体积 / 许可 / SSR / 触屏 / 键盘替代）比较 `@formkit/drag-and-drop` / `vue-draggable-plus` / 自研 Pointer / 原生 HTML5 DnD；结论为 M4-1 采用 `@formkit/drag-and-drop@0.9.0`（MIT、零运行时依赖、SSR 守卫、Pointer 触屏与自动滚动），键盘排序由 M4-2 自建，并列出 SSR 泄漏 / 许可 / 触屏 / 体积 / 无障碍五条回退失败条件。
 - [2026-12-02-phase50-m1-3-mobile-component-reevaluation.md](./2026-12-02-phase50-m1-3-mobile-component-reevaluation.md)：**Phase 50 M1-3：其余移动端组件重新评估**。按三条标准与 caomei-todo 需求逐项判定 11 个候选：`PinchZoom` 进下一批 P1；`Signature` / `IndexBar` / `Calendar` 事件视图延后评估；`NoticeBar` / `SearchBar` / `Grid` / `List` 走配方；`FloatingBubble` / `NumberKeyboard` 不做独立组件；`SwipeNavigate` 只定契约（含边缘返回、纵向滚动、`Tabs` / `Carousel` 冲突规则）。

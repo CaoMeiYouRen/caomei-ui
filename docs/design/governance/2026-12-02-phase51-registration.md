@@ -44,8 +44,8 @@
 
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
-| M1-1 | `glob` 双链覆盖与验证 | `pnpm overrides` 增加 `glob@14 ^14.0.6` 与 `glob@13 ^14.0.6`；`pnpm why glob` 不再解析到受影响版本；`lint:md` / `docs:build` / `test:nuxt-smoke` / `pnpm test` 四项全绿（其中 `pnpm test` 覆盖 `@vue/test-utils → js-beautify → glob@13` 链）；关闭 Dependabot #77。任一项失败则回退 override、记录阻塞点并保持告警 | `pnpm-workspace.yaml` / `pnpm-lock.yaml` | 无 |
-| M1-2 | `minimatch` 链处置与 PR #105 收口 | `typescript-eslint` 升级到 8.74.0（原生依赖 `minimatch ^11.0.1`）；`pnpm overrides` 增加 `editorconfig@3 ^4.0.2`，与 M1-1 的 `glob@13` 共同消除 `10.2.6` 链；`pnpm why minimatch` 不再解析到 `10.2.6`；`lint` / `typecheck` / `test` / `docs:build` 全绿；Dependabot #81 / #84 关闭；PR #105 关闭并注明本地等效提交。任一项失败则回退 `editorconfig` override、记录阻塞点并保持 #81 / #84 open | `package.json` / `pnpm-workspace.yaml` / `pnpm-lock.yaml` / PR | M1-1 |
+| M1-1 | `glob` 双链覆盖与验证 | `pnpm overrides` 增加 `glob@14 ^14.0.6` 与 `glob@13 ^14.0.6`；`pnpm why glob` 不再解析到受影响版本；`lint:md` / `docs:build` / `test:nuxt-smoke` / `pnpm test` 四项全绿（`js-beautify` 的 glob 调用点另以 CLI 通配符 smoke 单独取证——`@vue/test-utils` 不调用该 CLI）；关闭 Dependabot #77。任一项失败则回退 override、记录阻塞点并保持告警 | `pnpm-workspace.yaml` / `pnpm-lock.yaml` | 无 |
+| M1-2 | `minimatch` 链处置与 PR #105 收口 | `typescript-eslint` 升级到 8.74.0（原生依赖 `minimatch ^11.0.1`）；`pnpm overrides` 增加 `editorconfig@^3 → ^4.0.2`、`readdir-glob@^3 → ^4.0.0`（执行期补登：`nitropack → archiver → readdir-glob@3` 是 `10.2.6` 的第四条父链，登记时漏列）与 `minimatch@^10 → ^11.0.9`（10.x 防回流，当前无请求方），与 M1-1 的 `glob@^13` 共同消除 `10.2.6` 链；`minimatch@3.1.5` 低于两条告警区间下界（7.0.0 / 7.4.0），因 commitizen → glob 7 内部字段依赖保留并留痕；`pnpm why minimatch` 不再解析到 `10.2.6`；`lint` / `typecheck` / `test` / `docs:build` 全绿；Dependabot #81 / #84 关闭；PR #105 关闭并注明本地等效提交。任一项失败则回退 `editorconfig` / `readdir-glob` override、记录阻塞点并保持 #81 / #84 open | `package.json` / `pnpm-workspace.yaml` / `pnpm-lock.yaml` / PR | M1-1 |
 
 ### M2 `PinchZoom`（2 条）
 

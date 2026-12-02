@@ -24,6 +24,7 @@
 
 ## 当前条目
 - [2026-12-02-swipe-navigate-contract.md](./2026-12-02-swipe-navigate-contract.md)：**`SwipeNavigate` 契约（未实现）**。手势归属（容器 + 受控 `index`，不接管路由 / 历史）、冲突规则（含浏览器边缘 / 纵向滚动 / 共存层级）、无障碍兜底与触发条件；不构成实现承诺。
+- [2026-12-03-phase51-archive.md](./2026-12-03-phase51-archive.md)：**Phase 51 归档批次（移动端第二批、安全收口与移动文档债）**。9 条原子条目全部交付、本阶段不发布；Phase 51 入窗并迁出 Phase 46，主窗口压缩为 Phase 47 ~ Phase 51（376 行）；长期任务第 55 轮门槛复核（待执行 0 项）、wisdom 活跃 10 条；PR #106 / #107 CI 全绿，PR #108 / #109 因 GitHub Actions major outage 按本地验证放行并留痕。
 - [2026-12-03-phase51-m5-2-matrix-template-review.md](./2026-12-03-phase51-m5-2-matrix-template-review.md)：**Phase 51 M5-2 矩阵模板口径复核**。两项模板串档检查（`默认 max-width token` / `inline-flex`）零命中，`width: 100%` 4 行（中英各 1）均为真实字段宽，`badge` / `radio-group` / `rating` / `password` 四行与组件根样式逐项一致；无需修正，矩阵计数由守卫持续校验。
 - [2026-12-02-phase51-m4-1-mobile-conditional-trigger.md](./2026-12-02-phase51-m4-1-mobile-conditional-trigger.md)：**Phase 51 M4-1 移动端条件触发取证**。按「触屏不可用 / 组件缺口 / 页面级证据」三条标准逐项裁定：`Signature` 与 `IndexBar` 延后（条件触发 / 配方优先），`Calendar` 事件视图延后（数据模型与视图范围未定）；三条候选回填 Backlog §1.5，不实现。
 - [2026-12-02-phase51-m3-1-swipe-navigate-determination.md](./2026-12-02-phase51-m3-1-swipe-navigate-determination.md)：**Phase 51 M3-1 `SwipeNavigate` 触发判定**。按 Phase 50 M1-3 §3 的两条标准核对：caomei-todo 需求清单无「任务分组左右切换」页面级需求，`FR-CAL-01` 日历事件视图仍在 M4 取证，壳层路由方案未定 → **触发未满足**，不实现；`M3-2` 走未实现分支只补契约；候选回填 Backlog §1.5。

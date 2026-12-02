@@ -140,6 +140,12 @@ const deDE: CaomeiLocaleMessages = {
         release: 'Zum Aktualisieren loslassen',
         refreshing: 'Aktualisieren…',
     },
+    pinchZoom: {
+        label: 'Bildzoom',
+        zoomIn: 'Vergrößern',
+        zoomOut: 'Verkleinern',
+        reset: 'Zurücksetzen',
+    },
     dragSort: {
         moveUp: 'Nach oben',
         moveDown: 'Nach unten',

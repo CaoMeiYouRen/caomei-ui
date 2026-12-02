@@ -176,6 +176,13 @@ export interface CaomeiLocaleMessages {
         release: string
         refreshing: string
     }
+    pinchZoom: {
+        /** 手势区域的可访问名 */
+        label: string
+        zoomIn: string
+        zoomOut: string
+        reset: string
+    }
     richTextEditor: {
         loading: string
         loadFailed: string

@@ -140,6 +140,12 @@ const esES: CaomeiLocaleMessages = {
         release: 'Suelta para actualizar',
         refreshing: 'Actualizando…',
     },
+    pinchZoom: {
+        label: 'Zoom de imagen',
+        zoomIn: 'Acercar',
+        zoomOut: 'Alejar',
+        reset: 'Restablecer',
+    },
     dragSort: {
         moveUp: 'Subir',
         moveDown: 'Bajar',

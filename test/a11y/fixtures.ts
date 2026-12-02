@@ -104,6 +104,7 @@ import {
     CaomeiPopoverContent,
     CaomeiPopoverTrigger,
     CaomeiProgressBar,
+    CaomeiPinchZoom,
     CaomeiPullRefresh,
     CaomeiProgressSpinner,
     CaomeiQRCode,
@@ -459,6 +460,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiDragSort', root: CaomeiDragSort, definition: { components: { CaomeiDragSort }, setup: () => ({ items: ['A', 'B'] }), template: '<CaomeiDragSort :model-value="items"><template #default="{ item }">{{ item }}</template></CaomeiDragSort>' } },
     { name: 'CaomeiInfiniteScroll', root: CaomeiInfiniteScroll, definition: { components: { CaomeiInfiniteScroll }, template: '<CaomeiInfiniteScroll :finished="true"><p>列表内容</p></CaomeiInfiniteScroll>' } },
     { name: 'CaomeiPullRefresh', root: CaomeiPullRefresh, definition: { components: { CaomeiPullRefresh }, template: '<CaomeiPullRefresh><p>可滚动内容</p></CaomeiPullRefresh>' } },
+    { name: 'CaomeiPinchZoom', root: CaomeiPinchZoom, definition: { components: { CaomeiPinchZoom }, template: '<CaomeiPinchZoom src="/demo.png" alt="示例图片" />' }, requiredSelectors: ['.caomei-pinch-zoom__stage', '.caomei-pinch-zoom__button'] },
     { name: 'CaomeiSwipeAction', root: CaomeiSwipeAction, definition: { components: { CaomeiSwipeAction }, template: '<CaomeiSwipeAction :open="true" :action-width="72"><div>任务内容</div><template #start><button type="button">完成</button></template><template #end><button type="button">删除</button></template></CaomeiSwipeAction>' } },
     { name: 'CaomeiEmpty', root: CaomeiEmpty, definition: { components: { CaomeiEmpty }, template: '<CaomeiEmpty title="还没有任何项目" description="创建第一个项目后，它会出现在这里。" />' } },
     {
@@ -649,4 +651,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 103
+export const A11Y_FIXTURE_BUDGET = 104

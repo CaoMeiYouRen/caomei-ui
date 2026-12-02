@@ -51,7 +51,7 @@
 
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
-| M2-1 | 实现与单测 | 双指缩放 + 拖动 + 双击复位；`min` / `max` / 受控 `scale`；缩放按钮与键盘 `+` / `-` / `0` 兜底；边界钳位与取消回弹；手势区域 `touch-action` 精确声明；SSR 下 setup 不访问 `window`；单测覆盖边界、取消、钳位、键盘、多指跟踪、第三指介入与 `pointercancel` | `src/components/pinch-zoom/`（`pinch-zoom.vue` / `types.ts` / `index.ts` / 单测）、`src/components/index.ts` | 无。**不直接复用** `useSwipeGesture` 的单指判定；只复用阈值 / 回弹 / 取消语义与 `touch-action` 约定，双指跟踪在组件内实现；不新增运行时依赖 |
+| M2-1 | 实现与单测 | 双指缩放 + 拖动 + 双击复位；`min` / `max` / 受控 `scale`；缩放按钮与键盘 `+` / `-` / `0` 兜底；边界钳位与取消回弹；手势区域 `touch-action` 精确声明；SSR 下 setup 不访问 `window`；单测覆盖边界、取消、钳位、键盘、多指跟踪、第三指介入与 `pointercancel` | `src/components/pinch-zoom/`（`pinch-zoom.vue` / `types.ts` / `index.ts` / 单测）、`src/index.ts`、`src/locale/types.ts` + 10 语种、`src/nuxt/components.ts`、`test/a11y/fixtures.ts`、`docs/components/locale.md` + 英文版、`scripts/governance/check-locale-keys.test.mjs`（执行期补登：locale 结构守卫、Nuxt 零漂移、a11y 预算与 locale 台账互为契约，拆批无法各自保持全绿；实际 21 文件 / +975 −25，超 §5 建议阈值，属契约强制合并） | 无。**不直接复用** `useSwipeGesture` 的单指判定；只复用阈值 / 回弹 / 取消语义与 `touch-action` 约定，双指跟踪在组件内实现；不新增运行时依赖 |
 | M2-2 | 文档、示例、E2E 与矩阵 | 中英组件页 + 2 个双语示例 + 侧栏 / 总览 / 组件设计 §5 / 画廊 / a11y 夹具 / 矩阵行；Playwright 触屏捏合与按钮 / 键盘兜底用例；320 / 390 档通过 | `docs/components/pinch-zoom.md` / `docs/i18n/en-US/components/pinch-zoom.md` / `docs/examples/` / 登记面 / `test/e2e/` | M2-1 |
 
 ### M3 `SwipeNavigate`（2 条，含触发判定）

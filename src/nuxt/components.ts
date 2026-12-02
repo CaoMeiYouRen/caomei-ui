@@ -107,6 +107,7 @@ export const caomeiComponents = [
     'CaomeiPassword',
     'CaomeiPicker',
     'CaomeiPickerColumn',
+    'CaomeiPinchZoom',
     'CaomeiPopconfirm',
     'CaomeiPopover',
     'CaomeiPopoverArrow',

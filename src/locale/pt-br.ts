@@ -140,6 +140,12 @@ const ptBR: CaomeiLocaleMessages = {
         release: 'Solte para atualizar',
         refreshing: 'Atualizando…',
     },
+    pinchZoom: {
+        label: 'Zoom de imagem',
+        zoomIn: 'Ampliar',
+        zoomOut: 'Reduzir',
+        reset: 'Redefinir',
+    },
     dragSort: {
         moveUp: 'Mover para cima',
         moveDown: 'Mover para baixo',

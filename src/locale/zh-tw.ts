@@ -140,6 +140,12 @@ const zhTW: CaomeiLocaleMessages = {
         release: '放開重新整理',
         refreshing: '正在重新整理…',
     },
+    pinchZoom: {
+        label: '圖片縮放',
+        zoomIn: '放大',
+        zoomOut: '縮小',
+        reset: '重設',
+    },
     dragSort: {
         moveUp: '上移',
         moveDown: '下移',

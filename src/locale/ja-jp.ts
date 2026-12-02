@@ -140,6 +140,12 @@ const jaJP: CaomeiLocaleMessages = {
         release: '離して更新',
         refreshing: '更新中…',
     },
+    pinchZoom: {
+        label: '画像ズーム',
+        zoomIn: '拡大',
+        zoomOut: '縮小',
+        reset: 'リセット',
+    },
     dragSort: {
         moveUp: '上へ移動',
         moveDown: '下へ移動',

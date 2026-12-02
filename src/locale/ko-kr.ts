@@ -140,6 +140,12 @@ const koKR: CaomeiLocaleMessages = {
         release: '놓아서 새로고침',
         refreshing: '새로고침 중…',
     },
+    pinchZoom: {
+        label: '이미지 확대/축소',
+        zoomIn: '확대',
+        zoomOut: '축소',
+        reset: '초기화',
+    },
     dragSort: {
         moveUp: '위로 이동',
         moveDown: '아래로 이동',

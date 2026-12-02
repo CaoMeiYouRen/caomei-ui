@@ -76,6 +76,7 @@ import {
 | `pagination` | `label` `first` `previous` `next` `last` `page` `rowsPerPage` | Paginator |
 | `infiniteScroll` | `loading` `finished` `error` `retry` | InfiniteScroll |
 | `password` | `show` `hide` `prompt` `weak` `medium` `strong` | Password |
+| `pinchZoom` | `label` `zoomIn` `zoomOut` `reset` | PinchZoom |
 | `progress` | `loading` `bar` | ProgressBar / ProgressSpinner / AutoComplete / DataTable / DataView |
 | `qrcode` | `label` `loading` `loadFailed` | QRCode |
 | `rating` | `label` `readonlyLabel` `valueLabel` | Rating |
@@ -129,16 +130,16 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | Locale | Native name | Distribution | Key coverage | Review status |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Pre-registered | 135 / 135 | Source |
-| `en-US` | English | Pre-registered | 135 / 135 | Not separately reviewed |
-| `zh-TW` | 繁體中文 | Subpath | 135 / 135 | Reviewed |
-| `ja-JP` | 日本語 | Subpath | 135 / 135 | Reviewed |
-| `ko-KR` | 한국어 | Subpath | 135 / 135 | Reviewed |
-| `es-ES` | Español | Subpath | 135 / 135 | Not reviewed |
-| `fr-FR` | Français | Subpath | 135 / 135 | Not reviewed |
-| `de-DE` | Deutsch | Subpath | 135 / 135 | Not reviewed |
-| `ru-RU` | Русский | Subpath | 135 / 135 | Not reviewed |
-| `pt-BR` | Português (Brasil) | Subpath | 135 / 135 | Not reviewed |
+| `zh-CN` | 简体中文 | Pre-registered | 139 / 139 | Source |
+| `en-US` | English | Pre-registered | 139 / 139 | Not separately reviewed |
+| `zh-TW` | 繁體中文 | Subpath | 139 / 139 | Reviewed |
+| `ja-JP` | 日本語 | Subpath | 139 / 139 | Reviewed |
+| `ko-KR` | 한국어 | Subpath | 139 / 139 | Reviewed |
+| `es-ES` | Español | Subpath | 139 / 139 | Not reviewed |
+| `fr-FR` | Français | Subpath | 139 / 139 | Not reviewed |
+| `de-DE` | Deutsch | Subpath | 139 / 139 | Not reviewed |
+| `ru-RU` | Русский | Subpath | 139 / 139 | Not reviewed |
+| `pt-BR` | Português (Brasil) | Subpath | 139 / 139 | Not reviewed |
 
 > Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two five locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
 

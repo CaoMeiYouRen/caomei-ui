@@ -140,6 +140,12 @@ const ruRU: CaomeiLocaleMessages = {
         release: 'Отпустите для обновления',
         refreshing: 'Обновление…',
     },
+    pinchZoom: {
+        label: 'Масштаб изображения',
+        zoomIn: 'Увеличить',
+        zoomOut: 'Уменьшить',
+        reset: 'Сбросить',
+    },
     dragSort: {
         moveUp: 'Переместить вверх',
         moveDown: 'Переместить вниз',

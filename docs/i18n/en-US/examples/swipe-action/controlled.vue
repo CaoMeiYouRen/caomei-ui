@@ -14,6 +14,7 @@ function toggle(): void {
     <div class="swipe-action-controlled">
         <CaomeiSwipeAction
             v-model:open="open"
+            class="swipe-action-controlled__item"
             :open-side="side ?? undefined"
             @update:open-side="side = $event"
         >
@@ -65,8 +66,11 @@ function toggle(): void {
     min-height: 56px;
     padding: 0 var(--caomei-space-3);
     border: 1px solid var(--caomei-color-border);
-    border-radius: var(--caomei-radius-md);
     background: var(--caomei-color-bg);
+}
+
+.swipe-action-controlled__item {
+    border-radius: var(--caomei-radius-md);
 }
 
 .swipe-action-controlled__state {

@@ -39,6 +39,14 @@ function swipe(wrapper: ReturnType<typeof mountSwipe>, deltaX: number, deltaY = 
     document.dispatchEvent(pointer('pointerup', deltaX, deltaY))
 }
 
+/** 真实点击序列：pointerdown → pointerup → click（浏览器顺序） */
+function tap(wrapper: ReturnType<typeof mountSwipe>): void {
+    const root = wrapper.get('.caomei-swipe-action').element
+    root.dispatchEvent(pointer('pointerdown', 0, 0))
+    document.dispatchEvent(pointer('pointerup', 0, 0))
+    root.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+}
+
 afterEach(() => {
     document.body.innerHTML = ''
 })
@@ -67,6 +75,21 @@ describe('CaomeiSwipeAction', () => {
         expect(updates).toEqual([true])
         expect(wrapper.emitted('update:openSide')?.[0]).toEqual(['end'])
         expect(content(wrapper).style.transform).toContain('translate3d(-80px')
+        expect(wrapper.get('.caomei-swipe-action').attributes('data-open-side')).toBe('end')
+
+        wrapper.unmount()
+    })
+
+    it('拖动结束后紧随的 click 不会把刚展开的动作区收起', async () => {
+        const wrapper = mountSwipe()
+
+        swipe(wrapper, -60)
+        await nextTick()
+        expect(wrapper.get('.caomei-swipe-action').attributes('data-open-side')).toBe('end')
+
+        // 浏览器在拖动结束后补发的 click（无前置 pointerdown / pointerup）
+        wrapper.get('.caomei-swipe-action').element.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await nextTick()
         expect(wrapper.get('.caomei-swipe-action').attributes('data-open-side')).toBe('end')
 
         wrapper.unmount()
@@ -294,7 +317,9 @@ describe('CaomeiSwipeAction', () => {
 
         swipe(wrapper, -60)
         await nextTick()
-        await wrapper.get('.row-body').trigger('click')
+        // 400ms 大于 CLICK_SUPPRESS_MS（350ms），越过拖动后的点击抑制窗口
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        tap(wrapper)
         await nextTick()
         expect(content(wrapper).style.transform).toContain('translate3d(0px')
 

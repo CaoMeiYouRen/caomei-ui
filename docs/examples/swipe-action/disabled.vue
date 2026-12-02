@@ -3,7 +3,10 @@ import { CaomeiSwipeAction } from '@/components/swipe-action'
 </script>
 
 <template>
-    <CaomeiSwipeAction disabled>
+    <CaomeiSwipeAction
+        class="swipe-action-disabled"
+        disabled
+    >
         <div class="swipe-action-disabled__row">
             <span>已归档任务</span>
             <span class="swipe-action-disabled__meta">不可滑动</span>
@@ -28,8 +31,11 @@ import { CaomeiSwipeAction } from '@/components/swipe-action'
     min-height: 56px;
     padding: 0 var(--caomei-space-3);
     border: 1px solid var(--caomei-color-border);
-    border-radius: var(--caomei-radius-md);
     background: var(--caomei-color-bg-elevated);
+}
+
+.swipe-action-disabled {
+    border-radius: var(--caomei-radius-md);
 }
 
 .swipe-action-disabled__meta {

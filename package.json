@@ -75,6 +75,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:geometry": "playwright test test/e2e/component-geometry.e2e.ts --project=desktop",
+    "test:e2e:overlay-flake": "playwright test test/e2e/popconfirm.e2e.ts test/e2e/tree-select.e2e.ts --project=desktop --repeat-each=10",
     "test:e2e:gallery": "playwright test --config playwright.gallery.config.ts",
     "test:visual": "playwright test --config playwright.visual.config.ts",
     "test:visual:update": "playwright test --config playwright.visual.config.ts --update-snapshots",

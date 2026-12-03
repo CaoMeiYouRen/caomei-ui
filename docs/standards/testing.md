@@ -115,6 +115,12 @@
 - **并发与超时上限**：`vitest.config.ts` 的 `maxWorkers`（并发上限）与 `testTimeout`（须高于轮询上限）。二者是兜底，逐例的轮询修复才是主手段。
 - **门禁提示**：`guard-ref-attrs` 会在改动涉及引用型 ARIA 属性时强制跑 `capture:styles`，故测试文件中出现 `aria-controls` 等字样的改动也会触发该守卫。
 
+### 6.3 浮层 E2E 稳定性入口
+
+- **定向重复入口**：`pnpm test:e2e:overlay-flake`（= `popconfirm` + `tree-select` 两个 spec、`--project=desktop`、`--repeat-each=10`，共 100 例）。浮层 / 气泡确认 / 树选择相关改动收尾前跑一次；失败即代表回归，不得以单次通过放行。
+- **覆盖的已知 flake 面**（2026-12-03 定位）：① 面板内按钮必须从面板根定位——夹具另有可见文本含「取消」的演示按钮，页面级 `getByRole('button', { name: '取消' })` 会因 strict mode 命中 2 个元素；② 读面板计算样式前先 `await expect(panel).toBeVisible()`——`page.evaluate` 直接读 `document.querySelector` 会与挂载时序赛跑并拿到 `null`；③ 外部点击关闭用 `page.locator('body').click({ position })`，不用 `page.mouse.click`——Reka 的外部点击监听在打开后经 `setTimeout(0)` 才挂到 `document`，单条 `mouse.click` 可能在监听挂载前完成，面板保持 `data-state="open"`。
+- **负向验证**：临时回退上述任一修复后该入口须以 exit 1 失败（判别力自证），恢复后须全绿。
+
 ## 7. 容器/受限环境下的浏览器验证
 
 部分容器会把 `/tmp` 设为不可写（如 `dr-xr-xr-x`）。Chromium 会在临时目录下创建 profile 与共享内存，此时渲染进程会直接崩溃（Playwright 报 `Target crashed`，日志含 `platform_shared_memory_region_posix.cc ... Permission denied`）。

@@ -25,7 +25,7 @@
 | `SearchBar`（搜索栏） | 部分：`InputGroup` / `Input` / `NavBar` 可组合 | ①不适用；②配方可行；③未取证 | **配方**：`InputGroup` + 清空按钮 + 取消按钮；不新建组件 |
 | `NumberKeyboard`（数字键盘） | 无；`InputOtp` 已承载验证码输入 | ①未取证；②系统键盘可替代；③未取证 | **不做独立组件**：金额 / 车牌等强约束场景出现时再评估；当前由系统键盘与 `InputOtp` 覆盖 |
 | `Grid`（栅格） | `Row` / `Col` 已具备 | ①不适用；②已覆盖；③— | **配方**：`Row` / `Col` 组合；不新建组件 |
-| `List`（列表） | `Cell` / `CellGroup` / `DataView` 已具备 | ①不适用；②已覆盖；③— | **配方**：`CellGroup` + `Cell`；虚拟列表场景用 `DataView` / `TreeVirtualizer` |
+| `List`（列表） | `Cell` / `CellGroup` / `DataView` 已具备 | ①不适用；②已覆盖；③— | **配方**：`CellGroup` + `Cell`；虚拟列表场景用 `DataView` / `TreeVirtualizer`。**更正（2026-12-04）**：`DataView` 全量渲染条目且不接管滚动，无窗口化，虚拟列表配方不成立；平面列表虚拟化登记见 [Backlog §1.11](../../plan/backlog.md#_1-11-高级组件候选-管理端与效率向) |
 | `SwipeNavigate`（左右拖拽切换） | `Carousel` 有 embla 拖拽，但仅轮播语义 | ①未取证；②部分（`Carousel` 不能直接等同页面切换）；③未取证 | **只定契约（不实现）**：见 §3；与浏览器返回手势、`Tabs`、`Carousel` 的边界先写清 |
 | `Calendar` 事件视图 | `Calendar` 为日期选择，无事件视图；caomei-todo `FR-CAL-01` 为 P1 | ①未取证；②命中；③未取证 | **延后评估**：先定事件数据模型（全天 / 跨天 / 时区）与视图范围（月 / 周 / 日）；不阻塞 Phase 50 |
 

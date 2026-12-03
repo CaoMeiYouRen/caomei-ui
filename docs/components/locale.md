@@ -148,7 +148,7 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | `th-TH` | ไทย | 子路径 | 139 / 139 | 未复核 |
 | `id-ID` | Bahasa Indonesia | 子路径 | 139 / 139 | 未复核 |
 
-> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 5 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。
+> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 7 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。
 
 ## 按需引入语言
 
@@ -289,7 +289,7 @@ const messages = useLocale()
 
 ## 下游接入示例：momei
 
-momei 是 Nuxt 4 + vue-i18n 的下游项目，包含 `zh-CN` / `zh-TW` / `en-US` / `ja-JP` / `ko-KR` 五种语言，均属 caomei-ui 的内建语种（10 语中的子集）。下面把 vue-i18n 的当前语言映射为 caomei-ui 的 `locale`，语言切换即生效（caomei-ui 本身不依赖 vue-i18n，此处仅是对接演示）。
+momei 是 Nuxt 4 + vue-i18n 的下游项目，包含 `zh-CN` / `zh-TW` / `en-US` / `ja-JP` / `ko-KR` 五种语言，均属 caomei-ui 的内建语种（17 语中的子集）。下面把 vue-i18n 的当前语言映射为 caomei-ui 的 `locale`，语言切换即生效（caomei-ui 本身不依赖 vue-i18n，此处仅是对接演示）。
 
 > 注意：`caomeiLocales` 是**已注册表**（初值只有预注册的 `zh-CN` / `en-US`），**不能**当作「内建语种清单」使用——按需语言须先引入子路径并注册，否则会静默回落 `zh-CN`（见「按需引入语言」）。可用性判断请用 `CaomeiLocale` 或 `PRE_REGISTERED_LOCALES`；下面的示例按序注册三门按需语言（其余按需语言同理）。
 

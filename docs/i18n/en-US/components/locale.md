@@ -148,7 +148,7 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | `th-TH` | ไทย | Subpath | 139 / 139 | Not reviewed |
 | `id-ID` | Bahasa Indonesia | Subpath | 139 / 139 | Not reviewed |
 
-> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two five locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
+> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
 
 ## On-demand locales
 
@@ -289,7 +289,7 @@ const messages = useLocale()
 
 ## Downstream example: momei
 
-momei is a Nuxt 4 + vue-i18n downstream project with five locales — `zh-CN` / `zh-TW` / `en-US` / `ja-JP` / `ko-KR` — all of which are built into caomei-ui (a subset of its ten locales). The example below maps vue-i18n's current locale to caomei-ui's `locale`, so switching the language takes effect immediately (caomei-ui does not depend on vue-i18n; this is only an integration demo).
+momei is a Nuxt 4 + vue-i18n downstream project with five locales — `zh-CN` / `zh-TW` / `en-US` / `ja-JP` / `ko-KR` — all of which are built into caomei-ui (a subset of its seventeen locales). The example below maps vue-i18n's current locale to caomei-ui's `locale`, so switching the language takes effect immediately (caomei-ui does not depend on vue-i18n; this is only an integration demo).
 
 > Note: `caomeiLocales` is the **registered table** (initially only the pre-registered `zh-CN` / `en-US`), so it must **not** be used as a "built-in locale list" — on-demand locales have to be imported and registered first, otherwise they silently fall back to `zh-CN` (see "On-demand locales"). Use `CaomeiLocale` or `PRE_REGISTERED_LOCALES` for availability checks; the example below registers three on-demand locales up front (the same applies to the rest).
 

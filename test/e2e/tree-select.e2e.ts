@@ -60,12 +60,16 @@ test('面板几何由组件规则提供（padding / max-height 生效）', async
     await page.goto('/')
     await page.locator(FIELD).first().click()
 
+    // 先等面板挂载再读计算样式：`evaluate` 在面板尚未插入时拿到 null，会与动画/挂载时序赛跑
+    const panel = page.locator(PANEL)
+    await expect(panel).toBeVisible()
+
     const geometry = await page.evaluate(() => {
-        const panel = document.querySelector('.caomei-tree-select__panel')
-        if (!panel) {
+        const panelEl = document.querySelector('.caomei-tree-select__panel')
+        if (!panelEl) {
             return null
         }
-        const style = getComputedStyle(panel)
+        const style = getComputedStyle(panelEl)
         return { paddingLeft: style.paddingLeft, maxHeight: style.maxHeight }
     })
 

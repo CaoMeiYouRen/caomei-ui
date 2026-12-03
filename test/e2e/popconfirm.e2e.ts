@@ -38,7 +38,10 @@ test('点击触发按钮展开面板，Enter 确认并归还焦点', async ({ pa
 test('取消按钮与 Esc 都回写取消状态', async ({ page }) => {
     const trigger = page.locator(`${BASIC} button`).first()
     await trigger.click()
-    await page.getByRole('button', { name: '取消' }).click()
+    // 取消按钮只在面板内查找：夹具另有演示按钮的可见文本含「取消」（如「保存 Save changes 取消 Cancel」），
+    // 页面级 `getByRole('button', { name: '取消' })` 会同时命中两者而触发 strict mode 失败。
+    const cancel = page.locator(PANEL).getByRole('button', { name: '取消', exact: true })
+    await cancel.click()
     await expect(page.locator(LOG)).toHaveText('cancelled')
 
     await trigger.click()
@@ -49,10 +52,14 @@ test('取消按钮与 Esc 都回写取消状态', async ({ page }) => {
 
 test('点击面板外部关闭并抛出取消', async ({ page }) => {
     await page.locator(`${BASIC} button`).first().click()
-    await expect(page.locator(PANEL)).toBeVisible()
+    const panel = page.locator(PANEL)
+    await expect(panel).toBeVisible()
 
-    await page.mouse.click(5, 5)
-    await expect(page.locator(PANEL)).toBeHidden()
+    // 用 locator 点击 body 内空白区，而不是 `page.mouse.click`：Reka 的外部点击监听在打开后
+    // 经 `setTimeout(0)` 才挂到 document 上，`mouse.click` 只发一条 CDP 指令，可能在监听挂载前
+    // 就点完（面板保持 `data-state="open"`）；locator 点击自带可操作性往返，等得到监听就绪。
+    await page.locator('body').click({ position: { x: 4, y: 4 } })
+    await expect(panel).toBeHidden()
     await expect(page.locator(LOG)).toHaveText('cancelled')
 })
 

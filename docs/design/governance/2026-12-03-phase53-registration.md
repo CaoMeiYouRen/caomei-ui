@@ -84,8 +84,8 @@
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
 | M5-1 | `SearchBar` 实现与测试 | 输入 / 清除 / 取消 / 提交 / 空态 / loading / 禁用；受控 `v-model`；复用 Input / InputGroup / Button，不引入新 primitive；单测覆盖四条路径 | `src/components/search-bar/` | 无 |
-| M5-2 | `SearchBar` 文档 / 示例 / E2E / 矩阵 | 中英组件页 + 双语示例、侧栏 / 总览 / §5 / §11 / 画廊 / 矩阵 / a11y 夹具；E2E 覆盖清除 / 取消 / 提交 / 空态 | `docs/components/search-bar.md` + en / `docs/examples/search-bar/` + en / `test/e2e/search-bar.e2e.ts` / 登记面 | M5-1 |
-| M5-3 | `List` + `NoticeBar` 实现与测试 | `List` 提供列表容器 / 空态 / 加载态；`NoticeBar` 提供通告条 / 关闭 / 图标语气；单测覆盖空态、关闭、插槽与禁用 | `src/components/list/` / `src/components/notice-bar/` | 无 |
+| M5-2 | `SearchBar` 文档 / 示例 / E2E / 矩阵 | 中英组件页 + 双语示例、侧栏 / 总览 / §5 / §11 / 画廊 / 矩阵 / a11y 夹具；E2E 覆盖清除 / 取消 / 提交 / 空态；**同步改写 `docs/guide/mobile.md` 的「库内不提供 SearchBar 组件」配方说明** | `docs/components/search-bar.md` + en / `docs/examples/search-bar/` + en / `docs/guide/mobile.md` + en / `test/e2e/search-bar.e2e.ts` / 登记面 | M5-1 |
+| M5-3 | `List` + `NoticeBar` 实现与测试 | `List` 提供列表容器 / 空态 / 加载态；`NoticeBar` 提供通告条 / 关闭 / 图标语气；单测覆盖空态、关闭、插槽与禁用；**若新增内建文案（如关闭按钮可访问名），按当批 17 语补齐并同步 locale 台账** | `src/components/list/` / `src/components/notice-bar/` / `src/locale/*` / `docs/components/locale.md` + en（locale 小改动不计入文件数阈值） | 无 |
 | M5-4 | `List` + `NoticeBar` 文档 / 示例 / E2E / 矩阵 | 中英组件页 + 双语示例、侧栏 / 总览 / §5 / §11 / 画廊 / 矩阵 / a11y 夹具；E2E 覆盖空态、关闭、窄屏 | 对应文档 / 示例 / `test/e2e/` / 登记面（按 8–12 文件计） | M5-3 |
 
 ### M6 移动端流畅度（2 条）

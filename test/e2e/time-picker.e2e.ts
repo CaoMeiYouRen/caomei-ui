@@ -165,7 +165,7 @@ test('both 模式：保留输入并可从滚轮入口打开', async ({ page }) =
     await expect(page.locator(BOTH_VALUE)).toContainText('11:30:00')
 })
 
-test('宽容器内按时间内容宽度封顶，可用 token 放开', async ({ page }) => {
+test('无入口按内容收敛、both 保留档位，可用 token 放开', async ({ page }) => {
     await page.locator(DEFAULT).scrollIntoViewIfNeeded()
     const capped = await page.locator(DEFAULT).evaluate((host) => {
         host.style.width = '800px'
@@ -175,9 +175,22 @@ test('宽容器内按时间内容宽度封顶，可用 token 放开', async ({ p
             maxWidth: fieldElement ? getComputedStyle(fieldElement).maxWidth : '',
         }
     })
-    // 184px = 11.5rem × 根字号 16px（含秒档；夹具未覆盖根字号）；若默认宽度 token 调整，换算值需同步。
-    expect(capped.maxWidth, '默认上限应为含秒时间的内容宽度（11.5rem = 184px）').toBe('184px')
-    expect(capped.fieldWidth).toBeLessThanOrEqual(185)
+    // 无入口的 input 模式按内容收敛（段位 + 内边距 + 边框 ≈ 150px），不再保留入口档位的空白。
+    expect(capped.maxWidth, 'input 模式的宽度上限应为 fit-content').toBe('fit-content')
+    expect(capped.fieldWidth).toBeLessThanOrEqual(160)
+    expect(capped.fieldWidth).toBeGreaterThanOrEqual(140)
+
+    // both 模式仍需为滚轮入口预留空间，沿用含秒内容档位（11.5rem = 184px）。
+    const bothCap = await page.locator(BOTH).evaluate((host) => {
+        host.style.width = '800px'
+        const fieldElement = host.querySelector<HTMLElement>('.caomei-time-picker__field')
+        return {
+            fieldWidth: fieldElement?.getBoundingClientRect().width ?? 0,
+            maxWidth: fieldElement ? getComputedStyle(fieldElement).maxWidth : '',
+        }
+    })
+    expect(bothCap.maxWidth, 'both 模式上限应为含秒内容档位（184px）').toBe('184px')
+    expect(bothCap.fieldWidth).toBeLessThanOrEqual(185)
 
     const released = await page.locator(DEFAULT).evaluate((host) => {
         host.style.setProperty('--caomei-time-picker-max-width', 'none')

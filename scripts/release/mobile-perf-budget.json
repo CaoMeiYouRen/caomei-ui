@@ -1,0 +1,9 @@
+{
+    "firstScreenMs": 6000,
+    "longListAppendMs": 100,
+    "longListLayoutMs": 100,
+    "minFrames": 20,
+    "maxFrameGapMs": 80,
+    "bundleJsGzipKb": 430,
+    "bundleCssGzipKb": 160
+}

@@ -100,6 +100,7 @@
 - 可访问性：`pnpm test:a11y`（组件级 axe 审计与例外清单断言；全量 `pnpm test` 已自动包含）
 - 计算样式等价：`pnpm capture:styles`（采样并与冻结基线比对，有差异 exit 1）；`pnpm capture:styles:freeze`（重写冻结基线，须随装置同提交并说明收窄 / 扩容面）
 - 视觉回归基线：`pnpm test:visual`（真实渲染整体像素与仓库内冻结基线比对，有差异 exit 1）；`pnpm test:visual:update`（重写冻结基线，须随装置同提交并说明收窄 / 扩容面；字体已由仓库内测试字体固定，仍须在与 CI 相同的浏览器 / 运行器环境生成）
+- 移动端性能基线：`pnpm build && pnpm check:mobile-perf`（轻量夹具采集首屏 / 500 行长列表 / 500ms 动画帧 / `dist` gzip 包体，超预算 exit 1；预算见 `scripts/release/mobile-perf-budget.json`，不进入 `verify` 常驻链）
 - CI Playwright 缓存：周级回归用 `actions/cache` 缓存 `~/.cache/ms-playwright`；key = `runner.os` + `runner.arch` + Playwright 版本 + 浏览器集合（当前 `chromium`）+ 手动 salt（镜像迁移 / 缓存格式变化时 bump），命中时只跑 `playwright install-deps`，未命中时才跑 `playwright install --with-deps`。不要用 `restore-keys` 跨版本复用：前缀命中不会置 `cache-hit=true`，收益接近零且旧版本目录会占用缓存配额。
 
 > 命令以 `package.json` 实际脚本为准，不得臆造。
@@ -120,6 +121,14 @@
 - **定向重复入口**：`pnpm test:e2e:overlay-flake`（= `popconfirm` + `tree-select` 两个 spec、`--project=desktop`、`--repeat-each=10`，共 100 例）。浮层 / 气泡确认 / 树选择相关改动收尾前跑一次；失败即代表回归，不得以单次通过放行。
 - **覆盖的已知 flake 面**（2026-12-03 定位）：① 面板内按钮必须从面板根定位——夹具另有可见文本含「取消」的演示按钮，页面级 `getByRole('button', { name: '取消' })` 会因 strict mode 命中 2 个元素；② 读面板计算样式前先 `await expect(panel).toBeVisible()`——`page.evaluate` 直接读 `document.querySelector` 会与挂载时序赛跑并拿到 `null`；③ 外部点击关闭用 `page.locator('body').click({ position })`，不用 `page.mouse.click`——Reka 的外部点击监听在打开后经 `setTimeout(0)` 才挂到 `document`，单条 `mouse.click` 可能在监听挂载前完成，面板保持 `data-state="open"`。
 - **负向验证**：临时回退上述任一修复后该入口须以 exit 1 失败（判别力自证），恢复后须全绿。
+
+### 6.4 移动端性能基线
+
+- **定位**：`pnpm check:mobile-perf` 是**夹具级可重复烟测**，不替代真机 / RUM；用于拦住包体膨胀、长列表脚本耗时与帧间隔异常。
+- **夹具隔离**：探针使用独立轻量页 `test/e2e/fixtures/perf.html`（只加载移动壳层：NavBar / NoticeBar / SearchBar / List + 30 Cell / Button / Tabbar），不进入常规 `main.ts`，避免污染既有 E2E 页面高度与视觉基线。
+- **预算单一事实源**：`scripts/release/mobile-perf-budget.json`；读数为 `pnpm build` 后的整库 gzip 包体 + 页面内计时，运行环境（headless Chromium）固定为 desktop project。
+- **改动触发**：新增运行时依赖、首屏组件显著增重、列表 / 虚拟化改动、包体策略调整时运行；读数与预算须同批写入治理记录。
+- **已知边界**：首屏受 headless 启动与 Vite 首次编译影响（本机方差约 1.4s），预算需留 CI 余量；真机触摸惯性、iOS `dvh`、低端机 CPU 降速与内存峰值仍不在探针内。
 
 ## 7. 容器/受限环境下的浏览器验证
 

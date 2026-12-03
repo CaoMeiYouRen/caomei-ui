@@ -152,6 +152,7 @@
     "check:optional-peer": "node scripts/release/check-optional-peer-consumer.mjs",
     "check:qrcode-treeshake": "node scripts/release/check-qrcode-treeshake.mjs",
     "check:coverage": "node scripts/governance/check-coverage.mjs",
+    "check:mobile-perf": "node scripts/release/check-mobile-perf.mjs",
     "capture:styles": "node test/capture/capture.mjs",
     "capture:styles:freeze": "node test/capture/capture.mjs --freeze",
     "test:nuxt-smoke": "pnpm build && pnpm check:nuxt",

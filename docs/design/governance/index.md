@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-03-phase53-mobile-perf.md](./2026-12-03-phase53-mobile-perf.md)：**Phase 53 M6-1 移动端性能探针与预算**。新增 `pnpm check:mobile-perf`（Playwright + 专用轻量夹具）采集首屏 / 500 行长列表 / 500ms 动画帧 / 整库 gzip 包体，预算落在 `scripts/release/mobile-perf-budget.json`；记录两次本机读数与 CI 余量，明确不替代真机与 RUM。
 - [2026-12-03-phase53-plural.md](./2026-12-03-phase53-plural.md)：**Phase 53 M4-1 复数与插值工具**。新增内部 `src/locale/plural.ts`（`Intl.PluralRules` + `formatMessage` + `interpolateMessage`），支持 `zero / one / two / few / many / other` 与缺词形回落；不改现有文案键、不进入公共导出；单测覆盖 `ru-RU` / `pl-PL` / `th-TH` 与回落 / 插值边界。
 - [2026-12-03-phase53-m3-2-motion-fixes.md](./2026-12-03-phase53-m3-2-motion-fixes.md)：**Phase 53 M3-2 动效首批修正**。按 M3-1 P1 清单为 `ActionSheet` / `NavBar` / `BackTop` / `TagGroup` / `TimePicker` 补 token 过渡；补 `SwipeAction` 常规 / reduce 双路径回归时发现内联 `transition` 覆盖 `prefers-reduced-motion` 的真实缺陷，改由样式表承载并让媒体查询重新生效；测试规范登记内联过渡陷阱。
 - [2026-12-03-phase53-motion-audit.md](./2026-12-03-phase53-motion-audit.md)：**Phase 53 M3-1 动效 token / 状态过渡审计**。逐组件登记 99 个组件目录的 `transition` / `@keyframes` / motion token / reduce 分支，给出 P1（交互态无过渡：`action-sheet` / `nav-bar` / `back-top` / `tag-group` / `time-picker` / `input`）、P2（硬编码时长）与 P3（未声明 reduce 兜底）清单；复核 `SwipeAction` 受控动画为 120ms 插值、reduce 下按设计关闭，M3-2 补可重复回归；只审计不改代码。

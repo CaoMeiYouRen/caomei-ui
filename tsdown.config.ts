@@ -31,6 +31,8 @@ export default defineConfig({
         'locale/pl-pl': 'src/locale/pl-pl.ts',
         'locale/tr-tr': 'src/locale/tr-tr.ts',
         'locale/vi-vn': 'src/locale/vi-vn.ts',
+        'locale/th-th': 'src/locale/th-th.ts',
+        'locale/id-id': 'src/locale/id-id.ts',
     },
     format: ['esm'],
     platform: 'neutral',

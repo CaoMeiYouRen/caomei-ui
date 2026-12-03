@@ -33,7 +33,7 @@ import {
 | `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | 注册一门内建语言的文案（须在 `provideLocale` 之前调用，见「按需引入语言」） |
 | `defaultLocale` | `CaomeiLocale` | 默认语言，当前为 `'zh-CN'` |
 | `defaultLocaleMessages` | `CaomeiLocaleMessages` | 默认语言的完整文案对象 |
-| `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR' \| 'it-IT' \| 'nl-NL' \| 'pl-PL' \| 'tr-TR' \| 'vi-VN'` | 内建语言标识（**不等于已注册**：除 `zh-CN` / `en-US` 外均须按需引入并注册） |
+| `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR' \| 'it-IT' \| 'nl-NL' \| 'pl-PL' \| 'tr-TR' \| 'vi-VN' \| 'th-TH' \| 'id-ID'` | 内建语言标识（**不等于已注册**：除 `zh-CN` / `en-US` 外均须按需引入并注册） |
 | `CaomeiLocaleMessages` | 接口 | 完整文案结构，可用于类型化自定义文案 |
 | `CaomeiLocaleMessageOverrides` | `{ [K in keyof CaomeiLocaleMessages]?: Partial<CaomeiLocaleMessages[K]> }` | 按命名空间的部分覆盖 |
 | `CaomeiConfigProvider` | 组件 | renderless provider（仅默认插槽），props：`locale` / `messages` |
@@ -145,6 +145,8 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | `pl-PL` | Polski | 子路径 | 139 / 139 | 未复核 |
 | `tr-TR` | Türkçe | 子路径 | 139 / 139 | 未复核 |
 | `vi-VN` | Tiếng Việt | 子路径 | 139 / 139 | 未复核 |
+| `th-TH` | ไทย | 子路径 | 139 / 139 | 未复核 |
+| `id-ID` | Bahasa Indonesia | 子路径 | 139 / 139 | 未复核 |
 
 > 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 5 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。
 
@@ -155,7 +157,7 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | 类别 | 语言 | 取用方式 |
 | --- | --- | --- |
 | 预注册（随包根可用） | `zh-CN`、`en-US` | 直接 `locale="en-US"`；清单见 `PRE_REGISTERED_LOCALES` |
-| 按需引入 | `zh-TW`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`ru-RU`、`pt-BR`、`it-IT`、`nl-NL`、`pl-PL`、`tr-TR`、`vi-VN` | 经子路径 `import` 后调用 `registerLocale()` |
+| 按需引入 | `zh-TW`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`ru-RU`、`pt-BR`、`it-IT`、`nl-NL`、`pl-PL`、`tr-TR`、`vi-VN`、`th-TH`、`id-ID` | 经子路径 `import` 后调用 `registerLocale()` |
 
 子路径与语言标识一一对应（小写 + 连字符）：
 
@@ -174,6 +176,8 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | `pl-PL` | `caomei-ui/locale/pl-pl` |
 | `tr-TR` | `caomei-ui/locale/tr-tr` |
 | `vi-VN` | `caomei-ui/locale/vi-vn` |
+| `th-TH` | `caomei-ui/locale/th-th` |
+| `id-ID` | `caomei-ui/locale/id-id` |
 
 同步注册（推荐）：在应用入口先注册，再挂载 provider。
 
@@ -208,6 +212,8 @@ const loaders = {
   'pl-PL': () => import('caomei-ui/locale/pl-pl'),
   'tr-TR': () => import('caomei-ui/locale/tr-tr'),
   'vi-VN': () => import('caomei-ui/locale/vi-vn'),
+  'th-TH': () => import('caomei-ui/locale/th-th'),
+  'id-ID': () => import('caomei-ui/locale/id-id'),
 } as const
 
 export async function loadLocale(code: keyof typeof loaders): Promise<void> {
@@ -338,7 +344,7 @@ const caomeiLocale = computed<CaomeiLocale>(() =>
 ## 约束与提示
 
 - `messages` 的值必须是非空白字符串。例如向 `toast.label` 注入空白字符串会被 Reka `ToastProvider` 拒绝并抛错（`Invalid prop \`label\` supplied to \`ToastProvider\`. Expected non-empty \`string\`.`）；未覆盖的键请直接省略，不要传空串。
-- 内建 15 语：`zh-CN` / `en-US` / `zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR` / `it-IT` / `nl-NL` / `pl-PL` / `tr-TR` / `vi-VN`；其中 `zh-CN` / `en-US` 随包根预注册，其余 13 门经 `caomei-ui/locale/<code>` 子路径按需引入（见「按需引入语言」）；本库之外的语种由下游注入，可为完整替换或部分覆盖。
+- 内建 17 语：`zh-CN` / `en-US` / `zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR` / `it-IT` / `nl-NL` / `pl-PL` / `tr-TR` / `vi-VN` / `th-TH` / `id-ID`；其中 `zh-CN` / `en-US` 随包根预注册，其余 15 门经 `caomei-ui/locale/<code>` 子路径按需引入（见「按需引入语言」）；本库之外的语种由下游注入，可为完整替换或部分覆盖。
 - 新增组件文案须同步补齐全部内建语种：`pnpm check:locale-keys` 以 `zh-CN` 为基准校验命名空间、键集合与占位符（漏译 / 错键 / 漏写 `{page}` 一类占位符即失败），并按需语种逐条比对（不受「是否预注册」影响）。
 - 组件内建文案与文档站 `docs/i18n` 的页面翻译互不影响；本页描述的是运行时文案注入。
 - 相关阅读：[组合式 API](./composables.md)、[ConfirmDialog 确认对话框](/components/confirm-dialog)、[Paginator 分页](/components/paginator)。

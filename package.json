@@ -64,6 +64,14 @@
       "types": "./dist/locale/vi-vn.d.ts",
       "import": "./dist/locale/vi-vn.js"
     },
+    "./locale/th-th": {
+      "types": "./dist/locale/th-th.d.ts",
+      "import": "./dist/locale/th-th.js"
+    },
+    "./locale/id-id": {
+      "types": "./dist/locale/id-id.d.ts",
+      "import": "./dist/locale/id-id.js"
+    },
     "./resolver": {
       "types": "./dist/resolver.d.ts",
       "import": "./dist/resolver.js"

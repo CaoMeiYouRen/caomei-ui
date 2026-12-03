@@ -161,21 +161,35 @@ test.describe('组件尺寸门禁', () => {
             measureTimeField(page, TIME_MODES.wheel),
             measureTimeField(page, TIME_MODES.both),
         ])
-        const widths = [input.width, wheel.width, both.width]
-        expect(Math.max(...widths) - Math.min(...widths), `三模式字段宽度应一致，实测 ${widths.join(' / ')}`).toBeLessThanOrEqual(0.5)
-        // 11.5rem = 184px（含秒档）；允许 1px 边框取整。
-        expect(widths[0], '默认宽度应为含秒时间的内容宽度').toBeLessThanOrEqual(185)
-        expect(widths[0], '默认宽度不应被压到无法展示时分秒').toBeGreaterThanOrEqual(150)
+        expect(
+            Math.abs(input.width - wheel.width),
+            `无入口的 input / wheel 宽度应一致，实测 ${input.width} / ${wheel.width}`,
+        ).toBeLessThanOrEqual(0.5)
+        // 无入口形态按内容收敛：段位 + 两个分隔符 + 左右内边距 + 边框 ≈ 150px。
+        expect(input.width, '无入口字段宽度应收敛到内容宽度').toBeGreaterThanOrEqual(140)
+        expect(input.width, '无入口字段不得再保留入口档位的空白').toBeLessThanOrEqual(160)
+        expect(both.width, 'both 模式保留为入口预留的内容档位（11.5rem = 184px）').toBeLessThanOrEqual(185)
+        expect(both.width, 'both 模式应宽于无入口模式').toBeGreaterThan(input.width + 20)
+
+        // 无入口时左右留白应 ≤ 0.5px（设计值 = 无额外留白），而不是入口档位下的约 9px。
+        for (const [label, metric] of [['input', input], ['wheel', wheel]] as const) {
+            const first = metric.segmentOffsets[0] ?? 0
+            const last = (metric.segmentOffsets.at(-1) ?? 0) + (metric.segmentWidths.at(-1) ?? 0)
+            const contentLeft = metric.paddingLeft + 1
+            const contentRight = metric.width - metric.paddingRight - 1
+            expect(Math.abs(first - contentLeft), `${label}: 段组左侧不得残留空白`).toBeLessThanOrEqual(0.5)
+            expect(Math.abs(contentRight - last), `${label}: 段组右侧不得残留空白`).toBeLessThanOrEqual(0.5)
+        }
 
         const minuteOnly = await measureTimeField(page, `${ROOT} #geometry-time-minute`)
-        // 8.5rem = 136px；关闭秒后应比含秒档更窄。
-        expect(minuteOnly.width, '分钟精度应使用更窄的默认宽度').toBeLessThanOrEqual(137)
-        expect(minuteOnly.width).toBeLessThan(widths[0] - 20)
+        // 分钟精度少一个段位 + 一个分隔符，应明显更窄。
+        expect(minuteOnly.width, '分钟精度应使用更窄的内容宽度').toBeLessThanOrEqual(137)
+        expect(minuteOnly.width).toBeLessThan(input.width - 20)
 
         const twelveHour = await measureTimeField(page, `${ROOT} #geometry-time-12`)
-        // 15.25rem = 244px（含秒 + 12 小时制日序）。
-        expect(twelveHour.width, '12 小时制应使用含日序的默认宽度').toBeLessThanOrEqual(245)
-        expect(twelveHour.width, '12 小时制宽度应大于 24 小时制').toBeGreaterThan(widths[0])
+        // 12 小时制追加日序档位，仍按内容收敛。
+        expect(twelveHour.width, '12 小时制应使用含日序的内容宽度').toBeLessThanOrEqual(245)
+        expect(twelveHour.width, '12 小时制宽度应大于 24 小时制').toBeGreaterThan(input.width)
 
         const date = await measureDateField(page, `${ROOT} #geometry-date`)
         // 12rem = 192px。
@@ -195,7 +209,7 @@ test.describe('组件尺寸门禁', () => {
 
         const select = await measureDateField(page, `${ROOT} #geometry-select`)
         expect(select.width, '选择器仍保持 20rem 上限作为对照').toBeGreaterThanOrEqual(319)
-        expect(widths[0], '时间选择器应明显窄于普通选择器').toBeLessThan(select.width - 100)
+        expect(input.width, '时间选择器应明显窄于普通选择器').toBeLessThan(select.width - 100)
     })
 
     test('三种模式的字段高度 / 内边距 / 圆角与段位布局符合约定', async ({ page }) => {
@@ -218,11 +232,17 @@ test.describe('组件尺寸门禁', () => {
                 expect(width, `${label}: 第 ${segmentIndex + 1} 段宽度应一致`).toBeCloseTo(base.segmentWidths[segmentIndex], 0)
             }
             if (label === 'both') {
-                // 入口绝对定位于右缘且不占段位空间：both 为入口预留右侧空间，段位左移，
-                // 末段不再伸到入口下方（重叠时的实测量见 `time-picker.vue` 对应注释）。
-                for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
-                    expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应左移以让出入口`).toBeLessThan(base.segmentOffsets[segmentIndex])
-                }
+                // 入口绝对定位于右缘且不占段位空间：both 保留内容档位并为入口预留右侧空间，
+                // 段组在「扣除预留后的剩余空间」内居中；末段不得伸到入口下方。
+                const first = metric.segmentOffsets[0] ?? 0
+                const last = (metric.segmentOffsets.at(-1) ?? 0) + (metric.segmentWidths.at(-1) ?? 0)
+                const contentLeft = metric.paddingLeft + 1
+                const reservedStart = (metric.triggerLeft ?? metric.width) - 4
+                expect(first, `${label}: 段组应在内容盒内`).toBeGreaterThanOrEqual(contentLeft - 0.5)
+                expect(
+                    Math.abs((first - contentLeft) - (reservedStart - last)),
+                    `${label}: 段组应在入口预留后的空间内居中`,
+                ).toBeLessThanOrEqual(1.5)
             } else {
                 for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
                     expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应一致`).toBeCloseTo(base.segmentOffsets[segmentIndex], 0)
@@ -250,11 +270,6 @@ test.describe('组件尺寸门禁', () => {
             bothTriggerLeft - lastSegmentRight,
             'both 末段右缘不得伸到滚轮入口下方（重叠收窄）',
         ).toBeGreaterThanOrEqual(0.5)
-        // 预留量 = 入口宽（24）+ gap（space-1 = 4）的一半；锚定它可防「过量预留」悄悄收窄数字区。
-        expect(
-            base.segmentOffsets[0] - bothMetric.segmentOffsets[0],
-            'both 段位左移量应为入口预留宽度的一半（14px）',
-        ).toBeCloseTo(14, 0)
     })
 
     test('滚轮入口贴字段右缘，两种滚轮模式一致', async ({ page }) => {

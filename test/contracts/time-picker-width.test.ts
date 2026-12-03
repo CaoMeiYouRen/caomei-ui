@@ -29,6 +29,12 @@ describe('TimePicker 宽度契约', () => {
         expect(sfc, '默认值不得再回退选择器家族的 20rem 上限').not.toMatch(/--caomei-time-picker-max-width[^;]*--caomei-select-max-width/)
     })
 
+    it('无入口的 input / wheel 模式按内容收敛，both 保留档位', () => {
+        expect(sfc).toMatch(
+            /\.caomei-time-picker__field:not\(\.caomei-time-picker__field--both\)\s*\{[^}]*max-width:\s*var\(--caomei-time-picker-max-width,\s*fit-content\)/,
+        )
+    })
+
     it('含秒 / 12 小时制分别声明更宽的内容档位', () => {
         expect(sfc).toMatch(/:where\(\.caomei-time-picker\)\s*\{\s*--caomei-time-picker-content-width:\s*8\.5rem/)
         expect(sfc).toMatch(/:where\(\.caomei-time-picker\[data-seconds='true'\]\)\s*\{\s*--caomei-time-picker-content-width:\s*11\.5rem/)

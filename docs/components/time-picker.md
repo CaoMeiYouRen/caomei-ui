@@ -53,7 +53,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 
 ## 样式定制
 
-时间文本长度可预见，默认宽度只保留刚好展示时分秒的内容宽度（含秒 `11.5rem`、只到分钟 `8.5rem`、12 小时制再加 `3.75rem`），**不再继承选择器家族的 `20rem`**。字段仍声明 `width: 100%` 并在窄容器内收缩；需要与其它表单控件对齐或撑满所在列时，把 `--caomei-time-picker-max-width` 覆盖为 `100%`（或 `none`）。
+时间文本长度可预见，默认宽度只保留刚好展示时分秒的内容宽度，**不再继承选择器家族的 `20rem`**。无右缘入口的 `input` / `wheel` 模式按内容收敛（`max-width: fit-content`），不会在数字两侧留下约 9px 的空白；`both` 模式仍以内容档位封顶，为滚轮入口预留空间（含秒 `11.5rem`、只到分钟 `8.5rem`、12 小时制再加 `3.75rem`）。需要与其它表单控件对齐或撑满所在列时，把 `--caomei-time-picker-max-width` 覆盖为 `100%`（或 `none`），两种形态都会随之拉伸。
 
 ```css
 /* 与同列 Select / Input 对齐 */
@@ -67,7 +67,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-time-picker-height` | `--caomei-control-height-md` | 字段最小高度 |
-| `--caomei-time-picker-max-width` | 内容档位（含秒 `11.5rem` / 分钟 `8.5rem` / 12 小时制 `+3.75rem`） | 字段宽度上限；与其它表单对齐时覆盖为 `100%` 或 `none` |
+| `--caomei-time-picker-max-width` | `input` / `wheel` 为 `fit-content`；`both` 为内容档位（含秒 `11.5rem` / 分钟 `8.5rem` / 12 小时制 `+3.75rem`） | 字段宽度上限；与其它表单对齐时覆盖为 `100%` 或 `none` |
 | `--caomei-time-picker-padding-inline` | `--caomei-space-2` | 字段行内内边距（左右同值，对称） |
 | `--caomei-time-picker-segment-width` | `2.25rem` | 单个时间段宽度（输入与滚轮显示共用） |
 | `--caomei-time-picker-separator-width` | `0.75rem` | 冒号列宽（居中于相邻数字之间） |
@@ -98,7 +98,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 ## 移动端适配
 
 - 320 / 390 / 768：portal 面板 `max-width` / `max-height` 取 popper 可用宽高（变量缺失时不设固定上限），空间不足时面板内滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
-- 字段 `width: 100%`，默认宽度只保留时 / 分 / 秒的内容宽度（`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`），窄屏不撑破所在列。
+- `input` / `wheel` 字段按内容收敛（无入口不保留留白），`both` 保留入口档位；`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`，窄屏不撑破所在列。
 - `both` 模式为滚轮入口预留右侧空间（入口宽 + `space-1`），末段（秒）与入口不再重叠（默认档此前实测约 7px）；`input` / `wheel` 模式段位位置不变。
 - `data-density="touch"` 放大高度与字号、默认内容宽度不变；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
 

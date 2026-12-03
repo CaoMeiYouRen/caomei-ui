@@ -418,8 +418,11 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 /*
   宽度策略：时间内容的长度可预见，默认只保留刚好容纳「时 / 分 / 秒」的宽度
   （由根元素上的 `data-seconds` / `data-hour-format` 选择档位），而不是跟随选择器家族的
-  20rem 上限。需要与其它表单控件对齐时，把 `--caomei-time-picker-max-width` 覆盖为 `100%`
-  或 `none`。
+  20rem 上限。
+
+  无右缘入口的 input / wheel 模式以内容宽度收敛（`max-width: fit-content`），消除两侧
+  无意义留白；both 模式仍需为入口预留空间，沿用内容档位上限。需要与其它表单控件对齐时，
+  把 `--caomei-time-picker-max-width` 覆盖为 `100%` 或 `none`，两种形态都会随之拉伸。
 */
 :where(.caomei-time-picker) {
     --caomei-time-picker-content-width: 8.5rem;
@@ -468,6 +471,15 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
     background: var(--caomei-time-picker-bg, var(--caomei-color-bg));
     color: var(--caomei-time-picker-color, var(--caomei-color-text));
     font: inherit;
+}
+
+/*
+  无入口形态按内容收敛：`width: 100%` 与 `max-width: fit-content` 组合后，字段宽度等于
+  段位 + 内边距 + 边框，不再出现两侧各约 9px 的空白；both 模式保留内容档位（为入口预留）。
+  覆盖 `--caomei-time-picker-max-width` 为 `100%` / `none` 时本规则随之失效，字段重新拉伸。
+*/
+.caomei-time-picker__field:not(.caomei-time-picker__field--both) {
+    max-width: var(--caomei-time-picker-max-width, fit-content);
 }
 
 .caomei-time-picker__field:focus-within {

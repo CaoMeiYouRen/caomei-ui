@@ -53,7 +53,7 @@ Wheel selection keeps the `minValue` / `maxValue` clamp, `showSeconds`, `pad` an
 
 ## Style customization
 
-Time text has a predictable length, so the default width only reserves room for the time itself (with seconds `11.5rem`, minutes only `8.5rem`, plus `3.75rem` for the 12-hour period) and **no longer inherits the selector family's `20rem`**. The field still declares `width: 100%` and shrinks in narrow containers; to align with other form controls or fill the column, override `--caomei-time-picker-max-width` to `100%` (or `none`).
+Time text has a predictable length, so the default width only reserves room for the time itself and **no longer inherits the selector family's `20rem`**. The entry-less `input` / `wheel` modes shrink to their content (`max-width: fit-content`), so the digits no longer sit between ~9px of dead space; `both` keeps the content tier to reserve room for the wheel entry (with seconds `11.5rem`, minutes only `8.5rem`, plus `3.75rem` for the 12-hour period). To align with other form controls or fill the column, override `--caomei-time-picker-max-width` to `100%` (or `none`); both forms then stretch.
 
 ```css
 /* align with Select / Input in the same column */
@@ -67,7 +67,7 @@ The touch density axis still scales height and font size; the default content wi
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-time-picker-height` | `--caomei-control-height-md` | Minimum field height |
-| `--caomei-time-picker-max-width` | Content tier (seconds `11.5rem` / minutes `8.5rem` / +`3.75rem` for 12-hour) | Field width cap; override to `100%` or `none` to align with other form controls |
+| `--caomei-time-picker-max-width` | `fit-content` for `input` / `wheel`; content tier for `both` (seconds `11.5rem` / minutes `8.5rem` / +`3.75rem` for 12-hour) | Field width cap; override to `100%` or `none` to align with other form controls |
 | `--caomei-time-picker-padding-inline` | `--caomei-space-2` | Field inline padding (symmetric) |
 | `--caomei-time-picker-segment-width` | `2.25rem` | Segment width shared by inputs and wheel display |
 | `--caomei-time-picker-separator-width` | `0.75rem` | Colon column width (centred between neighbouring digits) |
@@ -98,7 +98,7 @@ The touch density axis still scales height and font size; the default content wi
 ## Mobile
 
 - At 320 / 390 / 768 the portal panel's `max-width` / `max-height` come from the popper's available width and height (with no fixed cap when that variable is absent), and the panel scrolls inside when space is short (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
-- The field is `width: 100%` and its default width only keeps the content width of hours / minutes / seconds (override `--caomei-time-picker-max-width` with `100%` to fill, or `none` to remove the cap and fall back to the content width), so narrow screens do not break the column.
+- The `input` / `wheel` field shrinks to its content (no dead space without an entry), while `both` keeps the entry tier; override `--caomei-time-picker-max-width` with `100%` or `none` to fill, and narrow screens still do not break the column.
 - In `both` mode the field reserves space on the right for the wheel entry (entry width + `space-1`), so the last segment (seconds) no longer overlaps it (it did by about 7px at the default tier); segment positions in `input` / `wheel` stay unchanged.
 - `data-density="touch"` grows the height and type size while the default content width stays the same; the panel is portaled to `body`, so a density attribute on an ancestor does not reach it — put it on `<html>` when needed (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
 

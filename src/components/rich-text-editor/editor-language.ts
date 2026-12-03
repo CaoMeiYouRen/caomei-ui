@@ -29,6 +29,9 @@ export const EDITOR_LANGUAGE_BY_LOCALE: Record<CaomeiLocale, string> = {
     // 扩展包未提供荷兰语：回退英文
     'nl-NL': 'en-US',
     'pl-PL': 'pl-PL',
+    'tr-TR': 'tr-TR',
+    // 扩展包未提供越南语：回退英文
+    'vi-VN': 'en-US',
 }
 
 /** 未登记语种的回退语言键。 */
@@ -68,6 +71,7 @@ const EXTENSION_LOCALE_LOADERS: Partial<Record<CaomeiLocale, () => Promise<Local
     'pt-BR': () => import('@vavt/cm-extension/dist/locale/pt-BR.js'),
     'it-IT': () => import('@vavt/cm-extension/dist/locale/it-IT.js'),
     'pl-PL': () => import('@vavt/cm-extension/dist/locale/pl-PL.js'),
+    'tr-TR': () => import('@vavt/cm-extension/dist/locale/tr-TR.js'),
 }
 
 /** 该 locale 是否依赖扩展包提供文案。 */

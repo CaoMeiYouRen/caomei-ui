@@ -8,7 +8,7 @@ import {
 } from './editor-language'
 
 describe('EDITOR_LANGUAGE_BY_LOCALE', () => {
-    it('覆盖本库全部 13 语种，且 ja-JP / ru-RU 映射到扩展包键名', () => {
+    it('覆盖本库全部 15 语种，且 ja-JP / ru-RU 映射到扩展包键名', () => {
         expect(EDITOR_LANGUAGE_BY_LOCALE).toEqual({
             'zh-CN': 'zh-CN',
             'en-US': 'en-US',
@@ -23,6 +23,8 @@ describe('EDITOR_LANGUAGE_BY_LOCALE', () => {
             'it-IT': 'it-IT',
             'nl-NL': 'en-US',
             'pl-PL': 'pl-PL',
+            'tr-TR': 'tr-TR',
+            'vi-VN': 'en-US',
         })
     })
 })
@@ -50,7 +52,8 @@ describe('hasExtensionLocale', () => {
         expect(hasExtensionLocale('zh-CN')).toBe(false)
         expect(hasExtensionLocale('en-US')).toBe(false)
         expect(hasExtensionLocale('nl-NL')).toBe(false)
-        for (const code of ['zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR', 'it-IT', 'pl-PL'] as const) {
+        expect(hasExtensionLocale('vi-VN')).toBe(false)
+        for (const code of ['zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR', 'it-IT', 'pl-PL', 'tr-TR'] as const) {
             expect(hasExtensionLocale(code)).toBe(true)
         }
     })

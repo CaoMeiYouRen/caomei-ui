@@ -26,6 +26,8 @@ export const CHART_LOCALE_BY_LOCALE: Record<CaomeiLocale, string> = {
     'it-IT': 'IT',
     'nl-NL': 'NL',
     'pl-PL': 'PL',
+    'tr-TR': 'TR',
+    'vi-VN': 'VI',
 }
 
 /**
@@ -48,6 +50,8 @@ const EXTRA_LOCALE_LOADERS: Partial<Record<string, () => Promise<unknown>>> = {
     IT: () => importOptionalPeer('echarts/i18n/langIT'),
     NL: () => importOptionalPeer('echarts/i18n/langNL'),
     PL: () => importOptionalPeer('echarts/i18n/langPL'),
+    TR: () => importOptionalPeer('echarts/i18n/langTR'),
+    VI: () => importOptionalPeer('echarts/i18n/langVI'),
 }
 
 /**

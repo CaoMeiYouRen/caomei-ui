@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-03-phase53-plural.md](./2026-12-03-phase53-plural.md)：**Phase 53 M4-1 复数与插值工具**。新增内部 `src/locale/plural.ts`（`Intl.PluralRules` + `formatMessage` + `interpolateMessage`），支持 `zero / one / two / few / many / other` 与缺词形回落；不改现有文案键、不进入公共导出；单测覆盖 `ru-RU` / `pl-PL` / `th-TH` 与回落 / 插值边界。
 - [2026-12-03-phase53-m3-2-motion-fixes.md](./2026-12-03-phase53-m3-2-motion-fixes.md)：**Phase 53 M3-2 动效首批修正**。按 M3-1 P1 清单为 `ActionSheet` / `NavBar` / `BackTop` / `TagGroup` / `TimePicker` 补 token 过渡；补 `SwipeAction` 常规 / reduce 双路径回归时发现内联 `transition` 覆盖 `prefers-reduced-motion` 的真实缺陷，改由样式表承载并让媒体查询重新生效；测试规范登记内联过渡陷阱。
 - [2026-12-03-phase53-motion-audit.md](./2026-12-03-phase53-motion-audit.md)：**Phase 53 M3-1 动效 token / 状态过渡审计**。逐组件登记 99 个组件目录的 `transition` / `@keyframes` / motion token / reduce 分支，给出 P1（交互态无过渡：`action-sheet` / `nav-bar` / `back-top` / `tag-group` / `time-picker` / `input`）、P2（硬编码时长）与 P3（未声明 reduce 兜底）清单；复核 `SwipeAction` 受控动画为 120ms 插值、reduce 下按设计关闭，M3-2 补可重复回归；只审计不改代码。
 - [2026-12-03-phase53-registration.md](./2026-12-03-phase53-registration.md)：**Phase 53 登记批次（体验现代化、移动端补全与国际化二期）**。用户就第三十八轮评估决策 D1 = A + 备注「A+B」、D2 保留并对齐 `DatePicker` 内嵌时间、D3 `SearchBar` + `List` + `NoticeBar`、D4 7 语 + 复数、D5 内容压力 + 200% 缩放 + 对比度 + 遮挡；**6 条主线 / 17 条原子条目**（2 + 2 + 2 + 5 + 4 + 2 = 17），不发布；17 条为国际化 800 行阈值拆分后的容量。

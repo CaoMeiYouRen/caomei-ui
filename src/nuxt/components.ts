@@ -124,6 +124,7 @@ export const caomeiComponents = [
     'CaomeiResult',
     'CaomeiRichTextEditor',
     'CaomeiRow',
+    'CaomeiSearchBar',
     'CaomeiSelect',
     'CaomeiSelectButton',
     'CaomeiSelectGroup',

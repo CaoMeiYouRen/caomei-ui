@@ -28,6 +28,7 @@ const EXPECTED_KEYS = [
     'minus',
     'plus',
     'radio',
+    'search',
     'star',
     'success',
     'upload',

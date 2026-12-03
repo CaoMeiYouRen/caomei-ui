@@ -123,20 +123,21 @@ These recipes apply "safe area + dynamic viewport + touch minimums" to common mo
 - Reserve bottom spacing equal to the bar height (including the safe area) on the page content, or the last block will sit underneath it.
 - Prefer `size="lg"` or a `data-density="touch"` subtree for the primary button in the bar (see the 44px path below).
 
-### Search bar (SearchBar recipe)
+### Search bar
 
-The search bar is composed from `Input` + `InputGroup` + `Button`; the library ships **no** SearchBar component (componentising it waits for a second real reuse case). All four paths need a home: clear, cancel, submit, empty.
+The `CaomeiSearchBar` component provides the search bar directly (input / clear / cancel / Enter submit / loading / empty slot); it owns the input and actions, while the page still renders the result list. All four paths have a built-in home: clear, cancel, submit, empty.
 
 <demo
     vue="../examples/mobile/search-bar.vue"
     ssg="true"
 />
 
-- **Clear**: `clearable` on the input plus the `clear` event, resetting both the result and the state so an old result never outlives the cleared keyword.
-- **Cancel**: show it only when there is text (`variant="ghost"`); a text label is easier to recognise on mobile than a close glyph.
-- **Submit**: button click and the keyboard `enter` share one handler; `enter` comes from `Input`'s `enter` event, so do not wire a raw keydown.
-- **Empty**: report an empty submit with an inline `role="status"` line rather than a toast — the field is still in view.
+- **Clear**: a clear button appears when there is a value and the bar emits `clear`; reset the result and state in that handler so an old result never outlives the cleared keyword.
+- **Cancel**: rendered by default, clears the input and emits `cancel`; bind `:show-cancel="keyword.length > 0"` for "only with content". Prefer a text label over a close glyph on mobile.
+- **Submit**: only Enter emits `search`; put a separate "Search" button outside the bar instead of wiring a raw keydown.
+- **Empty**: the `empty` slot renders while the input is empty; report an empty submit with an inline `role="status"` line in the `search` handler rather than a toast — the field is still in view.
 - Touch density: put the whole bar in a `data-density="touch"` subtree for 44px heights; do not enlarge the input alone.
+- See the [SearchBar page](/en-US/components/search-bar) for the API.
 
 ### Calendar event view (Calendar event recipe)
 

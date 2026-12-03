@@ -123,20 +123,21 @@
 - 页面内容要预留与操作条等高的底部留白，否则最后一段内容会被遮住；留白同样要包含安全区。
 - 操作条内的主按钮建议 `size="lg"` 或放在 `data-density="touch"` 子树内（见下文 44px 路径）。
 
-### 搜索栏（SearchBar 配方）
+### 搜索栏（SearchBar）
 
-搜索栏由 `Input` + `InputGroup` + `Button` 组合而成，库内**不提供** SearchBar 组件（组件化留待第二处真实复用取证；`SearchBar` 已按 2026-12-01 裁定进入重新评估批次，见 [Backlog §1.5](../plan/backlog.md)）。四条路径必须都有去处：清除、取消、提交、空态。
+搜索栏由组件 `CaomeiSearchBar` 直接提供（输入 / 清除 / 取消 / 回车提交 / 加载 / 空态插槽）；组件只负责输入与动作，结果列表仍由页面渲染。四条路径都有内建去处：清除、取消、提交、空态。
 
 <demo
     vue="../examples/mobile/search-bar.vue"
     ssg="true"
 />
 
-- **清除**：输入框 `clearable` + 监听 `clear`，同时复位结果与状态，避免「清空输入但旧结果还在」。
-- **取消**：只在有内容时显示取消按钮（`variant="ghost"`），点击回到初始态；不要用 `close` 图形代替，移动端文字更易识别。
-- **提交**：按钮点击与键盘 `enter` 走同一个处理函数；`enter` 由 `Input` 的 `enter` 事件给出，不要另接原生 keydown。
-- **空态**：提交空关键词时用 `role="status"` 的行内提示，而不是 toast —— 搜索框仍在视野内，行内反馈更近。
+- **清除**：输入框有值时显示清除按钮，并抛 `clear`；页面在 `clear` 中复位结果与状态，避免「清空输入但旧结果还在」。
+- **取消**：默认渲染并清空输入后抛 `cancel`；需要「有内容才显示」时绑定 `:show-cancel="keyword.length > 0"`。不要用 `close` 图形代替文字，移动端文字更易识别。
+- **提交**：只在输入框回车时抛 `search`；需要独立「搜索」按钮时放在搜索栏外，不要另接原生 keydown。
+- **空态**：`empty` 插槽在空输入时渲染；空提交的提示由 `search` 处理函数按 `role="status"` 行内反馈，而不是 toast —— 搜索框仍在视野内。
 - 触摸密度：整条搜索栏放在 `data-density="touch"` 子树内即可获得 44px 高度；不要单独放大输入框。
+- 组件页与 API 见 [SearchBar](../components/search-bar.md)。
 
 ### 日历事件视图（Calendar 事件视图配方）
 

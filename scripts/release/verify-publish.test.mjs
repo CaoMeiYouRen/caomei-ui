@@ -3,7 +3,12 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { assertExportCount, assertExportKeys, EXPECTED_EXPORTS, parseArgs, parseExportKeys, validateVersion, verifyPublishedPackage } from './verify-publish.mjs'
 
-const LOCAL_KEYS = ['.', './theme.css', './locale/zh-tw', './locale/ja-jp', './locale/ko-kr', './locale/es-es', './locale/fr-fr', './locale/de-de', './locale/ru-ru', './locale/pt-br', './resolver', './nuxt', './package.json']
+const LOCAL_KEYS = [
+    '.', './theme.css',
+    './locale/zh-tw', './locale/ja-jp', './locale/ko-kr', './locale/es-es', './locale/fr-fr', './locale/de-de', './locale/ru-ru', './locale/pt-br',
+    './locale/it-it', './locale/nl-nl', './locale/pl-pl', './locale/tr-tr', './locale/vi-vn', './locale/th-th', './locale/id-id',
+    './resolver', './nuxt', './package.json',
+]
 const exportJson = JSON.stringify(Object.fromEntries(LOCAL_KEYS.map((key) => [key, ''])))
 
 describe('verify-publish', () => {
@@ -15,11 +20,11 @@ describe('verify-publish', () => {
         expect(() => parseExportKeys('[]')).toThrow(/不是对象/u)
     })
 
-    it('exports 键数不等于 13 时 fail-closed', () => {
-        expect(() => assertExportCount(['.'])).toThrow(/期望 13/u)
-        expect(EXPECTED_EXPORTS).toBe(13)
+    it('exports 键数不等于 20 时 fail-closed', () => {
+        expect(() => assertExportCount(['.'])).toThrow(/期望 20/u)
+        expect(EXPECTED_EXPORTS).toBe(20)
         const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'))
-        expect(Object.keys(pkg.exports)).toHaveLength(13)
+        expect(Object.keys(pkg.exports)).toHaveLength(20)
     })
 
     it('exports 键集合与本地不一致时 fail-closed', () => {

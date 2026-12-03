@@ -99,7 +99,7 @@ describe('findMissingCssImports', () => {
 
 /** 构造含语言子路径导出的产物夹具。 */
 function createLocaleFixture({
-    subpaths = ['zh-tw', 'ja-jp', 'ko-kr', 'es-es', 'fr-fr', 'de-de', 'ru-ru', 'pt-br'],
+    subpaths = ['zh-tw', 'ja-jp', 'ko-kr', 'es-es', 'fr-fr', 'de-de', 'ru-ru', 'pt-br', 'it-it', 'nl-nl', 'pl-pl', 'tr-tr', 'vi-vn', 'th-th', 'id-id'],
     registryImports = [],
     defaultExport = true,
     exportTargets,
@@ -155,7 +155,7 @@ describe('findLocaleSubpathProblems', () => {
         const dir = createFixture({
             'package.json': JSON.stringify({
                 exports: Object.fromEntries(
-                    ['zh-tw', 'ja-jp', 'ko-kr', 'es-es', 'fr-fr', 'de-de', 'ru-ru', 'pt-br'].map((code) => [
+                    ['zh-tw', 'ja-jp', 'ko-kr', 'es-es', 'fr-fr', 'de-de', 'ru-ru', 'pt-br', 'it-it', 'nl-nl', 'pl-pl', 'tr-tr', 'vi-vn', 'th-th', 'id-id'].map((code) => [
                         `./locale/${code}`,
                         { import: `./dist/locale/${code}.js` },
                     ]),
@@ -184,7 +184,7 @@ describe('findLocaleSubpathProblems', () => {
 
     it('孤儿语言产物时报错（既未注册、也无子路径登记）', () => {
         const dir = createLocaleFixture()
-        writeFileSync(join(dir, 'dist/locale/it-it.js'), 'export default {};\n')
+        writeFileSync(join(dir, 'dist/locale/zz-zz.js'), 'export default {};\n')
         expect(findLocaleSubpathProblems(dir).join('\n')).toContain('孤儿语言产物')
     })
 })

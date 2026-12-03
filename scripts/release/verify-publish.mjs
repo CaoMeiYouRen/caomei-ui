@@ -22,8 +22,8 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PACKAGE_NAME = 'caomei-ui'
 const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u
 
-/** 1.1.0 的 `exports` 键数（发布后校验的固定验收面）。 */
-export const EXPECTED_EXPORTS = 13
+/** `exports` 键数（发布后校验的固定验收面；17 语后为 20 键）。 */
+export const EXPECTED_EXPORTS = 20
 
 export function parseArgs(argv = process.argv) {
     return parseCliOptions(argv, {

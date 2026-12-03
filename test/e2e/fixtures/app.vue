@@ -86,6 +86,7 @@ import {
     CaomeiCombobox,
     CaomeiMultiSelect,
     CaomeiNavBar,
+    CaomeiSearchBar,
     CaomeiPaginator,
     CaomeiPassword,
     CaomeiPicker,
@@ -161,6 +162,23 @@ import ToastContrastDriver from './toast-contrast-driver.vue'
  */
 
 /** 内联 SVG 占位图：夹具不依赖外部资源与构建期静态资源 */
+const searchBarValue = ref('')
+const searchBarSubmitted = ref('')
+const searchBarState = ref<'idle' | 'empty' | 'done'>('idle')
+const searchBarCancelCount = ref(0)
+function onSearchBarSearch(value: string): void {
+    searchBarSubmitted.value = value
+    searchBarState.value = value.trim() ? 'done' : 'empty'
+}
+function onSearchBarReset(): void {
+    searchBarSubmitted.value = ''
+    searchBarState.value = 'idle'
+}
+function onSearchBarCancel(): void {
+    searchBarCancelCount.value += 1
+    onSearchBarReset()
+}
+
 const pinchZoomSrc = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#93c5fd"/><circle cx="200" cy="150" r="80" fill="#1d4ed8"/></svg>')}`
 
 /**
@@ -4536,6 +4554,33 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 alt="缩放示例图片"
                 :max="4"
             />
+        </section>
+        <!--
+          SearchBar（供搜索栏 E2E 使用）：基础态 + 禁用态，输出值与状态。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="search-bar" class="fixture__case">
+            <CaomeiSearchBar
+                id="search-bar-basic"
+                v-model="searchBarValue"
+                placeholder="搜索任务"
+                @search="onSearchBarSearch"
+                @clear="onSearchBarReset"
+                @cancel="onSearchBarCancel"
+            >
+                <template #empty>
+                    <span id="search-bar-empty">暂无最近搜索</span>
+                </template>
+            </CaomeiSearchBar>
+            <CaomeiSearchBar
+                id="search-bar-disabled"
+                model-value="禁用搜索"
+                disabled
+            />
+            <output id="search-bar-value">{{ searchBarValue }}</output>
+            <output id="search-bar-submitted">{{ searchBarSubmitted }}</output>
+            <output id="search-bar-state">{{ searchBarState }}</output>
+            <output id="search-bar-cancel-count">{{ searchBarCancelCount }}</output>
         </section>
     </main>
 </template>

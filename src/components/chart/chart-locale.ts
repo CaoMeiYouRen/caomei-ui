@@ -28,6 +28,9 @@ export const CHART_LOCALE_BY_LOCALE: Record<CaomeiLocale, string> = {
     'pl-PL': 'PL',
     'tr-TR': 'TR',
     'vi-VN': 'VI',
+    'th-TH': 'TH',
+    // ECharts 未提供印尼语语言包：回落英文
+    'id-ID': 'EN',
 }
 
 /**
@@ -52,6 +55,7 @@ const EXTRA_LOCALE_LOADERS: Partial<Record<string, () => Promise<unknown>>> = {
     PL: () => importOptionalPeer('echarts/i18n/langPL'),
     TR: () => importOptionalPeer('echarts/i18n/langTR'),
     VI: () => importOptionalPeer('echarts/i18n/langVI'),
+    TH: () => importOptionalPeer('echarts/i18n/langTH'),
 }
 
 /**

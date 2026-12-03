@@ -117,6 +117,7 @@
 - [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
 - [PinchZoom 图片缩放](./pinch-zoom)：移动端图片查看器，双指捏合、放大后拖动、双击放大 / 复位，带缩放按钮与键盘兜底；只处理手势与倍数，不接管路由与相册。
 - [PullRefresh 下拉刷新](./pull-refresh)：滚动容器顶部下拉触发刷新，`v-model:refreshing` 受控，失败与完成统一回弹。
+- [SearchBar 搜索栏](./search-bar)：输入框 + 清除 + 取消 + 回车提交，支持加载指示与空态插槽；不承载结果列表。
 - [SwipeAction 滑动操作](./swipe-action)：列表行左右滑动展开行首 / 行尾动作，手势有方向锁定与阈值回弹；动作按钮常驻 DOM，键盘聚焦即展开。
 - [Tabbar 标签栏](./tabbar)：移动端顶层视图切换的展示层，维护 `v-model` 选中值与 `aria-current`；不接 vue-router、不做页面切换。
 

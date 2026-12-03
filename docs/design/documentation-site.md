@@ -149,7 +149,7 @@ docs/
 | 反馈与浮层 | Feedback & Overlays | Alert、ConfirmDialog、ContextMenu、Dialog、Drawer、HoverCard、Message、Popconfirm、Popover、Toast、Tooltip、Tour |
 | 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、Watermark |
 | 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
-| 移动端组件 | Mobile Components | ActionSheet、DragSort、InfiniteScroll、NavBar、PinchZoom、PullRefresh、SwipeAction、Tabbar |
+| 移动端组件 | Mobile Components | ActionSheet、DragSort、InfiniteScroll、NavBar、PinchZoom、PullRefresh、SearchBar、SwipeAction、Tabbar |
 | 高级组件 | Advanced | Chart、QRCode、RichTextEditor |
 
 > 分组映射与决策背景（用户决策：6 分组 + 组内字母序）见 [2026-09-16 新需求评估记录](./governance/2026-09-16-new-requirements-evaluation.md)（附录 A 为当时的决策快照）。**2026-09-30 用户决策追加「高级组件 / Advanced」**（承载外部依赖内核类组件；2026-11-30 起 QRCode 归入本组），置于原有 6 组之后、能力说明之前；**2026-11-30 用户决策新增「移动端组件 / Mobile Components」**（ActionSheet / NavBar / Tabbar），插在「导航与操作」与「高级组件」之间——原第 7 组顺延为第 8 组。组件分组总数因此为 8。

@@ -420,6 +420,18 @@
         }
     },
     {
+        "name": "SearchBar",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "search-bar/basic.vue",
+        "description": {
+            "zh": "移动端搜索栏：输入、清除、取消与回车提交，支持加载指示与空态插槽。",
+            "en": "A mobile search bar with input, clear, cancel and Enter submit, plus a loading indicator and empty slot."
+        }
+    },
+    {
         "name": "SwipeAction",
         "group": {
             "zh": "移动端组件",

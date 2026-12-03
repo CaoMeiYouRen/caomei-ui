@@ -45,10 +45,10 @@ export const MIN_NAMESPACES = 28
 export const MIN_PRE_REGISTERED_LOCALES = 2
 
 /** 受检面下界：文档按需语言数。 */
-export const MIN_ON_DEMAND_LOCALES = 8
+export const MIN_ON_DEMAND_LOCALES = 15
 
 /** 受检面下界：文档子路径表行数。 */
-export const MIN_SUBPATH_ROWS = 8
+export const MIN_SUBPATH_ROWS = 15
 
 const LEDGER_HEADER_RE = /^\|\s*命名空间\s*\|\s*文案键\s*\|\s*消费组件\s*\|$/
 const LEDGER_HEADER_RE_EN = /^\|\s*Namespace\s*\|\s*Keys\s*\|\s*Consuming component\s*\|$/

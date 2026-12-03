@@ -331,7 +331,7 @@ describe('checkLocaleLedger', () => {
     it('受检面下界常量钉定', () => {
         expect(MIN_NAMESPACES).toBe(28)
         expect(MIN_PRE_REGISTERED_LOCALES).toBe(2)
-        expect(MIN_ON_DEMAND_LOCALES).toBe(8)
-        expect(MIN_SUBPATH_ROWS).toBe(8)
+        expect(MIN_ON_DEMAND_LOCALES).toBe(15)
+        expect(MIN_SUBPATH_ROWS).toBe(15)
     })
 })

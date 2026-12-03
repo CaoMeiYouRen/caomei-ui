@@ -53,10 +53,10 @@ export const PRE_REGISTERED_CONST = 'PRE_REGISTERED_LOCALES'
 export const SUBPATH_EXPORT_PREFIX = './locale/'
 
 /** 受检面下界：联合成员数不得低于此值（防内建语言集合被静默收窄）。 */
-export const MIN_UNION_LOCALES = 10
+export const MIN_UNION_LOCALES = 17
 
 /** 受检面下界：语言子路径登记数不得低于此值（防按需引入能力被静默移除）。 */
-export const MIN_SUBPATH_LOCALES = 8
+export const MIN_SUBPATH_LOCALES = 15
 
 /** 不参与「已注册文案文件」检查的模块：注册表、类型定义、复数工具与同目录测试。 */
 const NON_LOCALE_FILE_RE = /^(?:index|types|plural)\.ts$|\.(?:test|spec)\.ts$/

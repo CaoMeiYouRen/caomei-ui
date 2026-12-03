@@ -44,6 +44,18 @@
       "types": "./dist/locale/pt-br.d.ts",
       "import": "./dist/locale/pt-br.js"
     },
+    "./locale/it-it": {
+      "types": "./dist/locale/it-it.d.ts",
+      "import": "./dist/locale/it-it.js"
+    },
+    "./locale/nl-nl": {
+      "types": "./dist/locale/nl-nl.d.ts",
+      "import": "./dist/locale/nl-nl.js"
+    },
+    "./locale/pl-pl": {
+      "types": "./dist/locale/pl-pl.d.ts",
+      "import": "./dist/locale/pl-pl.js"
+    },
     "./resolver": {
       "types": "./dist/resolver.d.ts",
       "import": "./dist/resolver.js"

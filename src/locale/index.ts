@@ -25,6 +25,9 @@ export type CaomeiLocale =
     | 'de-DE'
     | 'ru-RU'
     | 'pt-BR'
+    | 'it-IT'
+    | 'nl-NL'
+    | 'pl-PL'
 
 /**
  * 随包根**预注册**的语言：无需注册即可 `provideLocale({ locale })` / `<CaomeiConfigProvider locale>`。

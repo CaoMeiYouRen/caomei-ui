@@ -33,7 +33,7 @@ import {
 | `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | Registers one built-in locale's messages (call before `provideLocale`; see "On-demand locales") |
 | `defaultLocale` | `CaomeiLocale` | Default locale, currently `'zh-CN'` |
 | `defaultLocaleMessages` | `CaomeiLocaleMessages` | Full message object of the default locale |
-| `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR'` | Built-in locale id (**not** the same as "registered": every locale except `zh-CN` / `en-US` must be imported and registered) |
+| `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR' \| 'it-IT' \| 'nl-NL' \| 'pl-PL'` | Built-in locale id (**not** the same as "registered": every locale except `zh-CN` / `en-US` must be imported and registered) |
 | `CaomeiLocaleMessages` | interface | Full message shape, useful for typing custom messages |
 | `CaomeiLocaleMessageOverrides` | `{ [K in keyof CaomeiLocaleMessages]?: Partial<CaomeiLocaleMessages[K]> }` | Per-namespace partial overrides |
 | `CaomeiConfigProvider` | component | Renderless provider (default slot only); props: `locale` / `messages` |
@@ -140,6 +140,9 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 | `de-DE` | Deutsch | Subpath | 139 / 139 | Not reviewed |
 | `ru-RU` | Русский | Subpath | 139 / 139 | Not reviewed |
 | `pt-BR` | Português (Brasil) | Subpath | 139 / 139 | Not reviewed |
+| `it-IT` | Italiano | Subpath | 139 / 139 | Not reviewed |
+| `nl-NL` | Nederlands | Subpath | 139 / 139 | Not reviewed |
+| `pl-PL` | Polski | Subpath | 139 / 139 | Not reviewed |
 
 > Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two five locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
 
@@ -150,7 +153,7 @@ Built-in locales come in two groups: **pre-registered** and **on-demand**. Apps 
 | Group | Locales | How to use |
 | --- | --- | --- |
 | Pre-registered (available from the package root) | `zh-CN`, `en-US` | Use `locale="en-US"` directly; see `PRE_REGISTERED_LOCALES` |
-| On-demand | `zh-TW`, `ja-JP`, `ko-KR`, `es-ES`, `fr-FR`, `de-DE`, `ru-RU`, `pt-BR` | Import the subpath, then call `registerLocale()` |
+| On-demand | `zh-TW`, `ja-JP`, `ko-KR`, `es-ES`, `fr-FR`, `de-DE`, `ru-RU`, `pt-BR`, `it-IT`, `nl-NL`, `pl-PL` | Import the subpath, then call `registerLocale()` |
 
 Each subpath maps to a locale id (lowercase, hyphenated):
 
@@ -164,6 +167,9 @@ Each subpath maps to a locale id (lowercase, hyphenated):
 | `de-DE` | `caomei-ui/locale/de-de` |
 | `ru-RU` | `caomei-ui/locale/ru-ru` |
 | `pt-BR` | `caomei-ui/locale/pt-br` |
+| `it-IT` | `caomei-ui/locale/it-it` |
+| `nl-NL` | `caomei-ui/locale/nl-nl` |
+| `pl-PL` | `caomei-ui/locale/pl-pl` |
 
 Synchronous registration (recommended): register in the app entry, then mount the provider.
 
@@ -193,6 +199,9 @@ const loaders = {
   'de-DE': () => import('caomei-ui/locale/de-de'),
   'ru-RU': () => import('caomei-ui/locale/ru-ru'),
   'pt-BR': () => import('caomei-ui/locale/pt-br'),
+  'it-IT': () => import('caomei-ui/locale/it-it'),
+  'nl-NL': () => import('caomei-ui/locale/nl-nl'),
+  'pl-PL': () => import('caomei-ui/locale/pl-pl'),
 } as const
 
 export async function loadLocale(code: keyof typeof loaders): Promise<void> {
@@ -323,7 +332,7 @@ const caomeiLocale = computed<CaomeiLocale>(() =>
 ## Constraints and notes
 
 - Values in `messages` must be non-blank strings. For example, injecting a blank string for `toast.label` is rejected by Reka's `ToastProvider`, which throws (`Invalid prop \`label\` supplied to \`ToastProvider\`. Expected non-empty \`string\`.`); omit keys you do not cover instead of passing an empty string.
-- Ten built-in locales: `zh-CN` / `en-US` / `zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`. `zh-CN` and `en-US` are pre-registered with the package root; the other eight are imported on demand from `caomei-ui/locale/<code>` (see "On-demand locales"). Locales outside the library are injected by the downstream project, either as a full replacement or as partial overrides.
+- Thirteen built-in locales: `zh-CN` / `en-US` / `zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR` / `it-IT` / `nl-NL` / `pl-PL`. `zh-CN` and `en-US` are pre-registered with the package root; the other eleven are imported on demand from `caomei-ui/locale/<code>` (see "On-demand locales"). Locales outside the library are injected by the downstream project, either as a full replacement or as partial overrides.
 - New component text must be added to every built-in locale: `pnpm check:locale-keys` checks namespaces, key sets and placeholders against the `zh-CN` baseline (a missing translation, a stray key, or a dropped `{page}`-style placeholder fails the check), and compares the on-demand locales row by row as well (independent of whether they are pre-registered).
 - Built-in component text and the documentation site's `docs/i18n` page translation do not affect each other; this page describes runtime message injection.
 - See also: [Composables](/en-US/components/composables), [ConfirmDialog](/en-US/components/confirm-dialog), and [Paginator](/en-US/components/paginator).

@@ -58,8 +58,8 @@ export const MIN_UNION_LOCALES = 10
 /** 受检面下界：语言子路径登记数不得低于此值（防按需引入能力被静默移除）。 */
 export const MIN_SUBPATH_LOCALES = 8
 
-/** 不参与「已注册文案文件」检查的模块：注册表、类型定义与同目录测试。 */
-const NON_LOCALE_FILE_RE = /^(?:index|types)\.ts$|\.(?:test|spec)\.ts$/
+/** 不参与「已注册文案文件」检查的模块：注册表、类型定义、复数工具与同目录测试。 */
+const NON_LOCALE_FILE_RE = /^(?:index|types|plural)\.ts$|\.(?:test|spec)\.ts$/
 
 const NAMESPACE_RE = /^ {4}([A-Za-z][A-Za-z0-9]*): \{$/
 const KEY_RE = /^ {8}([A-Za-z][A-Za-z0-9]*): '((?:[^'\\]|\\.)*)',$/

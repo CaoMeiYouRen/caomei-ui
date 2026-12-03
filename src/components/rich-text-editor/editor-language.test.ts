@@ -8,7 +8,7 @@ import {
 } from './editor-language'
 
 describe('EDITOR_LANGUAGE_BY_LOCALE', () => {
-    it('覆盖本库全部 10 语种，且 ja-JP / ru-RU 映射到扩展包键名', () => {
+    it('覆盖本库全部 13 语种，且 ja-JP / ru-RU 映射到扩展包键名', () => {
         expect(EDITOR_LANGUAGE_BY_LOCALE).toEqual({
             'zh-CN': 'zh-CN',
             'en-US': 'en-US',
@@ -20,6 +20,9 @@ describe('EDITOR_LANGUAGE_BY_LOCALE', () => {
             'de-DE': 'de-DE',
             'ru-RU': 'ru',
             'pt-BR': 'pt-BR',
+            'it-IT': 'it-IT',
+            'nl-NL': 'en-US',
+            'pl-PL': 'pl-PL',
         })
     })
 })
@@ -36,17 +39,18 @@ describe('resolveEditorLanguage', () => {
     it('未登记语种回退 zh-CN 并告警', () => {
         const warn = vi.fn()
         // 类型外取值（模拟运行期传入未知 locale）
-        expect(resolveEditorLanguage('it-IT' as never, warn)).toBe(EDITOR_FALLBACK_LANGUAGE)
+        expect(resolveEditorLanguage('xx-XX' as never, warn)).toBe(EDITOR_FALLBACK_LANGUAGE)
         expect(warn).toHaveBeenCalledTimes(1)
-        expect(warn.mock.calls[0][0]).toContain('it-IT')
+        expect(warn.mock.calls[0][0]).toContain('xx-XX')
     })
 })
 
 describe('hasExtensionLocale', () => {
-    it('仅预注册语言免加载扩展包，其余 8 门按需语言均依赖扩展包', () => {
+    it('预注册语言与缺扩展包的 nl-NL 免加载，其余按需语言依赖扩展包', () => {
         expect(hasExtensionLocale('zh-CN')).toBe(false)
         expect(hasExtensionLocale('en-US')).toBe(false)
-        for (const code of ['zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'] as const) {
+        expect(hasExtensionLocale('nl-NL')).toBe(false)
+        for (const code of ['zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR', 'it-IT', 'pl-PL'] as const) {
             expect(hasExtensionLocale(code)).toBe(true)
         }
     })

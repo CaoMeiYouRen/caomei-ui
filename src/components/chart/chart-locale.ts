@@ -23,6 +23,9 @@ export const CHART_LOCALE_BY_LOCALE: Record<CaomeiLocale, string> = {
     'ru-RU': 'RU',
     // ECharts 的巴西葡语键名带小写地区段
     'pt-BR': 'PT-br',
+    'it-IT': 'IT',
+    'nl-NL': 'NL',
+    'pl-PL': 'PL',
 }
 
 /**
@@ -42,6 +45,9 @@ const EXTRA_LOCALE_LOADERS: Partial<Record<string, () => Promise<unknown>>> = {
     DE: () => importOptionalPeer('echarts/i18n/langDE'),
     RU: () => importOptionalPeer('echarts/i18n/langRU'),
     'PT-br': () => importOptionalPeer('echarts/i18n/langPT-br'),
+    IT: () => importOptionalPeer('echarts/i18n/langIT'),
+    NL: () => importOptionalPeer('echarts/i18n/langNL'),
+    PL: () => importOptionalPeer('echarts/i18n/langPL'),
 }
 
 /**

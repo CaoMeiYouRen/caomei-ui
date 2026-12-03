@@ -25,6 +25,10 @@ export const EDITOR_LANGUAGE_BY_LOCALE: Record<CaomeiLocale, string> = {
     // 扩展包使用 `ru` 键名，与本库的 `ru-RU` 不同，须显式转换
     'ru-RU': 'ru',
     'pt-BR': 'pt-BR',
+    'it-IT': 'it-IT',
+    // 扩展包未提供荷兰语：回退英文
+    'nl-NL': 'en-US',
+    'pl-PL': 'pl-PL',
 }
 
 /** 未登记语种的回退语言键。 */
@@ -62,6 +66,8 @@ const EXTENSION_LOCALE_LOADERS: Partial<Record<CaomeiLocale, () => Promise<Local
     'de-DE': () => import('@vavt/cm-extension/dist/locale/de-DE.js'),
     'ru-RU': () => import('@vavt/cm-extension/dist/locale/ru.js'),
     'pt-BR': () => import('@vavt/cm-extension/dist/locale/pt-BR.js'),
+    'it-IT': () => import('@vavt/cm-extension/dist/locale/it-IT.js'),
+    'pl-PL': () => import('@vavt/cm-extension/dist/locale/pl-PL.js'),
 }
 
 /** 该 locale 是否依赖扩展包提供文案。 */

@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | 内建语言 | 10 门（预注册 2 + 子路径 8） | `src/locale/index.ts` 的 `CaomeiLocale` / `PRE_REGISTERED_LOCALES` |
 | 文案规模 | **47 个命名空间 / 139 条键**，每语言文件 239 行 | `pnpm exec node scripts/governance/check-locale-keys.mjs`；`wc -l src/locale/*.ts` |
-| 结构守卫 | 键集合 / 占位符集合 / 缺键 / 空串 / 子路径登记 / 下界（`MIN_UNION_LOCALES = 10`、`MIN_SUBPATH_LOCALES = 8`） | `check-locale-keys.mjs` |
+| 结构守卫 | 键集合 / 占位符集合 / 缺键 / 空串 / 子路径登记 / 下界（`MIN_UNION_LOCALES = 10`、`MIN_SUBPATH_LOCALES = 8`，写录时点快照） | `check-locale-keys.mjs` |
 | 台账守卫 | 两份 locale 文档的「命名空间 → 键」表与语言清单 ↔ 代码 | `check-locale-ledger.mjs` |
 | 图表语言 | 10 语映射；`zh-TW` 回落 `ZH` | `src/components/chart/chart-locale.ts` |
 | 编辑器语言 | 10 语映射；`ja-JP → jp-JP`、`ru-RU → ru` 两处显式转换 | `src/components/rich-text-editor/editor-language.ts` |

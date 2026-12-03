@@ -20,7 +20,7 @@
 - 文档预注册集合必须与 `PRE_REGISTERED_LOCALES` 完全一致（双向）；
 - 文档按需集合必须与「联合 − 预注册」完全一致（双向）；
 - 子路径表的每个语言标识必须映射到 `caomei-ui/locale/<小写语言标识>`，且不得多列 / 漏列；
-- 受检面下界：`MIN_NAMESPACES = 28`、`MIN_PRE_REGISTERED_LOCALES = 2`、`MIN_ON_DEMAND_LOCALES = 8`、`MIN_SUBPATH_ROWS = 8`。
+- 受检面下界：`MIN_NAMESPACES = 28`、`MIN_PRE_REGISTERED_LOCALES = 2`、`MIN_ON_DEMAND_LOCALES = 8`、`MIN_SUBPATH_ROWS = 8`（写录时点快照）。
 
 ### 1.2 可测试性与负向对照
 

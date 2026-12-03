@@ -4626,6 +4626,59 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             </CaomeiNoticeBar>
             <output id="notice-closed">{{ noticeBarClosed }}</output>
         </section>
+        <!--
+          真实用户内容压力（供 content-stress E2E 使用）：长文案 + 运行时伪本地化。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="content-stress" class="fixture__case">
+            <div class="content-stress">
+                <CaomeiAlert
+                    data-stress-key="alert"
+                    tone="info"
+                    title="季度经营分析报告已生成，请在产品上线前完成最后复核"
+                    description="本报告汇总了最近一个季度的收入、成本、活跃用户与留存数据，并附有异常项说明和下一步建议。"
+                />
+                <CaomeiNoticeBar
+                    data-stress-key="notice"
+                    tone="warning"
+                    closable
+                >
+                    磁盘空间不足百分之十，请在产品上线前完成清理并重新同步数据。
+                </CaomeiNoticeBar>
+                <CaomeiList
+                    data-stress-key="list"
+                    title="最近任务"
+                    empty
+                    empty-text="还没有任务，创建第一个任务后会显示在这里"
+                />
+                <CaomeiSearchBar
+                    data-stress-key="search"
+                    placeholder="搜索任务、项目、成员或最近访问的记录"
+                />
+                <CaomeiButton
+                    data-stress-key="button"
+                    variant="secondary"
+                    wrap
+                >
+                    生成季度经营分析报告并发送给所有项目成员
+                </CaomeiButton>
+                <CaomeiCell
+                    data-stress-key="cell"
+                    title="季度经营分析与移动端回归任务"
+                    description="更新于十分钟前，包含收入、成本、活跃用户与留存数据"
+                    arrow
+                />
+                <CaomeiTag data-stress-key="tag">
+                    季度经营分析
+                </CaomeiTag>
+                <CaomeiPaginator
+                    data-stress-key="paginator"
+                    :total="12345"
+                    :rows="10"
+                    :page="123"
+                />
+            </div>
+        </section>
     </main>
 </template>
 
@@ -4727,6 +4780,14 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .fixture__case {
     box-sizing: border-box;
     max-width: 100%;
+}
+
+.content-stress {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--caomei-space-3);
+    width: min(420px, 100%);
 }
 
 #panel-select,

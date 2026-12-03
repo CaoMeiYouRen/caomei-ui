@@ -87,7 +87,7 @@ function onClose(): void {
     gap: var(--caomei-space-2);
     width: 100%;
     padding: var(--caomei-space-2) var(--caomei-space-3);
-    border: 1px solid color-mix(in srgb, var(--caomei-notice-bar-tone) 30%, transparent);
+    border: 1px solid var(--caomei-notice-bar-tone);
     border-radius: var(--caomei-notice-bar-radius, var(--caomei-radius-md));
     background: color-mix(in srgb, var(--caomei-notice-bar-tone) 8%, var(--caomei-color-bg));
     color: var(--caomei-color-text);

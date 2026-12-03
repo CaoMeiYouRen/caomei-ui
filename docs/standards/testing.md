@@ -130,6 +130,14 @@
 - **改动触发**：新增运行时依赖、首屏组件显著增重、列表 / 虚拟化改动、包体策略调整时运行；读数与预算须同批写入治理记录。
 - **已知边界**：首屏受 headless 启动与 Vite 首次编译影响（本机方差约 1.4s），预算需留 CI 余量；真机触摸惯性、iOS `dvh`、低端机 CPU 降速与内存峰值仍不在探针内。
 
+### 6.5 真实用户内容压力
+
+- **装置**：`test/e2e/content-stress.e2e.ts` + `test/e2e/helpers/content-stress.ts`；受检面为夹具 `#content-stress` 的 8 个组件外壳（Alert / NoticeBar / List / SearchBar / Button / Cell / Tag / Paginator），下界常量 `MIN_STRESS_SURFACES` 防静默收窄。
+- **注入**：运行时对受检面的文本节点做伪本地化（拉丁转重音 + 追加扩展后缀），保留 DOM 结构与事件；长文案直接写在夹具里，不靠手工改源码。
+- **断言**：320 / 390 / 768 三档 + 根字号 200%；页面与段落无横向溢出、组件外壳两两不重叠、必须可读的文本块 `scrollWidth / scrollHeight` 不超可视盒、文字对比度 ≥4.5:1、NoticeBar 语义边框 ≥3:1、容器 / 按钮 / 标签边框宽度与样式可见。
+- **判别力**：负向对照在页面内制造两个重叠盒与一段必然裁切的文本，确认 `hasBoxOverlap` / `isTextClipped` 会命中；正面对照（受检面）要求零重叠。
+- **边界**：省略号是组件设计的一部分（如 `Cell` / `Tag`），不纳入「文本不裁切」断言；装饰性容器边框不套用 3:1（WCAG 非文本对比度只约束识别组件所需的视觉信息），只校验可见性。
+
 ## 7. 容器/受限环境下的浏览器验证
 
 部分容器会把 `/tmp` 设为不可写（如 `dr-xr-xr-x`）。Chromium 会在临时目录下创建 profile 与共享内存，此时渲染进程会直接崩溃（Playwright 报 `Target crashed`，日志含 `platform_shared_memory_region_posix.cc ... Permission denied`）。

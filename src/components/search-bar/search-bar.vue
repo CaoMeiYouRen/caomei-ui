@@ -114,6 +114,7 @@ function onCancel(): void {
                 type="button"
                 variant="ghost"
                 size="sm"
+                wrap
                 :disabled="cancelDisabled"
                 @click="onCancel"
             >
@@ -157,6 +158,7 @@ function onCancel(): void {
 
 .caomei-search-bar__cancel {
     flex-shrink: 0;
+    max-width: 50%;
 }
 
 .caomei-search-bar__spinner {

@@ -54,7 +54,7 @@
 | Paginator | 封装 Pagination | Pagination |
 | Switch（统一 ToggleSwitch / InputSwitch） | 封装 Switch（文档 / 测试已补齐） | Switch |
 
-## 4. Tier 2：按需（12 个）
+## 4. Tier 2：按需（14 个）
 
 | 组件 | 实现方式 | Reka UI 对应 |
 |------|----------|--------------|
@@ -66,6 +66,8 @@
 | SelectButton / SegmentedControl | 封装 ToggleGroup | ToggleGroup |
 | FileUpload | 自建 | 无 |
 | Cell / CellGroup | 自建（行布局 + 分组容器） | 无 |
+| List | 自建（标题 / 内容 / 加载 / 空态容器） | 无 |
+| NoticeBar | 自建（语义色调 + 图标 + 关闭） | 无 |
 | Tabbar / TabbarItem | 自建（展示层，不接 vue-router） | 无 |
 | NavBar | 自建（路由级页头，不接 vue-router） | 无 |
 | SearchBar | 组合（`Input` + `Button`） | 无 |

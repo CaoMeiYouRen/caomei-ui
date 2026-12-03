@@ -114,7 +114,9 @@
 - [ActionSheet 操作面板](./action-sheet)：从底部弹出的操作列表，以 Drawer 的底部抽屉组合实现；支持分组、危险项、取消项与选择后关闭。
 - [DragSort 拖拽排序](./drag-sort)：可拖拽排序的列表，触屏长按 + 桌面原生拖拽，内置自动滚动与上移 / 下移按钮作为键盘替代。
 - [InfiniteScroll 无限滚动](./infinite-scroll)：哨兵进入视口时触发加载，`loading` / `finished` / `error` 三态与失败重试；不接管滚动容器，可与虚拟列表组合。
+- [List 列表](./list)：列表容器，统一标题、加载态与空态；子项由 `Cell` 或自定义行组成，不接管分页与滚动。
 - [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
+- [NoticeBar 通告条](./notice-bar)：页面内常驻或可关闭的短通知，支持语义色调、图标、关闭与操作区；不承担 live region 反馈。
 - [PinchZoom 图片缩放](./pinch-zoom)：移动端图片查看器，双指捏合、放大后拖动、双击放大 / 复位，带缩放按钮与键盘兜底；只处理手势与倍数，不接管路由与相册。
 - [PullRefresh 下拉刷新](./pull-refresh)：滚动容器顶部下拉触发刷新，`v-model:refreshing` 受控，失败与完成统一回弹。
 - [SearchBar 搜索栏](./search-bar)：输入框 + 清除 + 取消 + 回车提交，支持加载指示与空态插槽；不承载结果列表。

@@ -384,6 +384,18 @@
         }
     },
     {
+        "name": "List",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "list/basic.vue",
+        "description": {
+            "zh": "列表容器：统一标题、加载与空态，子项由 Cell 或自定义行组成。",
+            "en": "A list container with a title, loading and empty states; rows are Cells or custom markup."
+        }
+    },
+    {
         "name": "NavBar",
         "group": {
             "zh": "移动端组件",
@@ -393,6 +405,18 @@
         "description": {
             "zh": "路由级页头：返回、标题与尾部操作，可选吸顶与安全区；不接 vue-router。",
             "en": "A route-level header with back, title and trailing actions, optional stickiness and safe area; no vue-router dependency."
+        }
+    },
+    {
+        "name": "NoticeBar",
+        "group": {
+            "zh": "移动端组件",
+            "en": "Mobile Components"
+        },
+        "example": "notice-bar/basic.vue",
+        "description": {
+            "zh": "页面内常驻或可关闭的短通知，支持语义色调、图标与操作区。",
+            "en": "A persistent or dismissible inline notice with semantic tones, an icon and an action area."
         }
     },
     {

@@ -174,6 +174,7 @@ function cancel(): void {
     font-size: var(--caomei-font-size-md);
     line-height: 1.3;
     cursor: pointer;
+    transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 .caomei-action-sheet__item + .caomei-action-sheet__item {
@@ -216,6 +217,7 @@ function cancel(): void {
     font-size: var(--caomei-font-size-md);
     font-weight: 600;
     cursor: pointer;
+    transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 .caomei-action-sheet__cancel:hover {

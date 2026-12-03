@@ -163,6 +163,7 @@ function onBack(): void {
     border: none;
     border-radius: var(--caomei-radius-md);
     cursor: pointer;
+    transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 .caomei-nav-bar__back:hover:not(:disabled) {

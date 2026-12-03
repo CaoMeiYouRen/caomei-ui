@@ -223,11 +223,12 @@ function onKeydown(event: KeyboardEvent): void {
     }
 }
 
+/*
+ * 过渡写在样式表而不是内联样式：内联 `transition` 的优先级高于 `prefers-reduced-motion`
+ * 媒体查询，开启「减弱动态效果」时会被内联声明覆盖。拖动中由修饰类关闭过渡。
+ */
 const contentStyle = computed(() => ({
     transform: `translate3d(${offset.value}px, 0, 0)`,
-    transition: gesture.state.dragging
-        ? 'none'
-        : 'transform var(--caomei-motion-duration-fast) var(--caomei-motion-ease-out)',
 }))
 
 const rootClass = computed(() => ({
@@ -270,6 +271,7 @@ onMounted(() => {
         </div>
         <div
             class="caomei-swipe-action__content"
+            :class="{'caomei-swipe-action__content--dragging': gesture.state.dragging}"
             :style="contentStyle"
         >
             <slot />
@@ -327,6 +329,11 @@ onMounted(() => {
     position: relative;
     z-index: var(--caomei-z-raise);
     background: var(--caomei-swipe-action-content-bg, var(--caomei-color-bg));
+    transition: transform var(--caomei-motion-duration-fast) var(--caomei-motion-ease-out);
+}
+
+.caomei-swipe-action__content--dragging {
+    transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

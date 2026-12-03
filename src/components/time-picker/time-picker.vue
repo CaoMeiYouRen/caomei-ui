@@ -604,6 +604,7 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
     background: transparent;
     color: var(--caomei-color-text-muted);
     cursor: pointer;
+    transition: color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 /* wheel 模式的整字段触发器：透明覆盖层，只承接指针与焦点，视觉仍由下方段位提供。 */

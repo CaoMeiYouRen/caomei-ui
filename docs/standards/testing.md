@@ -144,6 +144,7 @@ chromium.launch({
 - Playwright 与 Reka `RadioGroup`（RovingFocus）的键盘选中：选中在 focus 后经 `setTimeout(0)` 结算，`page.keyboard.press()` 在同 tick 内 down+up 会与选中时序竞争、误报「方向键不选中」；须用真实按键节奏（`keyboard.down` → 延时 → `keyboard.up`）。
 - 验证 SSR hydration：Playwright 配本地静态服务器，以点击计数变化判定水合完成，用 `emulateMedia({ colorScheme })` 验证暗色 token。
 - **E2E project 的设备与动效基线**：名为 mobile / tablet 的 project 应使用对应设备描述符（如 `Pixel 5` / `Galaxy Tab S4`）再覆盖 viewport——`devices['Desktop Chrome']` 会带入桌面 UA / screen；布局断言宜统一以 `reducedMotion: 'reduce'` 运行（入场动画的 `scale` 会让 `boundingBox()` 读到中间尺寸），代价是默认动效路径失去常驻覆盖，须在配置注释与 Backlog 双向登记。
+- **动效回归的双路径**：布局用例的 `reducedMotion: 'reduce'` 会掩盖常规动效，受控动画须用 `test.use({ reducedMotion: 'no-preference' })` 单独覆盖，断言 `transition-property` 含目标属性、`transition-duration > 0`，并采样中间帧确有插值；reduce 路径再断言 `transition: none`。组件的过渡应写在样式表而非内联 `style`——内联声明优先级高于 `prefers-reduced-motion` 媒体查询，会让「减弱动态效果」静默失效。
 - **几何断言的容器口径**：容器的「可视区」取 client rect（`getBoundingClientRect()` + `clientLeft` / `clientTop` + `clientWidth` / `clientHeight`）；`boundingBox()` 是 border box，直接当可视区用会多出边框宽。
 - **真实页面验证与合成夹具互补**：夹具给可判定的几何数值，真实页面（文档站产物预览）额外暴露宿主侧效应（外壳最小宽、主题 / 表格重置）；两者数值有差时应逐项归因，再判是否为组件缺陷。
 - **判别「上游行为 vs 组件缺陷」**：用**无组件 CSS 的纯 HTML 夹具**复现同构几何，可把结论钉死在上游（如 Chromium 焦点滚动只在聚焦元素与滚动区完全不相交时介入）。

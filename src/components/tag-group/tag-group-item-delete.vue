@@ -51,6 +51,7 @@ const namingAttrs = computed(() => (props.label
     color: inherit;
     font: inherit;
     cursor: pointer;
+    transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 .caomei-tag-group__delete:hover {

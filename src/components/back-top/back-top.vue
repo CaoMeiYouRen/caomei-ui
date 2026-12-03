@@ -148,6 +148,7 @@ defineSlots<{
     color: var(--caomei-back-top-color, var(--caomei-color-text));
     box-shadow: var(--caomei-back-top-shadow, var(--caomei-shadow-sm));
     cursor: pointer;
+    transition: color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }
 
 .caomei-back-top:hover {

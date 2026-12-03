@@ -82,10 +82,12 @@ import {
     CaomeiInputGroup,
     CaomeiInputNumber,
     CaomeiInputOtp,
+    CaomeiList,
     CaomeiMessage,
     CaomeiCombobox,
     CaomeiMultiSelect,
     CaomeiNavBar,
+    CaomeiNoticeBar,
     CaomeiSearchBar,
     CaomeiPaginator,
     CaomeiPassword,
@@ -162,6 +164,8 @@ import ToastContrastDriver from './toast-contrast-driver.vue'
  */
 
 /** 内联 SVG 占位图：夹具不依赖外部资源与构建期静态资源 */
+const noticeBarClosed = ref(0)
+
 const searchBarValue = ref('')
 const searchBarSubmitted = ref('')
 const searchBarState = ref<'idle' | 'empty' | 'done'>('idle')
@@ -4581,6 +4585,46 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             <output id="search-bar-submitted">{{ searchBarSubmitted }}</output>
             <output id="search-bar-state">{{ searchBarState }}</output>
             <output id="search-bar-cancel-count">{{ searchBarCancelCount }}</output>
+        </section>
+        <!--
+          List / NoticeBar（供移动列表与通告条 E2E 使用）：三种列表状态 + 两种通告语气。
+          追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="list-notice-bar" class="fixture__case">
+            <CaomeiList
+                id="list-basic"
+                title="最近任务"
+            >
+                <div class="fixture__row">
+                    任务一
+                </div>
+                <div class="fixture__row">
+                    任务二
+                </div>
+            </CaomeiList>
+            <CaomeiList
+                id="list-empty"
+                title="空列表"
+                empty
+                empty-text="还没有任务"
+            />
+            <CaomeiList
+                id="list-loading"
+                title="加载中"
+                loading
+            />
+            <CaomeiNoticeBar id="notice-info">
+                系统维护通知
+            </CaomeiNoticeBar>
+            <CaomeiNoticeBar
+                id="notice-warning"
+                tone="warning"
+                closable
+                @close="noticeBarClosed += 1"
+            >
+                磁盘空间不足
+            </CaomeiNoticeBar>
+            <output id="notice-closed">{{ noticeBarClosed }}</output>
         </section>
     </main>
 </template>

@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-03-next-stage-scope-evaluation-38.md](./2026-12-03-next-stage-scope-evaluation-38.md)：**下一阶段范围评估（第三十八轮）**。基线 `c160ba40`（Phase 52 已归档、无进行中阶段）；盘点移动端补全、动效现代化、真实用户内容压力回归、`DatePicker` 时间输入、`TimePicker` 留白、国际化二期、性能与跨内核等 11 项候选，给出四方案并推荐「体验与国际化先行」（5 主线 / 约 12 条）；D1–D5 待用户裁定，不构成阶段登记。
 - [2026-12-03-phase52-archive.md](./2026-12-03-phase52-archive.md)：**Phase 52 归档批次（移动端第三批取证、国际化与宽屏评估、测试稳定与文档收口）**。10 条原子条目全部交付、本阶段不发布；Phase 52 入窗并迁出 Phase 47，主窗口为 Phase 48 ~ Phase 52（382 行）；长期任务第 56 轮门槛复核（待执行 0 项）、wisdom 活跃 10 条；master `ab3a0e92` 的 Test 连续 3 次 success，其余工作流同 SHA success。
 - [2026-12-03-phase52-m6-2-matrix-count-and-template-review.md](./2026-12-03-phase52-m6-2-matrix-count-and-template-review.md)：**Phase 52 M6-2 矩阵计数与模板口径复核**。98 行 = 70 模式 + 28 无专属规则，中英计数守卫通过；三项模板串档检查零命中（`width:100%` 5 行均为字段类）；新增 11 行与组件根样式逐项一致，无需修正。
 - [2026-12-03-phase52-m5-1-xl-breakpoint-evaluation.md](./2026-12-03-phase52-m5-1-xl-breakpoint-evaluation.md)：**Phase 52 M5-1 `xl` 断点与 1536+ 评估**。阈值建议 1536；栅格 `xl` 增强档、容器 `max-width` token 与表格密度规则；公共 API 属 minor（10–15 文件 / 3–5 人日 + 1–2 人日测试），前置为登记「增强档 `min-width` 例外」；本阶段不加空断点，并给出零 API 替代。

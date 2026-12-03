@@ -42,6 +42,10 @@
 > **2026-12-01 移出 / 2026-12-02 归档回填**：手势组件批次（`SwipeAction` / `PullRefresh` / `InfiniteScroll`·`LoadMore` / `SwipeNavigate` / `DragSort`）与移动端组件重新评估批次（`PinchZoom` / `Signature` / `IndexBar` / `FloatingBubble` / `NoticeBar` / `SearchBar` / `NumberKeyboard` / `Grid` / `List` 等）已登记 [Phase 50](../design/governance/2026-12-01-phase50-registration.md) 并随阶段完成归档（`SwipeAction` / `PullRefresh` / `InfiniteScroll` / `DragSort` 已交付；`SwipeNavigate` 只定契约）。Phase 50 M1-3 判定的遗留候选中，`PinchZoom` / `SwipeNavigate` / `Signature` / `IndexBar` 已于 2026-12-02 登记 [Phase 51](../design/governance/2026-12-02-phase51-registration.md)（`PinchZoom` 为实现条目；`SwipeNavigate` 为条件实现，触发未满足只落契约；`Signature` / `IndexBar` 在 M4 取证后定），自本表移出；Phase 51 M3-1 / M4-1 判定后：`SwipeNavigate` 触发未满足，`Signature` / `IndexBar` / `Calendar` 事件视图经 M4-1 判定延后，均已回填本表；`NoticeBar` / `SearchBar` / `Grid` / `List` 走配方，`FloatingBubble` / `NumberKeyboard` 不做独立组件。
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
+| 移动端交互打磨 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C5 | 触摸反馈、滚动惯性、键盘避让、手势协同；真机仍未覆盖。**触发条件 = 用户裁定或移动端体验批次** | 4 | 2 | 排期 |
+| 移动端组件补全批次 | 同上 C6 | SearchBar 组件化 / List / NoticeBar / IndexBar / Signature / Calendar 事件视图 / NumberKeyboard / FloatingBubble / SwipeNavigate；先补页面级证据，再决定实现 / 配方；`NumberKeyboard` / `FloatingBubble` 须用户改判 | 4 | 2 | 排期（范围待 D3） |
+| `DatePicker` 内嵌时间输入 | 同上 C2 | 12h 制 AM/PM 下拉宽 52px，「下午」约 28px + 原生箭头 16px + 内边距 8px = 零余量；`TimePicker` 同类为 60px。**D2 待定**：保留并对齐 / 移除内嵌 / 仅修遮挡 | 4 | 3 | 排期 |
+| `TimePicker` 无入口宽度留白 | 同上 C3 | input / wheel 模式字段 184px、段组 166px，左右各约 9px 空白；随 `DatePicker` 时间输入一并处理 | 3 | 2 | 延后 |
 | `SwipeNavigate` 页面级左右切换 | [Phase 51 M3-1 判定](../design/governance/2026-12-02-phase51-m3-1-swipe-navigate-determination.md)（判定后回填）；契约见 [SwipeNavigate 契约](../design/governance/2026-12-02-swipe-navigate-contract.md)；页面级取证见 [Phase 52 M2-1](../design/governance/2026-12-03-phase52-m2-1-mobile-page-evidence.md) | **触发未满足**：caomei-todo 无「任务分组左右切换」页面级需求，`FR-CAL-01` 日历事件视图经 M4-1 取证后视图范围与数据模型仍未定，壳层路由方案未定。**触发条件** = 出现页面级左右切换需求且壳层路由方案确定；契约边界（边缘保护 / 方向锁定 / 单层启用 / 无障碍兜底）见契约记录，本表不复写 | 3 | 2 | 延后 |
 | `Signature` 电子签名 | [Phase 51 M4-1 取证](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md)；[Phase 52 M2-1 页面级取证](../design/governance/2026-12-03-phase52-m2-1-mobile-page-evidence.md) | 组件缺口成立，但无页面级签名 / 签收需求（caomei-todo 与下游三仓均无）。**触发条件** = 出现电子签名 / 签收页面；复算 = Canvas 轨迹采样、导出（PNG / SVG）与压感成本评估 | 3 | 2 | 延后 |
 | `IndexBar` 索引栏 | [Phase 51 M4-1 取证](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md)；[Phase 52 M2-1 页面级取证](../design/governance/2026-12-03-phase52-m2-1-mobile-page-evidence.md) | 配方优先：`CellGroup` + 滚动定位 + 字母索引可覆盖基础形态；无通讯录 / 城市选择页面。**触发条件** = 长分组列表页面出现且配方无法满足吸顶与触摸滑动定位 | 2 | 1 | 延后 |
@@ -56,6 +60,9 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
+| 真实用户内容压力回归 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C1：长文案 / 伪本地化 / 200% 缩放 / 边框 / 颜色 / 遮挡断言；接 E2E + a11y | 4 | 3 | 排期（首批） |
+| 动效与现代化审计 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C4：motion token、状态过渡、焦点 / 悬停 / 加载 / 展开；99 个组件目录中 50 含 transition、29 含 keyframes | 4 | 2 | 排期 |
+| 移动端性能基线 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C9：首屏、长列表、动画帧、包体；当前无 perf 脚本 | 4 | 2 | 排期 |
 | 单 Demo 抽屉预览（P2） | [设备预览评估](../design/governance/2026-11-20-docs-device-preview-evaluation.md)：P1 整页预览已纳入 Phase 39（M6-1 / M6-2）；P2 单 Demo 抽屉未纳入本阶段，需 Demo 注册表与预览路由，约 3–4 天。**触发条件 = P1 落地后评估，或用户裁定** | 3 | 1 | 延后 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |

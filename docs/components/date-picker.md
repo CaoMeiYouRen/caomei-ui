@@ -28,6 +28,8 @@
 
 设置 `showTime` 后在面板底部显示时间输入（时 / 分）；`hourFormat` 切换 `12` / `24` 小时制（缺省按 `locale` 推导，`en-US` 为 12，其余内建语言为 24），`showSeconds` 精确到秒。含时间选择时选中日期不会自动收起面板，便于继续选时间；未选择日期时时间输入为禁用（先选日期再选时间）；时间文案随 `locale` 变化。
 
+内嵌时间输入与独立 `TimePicker` 使用同一套字段外观：12 小时制的日序下拉默认宽 `3.75rem`（60px），按住长文案（如「下午」）时仍有原生箭头与内边距余量，不再挤压或裁切；需要更宽时可覆盖 `--caomei-time-input-period-width`。
+
 <demo
     vue="../examples/date-picker/datetime.vue"
     ssg="true"

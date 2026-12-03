@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { computed, defineComponent, nextTick, ref } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -320,6 +323,12 @@ describe('CaomeiDatePicker', () => {
             expect(emitted.getMinutes()).toBe(30)
 
             wrapper.unmount()
+        })
+
+        it('12 小时制日序下拉默认宽与 TimePicker 对齐（3.75rem）', () => {
+            const source = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'time-input.vue'), 'utf8')
+            expect(source).toMatch(/--caomei-time-input-period-width,\s*3\.75rem/)
+            expect(source, '默认值不得回退到零余量的 3.25rem').not.toMatch(/--caomei-time-input-period-width,\s*3\.25rem/)
         })
 
         it('hourFormat 为 12 时按日序换算小时', async () => {

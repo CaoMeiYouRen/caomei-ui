@@ -28,6 +28,8 @@ Two-way bind with `v-model`; `placeholder` is shown while nothing is selected.
 
 With `showTime`, a time input (hour / minute) is shown at the bottom of the panel; `hourFormat` switches between `12` and `24`-hour cycles (defaults to the `locale` convention: `12` for `en-US`, `24` for the other built-in locales), and `showSeconds` refines to seconds. When time selection is on, picking a date does not close the panel so the time can be edited next; the time inputs are disabled until a date is selected; the time text follows `locale`.
 
+The inline time input shares the standalone `TimePicker` field look: the 12-hour day-period select is `3.75rem` (60px) wide by default, leaving room for long labels (such as "下午") plus the native arrow and padding, so text is no longer squeezed or clipped; override `--caomei-time-input-period-width` when a wider field is needed.
+
 <demo
     vue="../examples/date-picker/datetime.vue"
     ssg="true"

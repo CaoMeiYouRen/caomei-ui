@@ -295,7 +295,9 @@ function onDayPeriodChange(event: Event): void {
 }
 
 .caomei-time-input__period {
-    width: var(--caomei-time-input-period-width, 3.25rem);
+    /* 与 TimePicker 的日序档位一致（3.75rem / 60px）：原生下拉箭头 + 「下午」+ 内边距
+       在 3.25rem 下零余量，12 小时制长文案会挤压或裁切。 */
+    width: var(--caomei-time-input-period-width, 3.75rem);
     padding-inline: var(--caomei-space-1);
     text-align: center;
     cursor: pointer;

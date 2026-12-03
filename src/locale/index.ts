@@ -28,6 +28,8 @@ export type CaomeiLocale =
     | 'it-IT'
     | 'nl-NL'
     | 'pl-PL'
+    | 'tr-TR'
+    | 'vi-VN'
 
 /**
  * 随包根**预注册**的语言：无需注册即可 `provideLocale({ locale })` / `<CaomeiConfigProvider locale>`。

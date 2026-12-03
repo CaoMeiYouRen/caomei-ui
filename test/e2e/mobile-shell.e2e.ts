@@ -49,6 +49,17 @@ test.describe('Cell 与 CellGroup', () => {
         await expectLocatorNoHorizontalOverflow(section, 'Cell 用例容器')
         await expectPageNoHorizontalOverflow(page)
     })
+
+    test('可点击 Cell 按下时提供背景反馈', async ({ page }) => {
+        const cell = page.locator('#cell-group .caomei-cell--button')
+        await expect(cell).toHaveCount(1)
+        await cell.hover()
+        await page.mouse.down()
+        await page.waitForTimeout(50)
+        const active = await cell.evaluate((element) => getComputedStyle(element).backgroundColor)
+        await page.mouse.up()
+        expect(active, '按下阶段应有非透明背景反馈').not.toBe('rgba(0, 0, 0, 0)')
+    })
 })
 
 test.describe('Tabbar', () => {

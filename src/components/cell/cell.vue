@@ -117,6 +117,13 @@ const rootAttrs = computed<Record<string, string | undefined>>(() => {
 .caomei-cell--button,
 .caomei-cell--a {
     cursor: pointer;
+    transition: background-color var(--caomei-motion-duration-fast) var(--caomei-motion-ease-standard);
+}
+
+/* 触摸按下的即时反馈：hover 在触屏上不可靠，:active 覆盖按下阶段。 */
+.caomei-cell--button:active:not(:disabled),
+.caomei-cell--a:active {
+    background: var(--caomei-color-bg-elevated);
 }
 
 .caomei-cell--button {

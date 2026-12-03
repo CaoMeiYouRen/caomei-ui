@@ -136,6 +136,9 @@ function onCancel(): void {
     flex-direction: column;
     gap: var(--caomei-space-1);
     width: 100%;
+
+    /* 软键盘 / 视口收缩时，聚焦输入框至少留出可读余量 */
+    scroll-margin-block: var(--caomei-space-3);
     color: var(--caomei-color-text);
     font-family: var(--caomei-font-sans);
 }

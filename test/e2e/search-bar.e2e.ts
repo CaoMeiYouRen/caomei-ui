@@ -73,6 +73,23 @@ test('禁用时输入与取消均不可用', async ({ page }) => {
     await expect(page.locator(`${DISABLED} .caomei-search-bar__cancel`)).toBeDisabled()
 })
 
+test('窄视口聚焦时输入滚入视口（键盘避让基础）', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 480 })
+    await page.goto('/')
+    await page.locator(ROOT).scrollIntoViewIfNeeded()
+    await page.evaluate(() => {
+        window.scrollTo(0, document.body.scrollHeight)
+    })
+    await page.locator(INPUT).focus()
+
+    const rect = await page.locator(INPUT).evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        return { top: box.top, bottom: box.bottom }
+    })
+    expect(rect.top, '聚焦输入顶部应在视口内').toBeGreaterThanOrEqual(0)
+    expect(rect.bottom, '聚焦输入底部应留出键盘上方可见区').toBeLessThanOrEqual(480)
+})
+
 test('320 档不横向溢出', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.goto('/')

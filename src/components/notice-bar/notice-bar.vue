@@ -96,23 +96,23 @@ function onClose(): void {
     line-height: 1.4;
 }
 
-.caomei-notice-bar--primary {
+:where(.caomei-notice-bar--primary) {
     --caomei-notice-bar-tone: var(--caomei-color-primary);
 }
 
-.caomei-notice-bar--success {
+:where(.caomei-notice-bar--success) {
     --caomei-notice-bar-tone: var(--caomei-color-success);
 }
 
-.caomei-notice-bar--warning {
+:where(.caomei-notice-bar--warning) {
     --caomei-notice-bar-tone: var(--caomei-color-warning);
 }
 
-.caomei-notice-bar--danger {
+:where(.caomei-notice-bar--danger) {
     --caomei-notice-bar-tone: var(--caomei-color-danger);
 }
 
-.caomei-notice-bar--neutral {
+:where(.caomei-notice-bar--neutral) {
     --caomei-notice-bar-tone: var(--caomei-color-text-muted);
 }
 

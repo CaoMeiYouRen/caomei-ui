@@ -113,7 +113,7 @@ test('内容区块内的真实按钮不被指针捕获吞掉', async ({ page }) 
 })
 
 /**
- * 受控动画回归（M3-1 审计结论）。
+ * 受控动画回归（动效审计结论）。
  *
  * 常规动效下，受控收起必须存在 `transform` 过渡并在中间帧插值，而不是瞬间跳回；
  * `prefers-reduced-motion: reduce` 下按设计关闭（`transition: none`）。

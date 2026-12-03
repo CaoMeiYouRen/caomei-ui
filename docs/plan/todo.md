@@ -9,11 +9,11 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | M1 overlay E2E 稳定性 | 2 / 2 | 已闭环 | 701e8dd8 / a8ab062b | Pass（R1 standard） | 2 → 2 |
-| M2 移动端第三批取证 | 1 / 1 | 已闭环 | 待提交 | Pass（R1 standard） | 1 → 1 |
-| M3 移动端落地 | 2 / 2 | 已闭环 | 1bfef6fc / 待提交 | Pass（R1 standard） | 2 → 2 |
-| M4 国际化二期评估 | 2 / 2 | 已闭环 | 692a1047 / 待提交 | Pass（R1 standard） | 2 → 2 |
-| M5 宽屏评估 | 1 / 1 | 已闭环 | 待提交 | Pass（R1 standard） | 1 → 1 |
-| M6 移动文档债 | 2 / 2 | 已闭环 | 50ca6bf6 / 待提交 | Pass（R1 standard） | 2 → 2 |
+| M2 移动端第三批取证 | 1 / 1 | 已闭环 | 162d91ce | Pass（R1 standard） | 1 → 1 |
+| M3 移动端落地 | 2 / 2 | 已闭环 | 1bfef6fc / d4d8d64f | Pass（R1 standard） | 2 → 2 |
+| M4 国际化二期评估 | 2 / 2 | 已闭环 | 692a1047 / 06b9d41a | Pass（R1 standard） | 2 → 2 |
+| M5 宽屏评估 | 1 / 1 | 已闭环 | 2b54b357 | Pass（R1 standard） | 1 → 1 |
+| M6 移动文档债 | 2 / 2 | 已闭环 | 50ca6bf6 / fa1a5506 | Pass（R1 standard） | 2 → 2 |
 
 ## Phase 52 原子条目
 

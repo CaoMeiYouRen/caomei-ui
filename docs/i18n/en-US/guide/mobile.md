@@ -138,6 +138,21 @@ The search bar is composed from `Input` + `InputGroup` + `Button`; the library s
 - **Empty**: report an empty submit with an inline `role="status"` line rather than a toast — the field is still in view.
 - Touch density: put the whole bar in a `data-density="touch"` subtree for 44px heights; do not enlarge the input alone.
 
+### Calendar event view (Calendar event recipe)
+
+A read-only month view of events: titles grouped by date, at most 2 per day plus `+N`. The library ships **no** event-view component (it is separate from the value semantics of `CaomeiCalendar`); evidence and the data contract live in the [Phase 52 M3-1 recipe](/design/governance/2026-12-03-phase52-m3-1-calendar-events-recipe) (Chinese).
+
+<demo
+    vue="../examples/mobile/calendar-events.vue"
+    ssg="true"
+/>
+
+- **Scope**: only "date → a few events" read-only display. Timed, all-day, cross-day, timezone and recurring events are out of scope; when they appear, follow the upgrade trigger in the recipe record and build a dedicated component.
+- **Responsive**: a 7-column grid at ≥768px; below 768px it becomes an `auto-fill` + `minmax(150px, 1fr)` card flow (2 columns at 320), never scrolling horizontally.
+- **No overflow**: cells use `min-width: 0` + `overflow: hidden` and titles `text-overflow: ellipsis`; never hard-code column widths.
+- **Accessibility**: use `ol / li` for days, a native `button` for each chip, and `aria-hidden` on the weekday header; keep the block inside a `data-density="touch"` subtree for touch targets.
+- **Boundary with `CaomeiCalendar`**: `CaomeiCalendar` selects a date (value semantics, keyboard selection); this recipe displays events. Do not stack both semantics in one component.
+
 ### Mobile shell example
 
 Compose a header, search bar, list, bottom action bar and tab bar into a runnable app shell: the header sticks and adds the safe area, the action bar reserves the bottom safe area, and the tab bar stays at the bottom.

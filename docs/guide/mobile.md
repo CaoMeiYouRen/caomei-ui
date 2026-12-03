@@ -138,6 +138,21 @@
 - **空态**：提交空关键词时用 `role="status"` 的行内提示，而不是 toast —— 搜索框仍在视野内，行内反馈更近。
 - 触摸密度：整条搜索栏放在 `data-density="touch"` 子树内即可获得 44px 高度；不要单独放大输入框。
 
+### 日历事件视图（Calendar 事件视图配方）
+
+只读的月视图事件排布：按日期分组展示标题，单日最多 2 条并显示 `+N`。库内**不提供**事件视图组件（与日期选择的 `CaomeiCalendar` 语义分离）；页面级证据与数据契约见 [Phase 52 M3-1 配方](../design/governance/2026-12-03-phase52-m3-1-calendar-events-recipe.md)。
+
+<demo
+    vue="../examples/mobile/calendar-events.vue"
+    ssg="true"
+/>
+
+- **范围**：只处理「日期 → 若干条事件」的只读展示；时刻、全天 / 跨天、时区与重复事件不在配方内，出现时按配方记录的升级触发改为独立组件。
+- **响应式**：≥768px 用 7 列网格；<768px 改为 `auto-fill` + `minmax(150px, 1fr)` 的卡片流（320 档 2 列），不横向滚动。
+- **不溢出**：日格写 `min-width: 0` + `overflow: hidden`，事件标题 `text-overflow: ellipsis`；不要把列宽写死。
+- **可访问性**：日格用 `ol / li`，事件 chip 用原生 `button`，星期表头 `aria-hidden`；整块放在 `data-density="touch"` 子树内保证触摸目标。
+- **与 `CaomeiCalendar` 的边界**：`CaomeiCalendar` 负责选择日期（值语义 / 键盘选择），本配方负责展示事件，不要在同一组件里叠加两种语义。
+
 ### 移动壳层示例
 
 把页头、搜索栏、列表、底部操作条与标签栏组合成一个可运行的应用外壳：页头吸顶并叠加安全区，底部操作条预留安全区，标签栏常驻底部。

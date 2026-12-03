@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-03-phase53-content-stress.md](./2026-12-03-phase53-content-stress.md)：**Phase 53 M1 真实用户内容压力回归**。新增 `content-stress` 夹具与 8 面伪本地化装置，在 320 / 390 / 768 与 200% 根字号下断言不裁切、不遮挡、文字 4.5:1 与语义边框 3:1；发现并同批修复 `SearchBar` 长取消文案溢出与 `NoticeBar` 边框 1.50:1，装饰性边框 1.24:1 作为全局 token 议题登记不改。
 - [2026-12-03-phase53-m6-2-touch-scroll-keyboard.md](./2026-12-03-phase53-m6-2-touch-scroll-keyboard.md)：**Phase 53 M6-2 触摸 / 滚动 / 键盘避让打磨**。逐项核对 Cell / SearchBar / Tabbar / ActionSheet / PullRefresh / SwipeAction / InfiniteScroll / DragSort / 输入件；修复 `Cell` 按下背景反馈与 `SearchBar` 聚焦滚动余量，补两条 E2E；iOS `dvh`、触摸惯性、OTP 自动填充与低端机读数仍登记真机未覆盖。
 - [2026-12-03-phase53-mobile-perf.md](./2026-12-03-phase53-mobile-perf.md)：**Phase 53 M6-1 移动端性能探针与预算**。新增 `pnpm check:mobile-perf`（Playwright + 专用轻量夹具）采集首屏 / 500 行长列表 / 500ms 动画帧 / 整库 gzip 包体，预算落在 `scripts/release/mobile-perf-budget.json`；记录两次本机读数与 CI 余量，明确不替代真机与 RUM。
 - [2026-12-03-phase53-plural.md](./2026-12-03-phase53-plural.md)：**Phase 53 M4-1 复数与插值工具**。新增内部 `src/locale/plural.ts`（`Intl.PluralRules` + `formatMessage` + `interpolateMessage`），支持 `zero / one / two / few / many / other` 与缺词形回落；不改现有文案键、不进入公共导出；单测覆盖 `ru-RU` / `pl-PL` / `th-TH` 与回落 / 插值边界。

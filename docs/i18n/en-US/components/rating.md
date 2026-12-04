@@ -55,7 +55,7 @@ An unrated field has the model `0`, so while interactive and with `name` present
 |----------|---------|-------------|
 | `--caomei-rating-icon-size` | follows the `size` preset | Icon size (`sm` / `md` / `lg`) |
 | `--caomei-rating-gap` | `--caomei-space-1` | Gap between stars |
-| `--caomei-rating-empty-color` | `--caomei-color-border` | Empty star colour |
+| `--caomei-rating-empty-color` | `--caomei-color-control-border` | Empty star colour |
 | `--caomei-rating-fill-color` | `--caomei-color-primary-text` | Filled star colour |
 
 ## Migrating from PrimeVue

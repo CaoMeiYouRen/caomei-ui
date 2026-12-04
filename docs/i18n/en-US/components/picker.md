@@ -40,7 +40,7 @@ Columns scroll independently (no cascading reset); with `loop` the arrow keys, c
 
 | Variable | Default | Description |
 |------|------|------|
-| `--caomei-picker-border` | `--caomei-color-border` | Group border |
+| `--caomei-picker-border` | `--caomei-color-control-border` | Group border |
 | `--caomei-picker-bg` | `--caomei-color-bg` | Group background |
 | `--caomei-picker-column-width` | `6rem` | Width of one column |
 | `--caomei-picker-item-height` | derived from `itemHeight` | Row height, must match the prop |

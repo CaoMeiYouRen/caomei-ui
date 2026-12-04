@@ -61,7 +61,7 @@ Splitters nest: put an inner splitter inside an outer pane and the two drag inde
 
 | Variable | Default | Description |
 |------|------|------|
-| `--caomei-splitter-handle-bg` | `--caomei-color-border` | Separator color |
+| `--caomei-splitter-handle-bg` | `--caomei-color-control-border` | Separator color |
 | `--caomei-splitter-handle-z-index` | `--caomei-z-raise` | Separator stacking |
 | `--caomei-splitter-grip-bg` | 60% of the muted text color | Grip color in the middle of the line |
 | `--caomei-splitter-grip-size` | `3px` | Grip thickness |

@@ -39,7 +39,7 @@ BackTop is a persistent back-to-top button: it appears in the bottom-right corne
 | `--caomei-back-top-radius` | `--caomei-radius-full` | Corner radius |
 | `--caomei-back-top-bg` | `--caomei-color-bg-elevated` | Background |
 | `--caomei-back-top-color` | `--caomei-color-text` | Icon color |
-| `--caomei-back-top-border` | `--caomei-color-border` | Border color |
+| `--caomei-back-top-border` | `--caomei-color-control-border` | Border color |
 | `--caomei-back-top-shadow` | `--caomei-shadow-sm` | Shadow |
 | `--caomei-back-top-z-index` | `--caomei-z-sticky` | Stacking tier |
 

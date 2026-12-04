@@ -92,7 +92,7 @@
 }
 ```
 
-`--caomei-color-<tone>` 为**随主题自适应的强调色**（用于边框 / 填充 / soft 底）；文字改用 `--caomei-color-<tone>-text`（文字安全前景，soft / outline / 文本型消费点），交互控件边界用 `--caomei-color-control-border`（≥ 3:1）；`--caomei-color-<tone>-foreground` 是**与该 tone 配套的前景色**（tone 作底时的文字 / 图标色，随明暗切换，如暗色 `primary-foreground` 取深色 `#0b0b0d` 以配亮蓝底）；`--caomei-color-<tone>-solid` 为**跨主题稳定的实底背景色**，仅用于 `solid` 变体，固定配 `--caomei-color-on-solid`（保证实底白字对比度）。`neutral` 无强调色，仅提供 `--caomei-color-neutral-solid`。
+`--caomei-color-<tone>` 为**随主题自适应的强调色**（用于边框 / 填充 / soft 底）；文字改用 `--caomei-color-<tone>-text`（文字安全前景，soft / outline / 文本型消费点），交互控件边界用 `--caomei-color-control-border`（≥ 3:1；字段壳、复选框 / 单选 / 开关、按钮、评分空星、指示点、把手等必需边界默认消费该 token；`--caomei-color-border` 仅用于装饰性分隔线 / 面板边界，状态载体型轨道等不在本约定内，枚举面见 `test/contracts/border-contrast.test.ts`）；`--caomei-color-<tone>-foreground` 是**与该 tone 配套的前景色**（tone 作底时的文字 / 图标色，随明暗切换，如暗色 `primary-foreground` 取深色 `#0b0b0d` 以配亮蓝底）；`--caomei-color-<tone>-solid` 为**跨主题稳定的实底背景色**，仅用于 `solid` 变体，固定配 `--caomei-color-on-solid`（保证实底白字对比度）。`neutral` 无强调色，仅提供 `--caomei-color-neutral-solid`。
 
 > 以上 token 片段为节选，完整清单以 `src/styles/theme.css` 为准。断点约定为 sm 640px / md 768px / lg 1024px；`@media` 不支持 CSS 自定义属性，故未定义 `--caomei-breakpoint-*`（详见 [设计规范 §2.3](./design-spec.md)）。
 

@@ -12,6 +12,7 @@
         "vitest.config.ts",
         "commitlint.config.ts",
         "playwright.config.ts",
+        "playwright.cross-browser.config.ts",
         "playwright.gallery.config.ts",
         "playwright.visual.config.ts",
         "test/e2e/fixtures/vite.config.ts"

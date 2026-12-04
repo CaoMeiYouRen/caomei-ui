@@ -758,6 +758,20 @@ const dataDisplayMotionData = [
     { name: '王五', score: 75 },
 ]
 
+/**
+ * 命中区夹具：可折叠分组 + 多选，用于验证分组切换按钮的 24×24 命中区与选择框不重叠。
+ */
+const hitDatatableGroupColumns = [
+    { key: 'name', header: '姓名' },
+    { key: 'dept', header: '部门' },
+]
+
+const hitDatatableGroupData = [
+    { id: 1, name: '张三', dept: '研发' },
+    { id: 2, name: '李四', dept: '研发' },
+    { id: 3, name: '王五', dept: '设计' },
+]
+
 /** DataView 状态 / 布局切换用例：透明度入场在状态键或布局键变化时重放。 */
 const dataViewMotionLoading = ref(false)
 const dataViewMotionLayout = ref<'list' | 'grid'>('list')
@@ -4678,6 +4692,22 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     :page="123"
                 />
             </div>
+        </section>
+
+        <!--
+          命中区夹具：可折叠分组 + 多选。追加在 `<main>` 末尾，避免改变既有受检面的位置。
+        -->
+        <section id="hit-target-datatable" class="fixture__case">
+            <CaomeiDataTable
+                :data="hitDatatableGroupData"
+                :columns="hitDatatableGroupColumns"
+                row-key="id"
+                row-group-mode="subheader"
+                group-rows-by="dept"
+                expandable-row-groups
+                selection-mode="multiple"
+                caption="分组命中区"
+            />
         </section>
     </main>
 </template>

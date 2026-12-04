@@ -1404,7 +1404,7 @@ function setPageSize(rows: number): void {
                                 <button
                                     v-if="isExpandableRowGroups"
                                     type="button"
-                                    class="caomei-data-table__row-group-toggle"
+                                    class="caomei-data-table__row-group-toggle caomei-hit-target"
                                     :aria-expanded="entry.expanded"
                                     :aria-label="entry.expanded ? collapseRowGroupLabel : expandRowGroupLabel"
                                     @click="toggleRowGroup($event, entry.groupKey)"
@@ -1459,7 +1459,7 @@ function setPageSize(rows: number): void {
                                     <button
                                         v-if="isExpanderColumn(cell.column.id)"
                                         type="button"
-                                        class="caomei-data-table__row-expander"
+                                        class="caomei-data-table__row-expander caomei-hit-target"
                                         :aria-expanded="isRowExpanded(entry.row.id)"
                                         :aria-controls="expanderControlsId(entry.row.id, entry.row.index)"
                                         :aria-label="isRowExpanded(entry.row.id) ? collapseRowLabel : expandRowLabel"

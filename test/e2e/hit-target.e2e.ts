@@ -312,3 +312,73 @@ test.describe('P1 表单控件盒不可见命中区', () => {
         }
     })
 })
+
+/**
+ * DataTable 分组 / 行展开按钮的命中区（见 docs/design/governance/2026-12-05-phase55-registration.md 的 M1-1）。
+ *
+ * 分组夹具（`#hit-target-datatable`）同时开启多选与可折叠分组；行展开复用
+ * `#data-display-motion` 的多选 + expander 表格。除 24×24 命中区外，另断言与最近选择框的
+ * Chebyshev 中心距 ≥24，避免不可见 `::after` 压到选择框的命中区。
+ */
+test.describe('P2 DataTable 分组 / 行展开命中区', () => {
+    test('分组与行展开按钮的命中区 ≥24×24，且不压到选择框', async ({ page }) => {
+        await page.goto('/')
+
+        const groupSelector = '#hit-target-datatable .caomei-data-table__row-group-toggle.caomei-hit-target'
+        const expanderSelector = '#data-display-motion .caomei-data-table__row-expander.caomei-hit-target'
+
+        const groupCount = await expectHitTargetGeometry(page, groupSelector, 'DataTable 分组切换', 18)
+        expect(groupCount, '分组切换按钮受检数不得低于 2').toBeGreaterThanOrEqual(2)
+
+        const expanderCount = await expectHitTargetGeometry(page, expanderSelector, 'DataTable 行展开', 18)
+        expect(expanderCount, '行展开按钮受检数不得低于 3').toBeGreaterThanOrEqual(3)
+
+        const distances = await page.evaluate(
+            ({ groupSelector: groupSel, expanderSelector: expanderSel }) => {
+                const center = (element: Element): [number, number] => {
+                    const rect = element.getBoundingClientRect()
+                    return [rect.left + rect.width / 2, rect.top + rect.height / 2]
+                }
+                const nearest = (targets: Element[], checkboxes: Element[]): number => {
+                    let min = Number.POSITIVE_INFINITY
+                    for (const target of targets) {
+                        const targetCenter = center(target)
+                        for (const checkbox of checkboxes) {
+                            const checkboxCenter = center(checkbox)
+                            const distance = Math.max(
+                                Math.abs(targetCenter[0] - checkboxCenter[0]),
+                                Math.abs(targetCenter[1] - checkboxCenter[1]),
+                            )
+                            if (distance < min) {
+                                min = distance
+                            }
+                        }
+                    }
+                    return min
+                }
+                const groupTargets = [...document.querySelectorAll(groupSel)]
+                const groupCheckboxes = [...document.querySelectorAll('#hit-target-datatable .caomei-data-table__select-cell .caomei-checkbox')]
+                const expanderTargets = [...document.querySelectorAll(expanderSel)]
+                const expanderCheckboxes = [...document.querySelectorAll('#data-display-motion .caomei-data-table__select-cell .caomei-checkbox')]
+                return {
+                    group: nearest(groupTargets, groupCheckboxes),
+                    expander: nearest(expanderTargets, expanderCheckboxes),
+                    groupCheckboxCount: groupCheckboxes.length,
+                    expanderCheckboxCount: expanderCheckboxes.length,
+                }
+            },
+            { groupSelector, expanderSelector },
+        )
+
+        expect(distances.groupCheckboxCount, '分组夹具应有可测量的选择框（防空集假通过）').toBeGreaterThan(0)
+        expect(distances.expanderCheckboxCount, '行展开夹具应有可测量的选择框（防空集假通过）').toBeGreaterThan(0)
+        expect(
+            distances.group,
+            `分组切换按钮与最近选择框中心距 ${distances.group.toFixed(2)}px 应 ≥ ${HIT_BOX}px`,
+        ).toBeGreaterThanOrEqual(HIT_BOX)
+        expect(
+            distances.expander,
+            `行展开按钮与最近选择框中心距 ${distances.expander.toFixed(2)}px 应 ≥ ${HIT_BOX}px`,
+        ).toBeGreaterThanOrEqual(HIT_BOX)
+    })
+})

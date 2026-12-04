@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-04-phase54-m4-2-webkit.md](./2026-12-04-phase54-m4-2-webkit.md)：**Phase 54 M4-2 WebKit 定向回归记录**。在共享 cross-browser spec 上执行 WebKit 4/4（Popover / Combobox / SwipeAction / Dialog 滚动锁），四条路径未发现行为差异；登记未覆盖面（真机 Safari、UA / 触摸、全量 E2E、视觉基线、visualViewport / 软键盘）与复算命令。
 - [2026-12-04-phase54-m5-1-mobile-evidence.md](./2026-12-04-phase54-m5-1-mobile-evidence.md)：**Phase 54 M5-1 移动端四候选取复证**。在更新后的下游快照（`caomei-auth` `1a110ca9` / `momei` `788f1929` / `dependfix` `7a9f6a7d`）上复核 `Signature` / `IndexBar` / `Calendar` 事件视图 / `SwipeNavigate`：`Signature` / `IndexBar` / `SwipeNavigate` 仍 0 页面级证据，`Calendar` 事件视图仍仅 `momei` 单页，四项均不满足三条标准；只读取证，不实现。
 - [2026-12-04-phase54-m1-2-wide-impact.md](./2026-12-04-phase54-m1-2-wide-impact.md)：**Phase 54 M1-2 宽屏影响面**。核验 `wide-1536` / `desktop-1920` 只跑 `responsive.e2e.ts`、只证明「不回归」；列出规范 / 组件文档 / 示例 / 矩阵需改清单与 B1–B3 优先级，建议复用现有宽屏档而不新增 project，并登记 `DIRECTED_VIEWPORTS` 漂移守卫的同步点。
 - [2026-12-04-phase54-m1-1-xl-evaluation.md](./2026-12-04-phase54-m1-1-xl-evaluation.md)：**Phase 54 M1-1 `xl` 断点立项包**。在 Phase 52 阈值结论上补齐三处规范前置的可执行文本（增强档 `min-width` 例外、白名单拟扩为 640 / 768 / 1024 / 1536）、11–13 文件的实现映射、API / semver、3–4.5 人日 + 1–2 人日验证成本与回退；只评估不实现，立项前须先改规范与守卫。

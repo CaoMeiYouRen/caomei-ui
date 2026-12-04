@@ -448,6 +448,13 @@ function onClick(event: MouseEvent): void {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+
+    /*
+      单行文本层独立行高：根保持 `line-height: 1` 用于图标 / 角标对齐，
+      文本层用 1.25 容纳字形上下缘；保留了 `tooltip: auto` 的截断前提。
+      可用 `--caomei-button-content-line-height` 覆盖。
+    */
+    line-height: var(--caomei-button-content-line-height, 1.25);
 }
 
 /*

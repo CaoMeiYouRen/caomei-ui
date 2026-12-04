@@ -132,6 +132,7 @@ defineExpose({ focus, blur })
     <!-- 根保持单元素：强度反馈作为兄弟节点挂在包裹层内，避免 Fragment 根让 v-show / 指令失效 -->
     <div
         class="caomei-password"
+        :class="{'caomei-password--clearable': clearable}"
         v-bind="rootAttrs"
     >
         <CaomeiInput
@@ -163,7 +164,7 @@ defineExpose({ focus, blur })
                 >
                     <button
                         type="button"
-                        class="caomei-password__toggle"
+                        class="caomei-hit-target caomei-password__toggle"
                         :aria-label="toggleLabel"
                         :aria-pressed="revealed"
                         :disabled="disabled"
@@ -198,6 +199,16 @@ defineExpose({ focus, blur })
 .caomei-password {
     display: block;
     width: 100%;
+}
+
+/*
+  方案 A：clearable 时把 suffix 与清除按钮的间距从 4px 增到 12px，
+  使 clear 与 toggle 的 24×24 命中区中心距 ≥24（实测 17.33 + 8 = 25.33）。
+  suffix 在 clear 之后，间距加在起始侧；回退 8px 不跟随 `--caomei-space-2`，
+  避免消费者改全局间距 token 时把中心距压回 <24。只作用于 Password，不改 Input 全局 gap。
+*/
+.caomei-password--clearable :deep(.caomei-input__suffix) {
+    margin-inline-start: var(--caomei-password-suffix-gap, 8px);
 }
 
 .caomei-password__toggle {

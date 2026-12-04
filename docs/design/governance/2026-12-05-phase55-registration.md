@@ -52,7 +52,7 @@
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
 | M1-1 | DataTable 分组 / 行展开按钮接入 `.caomei-hit-target` | 两个按钮视觉盒不变，`::after` 命中区 ≥24×24；分组按钮最近相邻目标中心距 ≥24（`geometries.json` 41px），行展开按钮 ≥24（`geometries.json` 142px）；含 selection + expansion 组合时命中区不压到选择框 | `src/components/data-table/data-table.vue` / `test/e2e/hit-target.e2e.ts` | 无 |
-| M1-2 | Password 显隐按钮接入命中区 + 方案 A 间距 | 显隐按钮 `::after` ≥24×24；clearable 时 clear 与 toggle 中心距 ≥24（当前 17.33px 见 `geometries.json`；4→12px 后目标 25.33px = 17.33 + 8）；**局部覆盖机制 = Password 专属类 + `:deep(.caomei-input__suffix)` 的 `margin-inline-end`，不改 `.caomei-input` 全局 `gap`**；补「非 Password Input 的 gap 保持 4px」回归断言；输入文字垂直居中不变；`size` 三档均验证 | `src/components/password/password.vue`（局部）；不改 `input.vue` 全局 `gap` | 方案 A 已裁定 |
+| M1-2 | Password 显隐按钮接入命中区 + 方案 A 间距 | 显隐按钮 `::after` ≥24×24；clearable 时 clear 与 toggle 中心距 ≥24（当前 17.33px 见 `geometries.json`；4→12px 后目标 25.33px = 17.33 + 8）；**局部覆盖机制 = Password 专属类 + `:deep(.caomei-input__suffix)` 的 `margin-inline-start`（suffix 在 clear 之后，间距须加在起始侧；`margin-inline-end` 只会让两者一起左移、中心距不变），回退 8px，不改 `.caomei-input` 全局 `gap`**；补「非 Password Input 的 gap 保持 4px」「Password 自身 gap 仍 4px」「suffix margin-inline-start 8px」回归断言；输入文字垂直居中不变；`size` 三档均验证 | `src/components/password/password.vue`（局部）；不改 `input.vue` 全局 `gap` | 方案 A 已裁定 |
 | M1-3 | 命中区 E2E 扩展 | `hit-target` 覆盖 DataTable 两个按钮（含 selection + expansion 组合）与 Password clear + toggle 中心距；负向对照（未接原语的同形按钮）仍失败 | `test/e2e/hit-target.e2e.ts` | M1-1 / M1-2 |
 
 ### M2 Button 单行内容行高（3 条）

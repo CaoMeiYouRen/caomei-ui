@@ -314,7 +314,7 @@ test.describe('P1 表单控件盒不可见命中区', () => {
 })
 
 /**
- * DataTable 分组 / 行展开按钮的命中区（见 docs/design/governance/2026-12-05-phase55-registration.md 的 M1-1）。
+ * DataTable 分组 / 行展开按钮的命中区（见 docs/design/governance/2026-12-05-phase55-registration.md 的 DataTable 命中区条目）。
  *
  * 分组夹具（`#hit-target-datatable`）同时开启多选与可折叠分组；行展开复用
  * `#data-display-motion` 的多选 + expander 表格。除 24×24 命中区外，另断言与最近选择框的

@@ -2670,16 +2670,19 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 <CaomeiPassword
                     v-model="htPassword"
                     clearable
+                    size="sm"
                     label="密码一"
                 />
                 <CaomeiPassword
                     v-model="htPassword"
                     clearable
+                    size="md"
                     label="密码二"
                 />
                 <CaomeiPassword
                     v-model="htPassword"
                     clearable
+                    size="lg"
                     label="密码三"
                 />
             </div>

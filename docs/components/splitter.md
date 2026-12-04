@@ -61,7 +61,7 @@ Splitter 把区域拆成可拖拽调整的分栏，基于 Reka UI 的 `SplitterG
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `--caomei-splitter-handle-bg` | `--caomei-color-border` | 分隔线颜色 |
+| `--caomei-splitter-handle-bg` | `--caomei-color-control-border` | 分隔线颜色 |
 | `--caomei-splitter-handle-z-index` | `--caomei-z-raise` | 分隔线层级 |
 | `--caomei-splitter-grip-bg` | 弱化文字色的 60% | 分隔线中段抓手颜色 |
 | `--caomei-splitter-grip-size` | `3px` | 抓手粗细 |

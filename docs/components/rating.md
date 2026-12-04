@@ -55,7 +55,7 @@ Rating 用于收集或展示分值：默认 5 颗星、整星步进，可开启�
 |------|------|------|
 | `--caomei-rating-icon-size` | 随 `size` 档位 | 图标尺寸（`sm` / `md` / `lg`） |
 | `--caomei-rating-gap` | `--caomei-space-1` | 星级间距 |
-| `--caomei-rating-empty-color` | `--caomei-color-border` | 空星颜色 |
+| `--caomei-rating-empty-color` | `--caomei-color-control-border` | 空星颜色 |
 | `--caomei-rating-fill-color` | `--caomei-color-primary-text` | 填充星颜色 |
 
 ## 从 PrimeVue 迁移

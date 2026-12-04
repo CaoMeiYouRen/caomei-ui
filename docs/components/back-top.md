@@ -39,7 +39,7 @@ BackTop 是常驻页面的回顶按钮：滚动超过阈值后出现在右下角
 | `--caomei-back-top-radius` | `--caomei-radius-full` | 圆角 |
 | `--caomei-back-top-bg` | `--caomei-color-bg-elevated` | 背景色 |
 | `--caomei-back-top-color` | `--caomei-color-text` | 图标颜色 |
-| `--caomei-back-top-border` | `--caomei-color-border` | 边框颜色 |
+| `--caomei-back-top-border` | `--caomei-color-control-border` | 边框颜色 |
 | `--caomei-back-top-shadow` | `--caomei-shadow-sm` | 阴影 |
 | `--caomei-back-top-z-index` | `--caomei-z-sticky` | 层级 |
 

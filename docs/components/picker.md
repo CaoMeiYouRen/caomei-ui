@@ -40,7 +40,7 @@
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `--caomei-picker-border` | `--caomei-color-border` | 整组描边 |
+| `--caomei-picker-border` | `--caomei-color-control-border` | 整组描边 |
 | `--caomei-picker-bg` | `--caomei-color-bg` | 整组底色 |
 | `--caomei-picker-column-width` | `6rem` | 单列宽度 |
 | `--caomei-picker-item-height` | 由 `itemHeight` 派生 | 行高，须与 prop 一致 |

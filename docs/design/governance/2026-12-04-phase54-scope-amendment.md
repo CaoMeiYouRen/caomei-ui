@@ -52,7 +52,7 @@
 
 | 条目 | 目标 | 验收口径 | 文件面 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- |
-| M8-1 | 固定 workflow job | Firefox / WebKit 定向 job 在 PR / master 可重复；**阻断合并、无 path filter**；安装、缓存、超时 15 min、失败日志齐备；文档同步 | `.github/workflows/test.yml` + 文档 ≤3 文件 | M4-1 / M4-2 |
+| M8-1 | 固定 workflow job | Firefox / WebKit 定向 job 在 PR / master 可重复；**阻断合并、无 path filter**；安装、缓存、超时 15 min、失败 trace / 截图与 artifact 齐备；文档同步 | `.github/workflows/test.yml` + `.github/mergify.yml` + 文档 ≤4 文件 | M4-1 / M4-2 |
 
 ## 3. 非目标（增补后仍需遵守）
 

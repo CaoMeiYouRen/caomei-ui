@@ -30,7 +30,8 @@ export default defineConfig({
     outputDir: 'test-results/cross-browser',
     use: {
         baseURL: E2E_BASE_URL,
-        trace: 'on-first-retry',
+        trace: 'retain-on-failure',
+        screenshot: 'only-on-failure',
         reducedMotion: 'reduce',
     },
     projects: [

@@ -16,6 +16,7 @@ pull_request_rules:
       - check-success = Test & Build
       # 视觉回归：Playwright / Chromium 升级会改变栅格化结果，须在合并前可见。
       - check-success = Visual
+      - check-success = Cross-browser
       # 交互 E2E：依赖升级可能改变浮层 / 表单 / 数据展示的交互行为；族划分见治理记录。
       - check-success = Interactive E2E (overlay)
       - check-success = Interactive E2E (form)

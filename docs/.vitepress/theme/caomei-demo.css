@@ -94,3 +94,22 @@
 .vp-doc .md-editor-menu-item {
     margin-top: 0;
 }
+
+
+/* 单 Demo 预览页内容样式 */
+.demo-preview {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: var(--caomei-space-4);
+    background: var(--caomei-color-bg);
+    color: var(--caomei-color-text);
+    font-family: var(--caomei-font-sans);
+}
+
+.demo-preview__error {
+    color: var(--caomei-color-danger-text);
+}
+
+.demo-preview__loading {
+    color: var(--caomei-color-text-muted);
+}

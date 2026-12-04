@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { Content as VitePressContent, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { computed } from 'vue'
 import { CaomeiConfigProvider } from '../../../src/components/config-provider'
@@ -13,8 +13,10 @@ import DevicePreview from './components/device-preview.vue'
 const { Layout } = DefaultTheme
 
 /** 文档站按页面语言注入组件内建文案（站点仅有 zh-CN / en-US 两种页面语言，其余回落 zh-CN） */
-const { lang } = useData()
+const { lang, frontmatter } = useData()
 const locale = computed<CaomeiLocale>(() => (lang.value === 'en-US' ? 'en-US' : 'zh-CN'))
+/** 预览页（frontmatter.layout: false）不渲染站点外壳，只保留 Provider 与页面内容 */
+const isPreview = computed(() => frontmatter.value.layout === false)
 </script>
 
 <template>
@@ -22,7 +24,8 @@ const locale = computed<CaomeiLocale>(() => (lang.value === 'en-US' ? 'en-US' : 
         <CaomeiTooltipProvider>
             <CaomeiToastProvider>
                 <CaomeiConfirmDialog>
-                    <Layout>
+                    <VitePressContent v-if="isPreview" />
+                    <Layout v-else>
                         <template #nav-bar-content-after>
                             <ThemePresetSwitcher />
                             <DevicePreview />

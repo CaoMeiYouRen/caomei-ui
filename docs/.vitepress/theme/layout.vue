@@ -9,6 +9,7 @@ import { CaomeiTooltipProvider } from '../../../src/components/tooltip'
 import type { CaomeiLocale } from '../../../src/locale'
 import ThemePresetSwitcher from './components/theme-preset-switcher.vue'
 import DevicePreview from './components/device-preview.vue'
+import DemoDevicePreview from './components/demo-device-preview.vue'
 
 const { Layout } = DefaultTheme
 
@@ -24,6 +25,7 @@ const isPreview = computed(() => frontmatter.value.layout === false)
         <CaomeiTooltipProvider>
             <CaomeiToastProvider>
                 <CaomeiConfirmDialog>
+                    <DemoDevicePreview />
                     <VitePressContent v-if="isPreview" />
                     <Layout v-else>
                         <template #nav-bar-content-after>

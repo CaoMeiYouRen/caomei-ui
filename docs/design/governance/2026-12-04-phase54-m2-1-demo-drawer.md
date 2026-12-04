@@ -57,8 +57,8 @@
 
 - 新增 `scripts/docs/gen-demo-registry.mjs`，**import 现有 `check-example-refs` 的导出函数**：`collectMarkdownFiles()` 遍历、`stripCode()` 剥离围栏 / 行内代码、`findDemoRefs()` 提取 `<demo vue>`；文件按路径排序、`routes` 键按字典序写入 `docs/.vitepress/demo-registry.json`；`key` / `source` 统一转 POSIX 分隔符（`path.posix` 或 `replaceAll(path.sep, '/')`），保证跨环境重生成逐字一致。
 - 接入 `docs:gen`：`node scripts/docs/gen-component-meta.mjs && node scripts/docs/gen-demo-registry.mjs`。
-- 守卫不另写脚本：在 `check-example-refs.mjs` 内增加「注册表重新生成后与入库文件逐字比对」与「每个 key 在 `docs/` 下存在」两项，复用同一解析器；接入现有 `docs:check:example-refs`，不新增并行守卫。
-- 负向验证：手改注册表一条 key → `pnpm docs:check:example-refs` exit 1；在 markdown 围栏代码中写 `<demo vue="不存在.vue">` → 不进入注册表（复用 `stripCode` 的既有边界）。
+- 守卫落点（实现时调整）：新增 `scripts/docs/check-demo-registry.mjs`，import `gen-demo-registry` 的 `buildRegistry` / `serializeRegistry`，做「逐字比对 + key/source 存在性」；接入 `docs:check:demo-registry`（`docs:check` 链）。解析器仍复用 `check-example-refs`，不另写正则。
+- 负向验证：手改注册表一条 key → `pnpm docs:check:demo-registry` exit 1；在 markdown 围栏代码中写 `<demo vue="不存在.vue">` → 不进入注册表（复用 `stripCode` 的既有边界）。
 
 ## 4. 预览路由
 
@@ -140,7 +140,12 @@
 - 立项触发：① 用户裁定做单 Demo 隔离；② 文档评审需要逐示例移动核对；③ P1 整页预览被反馈「噪声太大」。
 - 实施顺序：注册表 + 守卫 → 预览路由与外壳 → 注入与 postMessage → SSG / 跨页 / 中英验收 → 文档。
 
-## 10. 复算
+## 10. 探针与复算
+
+- 执行期回填（2026-12-04）：
+- 探针：`BASE_URL=http://127.0.0.1:4173 pnpm docs:probe:demo-preview`（需先 `pnpm docs:build && pnpm docs:preview --port 4173`）。覆盖按钮注入、`/preview?demo=` + `lang`、390 / 768 / 1024 / 1280 四档宽度与 `<=1024` / `<=768` 断点、未知 demo 错误、跨页重新注入。
+- 实测结果：2026-12-04 全部通过（四档宽度 390 / 768 / 1024 / 1280，断点矩阵 1024 → true/false、1280 → false/false；错误态与跨页重注入通过）。
+
 
 ```bash
 rg -U --no-filename -o 'vue="[^"]+"' docs/components docs/i18n/en-US/components --glob '*.md' | sort -u | wc -l

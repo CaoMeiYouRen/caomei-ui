@@ -10,20 +10,24 @@ const value = ref('secret')
         <CaomeiPassword
             v-model="value"
             clearable
+            label="Clearable"
             placeholder="Clearable"
         />
         <CaomeiPassword
             model-value="secret"
             disabled
+            label="Disabled"
             placeholder="Disabled"
         />
         <CaomeiPassword
             model-value="secret"
             invalid
+            label="Invalid"
             placeholder="Invalid"
         />
         <CaomeiPassword
             autocomplete="new-password"
+            label="New password"
             placeholder="autocomplete=new-password for sign-up"
         />
     </div>

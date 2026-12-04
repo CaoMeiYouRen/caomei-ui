@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-04-phase54-m4-cross-browser.md](./2026-12-04-phase54-m4-cross-browser.md)：**Phase 54 M4-3 跨内核差异登记与回归入口**。汇总 Firefox / WebKit 四条代表路径均通过、无行为差异；登记真机 Safari、UA / 触摸、全量 E2E、视觉基线、`visualViewport` / 软键盘等未覆盖面与观察清单，给出 `test:e2e:firefox` / `webkit` / `cross-browser` 入口与执行时机。
 - [2026-12-04-phase54-m4-2-webkit.md](./2026-12-04-phase54-m4-2-webkit.md)：**Phase 54 M4-2 WebKit 定向回归记录**。在共享 cross-browser spec 上执行 WebKit 4/4（Popover / Combobox / SwipeAction / Dialog 滚动锁），四条路径未发现行为差异；登记未覆盖面（真机 Safari、UA / 触摸、全量 E2E、视觉基线、visualViewport / 软键盘）与复算命令。
 - [2026-12-04-phase54-m5-1-mobile-evidence.md](./2026-12-04-phase54-m5-1-mobile-evidence.md)：**Phase 54 M5-1 移动端四候选取复证**。在更新后的下游快照（`caomei-auth` `1a110ca9` / `momei` `788f1929` / `dependfix` `7a9f6a7d`）上复核 `Signature` / `IndexBar` / `Calendar` 事件视图 / `SwipeNavigate`：`Signature` / `IndexBar` / `SwipeNavigate` 仍 0 页面级证据，`Calendar` 事件视图仍仅 `momei` 单页，四项均不满足三条标准；只读取证，不实现。
 - [2026-12-04-phase54-m3-2-visual-baseline-cost.md](./2026-12-04-phase54-m3-2-visual-baseline-cost.md)：**Phase 54 M3-2 视觉基线重冻结成本**。推荐方案 C 逐点替换 8 处必需面，其中 rating / back-top 在基线内、需重冻结 4 张（0.8–1 人日）；其余 6 处用定向计算样式补足。B 为 strong token alias、视觉结果同 C（4 张）；若改选 A（全局替换）预计 28–54 张、1.75–2.25 人日，并给出重冻结 7 步、CI 环境要求与风险。

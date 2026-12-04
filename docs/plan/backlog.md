@@ -35,13 +35,19 @@
 
 ### 1.5 移动端与响应式候选
 
+> **Phase 54 M5-1 复证完成（2026-12-04）**：四项候选在更新后的下游快照（`caomei-auth` `1a110ca9` / `momei` `788f1929` / `dependfix` `7a9f6a7d`）上按三条标准逐项复核，结果与 Phase 52 一致——`Signature` / `IndexBar` / `SwipeNavigate` 仍 0 个页面级证据，`Calendar` 事件视图仍仅 `momei` `/admin/calendar` 1 页。**四项均不满足三条标准**，已按下表恢复候选行并更新复证基线；读数与复算命令见 [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md)。
+
 > **Phase 52 M2-1 页面级取证完成（2026-12-03）**：对四项候选按 [移动端支持范围评估](../design/governance/2026-11-22-mobile-support-scope-evaluation.md) §2.1 三条标准复核三仓页面级代码（`caomei-todo` 无 GitHub 仓库与代码）。`Signature` / `IndexBar` / `SwipeNavigate` 均 0 个页面级证据；`Calendar` 事件视图仅 `momei` `/admin/calendar` 1 页（自研 416 行、无全天 / 跨天 / 时区字段、无窄屏规则）。**四项均不满足三条标准**，候选行状态与触发条件不变；取证读数和复算命令见 [Phase 52 M2-1 页面级取证](../design/governance/2026-12-03-phase52-m2-1-mobile-page-evidence.md)。
 
 > **2026-12-01 移出 / 2026-12-02 归档回填**：手势组件批次（`SwipeAction` / `PullRefresh` / `InfiniteScroll`·`LoadMore` / `SwipeNavigate` / `DragSort`）与移动端组件重新评估批次（`PinchZoom` / `Signature` / `IndexBar` / `FloatingBubble` / `NoticeBar` / `SearchBar` / `NumberKeyboard` / `Grid` / `List` 等）已登记 [Phase 50](../design/governance/2026-12-01-phase50-registration.md) 并随阶段完成归档（`SwipeAction` / `PullRefresh` / `InfiniteScroll` / `DragSort` 已交付；`SwipeNavigate` 只定契约）。Phase 50 M1-3 判定的遗留候选中，`PinchZoom` / `SwipeNavigate` / `Signature` / `IndexBar` 已于 2026-12-02 登记 [Phase 51](../design/governance/2026-12-02-phase51-registration.md)（`PinchZoom` 为实现条目；`SwipeNavigate` 为条件实现，触发未满足只落契约；`Signature` / `IndexBar` 在 M4 取证后定），自本表移出；Phase 51 M3-1 / M4-1 判定后：`SwipeNavigate` 触发未满足，`Signature` / `IndexBar` / `Calendar` 事件视图经 M4-1 判定延后，均已回填本表；`NoticeBar` / `SearchBar` / `Grid` / `List` 走配方，`FloatingBubble` / `NumberKeyboard` 不做独立组件；**2026-12-03 用户裁定 `SearchBar` / `List` / `NoticeBar` 组件化并登记 [Phase 53](../design/governance/2026-12-03-phase53-registration.md)**，其余维持原判。
 
-> **2026-12-04 登记 Phase 54 M5**：`SwipeNavigate` / `Signature` / `IndexBar` / `Calendar` 事件视图已移出本表，进入[Phase 54 M5 取复证](../design/governance/2026-12-04-phase54-registration.md) §2；复证后按结论回填或维持移出。
+> **2026-12-04 登记 Phase 54 M5**：`SwipeNavigate` / `Signature` / `IndexBar` / `Calendar` 事件视图曾于本日移出本表、进入[Phase 54 M5 取复证](../design/governance/2026-12-04-phase54-registration.md) §2；**同日复证完成，结论均为不满足三条标准，已按下表恢复候选行**。
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
+| `Signature`（电子签名） | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 库内无签名组件，`Canvas` 轨迹与导出需自建；三仓（快照 `1a110ca9` / `788f1929` / `7a9f6a7d`）无签名 / 签收页面与 Canvas 轨迹实现。**触发条件 = 出现电子签名 / 签收页面需求**；复评须评估轨迹采样、PNG / SVG 导出与压感成本 | 3 | 2 | 延后 |
+| `IndexBar`（索引栏） | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 库内无索引栏；`CellGroup` + 滚动定位可组合（配方优先），但吸顶、触摸滑动定位与字母高亮需业务重复实现；三仓无通讯录 / 城市选择页面。**触发条件 = 出现长分组列表页面且配方无法满足吸顶与触摸滑动定位** | 2 | 1 | 延后 |
+| `Calendar` 事件视图 | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 现有 `Calendar` 是日期选择，语义不同；仅 `momei` `/admin/calendar` 1 页（自研、无 `@media` 窄屏规则、缺全天 / 跨天 / 时区 / 重复事件字段，缺日 / 列表视图）；只读月 / 周配方见 [Phase 52 M3-1](../design/governance/2026-12-03-phase52-m3-1-calendar-events-recipe.md)。**触发条件 = `FR-CAL-01` 进入实现且明确视图范围与数据模型；或出现时刻 / 全天 / 跨天 / 拖拽改期需求**（复评须明确全天 / 跨天 / 时区三项，属本轮补充口径） | 3 | 2 | 延后 |
+| `SwipeNavigate`（跨页滑动） | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 触发条件未满足，当前只保留契约；三仓无 `touchstart` / `touchmove` / `swipeleft` / `swiperight` 页面级用法。**触发条件 = 出现跨页左右切换的移动页面，且 `Tabs` / 路由方案无法满足手势连续性** | 3 | 2 | 延后 |
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 此前判不纳入独立组件；`NumberKeyboard` 可由 `InputNumber` + 系统键盘覆盖、`FloatingBubble` 由固定定位 `Button` 承接。**触发条件 = 用户改判或出现明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；触发条件：下游无障碍审计提出 | 2 | 1 | 延后 |
 | Toolbar 在 769–1023px 的容器收敛档 | 实测发现 | 与 ButtonGroup 同源的 md 档空档（换行 + `max-width: 100%` 均在 `@media (width <= 768px)` 内）；该区间内容超宽时同会溢出容器，本批夹具内容可容未致溢出；触发条件：出现真实溢出用例或用户裁定同档位补齐（口径与登记方式见[响应式设计 §2](../design/responsive.md)） | 2 | 1 | 延后 |
@@ -93,7 +99,7 @@
 
 > **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
 
-> **2026-12-04 新增在册候选**：下表登记 `通用虚拟列表`；此前本组无在册候选。`Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5；已于 2026-12-04 移出候选池、随 [Phase 54 M5](../design/governance/2026-12-04-phase54-registration.md) 复证，结论回填前不重复登记。
+> **2026-12-04 新增在册候选**：下表登记 `通用虚拟列表`；此前本组无在册候选。`Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5；已于 2026-12-04 随 [Phase 54 M5-1](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) 复证完成并回填 §1.5（结论为不满足三条标准，维持延后）。
 
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|

@@ -1,0 +1,2935 @@
+{
+  "schemaVersion": 1,
+  "routes": {
+    "/components/accordion": [
+      {
+        "key": "examples/accordion/basic.vue",
+        "source": "docs/components/accordion.md"
+      },
+      {
+        "key": "examples/accordion/multiple.vue",
+        "source": "docs/components/accordion.md"
+      },
+      {
+        "key": "examples/accordion/states.vue",
+        "source": "docs/components/accordion.md"
+      }
+    ],
+    "/components/action-sheet": [
+      {
+        "key": "examples/action-sheet/basic.vue",
+        "source": "docs/components/action-sheet.md"
+      }
+    ],
+    "/components/alert": [
+      {
+        "key": "examples/alert/basic.vue",
+        "source": "docs/components/alert.md"
+      },
+      {
+        "key": "examples/alert/variants.vue",
+        "source": "docs/components/alert.md"
+      }
+    ],
+    "/components/anchor": [
+      {
+        "key": "examples/anchor/basic.vue",
+        "source": "docs/components/anchor.md"
+      },
+      {
+        "key": "examples/anchor/container.vue",
+        "source": "docs/components/anchor.md"
+      },
+      {
+        "key": "examples/anchor/nested.vue",
+        "source": "docs/components/anchor.md"
+      }
+    ],
+    "/components/auto-complete": [
+      {
+        "key": "examples/auto-complete/basic.vue",
+        "source": "docs/components/auto-complete.md"
+      },
+      {
+        "key": "examples/auto-complete/async.vue",
+        "source": "docs/components/auto-complete.md"
+      },
+      {
+        "key": "examples/auto-complete/multiple.vue",
+        "source": "docs/components/auto-complete.md"
+      }
+    ],
+    "/components/avatar": [
+      {
+        "key": "examples/avatar/basic.vue",
+        "source": "docs/components/avatar.md"
+      },
+      {
+        "key": "examples/avatar/sizes.vue",
+        "source": "docs/components/avatar.md"
+      },
+      {
+        "key": "examples/avatar/fallback.vue",
+        "source": "docs/components/avatar.md"
+      }
+    ],
+    "/components/back-top": [
+      {
+        "key": "examples/back-top/basic.vue",
+        "source": "docs/components/back-top.md"
+      }
+    ],
+    "/components/badge": [
+      {
+        "key": "examples/badge/basic.vue",
+        "source": "docs/components/badge.md"
+      },
+      {
+        "key": "examples/badge/tones.vue",
+        "source": "docs/components/badge.md"
+      },
+      {
+        "key": "examples/badge/max.vue",
+        "source": "docs/components/badge.md"
+      },
+      {
+        "key": "examples/badge/overlay.vue",
+        "source": "docs/components/badge.md"
+      }
+    ],
+    "/components/breadcrumb": [
+      {
+        "key": "examples/breadcrumb/basic.vue",
+        "source": "docs/components/breadcrumb.md"
+      },
+      {
+        "key": "examples/breadcrumb/separator.vue",
+        "source": "docs/components/breadcrumb.md"
+      }
+    ],
+    "/components/button": [
+      {
+        "key": "examples/button/basic.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/variants.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/tones.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/icon-only.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/rounded-icon.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/sizes.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/states.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/badge.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/tooltip.vue",
+        "source": "docs/components/button.md"
+      },
+      {
+        "key": "examples/button/wrap.vue",
+        "source": "docs/components/button.md"
+      }
+    ],
+    "/components/button-group": [
+      {
+        "key": "examples/button-group/basic.vue",
+        "source": "docs/components/button-group.md"
+      },
+      {
+        "key": "examples/button-group/variants.vue",
+        "source": "docs/components/button-group.md"
+      }
+    ],
+    "/components/calendar": [
+      {
+        "key": "examples/calendar/basic.vue",
+        "source": "docs/components/calendar.md"
+      },
+      {
+        "key": "examples/calendar/min-max.vue",
+        "source": "docs/components/calendar.md"
+      }
+    ],
+    "/components/card": [
+      {
+        "key": "examples/card/basic.vue",
+        "source": "docs/components/card.md"
+      },
+      {
+        "key": "examples/card/variants.vue",
+        "source": "docs/components/card.md"
+      },
+      {
+        "key": "examples/card/padding.vue",
+        "source": "docs/components/card.md"
+      },
+      {
+        "key": "examples/card/slots.vue",
+        "source": "docs/components/card.md"
+      }
+    ],
+    "/components/carousel": [
+      {
+        "key": "examples/carousel/basic.vue",
+        "source": "docs/components/carousel.md"
+      },
+      {
+        "key": "examples/carousel/multiple.vue",
+        "source": "docs/components/carousel.md"
+      }
+    ],
+    "/components/cascader": [
+      {
+        "key": "examples/cascader/basic.vue",
+        "source": "docs/components/cascader.md"
+      }
+    ],
+    "/components/cell": [
+      {
+        "key": "examples/cell/basic.vue",
+        "source": "docs/components/cell.md"
+      },
+      {
+        "key": "examples/cell/slots.vue",
+        "source": "docs/components/cell.md"
+      }
+    ],
+    "/components/cell-group": [
+      {
+        "key": "examples/cell-group/basic.vue",
+        "source": "docs/components/cell-group.md"
+      }
+    ],
+    "/components/chart": [
+      {
+        "key": "examples/chart/basic.vue",
+        "source": "docs/components/chart.md"
+      },
+      {
+        "key": "examples/chart/themed.vue",
+        "source": "docs/components/chart.md"
+      },
+      {
+        "key": "examples/chart/locale.vue",
+        "source": "docs/components/chart.md"
+      }
+    ],
+    "/components/checkbox": [
+      {
+        "key": "examples/checkbox/basic.vue",
+        "source": "docs/components/checkbox.md"
+      },
+      {
+        "key": "examples/checkbox/states.vue",
+        "source": "docs/components/checkbox.md"
+      },
+      {
+        "key": "examples/checkbox/sizes.vue",
+        "source": "docs/components/checkbox.md"
+      },
+      {
+        "key": "examples/checkbox/group.vue",
+        "source": "docs/components/checkbox.md"
+      }
+    ],
+    "/components/checkbox-group": [
+      {
+        "key": "examples/checkbox-group/basic.vue",
+        "source": "docs/components/checkbox-group.md"
+      },
+      {
+        "key": "examples/checkbox-group/select-all.vue",
+        "source": "docs/components/checkbox-group.md"
+      }
+    ],
+    "/components/col": [
+      {
+        "key": "examples/row/basic.vue",
+        "source": "docs/components/col.md"
+      },
+      {
+        "key": "examples/col/offset-order.vue",
+        "source": "docs/components/col.md"
+      },
+      {
+        "key": "examples/col/responsive.vue",
+        "source": "docs/components/col.md"
+      }
+    ],
+    "/components/collapsible": [
+      {
+        "key": "examples/collapsible/basic.vue",
+        "source": "docs/components/collapsible.md"
+      },
+      {
+        "key": "examples/collapsible/controlled.vue",
+        "source": "docs/components/collapsible.md"
+      },
+      {
+        "key": "examples/collapsible/disabled.vue",
+        "source": "docs/components/collapsible.md"
+      },
+      {
+        "key": "examples/collapsible/custom-trigger.vue",
+        "source": "docs/components/collapsible.md"
+      }
+    ],
+    "/components/color-picker": [
+      {
+        "key": "examples/color-picker/basic.vue",
+        "source": "docs/components/color-picker.md"
+      },
+      {
+        "key": "examples/color-picker/options.vue",
+        "source": "docs/components/color-picker.md"
+      }
+    ],
+    "/components/combobox": [
+      {
+        "key": "examples/combobox/basic.vue",
+        "source": "docs/components/combobox.md"
+      },
+      {
+        "key": "examples/combobox/object-options.vue",
+        "source": "docs/components/combobox.md"
+      },
+      {
+        "key": "examples/combobox/clear.vue",
+        "source": "docs/components/combobox.md"
+      },
+      {
+        "key": "examples/combobox/states.vue",
+        "source": "docs/components/combobox.md"
+      }
+    ],
+    "/components/confirm-dialog": [
+      {
+        "key": "examples/confirm-dialog/basic.vue",
+        "source": "docs/components/confirm-dialog.md"
+      },
+      {
+        "key": "examples/confirm-dialog/tone.vue",
+        "source": "docs/components/confirm-dialog.md"
+      },
+      {
+        "key": "examples/confirm-dialog/icon.vue",
+        "source": "docs/components/confirm-dialog.md"
+      }
+    ],
+    "/components/context-menu": [
+      {
+        "key": "examples/context-menu/basic.vue",
+        "source": "docs/components/context-menu.md"
+      },
+      {
+        "key": "examples/context-menu/groups.vue",
+        "source": "docs/components/context-menu.md"
+      },
+      {
+        "key": "examples/context-menu/disabled.vue",
+        "source": "docs/components/context-menu.md"
+      }
+    ],
+    "/components/countdown": [
+      {
+        "key": "examples/countdown/basic.vue",
+        "source": "docs/components/countdown.md"
+      }
+    ],
+    "/components/data-table": [
+      {
+        "key": "examples/data-table/basic.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/custom-cell.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/column-slots.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/sorting.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/sorting-multiple.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/grouping.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/grouping-expandable.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/row-expansion.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/selection.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/density.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/pagination.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/column-sizing.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/column-resizable.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/column-sizing-persist.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/scrollable.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/frozen.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/empty.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
+        "key": "examples/data-table/striped.vue",
+        "source": "docs/components/data-table.md"
+      }
+    ],
+    "/components/data-view": [
+      {
+        "key": "examples/data-view/basic.vue",
+        "source": "docs/components/data-view.md"
+      },
+      {
+        "key": "examples/data-view/layouts.vue",
+        "source": "docs/components/data-view.md"
+      },
+      {
+        "key": "examples/data-view/states.vue",
+        "source": "docs/components/data-view.md"
+      }
+    ],
+    "/components/date-picker": [
+      {
+        "key": "examples/date-picker/basic.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/format.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/datetime.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/granular.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/granular-range.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/granular-year-range.vue",
+        "source": "docs/components/date-picker.md"
+      },
+      {
+        "key": "examples/date-picker/range.vue",
+        "source": "docs/components/date-picker.md"
+      }
+    ],
+    "/components/descriptions": [
+      {
+        "key": "examples/descriptions/basic.vue",
+        "source": "docs/components/descriptions.md"
+      },
+      {
+        "key": "examples/descriptions/layout.vue",
+        "source": "docs/components/descriptions.md"
+      }
+    ],
+    "/components/dialog": [
+      {
+        "key": "examples/dialog/basic.vue",
+        "source": "docs/components/dialog.md"
+      },
+      {
+        "key": "examples/dialog/sizes.vue",
+        "source": "docs/components/dialog.md"
+      },
+      {
+        "key": "examples/dialog/headerless.vue",
+        "source": "docs/components/dialog.md"
+      },
+      {
+        "key": "examples/dialog/breakpoints.vue",
+        "source": "docs/components/dialog.md"
+      },
+      {
+        "key": "examples/dialog/behaviors.vue",
+        "source": "docs/components/dialog.md"
+      }
+    ],
+    "/components/divider": [
+      {
+        "key": "examples/divider/basic.vue",
+        "source": "docs/components/divider.md"
+      },
+      {
+        "key": "examples/divider/with-content.vue",
+        "source": "docs/components/divider.md"
+      },
+      {
+        "key": "examples/divider/variants.vue",
+        "source": "docs/components/divider.md"
+      }
+    ],
+    "/components/drag-sort": [
+      {
+        "key": "examples/drag-sort/basic.vue",
+        "source": "docs/components/drag-sort.md"
+      }
+    ],
+    "/components/drawer": [
+      {
+        "key": "examples/drawer/basic.vue",
+        "source": "docs/components/drawer.md"
+      },
+      {
+        "key": "examples/drawer/positions.vue",
+        "source": "docs/components/drawer.md"
+      },
+      {
+        "key": "examples/drawer/custom-header.vue",
+        "source": "docs/components/drawer.md"
+      },
+      {
+        "key": "examples/drawer/behaviors.vue",
+        "source": "docs/components/drawer.md"
+      }
+    ],
+    "/components/dropdown-menu": [
+      {
+        "key": "examples/dropdown-menu/basic.vue",
+        "source": "docs/components/dropdown-menu.md"
+      },
+      {
+        "key": "examples/dropdown-menu/checkable.vue",
+        "source": "docs/components/dropdown-menu.md"
+      },
+      {
+        "key": "examples/dropdown-menu/model.vue",
+        "source": "docs/components/dropdown-menu.md"
+      },
+      {
+        "key": "examples/dropdown-menu/disabled.vue",
+        "source": "docs/components/dropdown-menu.md"
+      },
+      {
+        "key": "examples/dropdown-menu/modal.vue",
+        "source": "docs/components/dropdown-menu.md"
+      }
+    ],
+    "/components/editable": [
+      {
+        "key": "examples/editable/basic.vue",
+        "source": "docs/components/editable.md"
+      },
+      {
+        "key": "examples/editable/controlled.vue",
+        "source": "docs/components/editable.md"
+      }
+    ],
+    "/components/empty": [
+      {
+        "key": "examples/empty/basic.vue",
+        "source": "docs/components/empty.md"
+      },
+      {
+        "key": "examples/empty/image.vue",
+        "source": "docs/components/empty.md"
+      }
+    ],
+    "/components/file-upload": [
+      {
+        "key": "examples/file-upload/basic.vue",
+        "source": "docs/components/file-upload.md"
+      },
+      {
+        "key": "examples/file-upload/custom-upload.vue",
+        "source": "docs/components/file-upload.md"
+      },
+      {
+        "key": "examples/file-upload/multiple.vue",
+        "source": "docs/components/file-upload.md"
+      },
+      {
+        "key": "examples/file-upload/states.vue",
+        "source": "docs/components/file-upload.md"
+      }
+    ],
+    "/components/float-label": [
+      {
+        "key": "examples/float-label/basic.vue",
+        "source": "docs/components/float-label.md"
+      },
+      {
+        "key": "examples/float-label/with-select.vue",
+        "source": "docs/components/float-label.md"
+      },
+      {
+        "key": "examples/float-label/in.vue",
+        "source": "docs/components/float-label.md"
+      }
+    ],
+    "/components/form": [
+      {
+        "key": "examples/form/basic.vue",
+        "source": "docs/components/form.md"
+      },
+      {
+        "key": "examples/form/builtin-validation.vue",
+        "source": "docs/components/form.md"
+      },
+      {
+        "key": "examples/form/validation.vue",
+        "source": "docs/components/form.md"
+      }
+    ],
+    "/components/hover-card": [
+      {
+        "key": "examples/hover-card/basic.vue",
+        "source": "docs/components/hover-card.md"
+      },
+      {
+        "key": "examples/hover-card/delay.vue",
+        "source": "docs/components/hover-card.md"
+      }
+    ],
+    "/components/icons": [
+      {
+        "key": "examples/icons/basic.vue",
+        "source": "docs/components/icons.md"
+      },
+      {
+        "key": "examples/icons/sizing.vue",
+        "source": "docs/components/icons.md"
+      },
+      {
+        "key": "examples/icons/registry.vue",
+        "source": "docs/components/icons.md"
+      },
+      {
+        "key": "examples/icons/gallery.vue",
+        "source": "docs/components/icons.md"
+      },
+      {
+        "key": "examples/icons/in-components.vue",
+        "source": "docs/components/icons.md"
+      }
+    ],
+    "/components/image": [
+      {
+        "key": "examples/image/basic.vue",
+        "source": "docs/components/image.md"
+      },
+      {
+        "key": "examples/image/lazy.vue",
+        "source": "docs/components/image.md"
+      },
+      {
+        "key": "examples/image/states.vue",
+        "source": "docs/components/image.md"
+      },
+      {
+        "key": "examples/image/preview.vue",
+        "source": "docs/components/image.md"
+      }
+    ],
+    "/components/infinite-scroll": [
+      {
+        "key": "examples/infinite-scroll/basic.vue",
+        "source": "docs/components/infinite-scroll.md"
+      }
+    ],
+    "/components/input": [
+      {
+        "key": "examples/input/basic.vue",
+        "source": "docs/components/input.md"
+      },
+      {
+        "key": "examples/input/sizes.vue",
+        "source": "docs/components/input.md"
+      },
+      {
+        "key": "examples/input/states.vue",
+        "source": "docs/components/input.md"
+      },
+      {
+        "key": "examples/input/clearable.vue",
+        "source": "docs/components/input.md"
+      },
+      {
+        "key": "examples/input/slots.vue",
+        "source": "docs/components/input.md"
+      }
+    ],
+    "/components/input-group": [
+      {
+        "key": "examples/input-group/basic.vue",
+        "source": "docs/components/input-group.md"
+      },
+      {
+        "key": "examples/input-group/with-select.vue",
+        "source": "docs/components/input-group.md"
+      },
+      {
+        "key": "examples/input-group/vertical.vue",
+        "source": "docs/components/input-group.md"
+      }
+    ],
+    "/components/input-number": [
+      {
+        "key": "examples/input-number/basic.vue",
+        "source": "docs/components/input-number.md"
+      },
+      {
+        "key": "examples/input-number/sizes.vue",
+        "source": "docs/components/input-number.md"
+      },
+      {
+        "key": "examples/input-number/step.vue",
+        "source": "docs/components/input-number.md"
+      },
+      {
+        "key": "examples/input-number/format.vue",
+        "source": "docs/components/input-number.md"
+      },
+      {
+        "key": "examples/input-number/states.vue",
+        "source": "docs/components/input-number.md"
+      }
+    ],
+    "/components/input-otp": [
+      {
+        "key": "examples/input-otp/basic.vue",
+        "source": "docs/components/input-otp.md"
+      },
+      {
+        "key": "examples/input-otp/states.vue",
+        "source": "docs/components/input-otp.md"
+      }
+    ],
+    "/components/list": [
+      {
+        "key": "examples/list/basic.vue",
+        "source": "docs/components/list.md"
+      }
+    ],
+    "/components/menu": [
+      {
+        "key": "examples/menu/basic.vue",
+        "source": "docs/components/menu.md"
+      },
+      {
+        "key": "examples/menu/orientation.vue",
+        "source": "docs/components/menu.md"
+      }
+    ],
+    "/components/menubar": [
+      {
+        "key": "examples/menubar/basic.vue",
+        "source": "docs/components/menubar.md"
+      },
+      {
+        "key": "examples/menubar/grouped.vue",
+        "source": "docs/components/menubar.md"
+      }
+    ],
+    "/components/message": [
+      {
+        "key": "examples/message/basic.vue",
+        "source": "docs/components/message.md"
+      },
+      {
+        "key": "examples/message/tones.vue",
+        "source": "docs/components/message.md"
+      },
+      {
+        "key": "examples/message/variants.vue",
+        "source": "docs/components/message.md"
+      },
+      {
+        "key": "examples/message/sizes.vue",
+        "source": "docs/components/message.md"
+      },
+      {
+        "key": "examples/message/closable.vue",
+        "source": "docs/components/message.md"
+      }
+    ],
+    "/components/multi-select": [
+      {
+        "key": "examples/multi-select/basic.vue",
+        "source": "docs/components/multi-select.md"
+      },
+      {
+        "key": "examples/multi-select/object-options.vue",
+        "source": "docs/components/multi-select.md"
+      },
+      {
+        "key": "examples/multi-select/clear.vue",
+        "source": "docs/components/multi-select.md"
+      },
+      {
+        "key": "examples/multi-select/option-slot.vue",
+        "source": "docs/components/multi-select.md"
+      },
+      {
+        "key": "examples/multi-select/states.vue",
+        "source": "docs/components/multi-select.md"
+      }
+    ],
+    "/components/nav-bar": [
+      {
+        "key": "examples/nav-bar/basic.vue",
+        "source": "docs/components/nav-bar.md"
+      }
+    ],
+    "/components/navigation-menu": [
+      {
+        "key": "examples/navigation-menu/basic.vue",
+        "source": "docs/components/navigation-menu.md"
+      },
+      {
+        "key": "examples/navigation-menu/panel.vue",
+        "source": "docs/components/navigation-menu.md"
+      }
+    ],
+    "/components/notice-bar": [
+      {
+        "key": "examples/notice-bar/basic.vue",
+        "source": "docs/components/notice-bar.md"
+      }
+    ],
+    "/components/paginator": [
+      {
+        "key": "examples/paginator/basic.vue",
+        "source": "docs/components/paginator.md"
+      },
+      {
+        "key": "examples/paginator/edges.vue",
+        "source": "docs/components/paginator.md"
+      },
+      {
+        "key": "examples/paginator/states.vue",
+        "source": "docs/components/paginator.md"
+      },
+      {
+        "key": "examples/paginator/rows-per-page.vue",
+        "source": "docs/components/paginator.md"
+      },
+      {
+        "key": "examples/paginator/report.vue",
+        "source": "docs/components/paginator.md"
+      }
+    ],
+    "/components/password": [
+      {
+        "key": "examples/password/basic.vue",
+        "source": "docs/components/password.md"
+      },
+      {
+        "key": "examples/password/states.vue",
+        "source": "docs/components/password.md"
+      },
+      {
+        "key": "examples/password/feedback.vue",
+        "source": "docs/components/password.md"
+      }
+    ],
+    "/components/picker": [
+      {
+        "key": "examples/picker/basic.vue",
+        "source": "docs/components/picker.md"
+      },
+      {
+        "key": "examples/picker/multi.vue",
+        "source": "docs/components/picker.md"
+      }
+    ],
+    "/components/pinch-zoom": [
+      {
+        "key": "examples/pinch-zoom/basic.vue",
+        "source": "docs/components/pinch-zoom.md"
+      },
+      {
+        "key": "examples/pinch-zoom/controlled.vue",
+        "source": "docs/components/pinch-zoom.md"
+      }
+    ],
+    "/components/popconfirm": [
+      {
+        "key": "examples/popconfirm/basic.vue",
+        "source": "docs/components/popconfirm.md"
+      },
+      {
+        "key": "examples/popconfirm/async.vue",
+        "source": "docs/components/popconfirm.md"
+      }
+    ],
+    "/components/popover": [
+      {
+        "key": "examples/popover/basic.vue",
+        "source": "docs/components/popover.md"
+      },
+      {
+        "key": "examples/popover/placement.vue",
+        "source": "docs/components/popover.md"
+      },
+      {
+        "key": "examples/popover/rich.vue",
+        "source": "docs/components/popover.md"
+      },
+      {
+        "key": "examples/popover/anchor.vue",
+        "source": "docs/components/popover.md"
+      }
+    ],
+    "/components/progress-bar": [
+      {
+        "key": "examples/progress-bar/basic.vue",
+        "source": "docs/components/progress-bar.md"
+      },
+      {
+        "key": "examples/progress-bar/states.vue",
+        "source": "docs/components/progress-bar.md"
+      },
+      {
+        "key": "examples/progress-bar/sizes.vue",
+        "source": "docs/components/progress-bar.md"
+      }
+    ],
+    "/components/progress-spinner": [
+      {
+        "key": "examples/progress-spinner/basic.vue",
+        "source": "docs/components/progress-spinner.md"
+      },
+      {
+        "key": "examples/progress-spinner/sizes.vue",
+        "source": "docs/components/progress-spinner.md"
+      },
+      {
+        "key": "examples/progress-spinner/stroke.vue",
+        "source": "docs/components/progress-spinner.md"
+      },
+      {
+        "key": "examples/progress-spinner/states.vue",
+        "source": "docs/components/progress-spinner.md"
+      }
+    ],
+    "/components/pull-refresh": [
+      {
+        "key": "examples/pull-refresh/basic.vue",
+        "source": "docs/components/pull-refresh.md"
+      }
+    ],
+    "/components/qrcode": [
+      {
+        "key": "examples/qrcode/basic.vue",
+        "source": "docs/components/qrcode.md"
+      },
+      {
+        "key": "examples/qrcode/icon.vue",
+        "source": "docs/components/qrcode.md"
+      },
+      {
+        "key": "examples/qrcode/size-level.vue",
+        "source": "docs/components/qrcode.md"
+      }
+    ],
+    "/components/radio-group": [
+      {
+        "key": "examples/radio-group/basic.vue",
+        "source": "docs/components/radio-group.md"
+      },
+      {
+        "key": "examples/radio-group/states.vue",
+        "source": "docs/components/radio-group.md"
+      },
+      {
+        "key": "examples/radio-group/horizontal.vue",
+        "source": "docs/components/radio-group.md"
+      },
+      {
+        "key": "examples/radio-group/sizes.vue",
+        "source": "docs/components/radio-group.md"
+      }
+    ],
+    "/components/rating": [
+      {
+        "key": "examples/rating/basic.vue",
+        "source": "docs/components/rating.md"
+      }
+    ],
+    "/components/result": [
+      {
+        "key": "examples/result/basic.vue",
+        "source": "docs/components/result.md"
+      },
+      {
+        "key": "examples/result/statuses.vue",
+        "source": "docs/components/result.md"
+      }
+    ],
+    "/components/rich-text-editor": [
+      {
+        "key": "examples/rich-text-editor/basic.vue",
+        "source": "docs/components/rich-text-editor.md"
+      },
+      {
+        "key": "examples/rich-text-editor/upload.vue",
+        "source": "docs/components/rich-text-editor.md"
+      }
+    ],
+    "/components/row": [
+      {
+        "key": "examples/row/basic.vue",
+        "source": "docs/components/row.md"
+      },
+      {
+        "key": "examples/row/gutter.vue",
+        "source": "docs/components/row.md"
+      }
+    ],
+    "/components/search-bar": [
+      {
+        "key": "examples/search-bar/basic.vue",
+        "source": "docs/components/search-bar.md"
+      }
+    ],
+    "/components/select": [
+      {
+        "key": "examples/select/basic.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/object-options.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/clear.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/option-slot.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/value-slot.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/sizes.vue",
+        "source": "docs/components/select.md"
+      },
+      {
+        "key": "examples/select/states.vue",
+        "source": "docs/components/select.md"
+      }
+    ],
+    "/components/select-button": [
+      {
+        "key": "examples/select-button/basic.vue",
+        "source": "docs/components/select-button.md"
+      },
+      {
+        "key": "examples/select-button/object-options.vue",
+        "source": "docs/components/select-button.md"
+      },
+      {
+        "key": "examples/select-button/multiple.vue",
+        "source": "docs/components/select-button.md"
+      },
+      {
+        "key": "examples/select-button/states.vue",
+        "source": "docs/components/select-button.md"
+      },
+      {
+        "key": "examples/select-button/icon.vue",
+        "source": "docs/components/select-button.md"
+      }
+    ],
+    "/components/skeleton": [
+      {
+        "key": "examples/skeleton/basic.vue",
+        "source": "docs/components/skeleton.md"
+      },
+      {
+        "key": "examples/skeleton/shapes.vue",
+        "source": "docs/components/skeleton.md"
+      },
+      {
+        "key": "examples/skeleton/animation.vue",
+        "source": "docs/components/skeleton.md"
+      }
+    ],
+    "/components/slider": [
+      {
+        "key": "examples/slider/basic.vue",
+        "source": "docs/components/slider.md"
+      },
+      {
+        "key": "examples/slider/range.vue",
+        "source": "docs/components/slider.md"
+      },
+      {
+        "key": "examples/slider/vertical.vue",
+        "source": "docs/components/slider.md"
+      },
+      {
+        "key": "examples/slider/states.vue",
+        "source": "docs/components/slider.md"
+      }
+    ],
+    "/components/split-button": [
+      {
+        "key": "examples/split-button/basic.vue",
+        "source": "docs/components/split-button.md"
+      },
+      {
+        "key": "examples/split-button/options.vue",
+        "source": "docs/components/split-button.md"
+      }
+    ],
+    "/components/splitter": [
+      {
+        "key": "examples/splitter/basic.vue",
+        "source": "docs/components/splitter.md"
+      },
+      {
+        "key": "examples/splitter/vertical.vue",
+        "source": "docs/components/splitter.md"
+      },
+      {
+        "key": "examples/splitter/nested.vue",
+        "source": "docs/components/splitter.md"
+      },
+      {
+        "key": "examples/splitter/controlled.vue",
+        "source": "docs/components/splitter.md"
+      }
+    ],
+    "/components/statistic": [
+      {
+        "key": "examples/statistic/basic.vue",
+        "source": "docs/components/statistic.md"
+      }
+    ],
+    "/components/stepper": [
+      {
+        "key": "examples/stepper/basic.vue",
+        "source": "docs/components/stepper.md"
+      },
+      {
+        "key": "examples/stepper/vertical.vue",
+        "source": "docs/components/stepper.md"
+      },
+      {
+        "key": "examples/stepper/states.vue",
+        "source": "docs/components/stepper.md"
+      }
+    ],
+    "/components/sticky": [
+      {
+        "key": "examples/sticky/basic.vue",
+        "source": "docs/components/sticky.md"
+      },
+      {
+        "key": "examples/sticky/in-container.vue",
+        "source": "docs/components/sticky.md"
+      }
+    ],
+    "/components/swipe-action": [
+      {
+        "key": "examples/swipe-action/basic.vue",
+        "source": "docs/components/swipe-action.md"
+      },
+      {
+        "key": "examples/swipe-action/controlled.vue",
+        "source": "docs/components/swipe-action.md"
+      },
+      {
+        "key": "examples/swipe-action/disabled.vue",
+        "source": "docs/components/swipe-action.md"
+      }
+    ],
+    "/components/switch": [
+      {
+        "key": "examples/switch/basic.vue",
+        "source": "docs/components/switch.md"
+      },
+      {
+        "key": "examples/switch/states.vue",
+        "source": "docs/components/switch.md"
+      }
+    ],
+    "/components/tabbar": [
+      {
+        "key": "examples/tabbar/basic.vue",
+        "source": "docs/components/tabbar.md"
+      }
+    ],
+    "/components/tabs": [
+      {
+        "key": "examples/tabs/basic.vue",
+        "source": "docs/components/tabs.md"
+      },
+      {
+        "key": "examples/tabs/vertical.vue",
+        "source": "docs/components/tabs.md"
+      },
+      {
+        "key": "examples/tabs/states.vue",
+        "source": "docs/components/tabs.md"
+      }
+    ],
+    "/components/tag": [
+      {
+        "key": "examples/tag/basic.vue",
+        "source": "docs/components/tag.md"
+      },
+      {
+        "key": "examples/tag/tones.vue",
+        "source": "docs/components/tag.md"
+      },
+      {
+        "key": "examples/tag/variants.vue",
+        "source": "docs/components/tag.md"
+      },
+      {
+        "key": "examples/tag/closable.vue",
+        "source": "docs/components/tag.md"
+      }
+    ],
+    "/components/tag-group": [
+      {
+        "key": "examples/tag-group/basic.vue",
+        "source": "docs/components/tag-group.md"
+      },
+      {
+        "key": "examples/tag-group/removable.vue",
+        "source": "docs/components/tag-group.md"
+      }
+    ],
+    "/components/tags-input": [
+      {
+        "key": "examples/tags-input/basic.vue",
+        "source": "docs/components/tags-input.md"
+      },
+      {
+        "key": "examples/tags-input/limits.vue",
+        "source": "docs/components/tags-input.md"
+      },
+      {
+        "key": "examples/tags-input/form.vue",
+        "source": "docs/components/tags-input.md"
+      }
+    ],
+    "/components/textarea": [
+      {
+        "key": "examples/textarea/basic.vue",
+        "source": "docs/components/textarea.md"
+      },
+      {
+        "key": "examples/textarea/sizes.vue",
+        "source": "docs/components/textarea.md"
+      },
+      {
+        "key": "examples/textarea/auto-resize.vue",
+        "source": "docs/components/textarea.md"
+      },
+      {
+        "key": "examples/textarea/states.vue",
+        "source": "docs/components/textarea.md"
+      }
+    ],
+    "/components/time-picker": [
+      {
+        "key": "examples/time-picker/basic.vue",
+        "source": "docs/components/time-picker.md"
+      },
+      {
+        "key": "examples/time-picker/modes.vue",
+        "source": "docs/components/time-picker.md"
+      }
+    ],
+    "/components/timeline": [
+      {
+        "key": "examples/timeline/basic.vue",
+        "source": "docs/components/timeline.md"
+      }
+    ],
+    "/components/toast": [
+      {
+        "key": "examples/toast/basic.vue",
+        "source": "docs/components/toast.md"
+      },
+      {
+        "key": "examples/toast/tones.vue",
+        "source": "docs/components/toast.md"
+      },
+      {
+        "key": "examples/toast/position.vue",
+        "source": "docs/components/toast.md"
+      },
+      {
+        "key": "examples/toast/action.vue",
+        "source": "docs/components/toast.md"
+      }
+    ],
+    "/components/toggle-button": [
+      {
+        "key": "examples/toggle-button/basic.vue",
+        "source": "docs/components/toggle-button.md"
+      },
+      {
+        "key": "examples/toggle-button/icon.vue",
+        "source": "docs/components/toggle-button.md"
+      },
+      {
+        "key": "examples/toggle-button/labels.vue",
+        "source": "docs/components/toggle-button.md"
+      },
+      {
+        "key": "examples/toggle-button/sizes.vue",
+        "source": "docs/components/toggle-button.md"
+      },
+      {
+        "key": "examples/toggle-button/states.vue",
+        "source": "docs/components/toggle-button.md"
+      }
+    ],
+    "/components/toolbar": [
+      {
+        "key": "examples/toolbar/basic.vue",
+        "source": "docs/components/toolbar.md"
+      },
+      {
+        "key": "examples/toolbar/toggle.vue",
+        "source": "docs/components/toolbar.md"
+      },
+      {
+        "key": "examples/toolbar/vertical.vue",
+        "source": "docs/components/toolbar.md"
+      },
+      {
+        "key": "examples/toolbar/zones.vue",
+        "source": "docs/components/toolbar.md"
+      }
+    ],
+    "/components/tooltip": [
+      {
+        "key": "examples/tooltip/basic.vue",
+        "source": "docs/components/tooltip.md"
+      },
+      {
+        "key": "examples/tooltip/built-in.vue",
+        "source": "docs/components/tooltip.md"
+      },
+      {
+        "key": "examples/tooltip/placement.vue",
+        "source": "docs/components/tooltip.md"
+      }
+    ],
+    "/components/tour": [
+      {
+        "key": "examples/tour/basic.vue",
+        "source": "docs/components/tour.md"
+      },
+      {
+        "key": "examples/tour/controlled.vue",
+        "source": "docs/components/tour.md"
+      },
+      {
+        "key": "examples/tour/custom.vue",
+        "source": "docs/components/tour.md"
+      },
+      {
+        "key": "examples/tour/mask-off.vue",
+        "source": "docs/components/tour.md"
+      }
+    ],
+    "/components/transfer": [
+      {
+        "key": "examples/transfer/basic.vue",
+        "source": "docs/components/transfer.md"
+      }
+    ],
+    "/components/tree": [
+      {
+        "key": "examples/tree/basic.vue",
+        "source": "docs/components/tree.md"
+      },
+      {
+        "key": "examples/tree/multiple.vue",
+        "source": "docs/components/tree.md"
+      }
+    ],
+    "/components/tree-select": [
+      {
+        "key": "examples/tree-select/basic.vue",
+        "source": "docs/components/tree-select.md"
+      },
+      {
+        "key": "examples/tree-select/multiple.vue",
+        "source": "docs/components/tree-select.md"
+      }
+    ],
+    "/components/tree-virtualizer": [
+      {
+        "key": "examples/tree-virtualizer/basic.vue",
+        "source": "docs/components/tree-virtualizer.md"
+      },
+      {
+        "key": "examples/tree-virtualizer/large.vue",
+        "source": "docs/components/tree-virtualizer.md"
+      }
+    ],
+    "/components/watermark": [
+      {
+        "key": "examples/watermark/basic.vue",
+        "source": "docs/components/watermark.md"
+      },
+      {
+        "key": "examples/watermark/image.vue",
+        "source": "docs/components/watermark.md"
+      }
+    ],
+    "/design/theming": [
+      {
+        "key": "examples/theming/motion.vue",
+        "source": "docs/design/theming.md"
+      }
+    ],
+    "/en-US/components/accordion": [
+      {
+        "key": "i18n/en-US/examples/accordion/basic.vue",
+        "source": "docs/i18n/en-US/components/accordion.md"
+      },
+      {
+        "key": "i18n/en-US/examples/accordion/multiple.vue",
+        "source": "docs/i18n/en-US/components/accordion.md"
+      },
+      {
+        "key": "i18n/en-US/examples/accordion/states.vue",
+        "source": "docs/i18n/en-US/components/accordion.md"
+      }
+    ],
+    "/en-US/components/action-sheet": [
+      {
+        "key": "i18n/en-US/examples/action-sheet/basic.vue",
+        "source": "docs/i18n/en-US/components/action-sheet.md"
+      }
+    ],
+    "/en-US/components/alert": [
+      {
+        "key": "i18n/en-US/examples/alert/basic.vue",
+        "source": "docs/i18n/en-US/components/alert.md"
+      },
+      {
+        "key": "i18n/en-US/examples/alert/variants.vue",
+        "source": "docs/i18n/en-US/components/alert.md"
+      }
+    ],
+    "/en-US/components/anchor": [
+      {
+        "key": "i18n/en-US/examples/anchor/basic.vue",
+        "source": "docs/i18n/en-US/components/anchor.md"
+      },
+      {
+        "key": "i18n/en-US/examples/anchor/container.vue",
+        "source": "docs/i18n/en-US/components/anchor.md"
+      },
+      {
+        "key": "i18n/en-US/examples/anchor/nested.vue",
+        "source": "docs/i18n/en-US/components/anchor.md"
+      }
+    ],
+    "/en-US/components/auto-complete": [
+      {
+        "key": "i18n/en-US/examples/auto-complete/basic.vue",
+        "source": "docs/i18n/en-US/components/auto-complete.md"
+      },
+      {
+        "key": "i18n/en-US/examples/auto-complete/async.vue",
+        "source": "docs/i18n/en-US/components/auto-complete.md"
+      },
+      {
+        "key": "i18n/en-US/examples/auto-complete/multiple.vue",
+        "source": "docs/i18n/en-US/components/auto-complete.md"
+      }
+    ],
+    "/en-US/components/avatar": [
+      {
+        "key": "i18n/en-US/examples/avatar/basic.vue",
+        "source": "docs/i18n/en-US/components/avatar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/avatar/sizes.vue",
+        "source": "docs/i18n/en-US/components/avatar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/avatar/fallback.vue",
+        "source": "docs/i18n/en-US/components/avatar.md"
+      }
+    ],
+    "/en-US/components/back-top": [
+      {
+        "key": "i18n/en-US/examples/back-top/basic.vue",
+        "source": "docs/i18n/en-US/components/back-top.md"
+      }
+    ],
+    "/en-US/components/badge": [
+      {
+        "key": "examples/badge/basic.vue",
+        "source": "docs/i18n/en-US/components/badge.md"
+      },
+      {
+        "key": "examples/badge/tones.vue",
+        "source": "docs/i18n/en-US/components/badge.md"
+      },
+      {
+        "key": "examples/badge/max.vue",
+        "source": "docs/i18n/en-US/components/badge.md"
+      },
+      {
+        "key": "i18n/en-US/examples/badge/overlay.vue",
+        "source": "docs/i18n/en-US/components/badge.md"
+      }
+    ],
+    "/en-US/components/breadcrumb": [
+      {
+        "key": "i18n/en-US/examples/breadcrumb/basic.vue",
+        "source": "docs/i18n/en-US/components/breadcrumb.md"
+      },
+      {
+        "key": "i18n/en-US/examples/breadcrumb/separator.vue",
+        "source": "docs/i18n/en-US/components/breadcrumb.md"
+      }
+    ],
+    "/en-US/components/button": [
+      {
+        "key": "i18n/en-US/examples/button/basic.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/variants.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/tones.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/icon-only.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/rounded-icon.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/sizes.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/button/states.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "examples/button/badge.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/button/tooltip.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/button/wrap.vue",
+        "source": "docs/i18n/en-US/components/button.md"
+      }
+    ],
+    "/en-US/components/button-group": [
+      {
+        "key": "i18n/en-US/examples/button-group/basic.vue",
+        "source": "docs/i18n/en-US/components/button-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/button-group/variants.vue",
+        "source": "docs/i18n/en-US/components/button-group.md"
+      }
+    ],
+    "/en-US/components/calendar": [
+      {
+        "key": "i18n/en-US/examples/calendar/basic.vue",
+        "source": "docs/i18n/en-US/components/calendar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/calendar/min-max.vue",
+        "source": "docs/i18n/en-US/components/calendar.md"
+      }
+    ],
+    "/en-US/components/card": [
+      {
+        "key": "i18n/en-US/examples/card/basic.vue",
+        "source": "docs/i18n/en-US/components/card.md"
+      },
+      {
+        "key": "i18n/en-US/examples/card/variants.vue",
+        "source": "docs/i18n/en-US/components/card.md"
+      },
+      {
+        "key": "i18n/en-US/examples/card/padding.vue",
+        "source": "docs/i18n/en-US/components/card.md"
+      },
+      {
+        "key": "i18n/en-US/examples/card/slots.vue",
+        "source": "docs/i18n/en-US/components/card.md"
+      }
+    ],
+    "/en-US/components/carousel": [
+      {
+        "key": "i18n/en-US/examples/carousel/basic.vue",
+        "source": "docs/i18n/en-US/components/carousel.md"
+      },
+      {
+        "key": "i18n/en-US/examples/carousel/multiple.vue",
+        "source": "docs/i18n/en-US/components/carousel.md"
+      }
+    ],
+    "/en-US/components/cascader": [
+      {
+        "key": "i18n/en-US/examples/cascader/basic.vue",
+        "source": "docs/i18n/en-US/components/cascader.md"
+      }
+    ],
+    "/en-US/components/cell": [
+      {
+        "key": "i18n/en-US/examples/cell/basic.vue",
+        "source": "docs/i18n/en-US/components/cell.md"
+      },
+      {
+        "key": "i18n/en-US/examples/cell/slots.vue",
+        "source": "docs/i18n/en-US/components/cell.md"
+      }
+    ],
+    "/en-US/components/cell-group": [
+      {
+        "key": "i18n/en-US/examples/cell-group/basic.vue",
+        "source": "docs/i18n/en-US/components/cell-group.md"
+      }
+    ],
+    "/en-US/components/chart": [
+      {
+        "key": "i18n/en-US/examples/chart/basic.vue",
+        "source": "docs/i18n/en-US/components/chart.md"
+      },
+      {
+        "key": "i18n/en-US/examples/chart/themed.vue",
+        "source": "docs/i18n/en-US/components/chart.md"
+      },
+      {
+        "key": "i18n/en-US/examples/chart/locale.vue",
+        "source": "docs/i18n/en-US/components/chart.md"
+      }
+    ],
+    "/en-US/components/checkbox": [
+      {
+        "key": "i18n/en-US/examples/checkbox/basic.vue",
+        "source": "docs/i18n/en-US/components/checkbox.md"
+      },
+      {
+        "key": "i18n/en-US/examples/checkbox/states.vue",
+        "source": "docs/i18n/en-US/components/checkbox.md"
+      },
+      {
+        "key": "examples/checkbox/sizes.vue",
+        "source": "docs/i18n/en-US/components/checkbox.md"
+      },
+      {
+        "key": "i18n/en-US/examples/checkbox/group.vue",
+        "source": "docs/i18n/en-US/components/checkbox.md"
+      }
+    ],
+    "/en-US/components/checkbox-group": [
+      {
+        "key": "i18n/en-US/examples/checkbox-group/basic.vue",
+        "source": "docs/i18n/en-US/components/checkbox-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/checkbox-group/select-all.vue",
+        "source": "docs/i18n/en-US/components/checkbox-group.md"
+      }
+    ],
+    "/en-US/components/col": [
+      {
+        "key": "i18n/en-US/examples/row/basic.vue",
+        "source": "docs/i18n/en-US/components/col.md"
+      },
+      {
+        "key": "i18n/en-US/examples/col/offset-order.vue",
+        "source": "docs/i18n/en-US/components/col.md"
+      },
+      {
+        "key": "i18n/en-US/examples/col/responsive.vue",
+        "source": "docs/i18n/en-US/components/col.md"
+      }
+    ],
+    "/en-US/components/collapsible": [
+      {
+        "key": "i18n/en-US/examples/collapsible/basic.vue",
+        "source": "docs/i18n/en-US/components/collapsible.md"
+      },
+      {
+        "key": "i18n/en-US/examples/collapsible/controlled.vue",
+        "source": "docs/i18n/en-US/components/collapsible.md"
+      },
+      {
+        "key": "i18n/en-US/examples/collapsible/disabled.vue",
+        "source": "docs/i18n/en-US/components/collapsible.md"
+      },
+      {
+        "key": "i18n/en-US/examples/collapsible/custom-trigger.vue",
+        "source": "docs/i18n/en-US/components/collapsible.md"
+      }
+    ],
+    "/en-US/components/color-picker": [
+      {
+        "key": "i18n/en-US/examples/color-picker/basic.vue",
+        "source": "docs/i18n/en-US/components/color-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/color-picker/options.vue",
+        "source": "docs/i18n/en-US/components/color-picker.md"
+      }
+    ],
+    "/en-US/components/combobox": [
+      {
+        "key": "i18n/en-US/examples/combobox/basic.vue",
+        "source": "docs/i18n/en-US/components/combobox.md"
+      },
+      {
+        "key": "i18n/en-US/examples/combobox/object-options.vue",
+        "source": "docs/i18n/en-US/components/combobox.md"
+      },
+      {
+        "key": "i18n/en-US/examples/combobox/clear.vue",
+        "source": "docs/i18n/en-US/components/combobox.md"
+      },
+      {
+        "key": "i18n/en-US/examples/combobox/states.vue",
+        "source": "docs/i18n/en-US/components/combobox.md"
+      }
+    ],
+    "/en-US/components/confirm-dialog": [
+      {
+        "key": "i18n/en-US/examples/confirm-dialog/basic.vue",
+        "source": "docs/i18n/en-US/components/confirm-dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/confirm-dialog/tone.vue",
+        "source": "docs/i18n/en-US/components/confirm-dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/confirm-dialog/icon.vue",
+        "source": "docs/i18n/en-US/components/confirm-dialog.md"
+      }
+    ],
+    "/en-US/components/context-menu": [
+      {
+        "key": "i18n/en-US/examples/context-menu/basic.vue",
+        "source": "docs/i18n/en-US/components/context-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/context-menu/groups.vue",
+        "source": "docs/i18n/en-US/components/context-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/context-menu/disabled.vue",
+        "source": "docs/i18n/en-US/components/context-menu.md"
+      }
+    ],
+    "/en-US/components/countdown": [
+      {
+        "key": "i18n/en-US/examples/countdown/basic.vue",
+        "source": "docs/i18n/en-US/components/countdown.md"
+      }
+    ],
+    "/en-US/components/data-table": [
+      {
+        "key": "i18n/en-US/examples/data-table/basic.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/custom-cell.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/column-slots.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/sorting.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/sorting-multiple.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/grouping.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/grouping-expandable.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/row-expansion.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/selection.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/density.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/pagination.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/column-sizing.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/column-resizable.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/column-sizing-persist.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/scrollable.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/frozen.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/empty.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/striped.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      }
+    ],
+    "/en-US/components/data-view": [
+      {
+        "key": "i18n/en-US/examples/data-view/basic.vue",
+        "source": "docs/i18n/en-US/components/data-view.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-view/layouts.vue",
+        "source": "docs/i18n/en-US/components/data-view.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-view/states.vue",
+        "source": "docs/i18n/en-US/components/data-view.md"
+      }
+    ],
+    "/en-US/components/date-picker": [
+      {
+        "key": "i18n/en-US/examples/date-picker/basic.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/format.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/datetime.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/granular.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/granular-range.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/granular-year-range.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/date-picker/range.vue",
+        "source": "docs/i18n/en-US/components/date-picker.md"
+      }
+    ],
+    "/en-US/components/descriptions": [
+      {
+        "key": "i18n/en-US/examples/descriptions/basic.vue",
+        "source": "docs/i18n/en-US/components/descriptions.md"
+      },
+      {
+        "key": "i18n/en-US/examples/descriptions/layout.vue",
+        "source": "docs/i18n/en-US/components/descriptions.md"
+      }
+    ],
+    "/en-US/components/dialog": [
+      {
+        "key": "i18n/en-US/examples/dialog/basic.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dialog/sizes.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dialog/headerless.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dialog/breakpoints.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dialog/behaviors.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
+      }
+    ],
+    "/en-US/components/divider": [
+      {
+        "key": "i18n/en-US/examples/divider/basic.vue",
+        "source": "docs/i18n/en-US/components/divider.md"
+      },
+      {
+        "key": "i18n/en-US/examples/divider/with-content.vue",
+        "source": "docs/i18n/en-US/components/divider.md"
+      },
+      {
+        "key": "i18n/en-US/examples/divider/variants.vue",
+        "source": "docs/i18n/en-US/components/divider.md"
+      }
+    ],
+    "/en-US/components/drag-sort": [
+      {
+        "key": "i18n/en-US/examples/drag-sort/basic.vue",
+        "source": "docs/i18n/en-US/components/drag-sort.md"
+      }
+    ],
+    "/en-US/components/drawer": [
+      {
+        "key": "i18n/en-US/examples/drawer/basic.vue",
+        "source": "docs/i18n/en-US/components/drawer.md"
+      },
+      {
+        "key": "i18n/en-US/examples/drawer/positions.vue",
+        "source": "docs/i18n/en-US/components/drawer.md"
+      },
+      {
+        "key": "i18n/en-US/examples/drawer/custom-header.vue",
+        "source": "docs/i18n/en-US/components/drawer.md"
+      },
+      {
+        "key": "i18n/en-US/examples/drawer/behaviors.vue",
+        "source": "docs/i18n/en-US/components/drawer.md"
+      }
+    ],
+    "/en-US/components/dropdown-menu": [
+      {
+        "key": "i18n/en-US/examples/dropdown-menu/basic.vue",
+        "source": "docs/i18n/en-US/components/dropdown-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dropdown-menu/checkable.vue",
+        "source": "docs/i18n/en-US/components/dropdown-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dropdown-menu/model.vue",
+        "source": "docs/i18n/en-US/components/dropdown-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dropdown-menu/disabled.vue",
+        "source": "docs/i18n/en-US/components/dropdown-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dropdown-menu/modal.vue",
+        "source": "docs/i18n/en-US/components/dropdown-menu.md"
+      }
+    ],
+    "/en-US/components/editable": [
+      {
+        "key": "i18n/en-US/examples/editable/basic.vue",
+        "source": "docs/i18n/en-US/components/editable.md"
+      },
+      {
+        "key": "i18n/en-US/examples/editable/controlled.vue",
+        "source": "docs/i18n/en-US/components/editable.md"
+      }
+    ],
+    "/en-US/components/empty": [
+      {
+        "key": "i18n/en-US/examples/empty/basic.vue",
+        "source": "docs/i18n/en-US/components/empty.md"
+      },
+      {
+        "key": "i18n/en-US/examples/empty/image.vue",
+        "source": "docs/i18n/en-US/components/empty.md"
+      }
+    ],
+    "/en-US/components/file-upload": [
+      {
+        "key": "i18n/en-US/examples/file-upload/basic.vue",
+        "source": "docs/i18n/en-US/components/file-upload.md"
+      },
+      {
+        "key": "i18n/en-US/examples/file-upload/custom-upload.vue",
+        "source": "docs/i18n/en-US/components/file-upload.md"
+      },
+      {
+        "key": "i18n/en-US/examples/file-upload/multiple.vue",
+        "source": "docs/i18n/en-US/components/file-upload.md"
+      },
+      {
+        "key": "i18n/en-US/examples/file-upload/states.vue",
+        "source": "docs/i18n/en-US/components/file-upload.md"
+      }
+    ],
+    "/en-US/components/float-label": [
+      {
+        "key": "i18n/en-US/examples/float-label/basic.vue",
+        "source": "docs/i18n/en-US/components/float-label.md"
+      },
+      {
+        "key": "i18n/en-US/examples/float-label/with-select.vue",
+        "source": "docs/i18n/en-US/components/float-label.md"
+      },
+      {
+        "key": "i18n/en-US/examples/float-label/in.vue",
+        "source": "docs/i18n/en-US/components/float-label.md"
+      }
+    ],
+    "/en-US/components/form": [
+      {
+        "key": "i18n/en-US/examples/form/basic.vue",
+        "source": "docs/i18n/en-US/components/form.md"
+      },
+      {
+        "key": "i18n/en-US/examples/form/builtin-validation.vue",
+        "source": "docs/i18n/en-US/components/form.md"
+      },
+      {
+        "key": "i18n/en-US/examples/form/validation.vue",
+        "source": "docs/i18n/en-US/components/form.md"
+      }
+    ],
+    "/en-US/components/hover-card": [
+      {
+        "key": "i18n/en-US/examples/hover-card/basic.vue",
+        "source": "docs/i18n/en-US/components/hover-card.md"
+      },
+      {
+        "key": "i18n/en-US/examples/hover-card/delay.vue",
+        "source": "docs/i18n/en-US/components/hover-card.md"
+      }
+    ],
+    "/en-US/components/icons": [
+      {
+        "key": "i18n/en-US/examples/icons/basic.vue",
+        "source": "docs/i18n/en-US/components/icons.md"
+      },
+      {
+        "key": "i18n/en-US/examples/icons/sizing.vue",
+        "source": "docs/i18n/en-US/components/icons.md"
+      },
+      {
+        "key": "i18n/en-US/examples/icons/registry.vue",
+        "source": "docs/i18n/en-US/components/icons.md"
+      },
+      {
+        "key": "i18n/en-US/examples/icons/gallery.vue",
+        "source": "docs/i18n/en-US/components/icons.md"
+      },
+      {
+        "key": "i18n/en-US/examples/icons/in-components.vue",
+        "source": "docs/i18n/en-US/components/icons.md"
+      }
+    ],
+    "/en-US/components/image": [
+      {
+        "key": "i18n/en-US/examples/image/basic.vue",
+        "source": "docs/i18n/en-US/components/image.md"
+      },
+      {
+        "key": "i18n/en-US/examples/image/lazy.vue",
+        "source": "docs/i18n/en-US/components/image.md"
+      },
+      {
+        "key": "i18n/en-US/examples/image/states.vue",
+        "source": "docs/i18n/en-US/components/image.md"
+      },
+      {
+        "key": "i18n/en-US/examples/image/preview.vue",
+        "source": "docs/i18n/en-US/components/image.md"
+      }
+    ],
+    "/en-US/components/infinite-scroll": [
+      {
+        "key": "i18n/en-US/examples/infinite-scroll/basic.vue",
+        "source": "docs/i18n/en-US/components/infinite-scroll.md"
+      }
+    ],
+    "/en-US/components/input": [
+      {
+        "key": "i18n/en-US/examples/input/basic.vue",
+        "source": "docs/i18n/en-US/components/input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input/sizes.vue",
+        "source": "docs/i18n/en-US/components/input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input/states.vue",
+        "source": "docs/i18n/en-US/components/input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input/clearable.vue",
+        "source": "docs/i18n/en-US/components/input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input/slots.vue",
+        "source": "docs/i18n/en-US/components/input.md"
+      }
+    ],
+    "/en-US/components/input-group": [
+      {
+        "key": "i18n/en-US/examples/input-group/basic.vue",
+        "source": "docs/i18n/en-US/components/input-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-group/with-select.vue",
+        "source": "docs/i18n/en-US/components/input-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-group/vertical.vue",
+        "source": "docs/i18n/en-US/components/input-group.md"
+      }
+    ],
+    "/en-US/components/input-number": [
+      {
+        "key": "i18n/en-US/examples/input-number/basic.vue",
+        "source": "docs/i18n/en-US/components/input-number.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-number/sizes.vue",
+        "source": "docs/i18n/en-US/components/input-number.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-number/step.vue",
+        "source": "docs/i18n/en-US/components/input-number.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-number/format.vue",
+        "source": "docs/i18n/en-US/components/input-number.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-number/states.vue",
+        "source": "docs/i18n/en-US/components/input-number.md"
+      }
+    ],
+    "/en-US/components/input-otp": [
+      {
+        "key": "i18n/en-US/examples/input-otp/basic.vue",
+        "source": "docs/i18n/en-US/components/input-otp.md"
+      },
+      {
+        "key": "i18n/en-US/examples/input-otp/states.vue",
+        "source": "docs/i18n/en-US/components/input-otp.md"
+      }
+    ],
+    "/en-US/components/list": [
+      {
+        "key": "i18n/en-US/examples/list/basic.vue",
+        "source": "docs/i18n/en-US/components/list.md"
+      }
+    ],
+    "/en-US/components/menu": [
+      {
+        "key": "i18n/en-US/examples/menu/basic.vue",
+        "source": "docs/i18n/en-US/components/menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/menu/orientation.vue",
+        "source": "docs/i18n/en-US/components/menu.md"
+      }
+    ],
+    "/en-US/components/menubar": [
+      {
+        "key": "i18n/en-US/examples/menubar/basic.vue",
+        "source": "docs/i18n/en-US/components/menubar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/menubar/grouped.vue",
+        "source": "docs/i18n/en-US/components/menubar.md"
+      }
+    ],
+    "/en-US/components/message": [
+      {
+        "key": "i18n/en-US/examples/message/basic.vue",
+        "source": "docs/i18n/en-US/components/message.md"
+      },
+      {
+        "key": "i18n/en-US/examples/message/tones.vue",
+        "source": "docs/i18n/en-US/components/message.md"
+      },
+      {
+        "key": "i18n/en-US/examples/message/variants.vue",
+        "source": "docs/i18n/en-US/components/message.md"
+      },
+      {
+        "key": "i18n/en-US/examples/message/sizes.vue",
+        "source": "docs/i18n/en-US/components/message.md"
+      },
+      {
+        "key": "i18n/en-US/examples/message/closable.vue",
+        "source": "docs/i18n/en-US/components/message.md"
+      }
+    ],
+    "/en-US/components/multi-select": [
+      {
+        "key": "i18n/en-US/examples/multi-select/basic.vue",
+        "source": "docs/i18n/en-US/components/multi-select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/multi-select/object-options.vue",
+        "source": "docs/i18n/en-US/components/multi-select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/multi-select/clear.vue",
+        "source": "docs/i18n/en-US/components/multi-select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/multi-select/option-slot.vue",
+        "source": "docs/i18n/en-US/components/multi-select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/multi-select/states.vue",
+        "source": "docs/i18n/en-US/components/multi-select.md"
+      }
+    ],
+    "/en-US/components/nav-bar": [
+      {
+        "key": "i18n/en-US/examples/nav-bar/basic.vue",
+        "source": "docs/i18n/en-US/components/nav-bar.md"
+      }
+    ],
+    "/en-US/components/navigation-menu": [
+      {
+        "key": "i18n/en-US/examples/navigation-menu/basic.vue",
+        "source": "docs/i18n/en-US/components/navigation-menu.md"
+      },
+      {
+        "key": "i18n/en-US/examples/navigation-menu/panel.vue",
+        "source": "docs/i18n/en-US/components/navigation-menu.md"
+      }
+    ],
+    "/en-US/components/notice-bar": [
+      {
+        "key": "i18n/en-US/examples/notice-bar/basic.vue",
+        "source": "docs/i18n/en-US/components/notice-bar.md"
+      }
+    ],
+    "/en-US/components/paginator": [
+      {
+        "key": "i18n/en-US/examples/paginator/basic.vue",
+        "source": "docs/i18n/en-US/components/paginator.md"
+      },
+      {
+        "key": "i18n/en-US/examples/paginator/edges.vue",
+        "source": "docs/i18n/en-US/components/paginator.md"
+      },
+      {
+        "key": "examples/paginator/states.vue",
+        "source": "docs/i18n/en-US/components/paginator.md"
+      },
+      {
+        "key": "i18n/en-US/examples/paginator/rows-per-page.vue",
+        "source": "docs/i18n/en-US/components/paginator.md"
+      },
+      {
+        "key": "i18n/en-US/examples/paginator/report.vue",
+        "source": "docs/i18n/en-US/components/paginator.md"
+      }
+    ],
+    "/en-US/components/password": [
+      {
+        "key": "i18n/en-US/examples/password/basic.vue",
+        "source": "docs/i18n/en-US/components/password.md"
+      },
+      {
+        "key": "i18n/en-US/examples/password/states.vue",
+        "source": "docs/i18n/en-US/components/password.md"
+      },
+      {
+        "key": "i18n/en-US/examples/password/feedback.vue",
+        "source": "docs/i18n/en-US/components/password.md"
+      }
+    ],
+    "/en-US/components/picker": [
+      {
+        "key": "i18n/en-US/examples/picker/basic.vue",
+        "source": "docs/i18n/en-US/components/picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/picker/multi.vue",
+        "source": "docs/i18n/en-US/components/picker.md"
+      }
+    ],
+    "/en-US/components/pinch-zoom": [
+      {
+        "key": "i18n/en-US/examples/pinch-zoom/basic.vue",
+        "source": "docs/i18n/en-US/components/pinch-zoom.md"
+      },
+      {
+        "key": "i18n/en-US/examples/pinch-zoom/controlled.vue",
+        "source": "docs/i18n/en-US/components/pinch-zoom.md"
+      }
+    ],
+    "/en-US/components/popconfirm": [
+      {
+        "key": "i18n/en-US/examples/popconfirm/basic.vue",
+        "source": "docs/i18n/en-US/components/popconfirm.md"
+      },
+      {
+        "key": "i18n/en-US/examples/popconfirm/async.vue",
+        "source": "docs/i18n/en-US/components/popconfirm.md"
+      }
+    ],
+    "/en-US/components/popover": [
+      {
+        "key": "i18n/en-US/examples/popover/basic.vue",
+        "source": "docs/i18n/en-US/components/popover.md"
+      },
+      {
+        "key": "i18n/en-US/examples/popover/placement.vue",
+        "source": "docs/i18n/en-US/components/popover.md"
+      },
+      {
+        "key": "i18n/en-US/examples/popover/rich.vue",
+        "source": "docs/i18n/en-US/components/popover.md"
+      },
+      {
+        "key": "i18n/en-US/examples/popover/anchor.vue",
+        "source": "docs/i18n/en-US/components/popover.md"
+      }
+    ],
+    "/en-US/components/progress-bar": [
+      {
+        "key": "i18n/en-US/examples/progress-bar/basic.vue",
+        "source": "docs/i18n/en-US/components/progress-bar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/progress-bar/states.vue",
+        "source": "docs/i18n/en-US/components/progress-bar.md"
+      },
+      {
+        "key": "examples/progress-bar/sizes.vue",
+        "source": "docs/i18n/en-US/components/progress-bar.md"
+      }
+    ],
+    "/en-US/components/progress-spinner": [
+      {
+        "key": "i18n/en-US/examples/progress-spinner/basic.vue",
+        "source": "docs/i18n/en-US/components/progress-spinner.md"
+      },
+      {
+        "key": "examples/progress-spinner/sizes.vue",
+        "source": "docs/i18n/en-US/components/progress-spinner.md"
+      },
+      {
+        "key": "examples/progress-spinner/stroke.vue",
+        "source": "docs/i18n/en-US/components/progress-spinner.md"
+      },
+      {
+        "key": "i18n/en-US/examples/progress-spinner/states.vue",
+        "source": "docs/i18n/en-US/components/progress-spinner.md"
+      }
+    ],
+    "/en-US/components/pull-refresh": [
+      {
+        "key": "i18n/en-US/examples/pull-refresh/basic.vue",
+        "source": "docs/i18n/en-US/components/pull-refresh.md"
+      }
+    ],
+    "/en-US/components/qrcode": [
+      {
+        "key": "i18n/en-US/examples/qrcode/basic.vue",
+        "source": "docs/i18n/en-US/components/qrcode.md"
+      },
+      {
+        "key": "i18n/en-US/examples/qrcode/icon.vue",
+        "source": "docs/i18n/en-US/components/qrcode.md"
+      },
+      {
+        "key": "i18n/en-US/examples/qrcode/size-level.vue",
+        "source": "docs/i18n/en-US/components/qrcode.md"
+      }
+    ],
+    "/en-US/components/radio-group": [
+      {
+        "key": "i18n/en-US/examples/radio-group/basic.vue",
+        "source": "docs/i18n/en-US/components/radio-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/radio-group/states.vue",
+        "source": "docs/i18n/en-US/components/radio-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/radio-group/horizontal.vue",
+        "source": "docs/i18n/en-US/components/radio-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/radio-group/sizes.vue",
+        "source": "docs/i18n/en-US/components/radio-group.md"
+      }
+    ],
+    "/en-US/components/rating": [
+      {
+        "key": "i18n/en-US/examples/rating/basic.vue",
+        "source": "docs/i18n/en-US/components/rating.md"
+      }
+    ],
+    "/en-US/components/result": [
+      {
+        "key": "i18n/en-US/examples/result/basic.vue",
+        "source": "docs/i18n/en-US/components/result.md"
+      },
+      {
+        "key": "i18n/en-US/examples/result/statuses.vue",
+        "source": "docs/i18n/en-US/components/result.md"
+      }
+    ],
+    "/en-US/components/rich-text-editor": [
+      {
+        "key": "i18n/en-US/examples/rich-text-editor/basic.vue",
+        "source": "docs/i18n/en-US/components/rich-text-editor.md"
+      },
+      {
+        "key": "i18n/en-US/examples/rich-text-editor/upload.vue",
+        "source": "docs/i18n/en-US/components/rich-text-editor.md"
+      }
+    ],
+    "/en-US/components/row": [
+      {
+        "key": "i18n/en-US/examples/row/basic.vue",
+        "source": "docs/i18n/en-US/components/row.md"
+      },
+      {
+        "key": "i18n/en-US/examples/row/gutter.vue",
+        "source": "docs/i18n/en-US/components/row.md"
+      }
+    ],
+    "/en-US/components/search-bar": [
+      {
+        "key": "i18n/en-US/examples/search-bar/basic.vue",
+        "source": "docs/i18n/en-US/components/search-bar.md"
+      }
+    ],
+    "/en-US/components/select": [
+      {
+        "key": "i18n/en-US/examples/select/basic.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/object-options.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/clear.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/option-slot.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/value-slot.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/sizes.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select/states.vue",
+        "source": "docs/i18n/en-US/components/select.md"
+      }
+    ],
+    "/en-US/components/select-button": [
+      {
+        "key": "i18n/en-US/examples/select-button/basic.vue",
+        "source": "docs/i18n/en-US/components/select-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select-button/object-options.vue",
+        "source": "docs/i18n/en-US/components/select-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select-button/multiple.vue",
+        "source": "docs/i18n/en-US/components/select-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select-button/states.vue",
+        "source": "docs/i18n/en-US/components/select-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/select-button/icon.vue",
+        "source": "docs/i18n/en-US/components/select-button.md"
+      }
+    ],
+    "/en-US/components/skeleton": [
+      {
+        "key": "examples/skeleton/basic.vue",
+        "source": "docs/i18n/en-US/components/skeleton.md"
+      },
+      {
+        "key": "examples/skeleton/shapes.vue",
+        "source": "docs/i18n/en-US/components/skeleton.md"
+      },
+      {
+        "key": "examples/skeleton/animation.vue",
+        "source": "docs/i18n/en-US/components/skeleton.md"
+      }
+    ],
+    "/en-US/components/slider": [
+      {
+        "key": "i18n/en-US/examples/slider/basic.vue",
+        "source": "docs/i18n/en-US/components/slider.md"
+      },
+      {
+        "key": "i18n/en-US/examples/slider/range.vue",
+        "source": "docs/i18n/en-US/components/slider.md"
+      },
+      {
+        "key": "i18n/en-US/examples/slider/vertical.vue",
+        "source": "docs/i18n/en-US/components/slider.md"
+      },
+      {
+        "key": "i18n/en-US/examples/slider/states.vue",
+        "source": "docs/i18n/en-US/components/slider.md"
+      }
+    ],
+    "/en-US/components/split-button": [
+      {
+        "key": "i18n/en-US/examples/split-button/basic.vue",
+        "source": "docs/i18n/en-US/components/split-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/split-button/options.vue",
+        "source": "docs/i18n/en-US/components/split-button.md"
+      }
+    ],
+    "/en-US/components/splitter": [
+      {
+        "key": "i18n/en-US/examples/splitter/basic.vue",
+        "source": "docs/i18n/en-US/components/splitter.md"
+      },
+      {
+        "key": "i18n/en-US/examples/splitter/vertical.vue",
+        "source": "docs/i18n/en-US/components/splitter.md"
+      },
+      {
+        "key": "i18n/en-US/examples/splitter/nested.vue",
+        "source": "docs/i18n/en-US/components/splitter.md"
+      },
+      {
+        "key": "i18n/en-US/examples/splitter/controlled.vue",
+        "source": "docs/i18n/en-US/components/splitter.md"
+      }
+    ],
+    "/en-US/components/statistic": [
+      {
+        "key": "i18n/en-US/examples/statistic/basic.vue",
+        "source": "docs/i18n/en-US/components/statistic.md"
+      }
+    ],
+    "/en-US/components/stepper": [
+      {
+        "key": "i18n/en-US/examples/stepper/basic.vue",
+        "source": "docs/i18n/en-US/components/stepper.md"
+      },
+      {
+        "key": "i18n/en-US/examples/stepper/vertical.vue",
+        "source": "docs/i18n/en-US/components/stepper.md"
+      },
+      {
+        "key": "i18n/en-US/examples/stepper/states.vue",
+        "source": "docs/i18n/en-US/components/stepper.md"
+      }
+    ],
+    "/en-US/components/sticky": [
+      {
+        "key": "i18n/en-US/examples/sticky/basic.vue",
+        "source": "docs/i18n/en-US/components/sticky.md"
+      },
+      {
+        "key": "i18n/en-US/examples/sticky/in-container.vue",
+        "source": "docs/i18n/en-US/components/sticky.md"
+      }
+    ],
+    "/en-US/components/swipe-action": [
+      {
+        "key": "i18n/en-US/examples/swipe-action/basic.vue",
+        "source": "docs/i18n/en-US/components/swipe-action.md"
+      },
+      {
+        "key": "i18n/en-US/examples/swipe-action/controlled.vue",
+        "source": "docs/i18n/en-US/components/swipe-action.md"
+      },
+      {
+        "key": "i18n/en-US/examples/swipe-action/disabled.vue",
+        "source": "docs/i18n/en-US/components/swipe-action.md"
+      }
+    ],
+    "/en-US/components/switch": [
+      {
+        "key": "i18n/en-US/examples/switch/basic.vue",
+        "source": "docs/i18n/en-US/components/switch.md"
+      },
+      {
+        "key": "i18n/en-US/examples/switch/states.vue",
+        "source": "docs/i18n/en-US/components/switch.md"
+      }
+    ],
+    "/en-US/components/tabbar": [
+      {
+        "key": "i18n/en-US/examples/tabbar/basic.vue",
+        "source": "docs/i18n/en-US/components/tabbar.md"
+      }
+    ],
+    "/en-US/components/tabs": [
+      {
+        "key": "i18n/en-US/examples/tabs/basic.vue",
+        "source": "docs/i18n/en-US/components/tabs.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tabs/vertical.vue",
+        "source": "docs/i18n/en-US/components/tabs.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tabs/states.vue",
+        "source": "docs/i18n/en-US/components/tabs.md"
+      }
+    ],
+    "/en-US/components/tag": [
+      {
+        "key": "i18n/en-US/examples/tag/basic.vue",
+        "source": "docs/i18n/en-US/components/tag.md"
+      },
+      {
+        "key": "examples/tag/tones.vue",
+        "source": "docs/i18n/en-US/components/tag.md"
+      },
+      {
+        "key": "examples/tag/variants.vue",
+        "source": "docs/i18n/en-US/components/tag.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tag/closable.vue",
+        "source": "docs/i18n/en-US/components/tag.md"
+      }
+    ],
+    "/en-US/components/tag-group": [
+      {
+        "key": "i18n/en-US/examples/tag-group/basic.vue",
+        "source": "docs/i18n/en-US/components/tag-group.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tag-group/removable.vue",
+        "source": "docs/i18n/en-US/components/tag-group.md"
+      }
+    ],
+    "/en-US/components/tags-input": [
+      {
+        "key": "i18n/en-US/examples/tags-input/basic.vue",
+        "source": "docs/i18n/en-US/components/tags-input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tags-input/limits.vue",
+        "source": "docs/i18n/en-US/components/tags-input.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tags-input/form.vue",
+        "source": "docs/i18n/en-US/components/tags-input.md"
+      }
+    ],
+    "/en-US/components/textarea": [
+      {
+        "key": "i18n/en-US/examples/textarea/basic.vue",
+        "source": "docs/i18n/en-US/components/textarea.md"
+      },
+      {
+        "key": "i18n/en-US/examples/textarea/sizes.vue",
+        "source": "docs/i18n/en-US/components/textarea.md"
+      },
+      {
+        "key": "i18n/en-US/examples/textarea/auto-resize.vue",
+        "source": "docs/i18n/en-US/components/textarea.md"
+      },
+      {
+        "key": "i18n/en-US/examples/textarea/states.vue",
+        "source": "docs/i18n/en-US/components/textarea.md"
+      }
+    ],
+    "/en-US/components/time-picker": [
+      {
+        "key": "i18n/en-US/examples/time-picker/basic.vue",
+        "source": "docs/i18n/en-US/components/time-picker.md"
+      },
+      {
+        "key": "i18n/en-US/examples/time-picker/modes.vue",
+        "source": "docs/i18n/en-US/components/time-picker.md"
+      }
+    ],
+    "/en-US/components/timeline": [
+      {
+        "key": "i18n/en-US/examples/timeline/basic.vue",
+        "source": "docs/i18n/en-US/components/timeline.md"
+      }
+    ],
+    "/en-US/components/toast": [
+      {
+        "key": "i18n/en-US/examples/toast/basic.vue",
+        "source": "docs/i18n/en-US/components/toast.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toast/tones.vue",
+        "source": "docs/i18n/en-US/components/toast.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toast/position.vue",
+        "source": "docs/i18n/en-US/components/toast.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toast/action.vue",
+        "source": "docs/i18n/en-US/components/toast.md"
+      }
+    ],
+    "/en-US/components/toggle-button": [
+      {
+        "key": "i18n/en-US/examples/toggle-button/basic.vue",
+        "source": "docs/i18n/en-US/components/toggle-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toggle-button/icon.vue",
+        "source": "docs/i18n/en-US/components/toggle-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toggle-button/labels.vue",
+        "source": "docs/i18n/en-US/components/toggle-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toggle-button/sizes.vue",
+        "source": "docs/i18n/en-US/components/toggle-button.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toggle-button/states.vue",
+        "source": "docs/i18n/en-US/components/toggle-button.md"
+      }
+    ],
+    "/en-US/components/toolbar": [
+      {
+        "key": "i18n/en-US/examples/toolbar/basic.vue",
+        "source": "docs/i18n/en-US/components/toolbar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toolbar/toggle.vue",
+        "source": "docs/i18n/en-US/components/toolbar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toolbar/vertical.vue",
+        "source": "docs/i18n/en-US/components/toolbar.md"
+      },
+      {
+        "key": "i18n/en-US/examples/toolbar/zones.vue",
+        "source": "docs/i18n/en-US/components/toolbar.md"
+      }
+    ],
+    "/en-US/components/tooltip": [
+      {
+        "key": "i18n/en-US/examples/tooltip/basic.vue",
+        "source": "docs/i18n/en-US/components/tooltip.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tooltip/built-in.vue",
+        "source": "docs/i18n/en-US/components/tooltip.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tooltip/placement.vue",
+        "source": "docs/i18n/en-US/components/tooltip.md"
+      }
+    ],
+    "/en-US/components/tour": [
+      {
+        "key": "i18n/en-US/examples/tour/basic.vue",
+        "source": "docs/i18n/en-US/components/tour.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tour/controlled.vue",
+        "source": "docs/i18n/en-US/components/tour.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tour/custom.vue",
+        "source": "docs/i18n/en-US/components/tour.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tour/mask-off.vue",
+        "source": "docs/i18n/en-US/components/tour.md"
+      }
+    ],
+    "/en-US/components/transfer": [
+      {
+        "key": "i18n/en-US/examples/transfer/basic.vue",
+        "source": "docs/i18n/en-US/components/transfer.md"
+      }
+    ],
+    "/en-US/components/tree": [
+      {
+        "key": "i18n/en-US/examples/tree/basic.vue",
+        "source": "docs/i18n/en-US/components/tree.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tree/multiple.vue",
+        "source": "docs/i18n/en-US/components/tree.md"
+      }
+    ],
+    "/en-US/components/tree-select": [
+      {
+        "key": "i18n/en-US/examples/tree-select/basic.vue",
+        "source": "docs/i18n/en-US/components/tree-select.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tree-select/multiple.vue",
+        "source": "docs/i18n/en-US/components/tree-select.md"
+      }
+    ],
+    "/en-US/components/tree-virtualizer": [
+      {
+        "key": "i18n/en-US/examples/tree-virtualizer/basic.vue",
+        "source": "docs/i18n/en-US/components/tree-virtualizer.md"
+      },
+      {
+        "key": "i18n/en-US/examples/tree-virtualizer/large.vue",
+        "source": "docs/i18n/en-US/components/tree-virtualizer.md"
+      }
+    ],
+    "/en-US/components/watermark": [
+      {
+        "key": "i18n/en-US/examples/watermark/basic.vue",
+        "source": "docs/i18n/en-US/components/watermark.md"
+      },
+      {
+        "key": "i18n/en-US/examples/watermark/image.vue",
+        "source": "docs/i18n/en-US/components/watermark.md"
+      }
+    ],
+    "/en-US/guide/mobile": [
+      {
+        "key": "i18n/en-US/examples/mobile/safe-area.vue",
+        "source": "docs/i18n/en-US/guide/mobile.md"
+      },
+      {
+        "key": "i18n/en-US/examples/mobile/density.vue",
+        "source": "docs/i18n/en-US/guide/mobile.md"
+      },
+      {
+        "key": "i18n/en-US/examples/mobile/search-bar.vue",
+        "source": "docs/i18n/en-US/guide/mobile.md"
+      },
+      {
+        "key": "i18n/en-US/examples/mobile/calendar-events.vue",
+        "source": "docs/i18n/en-US/guide/mobile.md"
+      },
+      {
+        "key": "i18n/en-US/examples/mobile/shell.vue",
+        "source": "docs/i18n/en-US/guide/mobile.md"
+      }
+    ],
+    "/guide/mobile": [
+      {
+        "key": "examples/mobile/safe-area.vue",
+        "source": "docs/guide/mobile.md"
+      },
+      {
+        "key": "examples/mobile/density.vue",
+        "source": "docs/guide/mobile.md"
+      },
+      {
+        "key": "examples/mobile/search-bar.vue",
+        "source": "docs/guide/mobile.md"
+      },
+      {
+        "key": "examples/mobile/calendar-events.vue",
+        "source": "docs/guide/mobile.md"
+      },
+      {
+        "key": "examples/mobile/shell.vue",
+        "source": "docs/guide/mobile.md"
+      }
+    ]
+  }
+}

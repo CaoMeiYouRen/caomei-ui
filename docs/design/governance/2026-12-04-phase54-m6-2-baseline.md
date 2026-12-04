@@ -2,7 +2,7 @@
 
 > 时间：2026-12-04
 > 性质：**基线复核 + 中文文档收口**。M6-1 已将 8 处必需面改用 `control-border`；本记录核对视觉基线是否变化，并同步 4 个中文组件页的默认值。
-> 上游：[M6-1 实现](../../plan/todo.md)（`b52fe1b4`）；[M3-2 基线成本](./2026-12-04-phase54-m3-2-visual-baseline-cost.md)。
+> 上游：[Phase 54 归档批次 §1](./2026-12-05-phase54-archive.md)（`b52fe1b4`）；[M3-2 基线成本](./2026-12-04-phase54-m3-2-visual-baseline-cost.md)。
 
 ## 1. 基线复核
 

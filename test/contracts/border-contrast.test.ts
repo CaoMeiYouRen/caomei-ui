@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
  *
  * 背景：`--caomei-color-border` 是装饰色（默认主题对白底约 1.24:1），`--caomei-color-control-border`
  * 是控件边界色（约 3.4:1）。以下 8 处是**控件边界或状态载体**，不得回退到装饰色；其余装饰性边框
- * 保持 `color-border`，不做全局替换（影响面见 M3-1 治理记录）。
+ * 保持 `color-border`，不做全局替换（影响面见治理记录《默认边框对比度 3:1 方案》）。
  *
  * happy-dom 不算 scoped CSS / 布局，故这里守**声明层**；真实计算样式与像素由定向断言和视觉基线承担。
  */

@@ -113,7 +113,7 @@ Truncation prerequisite: the text element is single-line (`nowrap` + `overflow: 
 
 `wrap` controls whether the label may wrap (defaults to `false`):
 
-- Default (single line): the text layer uses `nowrap` + `overflow: hidden` + `text-overflow: ellipsis`; the button sizes to its content and ends with an ellipsis when width-constrained. This is also what `tooltip`'s `auto` mode checks for truncation.
+- Default (single line): the text layer uses `nowrap` + `overflow: hidden` + `text-overflow: ellipsis`; the button sizes to its content and ends with an ellipsis when width-constrained. This is also what `tooltip`'s `auto` mode checks for truncation. The single-line text layer defaults to `line-height: 1.25`; override it with `--caomei-button-content-line-height`. The fixed button height and vertical centering stay unchanged.
 - `wrap` enabled: the label wraps to the available width and the button hands its height back to the content (`min-height` keeps the size's control height as the floor). Tune it with `--caomei-button-wrap-line-height` / `--caomei-button-wrap-padding-y`; Japanese / Korean break at character (syllable) boundaries under `white-space: normal`, while `overflow-wrap: anywhere` covers long unbreakable Latin words and URLs so narrow containers do not overflow.
 - `iconOnly` has no text layer, so the switch has no effect (the square shape and padding are unchanged).
 - Once wrapped there is no horizontal truncation, so `tooltip`'s `auto` mode never fires; pass `tooltip="..."` when you need an explicit hint.

@@ -113,7 +113,7 @@
 
 `wrap` 控制内容是否允许折行（默认 `false`）：
 
-- 默认单行：文本层 `nowrap` + `overflow: hidden` + `text-overflow: ellipsis`，按钮按内容撑开、被限宽时以省略号收尾；这也是 `tooltip` 的 `auto` 模式判定「是否被截断」的前提。
+- 默认单行：文本层 `nowrap` + `overflow: hidden` + `text-overflow: ellipsis`，按钮按内容撑开、被限宽时以省略号收尾；这也是 `tooltip` 的 `auto` 模式判定「是否被截断」的前提。单行文本层行高默认 `1.25`，可用 `--caomei-button-content-line-height` 覆盖；固定高度与文字垂直居中不变。
 - `wrap` 开启：内容按可用宽度折行，按钮高度交还内容（`min-height` 保底到尺寸档位高度），可用 `--caomei-button-wrap-line-height` / `--caomei-button-wrap-padding-y` 微调行高与纵向内边距；ja / ko 在 `white-space: normal` 下即可按字 / 音节断开，长英文单词与 URL 这类不可断串由 `overflow-wrap: anywhere` 兜住，窄容器不溢出。
 - `iconOnly` 无文本层，开关不生效（方形与内边距约束保持不变）。
 - 折行后不再产生横向截断，因此 `tooltip` 的 `auto` 模式不会触发；需要补充说明时改用 `tooltip="..."` 显式给内容。

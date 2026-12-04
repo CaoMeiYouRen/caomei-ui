@@ -236,3 +236,32 @@ jobs:
           name: visual-diff-${{ github.run_id }}
           path: test-results/
           if-no-files-found: warn
+
+  # 跨内核定向回归：Firefox / WebKit 只跑 cross-browser spec，不复制 Chromium 常驻用例。
+  # 固定 job 作为 PR / master 的阻断门禁；新增 / 改名时须同步 mergify.yml 的 check-success。
+  cross-browser:
+    name: Cross-browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Firefox & WebKit
+        run: pnpm exec playwright install --with-deps firefox webkit
+      - name: Cross-browser E2E
+        run: pnpm test:e2e:cross-browser
+      - name: Upload cross-browser test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cross-browser-test-results-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: warn

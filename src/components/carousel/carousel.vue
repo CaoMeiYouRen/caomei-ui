@@ -412,7 +412,7 @@ provide(carouselContextKey, context)
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: var(--caomei-color-border);
+    background: var(--caomei-color-control-border);
     content: '';
     transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 }

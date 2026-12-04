@@ -83,7 +83,7 @@ const orientation = computed(() => {
     justify-content: center;
     box-sizing: border-box;
     border: 0;
-    background: var(--caomei-splitter-handle-bg, var(--caomei-color-border));
+    background: var(--caomei-splitter-handle-bg, var(--caomei-color-control-border));
     cursor: col-resize;
     outline: none;
     touch-action: none;

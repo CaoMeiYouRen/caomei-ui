@@ -280,7 +280,7 @@ const items = computed(() => values.value)
     min-width: 24px;
     min-height: 24px;
     padding: 0;
-    border: 1px solid var(--caomei-color-border);
+    border: 1px solid var(--caomei-color-control-border);
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg);
     color: var(--caomei-color-text-muted);

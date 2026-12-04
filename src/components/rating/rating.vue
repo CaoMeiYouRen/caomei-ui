@@ -194,7 +194,7 @@ function stepLabel(step: number): string {
 
 .caomei-rating__backdrop {
     display: inline-flex;
-    color: var(--caomei-rating-empty-color, var(--caomei-color-border));
+    color: var(--caomei-rating-empty-color, var(--caomei-color-control-border));
 }
 
 .caomei-rating__backdrop svg,

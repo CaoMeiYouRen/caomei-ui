@@ -142,7 +142,7 @@ defineSlots<{
     width: var(--caomei-back-top-size, 2.5rem);
     height: var(--caomei-back-top-size, 2.5rem);
     padding: 0;
-    border: 1px solid var(--caomei-back-top-border, var(--caomei-color-border));
+    border: 1px solid var(--caomei-back-top-border, var(--caomei-color-control-border));
     border-radius: var(--caomei-back-top-radius, var(--caomei-radius-full));
     background: var(--caomei-back-top-bg, var(--caomei-color-bg-elevated));
     color: var(--caomei-back-top-color, var(--caomei-color-text));

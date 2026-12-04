@@ -266,7 +266,7 @@ function moveToSource(): void {
     justify-content: center;
     min-width: var(--caomei-control-height-sm);
     min-height: var(--caomei-control-height-sm);
-    border: 1px solid var(--caomei-color-border);
+    border: 1px solid var(--caomei-color-control-border);
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg);
     color: var(--caomei-color-text);

@@ -471,7 +471,7 @@ defineExpose({ reset, zoomBy })
     padding: 0;
     color: var(--caomei-color-text);
     background: var(--caomei-color-bg);
-    border: 1px solid var(--caomei-color-border);
+    border: 1px solid var(--caomei-color-control-border);
     border-radius: var(--caomei-radius-sm);
     cursor: pointer;
 }

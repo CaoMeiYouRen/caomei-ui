@@ -76,7 +76,7 @@ function onColumnUpdate(index: number, value: string | number): void {
     gap: var(--caomei-space-2);
     align-items: stretch;
     padding: var(--caomei-space-1) var(--caomei-space-2);
-    border: 1px solid var(--caomei-picker-border, var(--caomei-color-border));
+    border: 1px solid var(--caomei-picker-border, var(--caomei-color-control-border));
     border-radius: var(--caomei-radius-md);
     background: var(--caomei-picker-bg, var(--caomei-color-bg));
     color: var(--caomei-color-text);

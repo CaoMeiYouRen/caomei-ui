@@ -17,7 +17,7 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
-| Button 单行内容行高裁字 | 下游审计 S03 + Phase 54 归档后核实 | `.caomei-button__content` 继承根 `line-height: 1` 且有 `overflow: hidden`；14px 字号下内容行盒仅 14px，`g` / `p` / `y` 与 CJK 字形上下缘可被裁 1–2px（夹具实测行高 14px）。caomei-auth 已有项目级 `line-height: 1.25` workaround。**修复 = 内容层默认 `line-height: 1.25`（可用 `--caomei-button-content-line-height` 覆盖）+ 12/14/16px 定向断言；可能需重冻结少量 Button 视觉基线**。触发 = 下一次阶段窗口或用户裁定 | 3 | 2 | 排期 |
+| Combobox 图标触发按钮命中区 | UI 设计审计 UI-S01（2026-12-05） | `.caomei-combobox__icon` 实测 13.33×13.33；输入框与锚点点击均可打开面板（`inputOpensPanel=true` / `triggerOpensPanel=true`），存在等价目标，故不构成 blocker。**修复 = 补 `.caomei-hit-target`（视觉不变）+ 等价目标断言；触发 = 一致性窗口或用户裁定** | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -53,8 +53,6 @@
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；触发条件：下游无障碍审计提出 | 2 | 1 | 延后 |
 | Toolbar 在 769–1023px 的容器收敛档 | 实测发现 | 与 ButtonGroup 同源的 md 档空档（换行 + `max-width: 100%` 均在 `@media (width <= 768px)` 内）；该区间内容超宽时同会溢出容器，本批夹具内容可容未致溢出；触发条件：出现真实溢出用例或用户裁定同档位补齐（口径与登记方式见[响应式设计 §2](../design/responsive.md)） | 2 | 1 | 延后 |
 | 软键盘遮挡 | [调研记录](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §5.4 第 4 条 | 库内 `visualViewport` 0 处；当前口径是靠布局与滚动降级，不做视口监听。**caomei-todo 文档未提出该诉求**，真机是否被遮挡未取证。触发条件 = 真机反馈或用户裁定启动评估 | 3 | 2 | 延后 |
-| Stepper 横向形态极窄容器下的排版退化 | 用户缺陷报告（2026-11-24，文档站窄视口） | 横向 3 步步骤条（文档站 `basic` 示例：描述 6 / 6 / 5 字，缺省 `md` 尺寸）在内容宽 270 / 310 / 340 / 430px（视口 320 / 360 / 390 / 480）下标题均塌成单字一行（实测 14 ~ 24px 宽），示例自绘的上一步 / 下一步按钮同时折两行；640 与 768 档（内容宽 590 / 686）恢复单行，中间区间未取样。320 / 360 档列表另有 18 / 7px 内部溢出，在文档站示例的列表滚动容器内可横向滚动（≤640 档 `overflow-x: auto`），页面级仍满足 `scrollWidth === innerWidth`。机制为 item 均分压缩（`flex: 1 1 0` + `min-width: 0`），具体分配未逐层取证。**用户裁定（2026-11-24）：暂不修复**，改为在 [Stepper 组件文档](../components/stepper.md) 写明「窄屏不推荐横向步骤条」。**触发条件 = 用户改判，或出现必须在视口 ≤ 480px（内容宽约 ≤ 430px）内展示横向步骤条的用例**。**复算** = `pnpm docs:build` + `pnpm docs:preview`，页面 `components/stepper`，Chromium 按上述六档量 `.caomei-stepper__title` 高度 / 行高 | 2 | 1 | 延后 |
-| `Password` / `DataTable` 图标按钮 24×24 命中区 | 下游审计 B09 / F08 + Phase 54 归档后核实 | `CaomeiPassword` 显隐按钮实测 **13.33×13.33**；`DataTable` 分组 / 行展开按钮图标 14px，夹具实测 **14×14**；三处均未接 `.caomei-hit-target`。**修复 = 三个按钮加 `.caomei-hit-target`（视觉图标不变，伪元素扩到 24×24）+ hit-target E2E；无视觉基线变化**。下游命中：caomei-auth B09、dependfix F08。触发 = 下一次阶段窗口或用户裁定 | 3 | 2 | 排期 |
 | 真机验收（iOS `dvh` 真实收缩 / 触摸滚动惯性 / OTP 自动填充） | Phase 42 M2 仅完成浏览器设备视口模拟（非真机），三项行为无真机执行 | **等待外部条件**：需设备或真机反馈后执行；本仓不设自研自动化 | 3 | 2 | 延后 |
 
 ### 1.6 基建与治理候选
@@ -63,6 +61,7 @@
 |------|------|:-:|:-:|:-:|
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |
+| 文档站首页 `<main>` landmark | UI 设计审计 UI-O01（2026-12-05，观察项）。VitePress home layout 无 `<main>`，内容在 `#VPContent` 的 `div` 中；文档页正常。**归因上游 VitePress**；修复 = 主题层补 landmark 或等待上游；触发 = 上游支持或无障碍复核要求 | 1 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 来源：Phase 23 M5-1 follow-up（第八轮 N2）；现行守卫为**整文件 fail-closed**（`docs/**/examples/**` 出现 `http(s)://` 即判 `external-image-source` 失败），无法区分「图片源」与「合法非图片外链」。**触发条件 = 出现合法非图片外链用例**（如示例中引用外部 API / 文档链接）时需重新划面；**复算 = `pnpm docs:check:demo-external-images`**（受检面 363 个示例文件 / 下界 `MIN_SCANNED_EXAMPLES = 300`，含中英两侧示例目录覆盖断言）；取证与判定见[第八轮范围评估](../design/governance/2026-10-13-next-stage-scope-evaluation-8.md) §3.9 | 2 | 1 | 延后 |

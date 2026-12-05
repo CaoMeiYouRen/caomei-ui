@@ -10,6 +10,8 @@
 - **主定义目录**：治理上以 `.github/agents/` 与 `.github/skills/` 为主定义。
 - **优先目录**：Claude Code 应优先读取 `.claude/agents/` 与 `.claude/skills/`。
 - **回退目录**：若对应定义不存在，回退读取 `.github/agents/` 与 `.github/skills/`。
+- **全局技能与覆盖**：先读取用户级全局技能，再加载 `.ai/overrides/skills/<name>.md`；目录与策略见 `AGENTS.md` 与 [AI 资产治理 §3.1](./docs/standards/ai-governance.md)。
+- **覆盖回退**：全局技能缺失时仍加载覆盖并提示安装；不要回退到已删除的本地副本。
 - **镜像约束**：`.claude/` 中的文件名、职责边界与推荐路径必须与 `.github/` 主定义一致。
 - **能力受限处理**：当 Claude Code 无法完整执行某项项目规则时，应显式说明能力缺口与回退做法。
 

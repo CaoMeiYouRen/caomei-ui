@@ -334,7 +334,7 @@ export function formatReport(result) {
  * @param {string[]} [argv] 参数列表
  * @returns {void}
  */
-export function main(argv = process.argv.slice(2)) {
+export function main(argv = process.argv) {
     let options
     try {
         options = parseCliOptions(argv, {

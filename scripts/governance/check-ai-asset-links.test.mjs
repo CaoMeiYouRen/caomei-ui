@@ -89,15 +89,21 @@ describe('scanFile', () => {
 })
 
 describe('collectAssetFiles / scanAssets', () => {
-    it('收集入口文件与 .github 下的 md', () => {
+    it('收集入口文件、.github 与 .ai 下的 md', () => {
         const dir = createFixture({
             'AGENTS.md': '# agents',
             'CLAUDE.md': '# claude',
             '.github/skills/demo/SKILL.md': '# demo',
+            '.ai/overrides/skills/ui-validator.md': '# override',
             'docs/standards/x.md': '# docs（不在受检面）',
         })
         const files = collectAssetFiles(dir).map((file) => file.slice(dir.length + 1))
-        expect(files).toEqual(['.github/skills/demo/SKILL.md', 'AGENTS.md', 'CLAUDE.md'])
+        expect(files).toEqual([
+            '.ai/overrides/skills/ui-validator.md',
+            '.github/skills/demo/SKILL.md',
+            'AGENTS.md',
+            'CLAUDE.md',
+        ])
     })
 
     it('下界与哨兵在下界收窄时触发', () => {
@@ -105,6 +111,7 @@ describe('collectAssetFiles / scanAssets', () => {
         const { issues } = scanAssets(dir, { enforceScope: true })
         expect(issues.some((issue) => issue.code === 'scope-narrowed')).toBe(true)
         expect(issues.some((issue) => issue.code === 'sentinel-missing')).toBe(true)
+        expect(issues.some((issue) => issue.code === 'sentinel-missing' && issue.detail.includes('.ai/overrides/skills/ui-validator.md'))).toBe(true)
     })
 })
 

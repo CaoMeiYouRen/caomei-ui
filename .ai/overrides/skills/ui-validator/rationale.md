@@ -28,12 +28,12 @@
 - 规范阈值：`docs/design/design-spec.md`、`docs/design/responsive.md`、`docs/design/theming.md`。
 - 布局稳定性：`docs/standards/testing.md` §5.1、`docs/design/theming.md` §5.1。
 - 页面与示例约定：`docs/design/documentation-site.md`。
-- 浏览器实操：`references/browser-cookbook.md`；验证记录模板：`references/evidence-record.md`。
+- 浏览器实操：`./browser-cookbook.md`；验证记录模板：`./evidence-record.md`。
 
 ## 5. 来源
 
 - 三层方法、十域入口与报告结构参考 `CaoMeiYouRen/cmyr-skills-agents@master` 的 `skills/ui-validator`（内部同源仓库，MIT）。
-- 仅借鉴结构与判据框架；阈值、断点、命中区口径、浏览器实操均以本项目规范与 `references/browser-cookbook.md` 为准，未整段复制上游正文。
+- 仅借鉴结构与判据框架；阈值、断点、命中区口径、浏览器实操均以本项目规范与 `./browser-cookbook.md` 为准，未整段复制上游正文。
 
 ## 6. 设计哲学
 

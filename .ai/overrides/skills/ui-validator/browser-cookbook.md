@@ -1,6 +1,6 @@
 # 浏览器验证实操手册（references）
 
-> 沉淀自 caomei-ui 历次真机验证（VitePress 1.6.4 / Playwright + Chromium），同类经验条目见[经验归档](../../../../docs/design/governance/experience-archive.md)。本文件只承载 **how-to**；判定标准与阈值以 [测试规范](../../../../docs/standards/testing.md) / [主题与样式设计](../../../../docs/design/theming.md) 为准，命令与选择器如随版本失效请就地更新本文件，不要把细节写回 SKILL.md 正文。
+> 沉淀自 caomei-ui 历次真机验证（VitePress 1.6.4 / Playwright + Chromium），同类经验条目见[经验归档](../../../../docs/design/governance/experience-archive.md)。本文件只承载 **how-to**；判定标准与阈值以 [测试规范](../../../../docs/standards/testing.md) / [主题与样式设计](../../../../docs/design/theming.md) 为准，命令与选择器如随版本失效请就地更新本文件，不要把细节写回 `.ai/overrides/skills/ui-validator.md` 正文。
 
 ## 1. 入口与端口
 
@@ -60,7 +60,7 @@ const browser = await chromium.launch({
 
 ## 6. 浮层稳定性测量集
 
-测量集、判定基线与容差阈值**以[测试规范](../../../../docs/standards/testing.md) §5.1 为唯一权威**（本文件不重复条款）：按 SKILL.md Step 2.5 执行，机制与决策背景见[主题与样式设计 §5.1](../../../../docs/design/theming.md)。
+测量集、判定基线与容差阈值**以[测试规范](../../../../docs/standards/testing.md) §5.1 为唯一权威**（本文件不重复条款）：按项目覆盖 Step 2.5 执行，机制与决策背景见[主题与样式设计 §5.1](../../../../docs/design/theming.md)。
 
 - 取证脚本需采集的量值类别：视口宽度与滚动条占位、fixed 与 `100%` 视口元素几何、遮罩 bounding rect、`in-flow` 元素文档坐标、CLS 条目。
 - 建议按「打开前 / 打开后 / 关闭后」三次采样后统一断言，便于评审复核同一口径。

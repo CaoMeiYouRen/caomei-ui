@@ -15,7 +15,7 @@
  * - T2 `bad-anchor`——带锚点的相对链接，其锚点不在目标的 **GitHub slug** 标题集合内；
  * - T3 `scope-narrowed` / 哨兵——受检文件数下界 + 哨兵文件身份断言，防静默收窄。
  *
- * 受检面（显式）：`AGENTS.md`、`CLAUDE.md`、`.github/**` 下的 md。**不含** `docs/**`（VitePress 面，
+ * 受检面（显式）：`AGENTS.md`、`CLAUDE.md`、`.github/**` 与 `.ai/**` 下的 md。**不含** `docs/**`（VitePress 面，
  * 由 `docs:check:structure` 按 VitePress slug 覆盖）与 `.claude` / `.opencode` 镜像（符号链接到 .github）。
  * 围栏代码块与行内 code span 内的示例链接不参与判定。
  *
@@ -34,7 +34,12 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const ENTRY_FILES = ['AGENTS.md', 'CLAUDE.md']
 
 /** 哨兵文件：必须在受检面内（防「收窄到子目录」静默通过）。 */
-export const SENTINELS = ['AGENTS.md', '.github/skills/code-reviewer/SKILL.md']
+export const SENTINELS = [
+    'AGENTS.md',
+    '.github/skills/code-reviewer/SKILL.md',
+    '.ai/overrides/skills/security-guardian.md',
+    '.ai/overrides/skills/ui-validator.md',
+]
 
 /** 受检面下界（防静默收窄）。 */
 export const SCOPE_FLOOR = { files: 25 }
@@ -127,9 +132,11 @@ export function collectAssetFiles(rootDir) {
             files.push(full)
         }
     }
-    const githubDir = join(rootDir, '.github')
-    if (existsSync(githubDir)) {
-        collectMarkdown(githubDir, files)
+    for (const dirName of ['.github', '.ai']) {
+        const dir = join(rootDir, dirName)
+        if (existsSync(dir)) {
+            collectMarkdown(dir, files)
+        }
     }
     return files.sort()
 }

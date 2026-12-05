@@ -149,10 +149,12 @@ describe('collectAssetFiles', () => {
             '.github/skills/demo/SKILL.md': '# skill',
             '.github/skills/demo/references/checklist.md': '# checklist',
             '.github/skills/demo/agents/agent.yaml': 'name: demo',
+            '.ai/overrides/skills/ui-validator.md': '# override',
             'docs/standards/ai-collaboration.md': '# 权威规范',
         })
         const files = collectAssetFiles(repoRoot).map((file) => file.slice(repoRoot.length + 1))
         expect(files).toEqual([
+            '.ai/overrides/skills/ui-validator.md',
             '.github/agents/reviewer.agent.md',
             '.github/copilot-instructions.md',
             '.github/skills/demo/SKILL.md',
@@ -238,6 +240,8 @@ describe('仓库不变量', () => {
         for (const entry of ENTRY_FILES) {
             expect(files.some((file) => file.endsWith(entry))).toBe(true)
         }
+        expect(files.some((file) => file.endsWith('.ai/overrides/skills/security-guardian.md'))).toBe(true)
+        expect(files.some((file) => file.endsWith('.ai/overrides/skills/ui-validator.md'))).toBe(true)
     })
 
     it('当前仓库 AI 资产未重述审计协议数值', () => {

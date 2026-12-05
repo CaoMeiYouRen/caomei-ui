@@ -37,6 +37,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Setup AI mirrors
         run: pnpm setup:ai
+      - name: Check global skills
+        run: pnpm check:global-skills --allow-missing
       - name: Lint (ESLint)
         run: pnpm lint:check
       - name: Lint (Stylelint)

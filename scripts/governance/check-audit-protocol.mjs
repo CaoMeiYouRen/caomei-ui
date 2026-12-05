@@ -11,7 +11,7 @@
  * 散落在 skill 与多个 agent 定义中。
  *
  * 检查范围：AGENTS.md、CLAUDE.md、.github/copilot-instructions.md 与
- * .github/agents/*.agent.md、.github/skills 下的全部 .md。
+ * .github/agents/*.agent.md、.github/skills、.ai/overrides/skills 下的全部 .md。
  * 豁免：docs/ 下不检查（规范正文与治理记录承载或引述权威数值）；
  *      围栏代码块内仅轮次标题模板（`## Round N（第 N 轮）`）不计，其余照常判定。
  *
@@ -91,6 +91,10 @@ export function collectAssetFiles(repoRoot) {
                 files.push(...collectMarkdown(skillDir))
             }
         }
+    }
+    const overridesDir = join(repoRoot, '.ai/overrides/skills')
+    if (existsSync(overridesDir)) {
+        files.push(...collectMarkdown(overridesDir))
     }
     return files.sort()
 }

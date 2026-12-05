@@ -60,7 +60,6 @@
 |------|------|:-:|:-:|:-:|
 | UI 审计 findings 复验（`UI-B01` / `UI-B02` / `UI-W01` / `UI-W02` / `UI-W03`） | [2026-12-05 UI deep 审计](../design/governance/2026-12-05-ui-design-audit.md) 的 findings 已由 [Phase 55](../design/governance/2026-12-05-phase55-archive.md) 修复并交付；待新的 `standard` / `deep` UI 审计复验并把 `audit-state.json` 状态更新为 `verified`。`UI-B01` / `UI-B02` 在 `verified` 前仍阻断 release；`UI-W03` 为必修 warning，不阻断。 | 5 | 4 | 首排 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
-| ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 来源：Phase 23 M5-1 follow-up（第八轮 N2）；现行守卫为**整文件 fail-closed**（`docs/**/examples/**` 出现 `http(s)://` 即判 `external-image-source` 失败），无法区分「图片源」与「合法非图片外链」。**触发条件 = 出现合法非图片外链用例**（如示例中引用外部 API / 文档链接）时需重新划面；**复算 = `pnpm docs:check:demo-external-images`**（受检面 363 个示例文件 / 下界 `MIN_SCANNED_EXAMPLES = 300`，含中英两侧示例目录覆盖断言）；取证与判定见[第八轮范围评估](../design/governance/2026-10-13-next-stage-scope-evaluation-8.md) §3.9 | 2 | 1 | 延后 |

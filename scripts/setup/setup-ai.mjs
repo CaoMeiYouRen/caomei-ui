@@ -2,6 +2,7 @@ import { mkdir, lstat, realpath, symlink } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
+import { checkGlobalSkills, installHint } from '../ai/check-global-skills.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..', '..')
@@ -62,6 +63,16 @@ async function main() {
         const targetPath = path.join(repoRoot, mapping.targetRelPath)
 
         await ensureSymlink(linkPath, targetPath)
+    }
+
+    const globalSkills = checkGlobalSkills()
+    if (globalSkills.missing.length > 0) {
+        console.warn('\n警告：以下全局技能未安装（项目仍可运行确定性检查，AI 审计能力会降级）：')
+        for (const name of globalSkills.missing) {
+            console.warn(`  - ${installHint(name)}`)
+        }
+    } else {
+        console.info('\n全局技能检查通过。')
     }
 
     console.info('\nAI 平台镜像同步完成！')

@@ -9,4 +9,5 @@
 - 组件前缀统一为 `Caomei`（如 `<CaomeiButton>`）。
 - 代码、配置、文档与规划类改动须遵守 [规范索引](../docs/standards/index.md)。
 - 提交必须符合 Conventional Commits，且不得自动 `git push`。
-- 若 Copilot 无法访问 `.github/agents/` 或 `.github/skills/`，应显式说明并按 `AGENTS.md` 的默认推荐路径执行。
+- `security-guardian` / `ui-validator` 的加载顺序与覆盖策略见 `AGENTS.md` 与 [AI 资产治理 §3.1](../docs/standards/ai-governance.md)；`.github/skills` 不再包含同名副本。
+- 若 Copilot 无法访问 `.github/agents/`、`.github/skills/` 或 `.ai/overrides/skills/`，应显式说明并按 `AGENTS.md` 的默认推荐路径执行。

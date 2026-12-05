@@ -11,7 +11,8 @@
  * 5. AGENTS.md 智能体矩阵中出现的 `@role` 必须存在对应 `.github/agents/<role>.agent.md`；
  * 6. 平台镜像（.claude / .agents / .opencode）为指向 .github 的符号链接；
  * 7. external-skills-registry.json 合法且字段完整；
- * 8. CLAUDE.md 与 .github/copilot-instructions.md 存在。
+ * 8. CLAUDE.md 与 .github/copilot-instructions.md 存在；
+ * 9. 全局技能覆盖层存在，且 .github/skills 未重复 vendor 同名技能。
  *
  * 用法：node scripts/ai/check-governance.mjs
  */
@@ -24,6 +25,10 @@ export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..'
 
 const AGENTS_DIR = join(projectRoot, '.github/agents')
 const SKILLS_DIR = join(projectRoot, '.github/skills')
+const OVERRIDES_DIR = join(projectRoot, '.ai/overrides/skills')
+
+/** 以全局 canonical 技能为主、项目只保留覆盖的技能。 */
+const GLOBAL_SKILL_NAMES = ['security-guardian', 'ui-validator']
 
 export const MIRRORS = [
     { link: '.claude/agents', target: '.github/agents' },
@@ -279,6 +284,49 @@ function checkMirrors(errors) {
     }
 }
 
+/**
+ * 校验全局技能覆盖层与去重状态。
+ *
+ * - 覆盖文件必须存在；
+ * - `.github/skills` 不得重新 vendor 同名全局技能；
+ * - 覆盖目录 `<name>/` 下的 markdown 必须被覆盖文件索引。
+ *
+ * @param {string[]} errors 问题列表
+ * @returns {void}
+ */
+export function checkOverrides(options = {}) {
+    const skillsDir = options.skillsDir ?? SKILLS_DIR
+    const overridesDir = options.overridesDir ?? OVERRIDES_DIR
+    const requiredNames = options.names ?? GLOBAL_SKILL_NAMES
+    const overrideFiles = existsSync(overridesDir)
+        ? readdirSync(overridesDir).filter((file) => file.endsWith('.md'))
+        : []
+    const names = new Set([...requiredNames, ...overrideFiles.map((file) => file.slice(0, -3))])
+    const localSkills = existsSync(skillsDir) ? readdirSync(skillsDir) : []
+    const errors = []
+    for (const name of names) {
+        const overrideFile = join(overridesDir, `${name}.md`)
+        if (requiredNames.includes(name) && !existsSync(overrideFile)) {
+            errors.push(`全局技能覆盖缺失：.ai/overrides/skills/${name}.md`)
+        }
+        if (localSkills.some((dir) => dir.toLowerCase() === name.toLowerCase())) {
+            errors.push(`全局技能不得在 .github/skills 重复 vendor：${name}（请使用 .ai/overrides/skills/${name}.md）`)
+        }
+        const refsDir = join(overridesDir, name)
+        if (!existsSync(overrideFile) || !existsSync(refsDir) || !statSync(refsDir).isDirectory()) {
+            continue
+        }
+        const content = readFileSync(overrideFile, 'utf8')
+        for (const relPath of listMarkdownFiles(refsDir)) {
+            const candidates = [`${name}/${relPath}`, `./${name}/${relPath}`]
+            if (!candidates.some((candidate) => content.includes(candidate))) {
+                errors.push(`override ${name}: ${name}/${relPath} 未在覆盖文件中索引`)
+            }
+        }
+    }
+    return errors
+}
+
 function checkRegistry(errors) {
     const registryPath = join(projectRoot, '.github/external-skills-registry.json')
     if (!existsSync(registryPath)) {
@@ -319,6 +367,7 @@ export function runCheckGovernance() {
     checkSkills(errors)
     checkSkillReferences(errors)
     checkAgentsMatrix(errors)
+    errors.push(...checkOverrides())
     checkMirrors(errors)
     checkRegistry(errors)
     checkAdapterEntrypoints(errors)

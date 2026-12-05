@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { checkReferencesIndexed, checkSkillMetadata } from './check-governance.mjs'
+import { checkOverrides, checkReferencesIndexed, checkSkillMetadata } from './check-governance.mjs'
 
 const tempDirs = []
 
@@ -156,5 +156,49 @@ describe('checkReferencesIndexed', () => {
         writeSkill(skillsDir, 'plain', 'name: plain\ndescription: d\nmetadata:\n  internal: false')
 
         expect(checkReferencesIndexed(skillsDir)).toEqual([])
+    })
+})
+
+describe('checkOverrides', () => {
+    function setupOverrides() {
+        const root = tempSkillsDir()
+        const skillsDir = join(root, 'skills')
+        const overridesDir = join(root, 'overrides')
+        mkdirSync(skillsDir, { recursive: true })
+        mkdirSync(overridesDir, { recursive: true })
+        writeFileSync(join(overridesDir, 'security-guardian.md'), '# security-guardian\n', 'utf8')
+        writeFileSync(join(overridesDir, 'ui-validator.md'), '见 [design-audit](./ui-validator/design-audit.md)\n', 'utf8')
+        mkdirSync(join(overridesDir, 'ui-validator'), { recursive: true })
+        writeFileSync(join(overridesDir, 'ui-validator', 'design-audit.md'), '# design audit\n', 'utf8')
+        return { skillsDir, overridesDir }
+    }
+
+    it('覆盖文件、项目引用与去重状态一致时通过', () => {
+        const { skillsDir, overridesDir } = setupOverrides()
+        expect(checkOverrides({ skillsDir, overridesDir })).toEqual([])
+    })
+
+    it('缺少覆盖文件时失败', () => {
+        const { skillsDir, overridesDir } = setupOverrides()
+        rmSync(join(overridesDir, 'ui-validator.md'))
+        expect(checkOverrides({ skillsDir, overridesDir })).toContain('全局技能覆盖缺失：.ai/overrides/skills/ui-validator.md')
+    })
+
+    it('本地重复 vendor 同名技能时失败', () => {
+        const { skillsDir, overridesDir } = setupOverrides()
+        mkdirSync(join(skillsDir, 'security-guardian'), { recursive: true })
+        expect(checkOverrides({ skillsDir, overridesDir })).toContain('全局技能不得在 .github/skills 重复 vendor：security-guardian（请使用 .ai/overrides/skills/security-guardian.md）')
+    })
+
+    it('大小写变体的本地同名技能也会被拦截', () => {
+        const { skillsDir, overridesDir } = setupOverrides()
+        mkdirSync(join(skillsDir, 'Security-Guardian'), { recursive: true })
+        expect(checkOverrides({ skillsDir, overridesDir })).toContain('全局技能不得在 .github/skills 重复 vendor：security-guardian（请使用 .ai/overrides/skills/security-guardian.md）')
+    })
+
+    it('覆盖目录中的孤儿引用未索引时失败', () => {
+        const { skillsDir, overridesDir } = setupOverrides()
+        writeFileSync(join(overridesDir, 'ui-validator', 'orphan.md'), '# orphan\n', 'utf8')
+        expect(checkOverrides({ skillsDir, overridesDir })).toContain('override ui-validator: ui-validator/orphan.md 未在覆盖文件中索引')
     })
 })

@@ -1,7 +1,7 @@
 # UI 设计审计（2026-12-05）
 
 > 时间：2026-12-05
-> 性质：**只审计不改代码**。参考全局 `ui-validator` 的三层方法（规范 / 静态 / 视觉），结合本项目 `docs/design/**` 与历次治理记录执行。本文件为**治理摘要**；完整 findings 台账与原始证据按 `.github/skills/ui-validator/references/findings-report.md` 落在 `test-results/`。
+> 性质：**只审计不改代码**。参考全局 `ui-validator` 的三层方法（规范 / 静态 / 视觉），结合本项目 `docs/design/**` 与历次治理记录执行。本文件为**治理摘要**；完整 findings 台账与原始证据按 `.ai/overrides/skills/ui-validator/findings-report.md` 落在 `test-results/`。
 > 参考来源：`CaoMeiYouRen/cmyr-skills-agents@master` 的 `skills/ui-validator`（内部同源仓库，MIT）；仅借鉴三层方法、十域入口与报告结构，阈值与项目口径以 `docs/design/**` 为准，未整段复制。
 > 被测 revision：`390ad867`（审计时）；审计后 HEAD 前进至 `b1074363`（`docs(plan)` 登记 Backlog，`src/**` 未变）。
 > 入口：`pnpm docs:gen` + `pnpm exec vitepress dev docs --port 5173`。

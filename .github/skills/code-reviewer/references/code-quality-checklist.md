@@ -166,7 +166,7 @@ if (value) { ... }  // 对 0, "", false 失效
 
 ### 规范单点声明（必查项）
 
-改动涉及治理定义（`docs/standards/*.md`、`.github/skills/*/SKILL.md`、`.github/agents/*.agent.md`）时，检查新增/修改的条款是否存在与权威文档重复抄写：
+改动涉及治理定义（`docs/standards/*.md`、`.github/skills/*/SKILL.md`、`.ai/overrides/skills/*.md`、`.github/agents/*.agent.md`）时，检查新增/修改的条款是否存在与权威文档重复抄写：
 
 - **权威声明唯一**：每条规则只在其职责归属的权威文档完整声明一次；其他文档 / skill / agent 定义只做一行链接引用（`见 [X 规范 §Y](./xxx.md)`），禁止重复抄写完整条款、阈值或教训
 - **冲突裁定**：同一规则出现两处完整声明时，按事实源层次（documentation.md §4：L0 > L1 > L2 > L3）更高层为准，退回执行角色收敛为引用

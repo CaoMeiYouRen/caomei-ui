@@ -112,7 +112,7 @@
 - Button 的文字位置不变来自 `geometries.json`：fixed 高 36px + `align-items: center`，content 中心 = 按钮中心 356px，基线 361px 不变；变化的是 content box 几何与不再裁字。
 - Password 的 17.33px 来自 `geometries.json`；方案 A 的 25.33px 是「17.33 + 8px 间距」的目标值，M1-2 完成后以实测复核。
 - Button 的隐性行为变化：下游若通过 `.caomei-button { line-height: X }` 依赖继承，新内容层显式 `line-height` 会覆盖；应改用 `--caomei-button-content-line-height`。
-- 技能更新（`.github/skills/ui-validator/**`）不进 npm `files`，无下游运行时影响。
+- 技能更新（`.ai/overrides/skills/ui-validator/**`）不进 npm `files`，无下游运行时影响。
 
 ## 6. Review Gate
 

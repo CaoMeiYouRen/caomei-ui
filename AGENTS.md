@@ -148,6 +148,7 @@ AI 在遇到以下情况时，**必须优先使用搜索工具获取一手信息
 - `.github/agents/` 与 `.github/skills/` 是项目内 agent / skill 的**主定义目录**。
 - `.claude/`、`.opencode/`、`.agents/` 是对应平台的兼容镜像，必须与 `.github/` 保持同名、同库存、同职责边界，由 `scripts/setup/setup-ai.mjs` 维护为符号链接，不得独立发明另一套角色体系。
 - Agent 文件只保留角色定位、输入输出、交接点与禁区；PDTFC+ 全流程与专项规则沉淀在 `AGENTS.md`、skills 与规范文档中。
+- `security-guardian` / `ui-validator` 的全局技能 / 项目覆盖口径见 [AI 资产治理 §3.1](./docs/standards/ai-governance.md)；`.github/skills` 不再 vendor 同名技能。
 - 任何 agent / skill 库存变更，都应同步更新 `AGENTS.md`、平台适配入口与镜像。
 
 ### 8.3 CLAUDE.md 维护约定

@@ -31,5 +31,29 @@
         "failurePolicy": "若与项目测试规范冲突，以 docs/standards/testing.md 为准。",
         "internalizationThreshold": "当需要补充组件测试模板与断言约定时，并入 test-engineer。",
         "adoptedFor": "Vitest 配置、mock、组件测试与覆盖率"
+    },
+    {
+        "id": "security-guardian",
+        "displayName": "security-guardian",
+        "sourceType": "user-profile-skill",
+        "sourcePath": "用户级 skills 目录/security-guardian/SKILL.md（~/.config/opencode/skills、~/.copilot/skills、~/.claude/skills、~/.agents/skills）",
+        "syncAddress": "用户级 skills 目录/security-guardian/（见 pnpm check:global-skills 的四类候选）",
+        "updateCadence": "随全局技能安装更新；升级前复核上游 commit，不跟随主分支。",
+        "failurePolicy": "缺失时不在仓库内重新 vendor；pnpm check:global-skills 提示安装，CI 只做非阻断检查。",
+        "internalizationThreshold": "仅当全局技能无法覆盖项目安全面时，才在 .ai/overrides/skills/security-guardian.md 增加项目差异。",
+        "adoptedFor": "组件库依赖 / 发布供应链 / 文档站与构建脚本的安全审计",
+        "scope": "global"
+    },
+    {
+        "id": "ui-validator",
+        "displayName": "ui-validator",
+        "sourceType": "user-profile-skill",
+        "sourcePath": "用户级 skills 目录/ui-validator/SKILL.md（~/.config/opencode/skills、~/.copilot/skills、~/.claude/skills、~/.agents/skills）",
+        "syncAddress": "用户级 skills 目录/ui-validator/（见 pnpm check:global-skills 的四类候选）",
+        "updateCadence": "随全局技能安装更新；升级前复核上游 commit，不跟随主分支。",
+        "failurePolicy": "缺失时不在仓库内重新 vendor；pnpm check:global-skills 提示安装，CI 只做非阻断检查。",
+        "internalizationThreshold": "仅当全局技能无法覆盖项目 UI 验证面时，才在 .ai/overrides/skills/ui-validator.md 增加项目差异。",
+        "adoptedFor": "组件库与文档站的真实渲染、响应式、主题、a11y 与视觉回归验证",
+        "scope": "global"
     }
 ]

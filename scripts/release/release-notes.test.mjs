@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { readReleaseNotes } from './release-notes.mjs'
+import { generateNotes } from './release-notes-plugin.mjs'
 
 const tempDirs = []
 
@@ -22,6 +23,19 @@ function createFixture(files = {}) {
     }
     return root
 }
+
+describe('release-notes-plugin generateNotes', () => {
+    it('把对应版本的自定义文案作为第一段输出', async () => {
+        const root = createFixture({ 'docs/release-notes/1.2.3.md': '## 主要改动\n\n- 内容\n' })
+        await expect(generateNotes({}, { nextRelease: { version: '1.2.3' }, cwd: root })).resolves.toBe('## 主要改动\n\n- 内容')
+    })
+
+    it('缺失版本或文件时返回空串', async () => {
+        const root = createFixture()
+        await expect(generateNotes({}, { nextRelease: {}, cwd: root })).resolves.toBe('')
+        await expect(generateNotes({}, { nextRelease: { version: '1.2.4' }, cwd: root })).resolves.toBe('')
+    })
+})
 
 describe('readReleaseNotes', () => {
     it('读取对应版本的里程碑文案', () => {

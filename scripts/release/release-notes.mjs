@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 
 /**
- * release-notes：为 semantic-release 追加里程碑 / 升级注意段。
+ * release-notes：读取 `docs/release-notes/<version>.md` 的自定义发布说明。
  *
- * 机制：由 `@semantic-release/exec` 的 `generateNotesCmd` 调用；semantic-release 会把本脚本输出
- * 追加在 `@semantic-release/release-notes-generator` 的提交分组之后。文件缺失时输出空串，
- * 不影响普通 patch / minor 发布。
+ * 机制：`release-notes-plugin.mjs` 的 `generateNotes` 在 `@semantic-release/release-notes-generator`
+ * **之前**调用本模块，使自定义段（里程碑 / 升级提示）排在提交分组之前；提交分组只用于追溯改动。
+ * 本文件也保留 CLI 形态，供发布前预览自定义段。文件缺失时返回空串，不影响普通 patch / minor 发布。
  *
- * 约定：里程碑文案放在 `docs/release-notes/<version>.md`，随仓库提交；发布时只读不写，
- * 因此 `CHANGELOG` 重写不会覆盖该段。
+ * 约定：自定义文案放在 `docs/release-notes/<version>.md`，随仓库提交；发布时只读不写，
+ * 因此 `CHANGELOG` 重写不会覆盖该段。文案应简洁，详细升级步骤放同目录 `<version>-upgrade.md`。
  *
  * 用法：
- *   node scripts/release/release-notes.mjs --version=1.1.0
+ *   node scripts/release/release-notes.mjs --version=1.6.0
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'

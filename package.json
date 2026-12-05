@@ -191,6 +191,7 @@
     "release": "semantic-release",
     "release:manual": "node scripts/release/manual-release.mjs",
     "check:security-alerts": "node scripts/release/check-security-alerts.mjs",
+    "check:audit-gate": "node scripts/governance/check-audit-gate.mjs",
     "check:weekly-regression": "node scripts/release/check-weekly-regression.mjs",
     "check:api-surface": "node scripts/release/diff-api.mjs",
     "check:consumer-impact": "node scripts/release/diff-consumer-impact.mjs",

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "tier": "important",
+  "externalExposure": "public-web",
+  "securityCadence": "weekly",
+  "uiCadence": "weekly + release",
+  "uiCadenceDays": 7,
+  "confirmedBy": "owner",
+  "confirmedAt": "2026-12-05",
+  "evidencePath": "docs/design/governance/",
+  "lastSecurityAudit": null,
+  "lastUiAudit": {
+    "date": "2026-12-05",
+    "depth": "deep",
+    "result": "reject",
+    "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+    "revision": "390ad867"
+  },
+  "lastReleaseUiAudit": {
+    "date": "2026-12-05",
+    "depth": "deep",
+    "result": "reject",
+    "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+    "revision": "390ad867"
+  },
+  "lastDeepAudit": "2026-12-05",
+  "nextAudit": "2026-12-11",
+  "findings": {
+    "blockers": [
+      {
+        "id": "UI-B01",
+        "status": "fixed",
+        "releaseBlocking": true,
+        "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+        "fixedIn": "f6ff5f02",
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+      },
+      {
+        "id": "UI-B02",
+        "status": "fixed",
+        "releaseBlocking": true,
+        "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+        "fixedIn": "565c070a",
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "UI-W01",
+        "status": "fixed",
+        "releaseBlocking": false,
+        "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+        "fixedIn": "38e8db87",
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+      },
+      {
+        "id": "UI-W02",
+        "status": "fixed",
+        "releaseBlocking": false,
+        "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+        "fixedIn": "e6474856",
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+      },
+      {
+        "id": "UI-W03",
+        "status": "fixed",
+        "releaseBlocking": false,
+        "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
+        "fixedIn": "89604e84",
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+      }
+    ]
+  }
+}

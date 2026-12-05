@@ -84,3 +84,9 @@
 2. UI-S01 与观察项 UI-O01 按用户指令转 [Backlog](../../plan/backlog.md)；不作为必修。
 3. 低风险批次可先做 UI-B01 + UI-W01 + UI-W02；UI-B02（方案 A 间距）与 UI-W03（窄屏布局）单独评估视觉基线。
 4. 下游影响说明见本轮对话与下一阶段登记记录：Button 文字位置不变、Password 方案 A 会减少约 8px 输入可用宽、DataTable 命中区不影响布局。
+
+## 状态同步
+
+- 机读状态：`docs/design/governance/audit-state.json`（五项 findings 已由 Phase 55 修复，状态为 `fixed`；`UI-B01` / `UI-B02` 在 `verified` 前仍阻断 release）。
+- 计划载体：[Backlog](../../plan/backlog.md) §1.6 为“复验”条目；[待办事项](../../plan/todo.md) 未完成项汇总为状态指针。
+- 发版门禁：`pnpm check:audit-gate` 在新的 `standard` / `deep` UI 审计把 findings 标为 `verified` 且 `lastReleaseUiAudit.result = pass` 前阻断 release。

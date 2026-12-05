@@ -42,6 +42,7 @@ import { isDirectExecution } from '../shared/cli.mjs'
 import { LOCAL_ENV_FILE, loadLocalEnv } from '../shared/env.mjs'
 import { CURRENT_VERSION_STATEMENTS, planVersionStatementSync, replaceVersionInStatement, statementFiles } from '../shared/version-statements.mjs'
 import { collectRequiredPackages, DECLARATION_FILE, findDeclarationSection, normalizeText } from '../governance/check-licenses.mjs'
+import { assertAuditGate } from '../governance/check-audit-gate.mjs'
 import { DEFAULT_EXEMPTIONS_PATH, assertSecurityGate } from './check-security-alerts.mjs'
 import { stepApiDiff } from './api-diff-step.mjs'
 import { assertLedgerTitles, assertPublishVersionStatements, assertVersionStatements } from './publish-assertions.mjs'
@@ -448,6 +449,21 @@ async function runSecurityGate(ctx, label) {
 }
 
 /**
+ * 执行发布前审计证据门禁；发布阻断项未 verified、发版前 UI 审计非 Pass 或逾期即抛错。
+ *
+ * `ctx.auditGate` 仅供测试注入：默认使用真实门禁实现。
+ *
+ * @param {{ root: string, auditGate?: typeof assertAuditGate }} ctx 运行上下文
+ * @param {string} label 输出前缀
+ * @returns {Promise<void>}
+ */
+async function runAuditGate(ctx, label) {
+    const gate = ctx.auditGate ?? assertAuditGate
+    process.stdout.write(`[${label}] 发布前审计证据门禁：检查发布阻断项与发版前 UI 审计\n`)
+    await gate({ root: ctx.root })
+}
+
+/**
  * 判断发布分支守卫的处置方式。
  *
  * 真实运行必须在 `RELEASE_BRANCH` 上，否则阻断；`--dry-run` 不落盘、不改 git、不发布，
@@ -497,11 +513,12 @@ async function stepPreflight(ctx) {
     process.stdout.write(`[preflight] 当前 package.json version = ${readPackageVersion(root)}，目标 = ${ctx.version}（dist-tag = ${ctx.tag}）\n`)
     process.stdout.write('[preflight] 人工确认项：长期任务门槛复核轮已执行并留痕（发布前触发义务）\n')
     if (ctx.dryRun) {
-        process.stdout.write('[preflight] dry-run：跳过安全告警门禁 / pnpm verify / test:coverage / check:coverage / npm 凭据与版本探测\n')
+        process.stdout.write('[preflight] dry-run：跳过安全告警门禁 / 审计证据门禁 / pnpm verify / test:coverage / check:coverage / npm 凭据与版本探测\n')
         return
     }
     // 安全门禁放在 verify 之前：被 critical / high 阻塞时不必再等全量质量门。
     await runSecurityGate(ctx, 'preflight')
+    await runAuditGate(ctx, 'preflight')
     run('pnpm', ['verify'], { cwd: root })
     // 覆盖率证据：verify 不含覆盖率校验，故在预检内单独生成并断言（发布前置）。
     run('pnpm', ['test:coverage'], { cwd: root })
@@ -591,11 +608,11 @@ export {
     assertVersionStatements,
 } from './publish-assertions.mjs'
 /**
- * 发布步骤：版本就绪断言 → 安全门禁复跑 → `npm publish`。
+ * 发布步骤：版本就绪断言 → 安全门禁复跑 → 审计证据门禁复跑 → `npm publish`。
  *
  * `ctx.publish` 仅供测试注入（默认真实执行 `npm publish`），用于证明门禁失败时不会走到发布动作。
  *
- * @param {{ root: string, version: string, tag: string, otp?: string, dryRun: boolean, env?: NodeJS.ProcessEnv, securityGate?: typeof assertSecurityGate, assertVersionStatements?: (root: string, version: string) => string[], publish?: (args: string[], options: { cwd: string, displayArgs: string[] }) => void | Promise<void> }} ctx 运行上下文
+ * @param {{ root: string, version: string, tag: string, otp?: string, dryRun: boolean, env?: NodeJS.ProcessEnv, securityGate?: typeof assertSecurityGate, auditGate?: typeof assertAuditGate, assertVersionStatements?: (root: string, version: string) => string[], publish?: (args: string[], options: { cwd: string, displayArgs: string[] }) => void | Promise<void> }} ctx 运行上下文
  * @returns {Promise<void>}
  */
 export async function stepPublish(ctx) {
@@ -605,7 +622,7 @@ export async function stepPublish(ctx) {
     const args = buildPublishArgs(ctx.otp, ctx.tag)
     const displayArgs = buildPublishArgs(ctx.otp ? '***' : undefined, ctx.tag)
     if (ctx.dryRun) {
-        process.stdout.write('[publish] dry-run：真实运行会先校验 package.json 版本与「当前版本」声明句，并复跑安全告警门禁，未通过即中止\n')
+        process.stdout.write('[publish] dry-run：真实运行会先校验 package.json 版本与「当前版本」声明句，并复跑安全告警门禁与审计证据门禁，未通过即中止\n')
         process.stdout.write(`[publish] dry-run：npm ${displayArgs.join(' ')}（${PACKAGE_NAME}@${ctx.version} → dist-tag ${ctx.tag}）\n`)
         return
     }
@@ -619,6 +636,7 @@ export async function stepPublish(ctx) {
     }
     // 门禁在不可逆动作前复跑：preflight 与 publish 之间可能隔了 verify / coverage 的长时间窗口。
     await runSecurityGate(ctx, 'publish')
+    await runAuditGate(ctx, 'publish')
     process.stdout.write(`[publish] 发布 ${PACKAGE_NAME}@${ctx.version} → dist-tag ${ctx.tag}\n`)
     const publish = ctx.publish ?? ((publishArgs, options) => run('npm', publishArgs, options))
     await publish(args, { cwd: ctx.root, displayArgs })

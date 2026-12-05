@@ -183,6 +183,30 @@ describe('manual-release publish 安全门禁顺序', () => {
     })
 })
 
+describe('manual-release publish 审计门禁顺序', () => {
+    it('审计门禁失败时不执行 npm publish', async () => {
+        const version = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version
+        const publish = vi.fn()
+        const securityGate = vi.fn().mockResolvedValue(undefined)
+        const auditGate = vi.fn().mockRejectedValue(new Error('blocked by audit gate'))
+
+        await expect(stepPublish({
+            root: REPO_ROOT,
+            version,
+            tag: 'next',
+            dryRun: false,
+            securityGate,
+            auditGate,
+            assertVersionStatements: () => [],
+            publish,
+        })).rejects.toThrow('blocked by audit gate')
+
+        expect(securityGate).toHaveBeenCalledTimes(1)
+        expect(auditGate).toHaveBeenCalledTimes(1)
+        expect(publish).not.toHaveBeenCalled()
+    })
+})
+
 describe('manual-release parseArgs', () => {
     it('解析 step 与参数', () => {
         expect(parseArgs(['bump', '--version=0.7.0', '--date=2026-10-10', '--yes'])).toMatchObject({

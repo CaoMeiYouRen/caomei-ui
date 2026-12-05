@@ -733,6 +733,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                         { text: 'Git 规范', link: '/standards/git' },
                         { text: 'GitHub 协作规范', link: '/standards/github-collaboration' },
                         { text: '安全规范', link: '/standards/security' },
+                        { text: '审计规范', link: '/standards/audit' },
                         { text: '规划规范', link: '/standards/planning' },
                         { text: 'AI 协作规范', link: '/standards/ai-collaboration' },
                         { text: 'AI 资产治理', link: '/standards/ai-governance' },

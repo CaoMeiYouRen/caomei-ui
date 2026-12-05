@@ -312,3 +312,31 @@ for (const [locale, config] of Object.entries(LOCALES)) {
         })
     })
 }
+
+test.describe('文档站 landmark', () => {
+    test('首页由主题层补 main landmark，文档页保持 VitePress 自带 main', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+        const homeLandmark = page.locator('main, [role="main"]')
+        await expect(homeLandmark, '首页应恰好有一个 main landmark').toHaveCount(1)
+        await expect(homeLandmark, '首页 landmark 应是内容区本身（不插入包裹层）').toHaveAttribute('id', 'VPContent')
+        await expect(page.locator('#VPContent .VPHome'), '首页内容仍在内容区内').toHaveCount(1)
+
+        await page.goto('/components/button', { waitUntil: 'domcontentloaded' })
+
+        await expect(page.locator('main'), '文档页应恰好有一个原生 main').toHaveCount(1)
+        await expect(page.locator('#VPContent')).toHaveCount(1)
+        await expect(page.locator('#VPContent'), '文档页不应给内容区重复声明 landmark').not.toHaveAttribute('role', 'main')
+
+        // 客户端导航（非整页刷新）：文档页 → 文档页 → 首页，landmark 数量恒为 1 且首页角色复原
+        await page.locator('.VPSidebar a[href="/components/button-group"]').first().click()
+        await expect(page).toHaveURL(/\/components\/button-group/)
+        await expect(page.locator('main, [role="main"]')).toHaveCount(1)
+        await expect(page.locator('#VPContent')).not.toHaveAttribute('role', 'main')
+
+        await page.locator('.VPNavBarTitle a').click()
+        await expect(page).toHaveURL(/\/$/)
+        await expect(page.locator('main, [role="main"]')).toHaveCount(1)
+        await expect(page.locator('#VPContent')).toHaveAttribute('role', 'main')
+    })
+})

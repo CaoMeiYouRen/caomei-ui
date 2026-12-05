@@ -42,6 +42,7 @@
 | [phase-47.md](./todo-archive-phases-47.md) | Phase 47（门禁收口与可选 peer 内核注入：PR 门禁纳入交互 E2E、新组件移动 / 平板档 E2E、`kernel` 注入、下游 `1.5.0` 复验、`Collapsible` 与 `DatePicker` 月 / 年范围） |
 | [phase-48.md](./todo-archive-phases-48.md) | Phase 48（门禁红点清理、`Combobox` 与可选 peer 构建链补证，不发布） |
 | [phase-49.md](./todo-archive-phases-49.md) | Phase 49（移动端组件文档补全批次 1–12、指南交叉与 `both` 模式重叠修复，不发布） |
+| [phase-50.md](./todo-archive-phases-50.md) | Phase 50（移动端手势组件基础、`SwipeAction` / `PullRefresh` / `InfiniteScroll` / `DragSort`、移动端核验与 `reka-ui` 2.12.0 适配，不发布） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 
@@ -77,3 +78,4 @@
 - 2026-12-03（Phase 52 归档批次）：Phase 52 入窗（6 条主线 / 10 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 48 ~ Phase 52** + 归档索引」，最早一块 Phase 47 迁入本目录 [phase-47.md](./todo-archive-phases-47.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写），迁出后主窗口 **382 行**。**批次口径载体见[治理记录](../../design/governance/2026-12-03-phase52-archive.md)**。
 - 2026-12-04（Phase 53 归档批次）：Phase 53 入窗（6 条主线 / 17 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 49 ~ Phase 53** + 归档索引」，最早一块 Phase 48 迁入本目录 [phase-48.md](./todo-archive-phases-48.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写），迁出后主窗口 **399 行**。**批次口径载体见[治理记录](../../design/governance/2026-12-04-phase53-archive.md)**。
 - 2026-12-05（Phase 54 归档批次）：Phase 54 入窗（8 条主线 / 18 条原子条目），Phase 49 迁入本目录 [phase-49.md](./todo-archive-phases-49.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写），迁出后主窗口 **421 行**（warn 400 / error 600）。**批次口径载体见[治理记录](../../design/governance/2026-12-05-phase54-archive.md)**。
+- 2026-12-05（Phase 55 归档批次）：Phase 55 入窗（5 条主线 / 10 条原子条目），按「目标窗口 5 个」口径压缩为「**Phase 51 ~ Phase 55** + 归档索引」，最早一块 Phase 50 迁入本目录 [phase-50.md](./todo-archive-phases-50.md)（迁移为机械操作：链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写），迁出后主窗口 **414 行**（`docs:check:line-count` 415，历史同源 1 行差；warn 400 / error 600）。**批次口径载体见[治理记录](../../design/governance/2026-12-05-phase55-archive.md)**。

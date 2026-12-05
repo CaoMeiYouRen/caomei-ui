@@ -26,7 +26,7 @@ The root default slot forwards Reka's context (`modelValue`, `totalSteps`, `isPr
 
 Narrow screens (≤640px) do **not** auto-switch horizontal to vertical: a horizontal stepper compresses with its container, so pass `orientation="vertical"` when you want the stacked form. See matrix #10 in [Responsive design](/design/responsive) (Chinese).
 
-Narrower containers keep titles / descriptions at least `3em` wide, so they no longer collapse to one character per line; for very narrow containers or many steps (e.g. 4 steps at 320px) prefer `orientation="vertical"` or provide your own horizontal scroll container. Delivery record: [Phase 55 closeout](../../../design/governance/2026-12-05-phase55-m5-1-downstream-impact.md) (Chinese).
+Narrower containers keep titles / descriptions at least `3em` wide, so they no longer collapse to one character per line; for very narrow containers or many steps (e.g. 4 steps at 320px) prefer `orientation="vertical"` or provide your own horizontal scroll container. Delivery record: [Phase 55 closeout](/design/governance/2026-12-05-phase55-m5-1-downstream-impact) (Chinese).
 
 ## Controlled and uncontrolled
 

@@ -271,6 +271,38 @@ test.describe('P2 行高受限目标不可见命中区', () => {
     })
 })
 
+/**
+ * Combobox 图标触发器：清除态同时出现 clear 与 trigger 两个 icon 目标。
+ * 命中区 ≥24、中心距 ≥24（触发器侧 8px 起始间距），并保留输入框等价开面板路径。
+ */
+test.describe('Combobox 图标触发器命中区', () => {
+    test('clear 与触发器的命中区 ≥24×24 且不重叠', async ({ page }) => {
+        await page.goto('/')
+
+        const selector = '#hit-p2-combobox .caomei-hit-target'
+        // 用固定视觉盒上限锁定改动前形态（触发器 29.33×19.33 / clear 13.33×13.33），
+        // 同时由共享助手断言 clear ↔ trigger 的 Chebyshev 中心距 ≥ 24。
+        const count = await expectHitTargetGeometry(page, selector, 'Combobox clear + trigger', 20)
+        expect(count, 'Combobox 清除态应有 clear 与 trigger 两个目标').toBe(2)
+    })
+
+    test('输入框与触发器都能打开面板（等价目标）', async ({ page }) => {
+        await page.goto('/')
+
+        const field = page.locator('#hit-p2-combobox .caomei-combobox')
+        const input = field.locator('input')
+        const panel = page.locator('.caomei-combobox__content')
+
+        await input.click()
+        await expect(panel).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(panel).toHaveCount(0)
+
+        await field.locator('.caomei-combobox__icon').click()
+        await expect(panel).toBeVisible()
+    })
+})
+
 test.describe('P1 表单控件盒不可见命中区', () => {
     test('17 个表单控件盒目标的命中区 ≥24×24，且视觉盒不变', async ({ page }) => {
         await page.goto('/')

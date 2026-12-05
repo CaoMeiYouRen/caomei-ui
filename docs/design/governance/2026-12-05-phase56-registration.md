@@ -105,7 +105,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `1.6.0` 发布 | 包含 Phase 47 ~ 55：移动组件、国际化二期、命中区、Button 行高、Password 间距等 | 全量 | 中 | 升级并重跑页面视觉基线；删除 caomei-auth 的 Button `line-height` workaround |
 | 通用虚拟列表 | 新增可选组件，既有组件 0 影响 | 新增导出 | 低 | 无；长列表场景可选接入 |
-| Combobox 命中区 | 视觉 0；透明命中区 14 → ≥24 | Combobox 图标按钮 | 低 | 无 |
+| Combobox 命中区 | 视觉盒 0；清除态触发器侧 +8px 起始间距（clear ↔ trigger 中心距 17.33 → 25.33），透明命中区 → ≥24 | Combobox 图标按钮 | 低 | 无 |
 | 首页 `<main>` | 仅语义结构 | 文档站首页 | 低 | 无 |
 | 动效 P2 / P3 | 时长 token 化与 reduce 兜底；常规动效视觉基本不变 | 4 + 2 个组件 | 低 | 无 |
 | 发布链 | OIDC + `Release` workflow；自动生成 tag / CHANGELOG | 发布维护 | 低 | 无 |

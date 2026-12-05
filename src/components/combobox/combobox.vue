@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
             ref="anchorRef"
             v-bind="rootAttrs"
             class="caomei-combobox"
-            :class="rootClass"
+            :class="[rootClass, {'caomei-combobox--clearable': clearable}]"
             :data-filled="hasValue ? 'true' : undefined"
             @click="onAnchorClick"
             @keydown="onFieldKeydown"
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
                 </button>
             </CaomeiIconTooltip>
             <ComboboxTrigger
-                class="caomei-combobox__icon"
+                class="caomei-combobox__icon caomei-hit-target"
                 :disabled="disabled"
                 :aria-label="openLabel"
                 :aria-controls="panelControlsAttr(panelIdref)"
@@ -527,6 +527,15 @@ onBeforeUnmount(() => {
     display: inline-flex;
     flex-shrink: 0;
     color: var(--caomei-color-text-muted);
+}
+
+/*
+ * 清除态下两个 icon 目标都要扩到 24×24：为让 clear 与触发器的方命中区不相交，
+ * 只在触发器侧加 8px 起始间距（中心距 17.33 → 25.33），与 Password 方案 A 同口径。
+ * 间距加在触发器的 margin 而非容器 gap：容器 gap 会同时撑开输入与 clear，代价翻倍。
+ */
+.caomei-combobox--clearable .caomei-combobox__icon {
+    margin-inline-start: var(--caomei-combobox-clearable-gap, 8px);
 }
 
 /* 动效优先模式：清除按钮颜色过渡与按下反馈 */

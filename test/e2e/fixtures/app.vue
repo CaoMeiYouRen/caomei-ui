@@ -891,6 +891,7 @@ const htP2Input = ref('')
 const htP2Tags = ref(['标签一'])
 const htP2Multi = ref(['选项一'])
 const htP2Auto = ref('')
+const htP2Combobox = ref<string | null>('选项一')
 const virtualListItems = Array.from({ length: 10_000 }, (_, index) => `row-${index}`)
 const virtualListDense = ref(false)
 const virtualListRowHeight = computed(() => (virtualListDense.value ? 48 : 32))
@@ -4752,6 +4753,20 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                         </CaomeiStepperList>
                     </template>
                 </CaomeiStepper>
+            </div>
+        </section>
+        <!--
+          Combobox 命中区夹具（见 `test/e2e/hit-target.e2e.ts`）：清除态同时出现 clear 与 trigger
+          两个 icon 目标，用于断言两者命中区 ≥24 且不重叠。追加在 `<main>` 末尾。
+        -->
+        <section id="hit-target-combobox" class="fixture__case">
+            <div id="hit-p2-combobox">
+                <CaomeiCombobox
+                    v-model="htP2Combobox"
+                    :options="htP2SelectOptions"
+                    label="可清除组合框"
+                    show-clear
+                />
             </div>
         </section>
         <!--

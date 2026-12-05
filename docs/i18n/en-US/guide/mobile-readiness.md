@@ -4,11 +4,11 @@
 
 ## How this table is built
 
-- Rows = **registered matrix pages** (currently **101 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. The 11 pages added on 2026-12-03 (`picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) complete the matrix.
+- Rows = **registered matrix pages** (currently **102 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. The 11 pages added on 2026-12-03 (`picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) complete the matrix.
 - Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **70 rows** carry a §3 pattern (Source gives the number) and **31 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
-- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 101 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort). The two sets differ; see the note at the end.
+- Counts: **70 rows** carry a §3 pattern (Source gives the number) and **32 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
+- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 102 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort). The two sets differ; see the note at the end.
 
 ## Matrix
 
@@ -114,11 +114,12 @@
 | `tree` | Width follows the container; per-level indent and label ellipsis | same | same | Long labels ellipsize; row height follows the control step | Very deep nesting squeezes the label | §3 #13 |
 | `tree-select` | Field fills the width; panel `min-width: 12rem`, `max-height: 16rem`, scrolls | same | same | Field follows the container; panel fits the available width/height | Panel min-width is 12rem, bounded by the available width | §3 #4 / #25 |
 | `tree-virtualizer` | Fixed root height (20rem by default) + inner scrolling; row height from `itemHeight` | same | same | Fixed-height virtual scrolling; per-level indent + label ellipsis | Height must be given explicitly; defaults to 20rem | §3 #13 |
+| `virtual-list` | Root height from `height` (20rem by default) with inner scrolling; row height from `item-height` / `estimate-size` | same | same | Fixed-height virtual scrolling; hover scrollbar takes no width | Not measured separately | No dedicated rule |
 | `watermark` | Width follows the container; the overlay covers via `inset: 0` | same | same | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 
 ## Known gaps and usage advice
 
-- The 31 rows without a dedicated rule: readability for container-driven and inline-block rows depends on your container, while fixed rows depend on the viewport, so self-test the key pages at 320.
+- The 32 rows without a dedicated rule: readability for container-driven and inline-block rows depends on your container, while fixed rows depend on the viewport, so self-test the key pages at 320.
 - The former 7 "source rule, not in §3" registration gaps were back-filled into §3 on 2026-11-23: `transfer` (#22), `popover` / `popconfirm` / `tooltip` (#23), `cascader` (#24), `time-picker` (#25) and `descriptions` (#26); the Source column now points at pattern numbers. Adding a component page from now on requires updating this table, and §3 when that component has a dedicated behaviour.
 - Intentional inner scrolling: ButtonGroup / SplitButton / Tabs / DataTable (container scrolls horizontally, members are never clipped).
 - Consumer responsibilities: DataTable card layout, full-screen Dialog, Stepper direction change, over-long option widths.

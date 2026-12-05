@@ -167,6 +167,7 @@ import {
     CaomeiTour,
     CaomeiTree,
     CaomeiTreeVirtualizer,
+    CaomeiVirtualList,
     CaomeiTreeSelect,
     CaomeiWatermark,
     CaomeiTooltip,
@@ -434,6 +435,18 @@ export const A11Y_FIXTURES: A11yFixture[] = [
         },
         requiredSelectors: ['.caomei-tree-virtualizer', '[data-reka-virtualizer]'],
     },
+    {
+        name: 'CaomeiVirtualList',
+        root: CaomeiVirtualList,
+        definition: {
+            components: { CaomeiVirtualList },
+            template: '<CaomeiVirtualList aria-label="虚拟列表" height="12rem" :items="virtualItems" :item-height="32"><template #default="{ item }"><span>{{ item }}</span></template></CaomeiVirtualList>',
+            setup: () => ({
+                virtualItems: Array.from({ length: 30 }, (_, index) => `条目 ${index}`),
+            }),
+        },
+        requiredSelectors: ['.caomei-virtual-list', '[data-reka-virtualizer]'],
+    },
     { name: 'CaomeiTag', root: CaomeiTag, definition: { components: { CaomeiTag }, template: '<CaomeiTag>标签</CaomeiTag>' } },
     {
         name: 'CaomeiTagGroup',
@@ -657,4 +670,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 107
+export const A11Y_FIXTURE_BUDGET = 108

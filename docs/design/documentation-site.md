@@ -147,7 +147,7 @@ docs/
 | 表单输入 | Form Inputs | Checkbox、CheckboxGroup、Editable、FileUpload、FloatLabel、Form、Input、InputGroup、InputNumber、InputOtp、Password、RadioGroup、Rating、Slider、Switch、TagsInput、Textarea、Transfer |
 | 选择器 | Selectors | AutoComplete、Calendar、Cascader、ColorPicker、Combobox、DatePicker、TimePicker、MultiSelect、Picker、Select、SelectButton、TagGroup、ToggleButton、TreeSelect |
 | 反馈与浮层 | Feedback & Overlays | Alert、ConfirmDialog、ContextMenu、Dialog、Drawer、HoverCard、Message、Popconfirm、Popover、Toast、Tooltip、Tour |
-| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、Watermark |
+| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、VirtualList、Watermark |
 | 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
 | 移动端组件 | Mobile Components | ActionSheet、DragSort、InfiniteScroll、List、NavBar、NoticeBar、PinchZoom、PullRefresh、SearchBar、SwipeAction、Tabbar |
 | 高级组件 | Advanced | Chart、QRCode、RichTextEditor |

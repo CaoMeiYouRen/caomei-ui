@@ -94,6 +94,7 @@
 - [Timeline 时间轴](./timeline)：按时间顺序展示事件，支持单侧 / 交替布局、反转顺序与语气色节点。
 - [Tree 树形控件](./tree)：按层级展示可展开的数据，支持单选 / 多选、节点禁用与键盘导航，基于 Reka UI 的 Tree 原语（Alpha）封装。
 - [TreeVirtualizer 虚拟树](./tree-virtualizer)：面向大列表的树，只渲染可视区附近的行，支持展开 / 折叠、选择与键盘导航，基于 Reka UI TreeVirtualizer 封装。
+- [VirtualList 虚拟列表](./virtual-list)：平面列表虚拟化容器，只渲染可视窗口附近的条目；固定或动态行高、空态与命令式滚动，基于 Reka UI ScrollAreaVirtualizer 封装。
 - [Watermark 水印](./watermark)：在内容上覆盖平铺水印（文本或图片），支持旋转、透明度、间距、偏移与层级；遮罩对辅助技术隐藏，插槽内容保持可读。
 
 ## 导航与操作

@@ -13,13 +13,13 @@
 | M1-3 命中区 E2E 扩展 | 已交付 | 由 M1-1 / M1-2 的 `hit-target.e2e.ts` 与 `password-hit-target.e2e.ts` 覆盖（合并到 `f6ff5f02` / `565c070a`）；负向对照以 P0 20px 按钮证明探针判别力，未新增同形按钮克隆 |
 | M2-1 Button 内容行高 | 已交付 | `38e8db87`；12/14/16px `scrollHeight === clientHeight` |
 | M2-2 Button 定向断言 | 已交付 | `57c8a590`；内容行高、按钮高 28/36/44、居中断言 |
-| M2-3 Button 视觉基线 | **待人工确认** | 需确认重冻结范围后再执行；本阶段未改基线 |
+| M2-3 Button 视觉基线 | 已交付 | 16 张视觉基线重冻结（button / form / paginator / time-picker / momei button / P0 命中区 / wide Form）；`test:visual` 59/59；`capture:styles` 0 差异；1px 裁剪归因见 §2.1 |
 | M3-1 Password 示例 label | 已交付 | `e6474856`；中英 states 示例 4 个 label |
 | M3-2 示例占位符守卫 | 已交付（评估结论） | `cd308cd0`；通用守卫误报高，转 Backlog AST + 白名单 |
 | M4-1 Stepper 窄屏 | 已交付 | 本记录；`stepper-title.vue` / `stepper-description.vue` 加 `min-width: 3em`，`stepper-narrow.e2e.ts` 通过 |
 | M5-1 下游影响与收口 | 已交付 | 本记录 |
 
-- 合计：**9 / 10 已交付，1 项待人工确认**（M2-3）。
+- 合计：**10 / 10 已交付**。
 
 ## 2. 下游影响
 
@@ -36,6 +36,13 @@
 - caomei-auth 现有项目级 `.caomei-button__content { line-height: 1.25 }` workaround 可删除；库默认已为 1.25，若保留也只会形成同值冗余。
 - 若下游通过 `.caomei-button { line-height: X }` 依赖继承，请改用 `--caomei-button-content-line-height`，避免被内容层显式行高覆盖。
 
+### 2.2 视觉基线归因（M2-3）
+
+- `hit-target-390-*`：Password clear 图标左移 8px，clear↔toggle 中心距 17.5→25.33px；其余为整体 1px 裁剪位移。
+- `button-*` / `preset-momei-button-*` / `paginator-*` / `time-picker-*`：Button content `line-height: 1 → 1.25` 引起文字约 1px 垂直位移；图像几何不变。
+- `form-*` / `wide-form-*`：`#form` 高度 466.375 在两种 `line-height` 下相同，差异为页面 y 变化 0.75px 后截图裁剪取整的 1px 位移；边框色逐像素一致。
+- 后续夹具 reflow 时优先核对 `boundingBox` / `scrollHeight`，区分「内容盒变化」与「裁剪位移」。
+
 ## 3. 发布说明
 
 - 本阶段不发布；`1.6.0` 继续积压，发包须用户最终授权。
@@ -43,7 +50,7 @@
 
 ## 4. 未覆盖 / follow-up
 
-- **M2-3**：Button 视觉基线重冻结，待人工确认范围。
+- **M2-3**：已交付（16 张视觉基线重冻结；`test:visual` 59/59；`capture:styles` 0 差异）。
 - **M4-1**：已按布局修复交付（标题 / 描述 `min-width: 3em`，不再塌成单字列）；极窄场景仍建议垂直形态。
 - **M3-1 suggest**：状态名 label 可后续改为「密码（校验失败）」式命名；中英第 4 条 label 语义可对齐。
 - **M3-2**：通用 placeholder 守卫已登记 Backlog。
@@ -54,5 +61,6 @@
 - `pnpm typecheck:docs`：通过。
 - `hit-target.e2e.ts`：9/9；`password-hit-target.e2e.ts`：desktop / mobile / tablet 均通过；`button-line-height.e2e.ts`：2/2；`stepper-narrow.e2e.ts`：1/1。
 - `vitest`：DataTable 177 / Password 26 / Button 69 / Stepper 21 通过。
+- `test:visual`：59/59；`capture:styles`：0 差异（398 项）。
 - `check:planning-numbers`：0 处命中。
 - Review Gate：M1-1 Pass、M1-2 R2 Pass、M2-1 / M2-2 Pass（M2-3 待人工确认）、M3-1 Pass、M3-2 评估通过、M4-1 R2 Pass。

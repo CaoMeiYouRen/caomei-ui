@@ -20,6 +20,7 @@ import {
     CaomeiEditablePreview,
     CaomeiEmpty,
     CaomeiTreeVirtualizer,
+    CaomeiVirtualList,
     CaomeiTagGroup,
     CaomeiTagGroupItem,
     CaomeiTagGroupItemDelete,
@@ -890,6 +891,10 @@ const htP2Input = ref('')
 const htP2Tags = ref(['标签一'])
 const htP2Multi = ref(['选项一'])
 const htP2Auto = ref('')
+const virtualListItems = Array.from({ length: 10_000 }, (_, index) => `row-${index}`)
+const virtualListDense = ref(false)
+const virtualListRowHeight = computed(() => (virtualListDense.value ? 48 : 32))
+const virtualListHeight = ref(288)
 
 const htFormCheckA = ref(false)
 const htFormCheckB = ref(true)
@@ -4748,6 +4753,41 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     </template>
                 </CaomeiStepper>
             </div>
+        </section>
+        <!--
+          虚拟列表夹具（见 `test/e2e/virtual-list.e2e.ts`）：10k 行 + 密度 / 高度切换，
+          用于断言窗口有界、滚动到底、键盘与 resize。追加在 `<main>` 末尾。
+        -->
+        <section id="virtual-list" class="fixture__case">
+            <div id="virtual-list-basic">
+                <CaomeiVirtualList
+                    :items="virtualListItems"
+                    :item-height="virtualListRowHeight"
+                    :height="virtualListHeight"
+                    aria-label="虚拟列表夹具"
+                >
+                    <template #default="{item, index}">
+                        <div
+                            class="virtual-list-row"
+                            :style="{height: `${virtualListRowHeight}px`}"
+                        >
+                            {{ index }} {{ item }}
+                        </div>
+                    </template>
+                </CaomeiVirtualList>
+            </div>
+            <CaomeiButton
+                id="virtual-list-density"
+                @click="virtualListDense = !virtualListDense"
+            >
+                切换密度
+            </CaomeiButton>
+            <CaomeiButton
+                id="virtual-list-resize"
+                @click="virtualListHeight = virtualListHeight === 288 ? 384 : 288"
+            >
+                切换高度
+            </CaomeiButton>
         </section>
     </main>
 </template>

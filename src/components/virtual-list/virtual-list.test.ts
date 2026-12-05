@@ -103,6 +103,26 @@ describe('CaomeiVirtualList 窗口计算', () => {
 
         expect(looseCount).toBeGreaterThan(tightCount)
     })
+
+    it('estimateSize 回调参与总高度计算（动态行高）', async () => {
+        const wrapper = mount(CaomeiVirtualList, {
+            props: {
+                items: Array.from({ length: 100 }, (_, index) => `row-${index}`),
+                estimateSize: (index: number): number => (index % 2 === 0 ? 20 : 40),
+                height: VIEWPORT_HEIGHT,
+                overscan: OVERSCAN,
+            },
+            slots: {
+                default: ({ item }: { item: unknown }) => h('div', { class: 'virtual-row' }, String(item)),
+            },
+            attachTo: document.body,
+        })
+        mountedWrappers.push(wrapper)
+        await measureViewport(wrapper)
+
+        const layer = wrapper.find('[data-reka-virtualizer]').element as HTMLElement
+        expect(layer.style.height).toBe(`${50 * 20 + 50 * 40}px`)
+    })
 })
 
 describe('CaomeiVirtualList 状态', () => {

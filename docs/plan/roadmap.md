@@ -7,7 +7,7 @@
 ## 1. 现状与背景
 
 - 技术栈：Vite + Vue 3 + TypeScript，单仓库单包；组件库构建用 tsdown。
-- 当前状态：当前版本 `1.5.0`。
+- 当前状态：当前版本 `1.6.0`。
 - 发布状态：最近一次发布的版本、时间、产物校验与下游复验结果以 [Phase 46 归档批次](../design/governance/2026-11-29-phase46-archive.md) §6 为准（本节不写版本与日期字面量，避免滞后于实际发布）。
 - 阶段进度：**当前进行中阶段：Phase 56 1.6.0 发布收口、通用虚拟列表与 UI 一致性**（2026-12-05 登记；4 条主线 / 13 条原子条目；构成对账 4 + 4 + 4 + 1 = 13；**8 / 13 已交付**；发布前本地门槛已完成，但周回归最近一次为 cancelled，发布执行、发布后同步、下游复验与阶段收口待周回归转绿、发布范围确认并获授权；`latest` 维持 `1.5.0` 直至发布）。范围与验收口径见 [Phase 56 登记批次](../design/governance/2026-12-05-phase56-registration.md) §1 / §2；评估见 [第四十轮范围评估](../design/governance/2026-12-05-next-stage-scope-evaluation-40.md)。上一阶段 Phase 55（UI 设计审计必修项）已完成并归档（2026-12-05；5 条主线 / 10 条原子条目；构成对账 3 + 3 + 2 + 1 + 1 = 10；本阶段不发布，`latest` 维持 `1.5.0`），归档见 [Phase 55 归档批次](../design/governance/2026-12-05-phase55-archive.md)，范围与验收口径见 [Phase 55 登记批次](../design/governance/2026-12-05-phase55-registration.md) §1 / §2。更早阶段 Phase 54（宽屏与文档体验、对比度方案、跨内核与移动取复证）已完成并归档（2026-12-05；8 条主线 / 18 条原子条目；本阶段不发布，`latest` 维持 `1.5.0`），归档见 [Phase 54 归档批次](../design/governance/2026-12-05-phase54-archive.md)。阶段衔接须按规划规范，不得据本节自动恢复历史阶段。
 - 更早阶段 Phase 53 已完成并归档（2026-12-04；6 条主线 / 17 条原子条目），归档见 [Phase 53 归档批次](../design/governance/2026-12-04-phase53-archive.md)，范围与验收口径见 [Phase 53 登记批次](../design/governance/2026-12-03-phase53-registration.md)。**Phase 52 已完成并归档**（2026-12-03；移动端第三批取证、国际化与宽屏评估、测试稳定与文档收口；6 条主线 / 10 条原子条目），归档见 [Phase 52 归档批次](../design/governance/2026-12-03-phase52-archive.md)。

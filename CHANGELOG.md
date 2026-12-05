@@ -1,5 +1,142 @@
 # caomei-ui
 
+# [1.6.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.5.0...v1.6.0) (2026-12-05)
+
+
+### ✨ 新功能
+
+* **chart:** 可选 peer 改为内核注入与运行期兜底 ([3499a71](https://github.com/CaoMeiYouRen/caomei-ui/commit/3499a71))
+* **collapsible:** 新增单面板折叠组件 ([22f6365](https://github.com/CaoMeiYouRen/caomei-ui/commit/22f6365))
+* **combobox:** 新增单值可搜索组合框组件 ([d3c43f7](https://github.com/CaoMeiYouRen/caomei-ui/commit/d3c43f7))
+* **date-picker:** 新增月 / 年区间选择 ([19f10d0](https://github.com/CaoMeiYouRen/caomei-ui/commit/19f10d0))
+* **docs:** 在设备中打开单 Demo ([b4b6059](https://github.com/CaoMeiYouRen/caomei-ui/commit/b4b6059))
+* **docs:** 新增单 Demo 预览路由 ([b3b3c40](https://github.com/CaoMeiYouRen/caomei-ui/commit/b3b3c40))
+* **drag-sort:** 新增拖拽排序组件与键盘替代 ([95d8e47](https://github.com/CaoMeiYouRen/caomei-ui/commit/95d8e47))
+* **gesture:** 新增滑动手势基础层并完成移动端评估 ([f706a46](https://github.com/CaoMeiYouRen/caomei-ui/commit/f706a46))
+* **locale:** 新增内部复数选择与文案插值工具 ([2320ca9](https://github.com/CaoMeiYouRen/caomei-ui/commit/2320ca9))
+* **locale:** 新增土耳其语与越南语文案 ([18c75f9](https://github.com/CaoMeiYouRen/caomei-ui/commit/18c75f9))
+* **locale:** 新增意大利语、荷兰语与波兰语文案 ([facadad](https://github.com/CaoMeiYouRen/caomei-ui/commit/facadad))
+* **locale:** 新增泰语与印度尼西亚语文案 ([f62fce3](https://github.com/CaoMeiYouRen/caomei-ui/commit/f62fce3))
+* **locale:** 补齐土耳其语与越南语映射 ([18f1129](https://github.com/CaoMeiYouRen/caomei-ui/commit/18f1129))
+* **locale:** 补齐意荷波三语的图表与编辑器映射 ([5e47a46](https://github.com/CaoMeiYouRen/caomei-ui/commit/5e47a46))
+* **locale:** 补齐泰语与印尼语映射 ([7790be2](https://github.com/CaoMeiYouRen/caomei-ui/commit/7790be2))
+* **mobile:** 新增 List 与 NoticeBar 组件 ([93c9ab2](https://github.com/CaoMeiYouRen/caomei-ui/commit/93c9ab2))
+* **mobile:** 新增加载更多与下拉刷新组件 ([5b8f09a](https://github.com/CaoMeiYouRen/caomei-ui/commit/5b8f09a))
+* **phase51:** 完成移动端第二批、安全收口与移动文档债 ([#108](https://github.com/CaoMeiYouRen/caomei-ui/issues/108)) ([abe702b](https://github.com/CaoMeiYouRen/caomei-ui/commit/abe702b))
+* **pinch-zoom:** 新增图片捏合缩放组件 ([#107](https://github.com/CaoMeiYouRen/caomei-ui/issues/107)) ([913b9fb](https://github.com/CaoMeiYouRen/caomei-ui/commit/913b9fb))
+* **search-bar:** 新增搜索栏组件 ([752efee](https://github.com/CaoMeiYouRen/caomei-ui/commit/752efee))
+* **swipe-action:** 新增滑动操作组件与移动端回归 ([319763e](https://github.com/CaoMeiYouRen/caomei-ui/commit/319763e))
+* **virtual-list:** 新增通用虚拟列表组件 ([15e2c1e](https://github.com/CaoMeiYouRen/caomei-ui/commit/15e2c1e))
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 提升必需控件边界对比度 ([b52fe1b](https://github.com/CaoMeiYouRen/caomei-ui/commit/b52fe1b))
+* **button:** 修复单行内容行高裁字 ([38e8db8](https://github.com/CaoMeiYouRen/caomei-ui/commit/38e8db8))
+* **combobox:** 补齐图标触发器命中区与间距 ([5429ce2](https://github.com/CaoMeiYouRen/caomei-ui/commit/5429ce2))
+* **data-table:** 补齐分组与行展开按钮命中区 ([f6ff5f0](https://github.com/CaoMeiYouRen/caomei-ui/commit/f6ff5f0))
+* **date-picker:** 对齐内嵌时间日序下拉宽度 ([9e13813](https://github.com/CaoMeiYouRen/caomei-ui/commit/9e13813))
+* **deps:** 移除 pnpm-lock.yaml 中重复的 @lucide/vue 条目 ([#103](https://github.com/CaoMeiYouRen/caomei-ui/issues/103)) ([2dc8b49](https://github.com/CaoMeiYouRen/caomei-ui/commit/2dc8b49))
+* **deps:** 覆盖 cross-spawn 至 7.1.2 修复 Windows 批处理命令注入 ([#104](https://github.com/CaoMeiYouRen/caomei-ui/issues/104)) ([f250fd5](https://github.com/CaoMeiYouRen/caomei-ui/commit/f250fd5))
+* **deps:** 覆盖 glob 与 minimatch 链修复安全告警 ([#106](https://github.com/CaoMeiYouRen/caomei-ui/issues/106)) ([09aa1d9](https://github.com/CaoMeiYouRen/caomei-ui/commit/09aa1d9)), closes [#95](https://github.com/CaoMeiYouRen/caomei-ui/issues/95)
+* **deps:** 覆盖 minimatch 与 tar 修复安全告警 ([9051013](https://github.com/CaoMeiYouRen/caomei-ui/commit/9051013))
+* **docs:** 将预览页模板移入 Vue 组件 ([46d0a35](https://github.com/CaoMeiYouRen/caomei-ui/commit/46d0a35))
+* **docs:** 补齐预览页文件末尾换行 ([1a495a1](https://github.com/CaoMeiYouRen/caomei-ui/commit/1a495a1))
+* **docs:** 首页补 main landmark ([141e54b](https://github.com/CaoMeiYouRen/caomei-ui/commit/141e54b)), closes [#VPContent](https://github.com/CaoMeiYouRen/caomei-ui/issues/VPContent)
+* **forms:** 修正滚轮步进、时间字段对齐与日期时间输入外观 ([34bc3ad](https://github.com/CaoMeiYouRen/caomei-ui/commit/34bc3ad))
+* **gesture:** 修复 DragSort 拖拽手柄与 SwipeAction 连接处 ([#109](https://github.com/CaoMeiYouRen/caomei-ui/issues/109)) ([2b1a4a9](https://github.com/CaoMeiYouRen/caomei-ui/commit/2b1a4a9))
+* **mobile:** 打磨触摸反馈与键盘避让 ([e627f34](https://github.com/CaoMeiYouRen/caomei-ui/commit/e627f34))
+* **motion:** 补齐首批状态过渡并修复 SwipeAction 减弱动效 ([963b113](https://github.com/CaoMeiYouRen/caomei-ui/commit/963b113))
+* **notice-bar:** 色调变量规则改用 where 归零特异性 ([bba21a8](https://github.com/CaoMeiYouRen/caomei-ui/commit/bba21a8))
+* **nuxt:** 校验主题 token 名与值，阻断 CSS 声明注入 ([93c92dc](https://github.com/CaoMeiYouRen/caomei-ui/commit/93c92dc))
+* **password:** 补齐显隐按钮命中区并采用方案 A ([565c070](https://github.com/CaoMeiYouRen/caomei-ui/commit/565c070))
+* **picker:** 修复可访问名透传被覆盖 ([d01e897](https://github.com/CaoMeiYouRen/caomei-ui/commit/d01e897))
+* **stepper:** 修复窄屏标题塌成单字列 ([89604e8](https://github.com/CaoMeiYouRen/caomei-ui/commit/89604e8))
+* **time-picker:** 去除无入口模式的两侧留白 ([fd8e4c6](https://github.com/CaoMeiYouRen/caomei-ui/commit/fd8e4c6))
+* **time-picker:** 收窄 both 模式入口与末段位的重叠 ([a9a2e85](https://github.com/CaoMeiYouRen/caomei-ui/commit/a9a2e85))
+* **virtual-list:** 补齐根 group 语义与滚动条对比度 ([24ee31f](https://github.com/CaoMeiYouRen/caomei-ui/commit/24ee31f))
+* 修复合并后审查的 blocker 与 warning ([a8d9cb9](https://github.com/CaoMeiYouRen/caomei-ui/commit/a8d9cb9))
+* 修正摇树门禁入口判定并补齐复审载体 ([b00d362](https://github.com/CaoMeiYouRen/caomei-ui/commit/b00d362))
+* 补齐复审 blocker 与 warning ([f0df421](https://github.com/CaoMeiYouRen/caomei-ui/commit/f0df421))
+
+
+### 📦 代码重构
+
+* **motion:** 回收 P2 时长字面量与 P3 reduce 兜底 ([dc67e7b](https://github.com/CaoMeiYouRen/caomei-ui/commit/dc67e7b))
+
+
+## 1.6.0 里程碑
+
+本版本收敛 `1.5.0` 之后积累的 **Phase 47 ~ 56**：可选 peer 内核注入、`Collapsible` / `Combobox`、移动端手势与列表组件、`PinchZoom`、移动端文档与国际化二期、默认边框对比度修复、UI 设计审计必修项，以及通用虚拟列表与 UI 一致性小项。相对 `1.5.0` 共新增 **11 个组件**：`Collapsible`、`Combobox`、`SwipeAction`、`PullRefresh`、`InfiniteScroll`、`DragSort`、`PinchZoom`、`SearchBar`、`List`、`NoticeBar`、`VirtualList`；内建语言扩到 **17 语**（新增 `it-IT` / `nl-NL` / `pl-PL` / `tr-TR` / `vi-VN` / `th-TH` / `id-ID`）。新增能力均为**增量**：除下列「消费方可见变化」外，页面默认渲染与 `1.5.0` 等价。
+
+> **发布范围说明**：原计划 `1.6.0` 只覆盖 Phase 47 ~ 55，虚拟列表与一致性小项留给下一版本；本批按「全部可推进条目先完成、发布收口最后执行」的顺序实施，因此 `1.6.0` 同时包含 Phase 56 的增量（`VirtualList`、Combobox 命中区、文档站 `<main>` landmark、动效 token 回收、示例 placeholder 守卫）。若需严格按原计划拆分版本，须由维护者在发布前单独决策。
+
+## 新增能力
+
+- **`CaomeiCollapsible`**：单区折叠容器，受控 / 非受控开合与禁用；内容按需挂载。
+- **`CaomeiCombobox`**：输入即筛选的单值组合框；模型只能取自 `options`，自由文本由 `AutoComplete` 承担；支持空态、禁用、受控与清除。
+- **移动端手势与列表**：`SwipeAction`（左右动作插槽与键盘兜底）、`PullRefresh`（下拉刷新状态机）、`InfiniteScroll`（哨兵进入视口触发加载，三态与重试）、`DragSort`（触屏长按 + 桌面原生拖拽，内置键盘替代）。
+- **`CaomeiPinchZoom`**：图片捏合缩放与平移，手势有边界钳位与双击复位。
+- **移动端补全**：`SearchBar`（输入 / 清除 / 取消 / 回车提交）、`List`（标题 / 内容 / 加载 / 空态容器）、`NoticeBar`（语义色调 / 图标 / 关闭 / action）。
+- **`CaomeiVirtualList`**：平面列表虚拟化容器，只渲染可视窗口附近的条目；支持固定行高、`estimateSize` 回调、`measureElement` 内容实测、`overscan`、横向、空态与命令式滚动；封装 Reka `ScrollAreaVirtualizer`，**不新增运行时依赖**。
+- **`DatePicker` 月 / 年粒度**：`selectionMode` 扩为 `single` / `range` / `month` / `year`，值按粒度归一化。
+- **可选 peer 内核注入**：`Chart` / `RichTextEditor` 支持通过 `kernel` 注入已导入的内核，保留动态按需加载与缺包回退。
+- **国际化二期**：新增 7 语文案与复数 / 插值工具；按需子路径 15 条，内建语言 17 种。
+- **质量装置**：文档站组件画廊回归、跨内核（Firefox / WebKit）定向 CI、示例 placeholder-as-label AST 守卫、首页 `<main>` landmark。
+
+## 消费方可见变化
+
+### `Password` 清除与显隐按钮（命中区 + 间距）
+
+- **变化**：清除 / 显隐按钮接入不可见命中区（≥24×24）；`clearable` 时 suffix 间距 4 → 12px，clear ↔ toggle 中心距 17.33 → 25.33px。视觉盒尺寸不变，输入可用宽减少 8px。
+- **适配**：依赖固定 suffix 位置的像素级基线需重采；非 `clearable` 实例无变化。
+
+### `Combobox` 图标触发器（命中区 + 间距）
+
+- **变化**：下拉图标触发器接入 `.caomei-hit-target`（≥24×24）；`clearable` 且有值时，触发器侧增加 8px 起始间距（clear ↔ trigger 中心距 17.33 → 25.33px）。视觉盒尺寸不变，输入可用宽减少 8px。
+- **适配**：依赖固定图标位置的下游基线需重采；无清除值时不增加间距。
+
+### `Button` 单行内容行高
+
+- **变化**：单行内容层的 `line-height` 收敛为 `1.25`（内容盒 14 → 17.5px），图标与文字墨迹位置不变，修复 12 / 14 / 16px 字号下 1px 纵向裁字。
+- **适配**：依赖旧内容盒高度的布局需复核；caomei-auth 的 `line-height: 1.25` workaround 可以删除。
+
+### 默认边框对比度（8 处必需面）
+
+- **变化**：表单控件与浮层等 8 处必需面默认边框调整为满足 3:1 的非文本对比度（亮 3.41 / 暗 3.49）；全局 `--caomei-color-border` 未改。
+- **适配**：对上述面做像素级颜色断言的下游视觉基线需重采。
+
+### `Stepper` 窄屏布局
+
+- **变化**：窄屏下标题不再塌成单字竖排，触发器保持最小可读宽度并可横向滚动。
+
+### 文档站首页 landmark
+
+- **变化**：文档站首页内容区补充 `role="main"`；文档页保持 VitePress 自带 `<main>`。不插入包裹层，视觉零变化。
+
+### 动效时长 token 化
+
+- **变化**：`AutoComplete` / `Button` / `Image` / `ProgressBar` 的循环动画时长改为组件级 CSS 变量（值不变）；`Breadcrumb` / `Carousel` 补 `prefers-reduced-motion` 兜底。
+- **适配**：无需改动；需要调节循环节奏时可覆盖 `--caomei-*-duration`。
+
+### 新增组件的接入约定（易踩点）
+
+- **`CaomeiVirtualList` 的插槽根**：默认插槽必须返回**单个元素**；Reka 只克隆首个非符号节点并注入 `data-index` 与定位样式。需要内容实测行高时，把插槽给出的 `measureElement` 绑定到该根。
+- **`CaomeiVirtualList` 的密度**：纯 CSS 切换 `data-density` 不会自动改变行高估算；请同步换传 `item-height` / `estimate-size`，或调用暴露的 `measure()`。
+- **`CaomeiList` 与 `VirtualList` 分工**：`List` 负责标题 / 加载 / 空态容器，`VirtualList` 只负责窗口化；长列表可放入 `List` 的默认插槽。
+
+## 新增导出
+
+- 组件：`CaomeiCollapsible`、`CaomeiCombobox`、`CaomeiSwipeAction`、`CaomeiPullRefresh`、`CaomeiInfiniteScroll`、`CaomeiDragSort`、`CaomeiPinchZoom`、`CaomeiSearchBar`、`CaomeiList`、`CaomeiNoticeBar`、`CaomeiVirtualList`。
+- 类型：`CollapsibleProps`、`ComboboxOption`、`ComboboxProps`、`SwipeActionProps` / `SwipeActionEmits` / `SwipeActionSide` / `SwipeActionActionPayload`、`PullRefreshProps` / `PullRefreshEmits` / `PullRefreshState`、`InfiniteScrollProps` / `InfiniteScrollEmits` / `InfiniteScrollState`、`DragSortProps` / `DragSortEmits` / `DragSortChange`、`PinchZoomProps` / `PinchZoomEmits`、`SearchBarProps` / `SearchBarEmits`、`ListProps`、`NoticeBarProps` / `NoticeBarEmits`、`VirtualListProps` / `VirtualListItem` / `VirtualListInstance` / `VirtualListScrollOptions` / `VirtualListVirtualizer`、`ChartKernel` / `EditorKernel`。
+
+## 已知限制
+
+- **真机验收**：iOS `dvh` 真实收缩、触摸滚动惯性、OTP 自动填充、触摸拖拽与捏合手感仍无真机执行。
+- **国际化**：新增 7 语文案未做母语审校；`nl` / `vi` / `th` 的编辑器与 `id` 的图表为缺包回落（回退 `en-US` / `EN`）。
+- **`VirtualList`**：不提供虚拟滚动版的 `DataTable` / `DataView`；RTL 下的横向虚拟化未验证。
+- **跨内核**：定向 CI 覆盖 Firefox / WebKit 的交互族 spec，不宣称整站跨内核一致。
+
 # [1.5.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.4.0...v1.5.0) (2026-11-29)
 
 

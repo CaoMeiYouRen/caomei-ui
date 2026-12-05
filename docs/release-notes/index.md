@@ -1,12 +1,12 @@
 # 发布说明
 
-面向消费方的逐版说明：每版新增能力概览、**消费方可见变化**（现象 / 影响面 / 下游修复写法）与可复现证据。源文件位于 `docs/release-notes/<version>.md`，发布时按版本原文注入 GitHub Release 正文。
+面向消费方的逐版说明：每版主要改动概览、升级提示与升级指南链接。源文件位于 `docs/release-notes/<version>.md`，发布时按版本原文放在 GitHub Release 正文**最前面**（提交分组随后，仅用于追溯）；详细迁移步骤见同目录 `<version>-upgrade.md`。
 
 > 约定：`BREAKING` 变更同时列在 [CHANGELOG](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/CHANGELOG.md) 的 `BREAKING CHANGES` 段；分级口径与撰写要求见[发布指南 §10.1](../guide/release.md)。
 
 ## 版本
 
-- [1.6.0](./1.6.0)：11 个新组件（`Collapsible` / `Combobox` / 移动端手势四件 / `PinchZoom` / `SearchBar` / `List` / `NoticeBar` / `VirtualList`）、可选 peer 内核注入、`DatePicker` 月 / 年粒度、17 语、8 处默认边框对比度、`Password` / `Combobox` 命中区与间距、`Button` 行高与文档站 landmark。
+- [1.6.0](./1.6.0)：11 个新组件（`Collapsible` / `Combobox` / 移动端手势四件 / `PinchZoom` / `SearchBar` / `List` / `NoticeBar` / `VirtualList`）、可选 peer 内核注入、`DatePicker` 月 / 年粒度、17 语、8 处默认边框对比度、`Password` / `Combobox` 命中区与间距、`Button` 行高与文档站 landmark（[升级指南](./1.6.0-upgrade)）。
 - [1.5.0](./1.5.0)：20 个新组件（含 Editable / TagGroup / TreeVirtualizer / Picker / Sticky）、`qrcode` 改为直接依赖（未使用即被摇树）+ `check:qrcode-treeshake` 门禁、非模态浮层首击穿透、`Cascader` 面板几何修复、`DataTable` 行高与表单提交语义等升级注意。
 - [1.4.0](./1.4.0)：`CaomeiButton` 根节点形态、按钮内容单行截断、`DataTable` 文本包装与行高、浮层展开态 `inert` 隔离，附三家下游的实测证据与适配写法。
 - [1.3.0](./1.3.0)：动效体系、图标体系、触摸目标、组件增强与工具链。

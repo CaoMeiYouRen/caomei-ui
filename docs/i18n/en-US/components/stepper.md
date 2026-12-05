@@ -26,7 +26,7 @@ The root default slot forwards Reka's context (`modelValue`, `totalSteps`, `isPr
 
 Narrow screens (≤640px) do **not** auto-switch horizontal to vertical: a horizontal stepper compresses with its container, so pass `orientation="vertical"` when you want the stacked form. See matrix #10 in [Responsive design](/design/responsive) (Chinese).
 
-Narrower containers degrade the horizontal form further: step titles collapse to one character per line and the connectors and steps become hard to read (measured breakpoints for the docs `basic` example are in Backlog §1.5, Chinese). This is **known behaviour, not fixed for now** (user decision, 2026-11-24), so the horizontal form is **not recommended** on narrow screens — prefer `orientation="vertical"`, and provide your own horizontal scroll container if you really need horizontal.
+Narrower containers keep titles / descriptions at least `3em` wide, so they no longer collapse to one character per line; for very narrow containers or many steps (e.g. 4 steps at 320px) prefer `orientation="vertical"` or provide your own horizontal scroll container. Delivery record: [Phase 55 closeout](../../../design/governance/2026-12-05-phase55-m5-1-downstream-impact.md) (Chinese).
 
 ## Controlled and uncontrolled
 
@@ -129,7 +129,7 @@ PrimeVue v4 composes the Stepper from a root plus several helper components; thi
 ## Mobile
 
 - At 320 / 390 / 768 the horizontal form compresses with its container and never switches to vertical on its own; pass `orientation="vertical"` when vertical is needed (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
-- At 768 the steps share the width evenly; in very narrow containers titles collapse into one-character lines, an accepted trade-off (see Backlog §1.5).
+- At 768 the steps share the width evenly; in very narrow containers titles / descriptions keep at least `3em`, so they no longer collapse into one-character lines; prefer the vertical form or your own horizontal scroll container in very narrow cases.
 - With `data-density="touch"` the type size grows with the tier (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
 
 <ComponentApi name="stepper" />

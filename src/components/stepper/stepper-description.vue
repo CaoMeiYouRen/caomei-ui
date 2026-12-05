@@ -25,6 +25,7 @@ useStepperLabelPresence('description')
 
 <style scoped>
 .caomei-stepper__description {
+    min-width: 3em;
     color: var(--caomei-stepper-description-color, var(--caomei-color-text-muted));
     font-size: var(--caomei-font-size-sm);
     line-height: 1.5;

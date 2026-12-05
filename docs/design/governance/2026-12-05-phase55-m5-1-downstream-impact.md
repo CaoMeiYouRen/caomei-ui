@@ -16,10 +16,10 @@
 | M2-3 Button 视觉基线 | **待人工确认** | 需确认重冻结范围后再执行；本阶段未改基线 |
 | M3-1 Password 示例 label | 已交付 | `e6474856`；中英 states 示例 4 个 label |
 | M3-2 示例占位符守卫 | 已交付（评估结论） | `cd308cd0`；通用守卫误报高，转 Backlog AST + 白名单 |
-| M4-1 Stepper 窄屏 | **待人工确认** | 需在「布局修复 / 维持文档口径」间裁定；本阶段未改布局 |
+| M4-1 Stepper 窄屏 | 已交付 | 本记录；`stepper-title.vue` / `stepper-description.vue` 加 `min-width: 3em`，`stepper-narrow.e2e.ts` 通过 |
 | M5-1 下游影响与收口 | 已交付 | 本记录 |
 
-- 合计：**8 / 10 已交付，2 项待人工确认**（M2-3 / M4-1）。
+- 合计：**9 / 10 已交付，1 项待人工确认**（M2-3）。
 
 ## 2. 下游影响
 
@@ -44,7 +44,7 @@
 ## 4. 未覆盖 / follow-up
 
 - **M2-3**：Button 视觉基线重冻结，待人工确认范围。
-- **M4-1**：Stepper 窄屏布局修复 vs 文档口径，待人工裁定。
+- **M4-1**：已按布局修复交付（标题 / 描述 `min-width: 3em`，不再塌成单字列）；极窄场景仍建议垂直形态。
 - **M3-1 suggest**：状态名 label 可后续改为「密码（校验失败）」式命名；中英第 4 条 label 语义可对齐。
 - **M3-2**：通用 placeholder 守卫已登记 Backlog。
 
@@ -52,7 +52,7 @@
 
 - `pnpm typecheck`：通过。
 - `pnpm typecheck:docs`：通过。
-- `hit-target.e2e.ts`：9/9；`password-hit-target.e2e.ts`：desktop / mobile / tablet 均通过；`button-line-height.e2e.ts`：2/2。
-- `vitest`：DataTable 177 / Password 26 / Button 69 通过。
+- `hit-target.e2e.ts`：9/9；`password-hit-target.e2e.ts`：desktop / mobile / tablet 均通过；`button-line-height.e2e.ts`：2/2；`stepper-narrow.e2e.ts`：1/1。
+- `vitest`：DataTable 177 / Password 26 / Button 69 / Stepper 21 通过。
 - `check:planning-numbers`：0 处命中。
-- Review Gate：M1-1 Pass、M1-2 R2 Pass、M2-1 / M2-2 Pass（M2-3 待人工确认）、M3-1 Pass、M3-2 评估通过。
+- Review Gate：M1-1 Pass、M1-2 R2 Pass、M2-1 / M2-2 Pass（M2-3 待人工确认）、M3-1 Pass、M3-2 评估通过、M4-1 R2 Pass。

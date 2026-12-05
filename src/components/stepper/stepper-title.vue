@@ -25,6 +25,7 @@ useStepperLabelPresence('title')
 
 <style scoped>
 .caomei-stepper__title {
+    min-width: 3em;
     color: var(--caomei-stepper-title-color, var(--caomei-color-text));
     font-size: var(--caomei-font-size-md);
     font-weight: 500;

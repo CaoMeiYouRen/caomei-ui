@@ -113,6 +113,7 @@ import {
     CaomeiSplitterResizeHandle,
     CaomeiStepper,
     CaomeiSticky,
+    CaomeiStepperDescription,
     CaomeiStepperIndicator,
     CaomeiStepperItem,
     CaomeiStepperList,
@@ -826,6 +827,14 @@ const fvSlider = ref(40)
 const fvStep = ref(1)
 const fvItemsPerPage = ref(10)
 const fvSteps = ['账户', '资料', '完成']
+
+/** 窄屏 Stepper 夹具：标题 + 描述，用于验证 3em 最小宽度不塌成单字列。 */
+const stepperNarrowStep = ref(1)
+const stepperNarrowSteps = [
+    { title: '账户', description: '填写登录信息' },
+    { title: '资料', description: '补充个人资料' },
+    { title: '完成', description: '确认并提交' },
+]
 const fvColor = ref('#60a5fa')
 const fvPassword = ref('Abcdefg1')
 const fvMulti = ref<string[]>(['a'])
@@ -4712,6 +4721,34 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 caption="分组命中区"
             />
         </section>
+
+        <!--
+          窄屏 Stepper 夹具：标题 + 描述，用于验证 3em 最小宽度不塌成单字列（追加在末尾）。
+        -->
+        <section id="stepper-narrow" class="fixture__case">
+            <div class="fixture-step-narrow">
+                <CaomeiStepper v-model="stepperNarrowStep" :linear="false">
+                    <template #default>
+                        <CaomeiStepperList>
+                            <CaomeiStepperItem
+                                v-for="(step, index) in stepperNarrowSteps"
+                                :key="step.title"
+                                :step="index + 1"
+                            >
+                                <CaomeiStepperTrigger>
+                                    <CaomeiStepperIndicator>{{ index + 1 }}</CaomeiStepperIndicator>
+                                    <div class="fixture-step-text">
+                                        <CaomeiStepperTitle>{{ step.title }}</CaomeiStepperTitle>
+                                        <CaomeiStepperDescription>{{ step.description }}</CaomeiStepperDescription>
+                                    </div>
+                                </CaomeiStepperTrigger>
+                                <CaomeiStepperSeparator v-if="index < stepperNarrowSteps.length - 1" />
+                            </CaomeiStepperItem>
+                        </CaomeiStepperList>
+                    </template>
+                </CaomeiStepper>
+            </div>
+        </section>
     </main>
 </template>
 
@@ -5192,5 +5229,18 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     padding: 8px 12px;
     background: var(--caomei-color-bg-elevated);
     border-radius: var(--caomei-radius-md);
+}
+
+/* 窄屏 Stepper 夹具：300px 内容宽模拟移动端步骤条 */
+.fixture-step-narrow {
+    width: 300px;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.fixture-step-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 </style>

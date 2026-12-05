@@ -26,7 +26,7 @@
 
 窄屏（≤640px）**不内建**横向 → 纵向的自动转换：横向步骤条随容器压缩，需要纵向形态时由使用方改 `orientation="vertical"`。判定依据见[响应式设计 §3](../design/responsive.md)（窄屏行为矩阵 #10）。
 
-容器内容宽较小时横向形态还会进一步退化：步骤标题塌成单字一行、连接线与步骤挤压到难以阅读（文档站 `basic` 示例在窄视口下的实测档位见 [Backlog §1.5](../plan/backlog.md)）。属**已知表现、暂不修复**（2026-11-24 用户裁定），因此窄屏**不推荐**横向步骤条——优先 `orientation="vertical"`；确需横向时请自行提供横向滚动容器。
+容器内容宽较小时，标题 / 描述保持至少 `3em`，不再塌成单字列；极窄容器或步数较多时（如 320px 下 4 步）仍建议使用 `orientation="vertical"` 或自备横向滚动容器。交付见 [Phase 55 收口记录](../design/governance/2026-12-05-phase55-m5-1-downstream-impact.md)。
 
 ## 受控与非受控
 
@@ -129,7 +129,7 @@ PrimeVue v4 的 Stepper 由根容器与多个组合件构成，本库采用同�
 ## 移动端适配
 
 - 320 / 390 / 768 横向形态随容器压缩，不内建自动转纵向；需要纵向时由使用方传 `orientation="vertical"`（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
-- 768 档为均宽横向；极窄容器下标题会塌成单字多行，属已登记的取舍（见 [Backlog §1.5](../plan/backlog.md)）。
+- 极窄容器下标题 / 描述保持至少 `3em`，不再塌成单字多行；极窄场景仍建议垂直形态或自备横向滚动容器。
 - `data-density="touch"` 下字号随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
 
 <ComponentApi name="stepper" />

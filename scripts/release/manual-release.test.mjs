@@ -13,6 +13,7 @@ import {
     buildAnnounceArgs,
     buildPublishArgs,
     checkDistTagState,
+    composeAnnounceNotes,
     decideSyncCommit,
     evaluateReleaseBranch,
     extractChangelogSection,
@@ -790,6 +791,18 @@ describe('manual-release extractChangelogSection', () => {
         expect(extractChangelogSection(both, '1.0.0')).toContain('正式版')
         expect(extractChangelogSection(both, '1.0.0')).not.toContain('rc 内容')
         expect(extractChangelogSection(both, '1.0.0-rc.1')).toContain('rc 内容')
+    })
+})
+
+describe('manual-release composeAnnounceNotes', () => {
+    it('自定义段在前、CHANGELOG 提交分组在后', () => {
+        expect(composeAnnounceNotes('### 新功能\n\n- 条目', '## 主要改动\n\n- 内容')).toBe('## 主要改动\n\n- 内容\n\n---\n\n### 新功能\n\n- 条目')
+    })
+
+    it('只有一侧时返回非空侧，两者都空返回空串', () => {
+        expect(composeAnnounceNotes('', '## 主要改动')).toBe('## 主要改动')
+        expect(composeAnnounceNotes('### 新功能', '')).toBe('### 新功能')
+        expect(composeAnnounceNotes(null, '')).toBe('')
     })
 })
 

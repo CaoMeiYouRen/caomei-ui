@@ -46,6 +46,7 @@ import { DEFAULT_EXEMPTIONS_PATH, assertSecurityGate } from './check-security-al
 import { stepApiDiff } from './api-diff-step.mjs'
 import { assertLedgerTitles, assertPublishVersionStatements, assertVersionStatements } from './publish-assertions.mjs'
 import { syncLicenseTitles } from './sync-license-titles.mjs'
+import { readReleaseNotes } from './release-notes.mjs'
 
 export const REPO_ROOT = join(fileURLToPath(import.meta.url), '..', '..', '..')
 export const PACKAGE_NAME = 'caomei-ui'
@@ -218,6 +219,22 @@ export function validateOtp(otp) {
         throw new Error('Invalid --otp（期望 6-8 位数字）')
     }
     return otp
+}
+
+/**
+ * 组合 GitHub Release note：自定义段在前，CHANGELOG 提交分组在后。
+ *
+ * @param {string | null} commitNotes CHANGELOG 中该版本的提交分组
+ * @param {string} custom `docs/release-notes/<version>.md` 的自定义段
+ * @returns {string} 组合后的 note；两者都为空时返回空串
+ */
+export function composeAnnounceNotes(commitNotes, custom) {
+    const customText = (custom ?? '').trim()
+    const commitText = (commitNotes ?? '').trim()
+    if (customText && commitText) {
+        return `${customText}\n\n---\n\n${commitText}`
+    }
+    return customText || commitText
 }
 
 /**
@@ -834,14 +851,16 @@ export function buildAnnounceArgs(version, tag, notesFile) {
 
 function stepAnnounce(ctx) {
     const { root, version, tag, dryRun } = ctx
-    const notes = extractChangelogSection(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), version)
+    const commitNotes = extractChangelogSection(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), version)
+    const custom = readReleaseNotes({ version, root })
+    const notes = composeAnnounceNotes(commitNotes, custom)
     if (!notes) {
         if (dryRun) {
             const preview = buildAnnounceArgs(version, tag).join(' ')
-            process.stdout.write(`[announce] dry-run：CHANGELOG 尚无 v${version} 段落（真实运行时由 changelog 步骤生成）；计划 gh ${preview}\n`)
+            process.stdout.write(`[announce] dry-run：CHANGELOG 尚无 v${version} 段落且无自定义发布说明（真实运行时由 changelog 步骤生成）；计划 gh ${preview}\n`)
             return
         }
-        throw new Error(`CHANGELOG.md 未找到 v${version} 段落，无法生成 GitHub Release note`)
+        throw new Error(`CHANGELOG.md 未找到 v${version} 段落，且无 docs/release-notes/${version}.md 自定义发布说明`)
     }
     if (dryRun) {
         const preview = buildAnnounceArgs(version, tag).join(' ')

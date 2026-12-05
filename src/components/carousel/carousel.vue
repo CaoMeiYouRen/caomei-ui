@@ -429,4 +429,10 @@ provide(carouselContextKey, context)
     outline: 2px solid var(--caomei-color-primary);
     outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .caomei-carousel__dot::before {
+        transition: none;
+    }
+}
 </style>

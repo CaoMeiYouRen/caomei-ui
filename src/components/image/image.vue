@@ -265,9 +265,13 @@ function handleError(event: Event): void {
     font-size: var(--caomei-image-placeholder-size, 24px);
 }
 
+:where(.caomei-image__placeholder--loading) {
+    --caomei-image-pulse-duration: 1.2s;
+}
+
 .caomei-image__placeholder--loading {
     background: var(--caomei-image-loading-bg, var(--caomei-color-bg-elevated));
-    animation: caomei-image-pulse 1.2s ease-in-out infinite;
+    animation: caomei-image-pulse var(--caomei-image-pulse-duration) var(--caomei-motion-ease-in-out) infinite;
 }
 
 /* 覆盖整张图的点击入口：悬停 / 聚焦时以遮罩底色显现指示器，粗指针设备常显 */

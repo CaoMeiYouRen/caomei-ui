@@ -496,13 +496,17 @@ function onClick(event: MouseEvent): void {
     pointer-events: none;
 }
 
+:where(.caomei-button__spinner) {
+    --caomei-button-spin-duration: 0.6s;
+}
+
 .caomei-button__spinner {
     width: 1em;
     height: 1em;
     border: 2px solid currentcolor;
     border-top-color: transparent;
     border-radius: 50%;
-    animation: caomei-button-spin 0.6s linear infinite;
+    animation: caomei-button-spin var(--caomei-button-spin-duration) var(--caomei-motion-ease-linear) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

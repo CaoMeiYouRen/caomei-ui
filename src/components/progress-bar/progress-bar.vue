@@ -92,9 +92,13 @@ const forwardedAttrs = useLabelAttrs(label)
     transition: width var(--caomei-motion-duration-slower) var(--caomei-motion-ease-standard);
 }
 
+:where(.caomei-progress-bar[data-state='indeterminate'] .caomei-progress-bar__indicator) {
+    --caomei-progress-bar-indeterminate-duration: 1.4s;
+}
+
 .caomei-progress-bar[data-state='indeterminate'] .caomei-progress-bar__indicator {
     width: 40%;
-    animation: caomei-progress-bar-indeterminate 1.4s ease-in-out infinite;
+    animation: caomei-progress-bar-indeterminate var(--caomei-progress-bar-indeterminate-duration) var(--caomei-motion-ease-in-out) infinite;
 }
 
 @keyframes caomei-progress-bar-indeterminate {

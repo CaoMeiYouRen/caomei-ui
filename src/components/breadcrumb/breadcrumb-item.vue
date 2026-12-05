@@ -137,4 +137,10 @@ const separator = computed(() => context?.separator.value ?? '/')
     color: var(--caomei-breadcrumb-current-color, var(--caomei-color-text));
     font-weight: 600;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    :where([data-motion='expressive']) .caomei-breadcrumb__link {
+        transition: none;
+    }
+}
 </style>

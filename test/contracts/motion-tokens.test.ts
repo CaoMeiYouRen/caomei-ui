@@ -146,3 +146,40 @@ describe('轴独立性', () => {
         }
     })
 })
+
+describe('加载类动画时长 token 化与 reduce 兜底', () => {
+    const readComponent = (name: string): string =>
+        readFileSync(join(REPO_ROOT, 'src', 'components', name), 'utf8')
+
+    const loadingAnimations = [
+        ['auto-complete/auto-complete.vue', 'caomei-auto-complete-spin', '--caomei-auto-complete-spin-duration', '0.8s'],
+        ['button/button.vue', 'caomei-button-spin', '--caomei-button-spin-duration', '0.6s'],
+        ['image/image.vue', 'caomei-image-pulse', '--caomei-image-pulse-duration', '1.2s'],
+        ['progress-bar/progress-bar.vue', 'caomei-progress-bar-indeterminate', '--caomei-progress-bar-indeterminate-duration', '1.4s'],
+    ] as const
+
+    it.each(loadingAnimations)('%s 的 %s 消费组件级时长变量且值不变', (file, animation, variable, expected) => {
+        const source = readComponent(file)
+        expect(source).toContain(`${variable}: ${expected};`)
+        expect(source).toContain(`animation: ${animation} var(${variable})`)
+    })
+
+    it.each(loadingAnimations)('%s 的 animation 声明不含裸时长', (file) => {
+        const source = readComponent(file).replace(/\/\*[\s\S]*?\*\//g, '')
+        expect(source).not.toMatch(/animation:\s*[\w-]+\s+(?:\d*\.)?\d+m?s/i)
+    })
+
+    it.each([
+        ['breadcrumb/breadcrumb-item.vue', '.caomei-breadcrumb__link'],
+        ['carousel/carousel.vue', '.caomei-carousel__dot::before'],
+    ] as const)('%s 为过渡声明 reduce 兜底且位于基线声明之后', (file, selector) => {
+        const source = readComponent(file)
+        const reduceIndex = source.search(/@media \(prefers-reduced-motion: reduce\)/)
+        const reducer = source.slice(reduceIndex)
+        expect(reduceIndex, `${file} 缺少 reduce 媒体查询`).toBeGreaterThan(-1)
+        expect(reducer).toContain(selector)
+        expect(reducer).toContain('transition: none')
+        const baselineIndex = source.indexOf(`transition:`)
+        expect(reduceIndex, 'reduce 块必须晚于基线 transition，靠源序取胜').toBeGreaterThan(baselineIndex)
+    })
+})

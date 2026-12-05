@@ -784,8 +784,12 @@ watch(normalizedOptions, () => {
     cursor: not-allowed;
 }
 
+:where(.caomei-auto-complete__spinner) {
+    --caomei-auto-complete-spin-duration: 0.8s;
+}
+
 .caomei-auto-complete__spinner {
-    animation: caomei-auto-complete-spin 0.8s linear infinite;
+    animation: caomei-auto-complete-spin var(--caomei-auto-complete-spin-duration) var(--caomei-motion-ease-linear) infinite;
 }
 
 @keyframes caomei-auto-complete-spin {

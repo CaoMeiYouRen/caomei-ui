@@ -17,6 +17,7 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
+| DataTable 分页区间文案 + 受控排序第三次点击清除 | `caomei-auth` 下游反馈（2026-12-06 读取） | 现有分页器无「x 到 y 共 n 条」区间文案；受控排序不支持第三次点击清除。**触发条件 = 下游再次提出或排期窗口**；`manualSorting` / 容器插槽 / 选择列宽 / 列 `minWidth` 已登记当前阶段 | 3 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -42,6 +43,9 @@
 > **2026-12-01 移出 / 2026-12-02 归档回填**：手势组件批次（`SwipeAction` / `PullRefresh` / `InfiniteScroll`·`LoadMore` / `SwipeNavigate` / `DragSort`）与移动端组件重新评估批次（`PinchZoom` / `Signature` / `IndexBar` / `FloatingBubble` / `NoticeBar` / `SearchBar` / `NumberKeyboard` / `Grid` / `List` 等）已登记 [Phase 50](../design/governance/2026-12-01-phase50-registration.md) 并随阶段完成归档（`SwipeAction` / `PullRefresh` / `InfiniteScroll` / `DragSort` 已交付；`SwipeNavigate` 只定契约）。Phase 50 M1-3 判定的遗留候选中，`PinchZoom` / `SwipeNavigate` / `Signature` / `IndexBar` 已于 2026-12-02 登记 [Phase 51](../design/governance/2026-12-02-phase51-registration.md)（`PinchZoom` 为实现条目；`SwipeNavigate` 为条件实现，触发未满足只落契约；`Signature` / `IndexBar` 在 M4 取证后定），自本表移出；Phase 51 M3-1 / M4-1 判定后：`SwipeNavigate` 触发未满足，`Signature` / `IndexBar` / `Calendar` 事件视图经 M4-1 判定延后，均已回填本表；`NoticeBar` / `SearchBar` / `Grid` / `List` 走配方，`FloatingBubble` / `NumberKeyboard` 不做独立组件；**2026-12-03 用户裁定 `SearchBar` / `List` / `NoticeBar` 组件化并登记 [Phase 53](../design/governance/2026-12-03-phase53-registration.md)**，其余维持原判。
 
 > **2026-12-04 登记 Phase 54 M5**：`SwipeNavigate` / `Signature` / `IndexBar` / `Calendar` 事件视图曾于本日移出本表、进入[Phase 54 M5 取复证](../design/governance/2026-12-04-phase54-registration.md) §2；**同日复证完成，结论均为不满足三条标准，已按下表恢复候选行**。
+
+> **2026-12-06 本轮规划**：暂不扩充移动端组件；下一决策点 = `caomei-todo` 进入开发并产生页面级需求。四项条件候选维持下表触发条件，不因「快速开发期」跳过页面证据。
+
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | `Signature`（电子签名） | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 库内无签名组件，`Canvas` 轨迹与导出需自建；三仓（快照 `1a110ca9` / `788f1929` / `7a9f6a7d`）无签名 / 签收页面与 Canvas 轨迹实现。**触发条件 = 出现电子签名 / 签收页面需求**；复评须评估轨迹采样、PNG / SVG 导出与压感成本 | 3 | 2 | 延后 |
@@ -58,7 +62,6 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| UI 审计 findings 复验（`UI-B01` / `UI-B02` / `UI-W01` / `UI-W02` / `UI-W03`） | [2026-12-05 UI deep 审计](../design/governance/2026-12-05-ui-design-audit.md) 的 findings 已由 [Phase 55](../design/governance/2026-12-05-phase55-archive.md) 修复并交付；待新的 `standard` / `deep` UI 审计复验并把 `audit-state.json` 状态更新为 `verified`。`UI-B01` / `UI-B02` 在 `verified` 前仍阻断 release；`UI-W03` 为必修 warning，不阻断。 | 5 | 4 | 首排 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |

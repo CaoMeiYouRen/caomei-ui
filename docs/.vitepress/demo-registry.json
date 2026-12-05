@@ -1431,6 +1431,16 @@
         "source": "docs/components/tree-virtualizer.md"
       }
     ],
+    "/components/virtual-list": [
+      {
+        "key": "examples/virtual-list/basic.vue",
+        "source": "docs/components/virtual-list.md"
+      },
+      {
+        "key": "examples/virtual-list/dynamic.vue",
+        "source": "docs/components/virtual-list.md"
+      }
+    ],
     "/components/watermark": [
       {
         "key": "examples/watermark/basic.vue",
@@ -2875,6 +2885,16 @@
       {
         "key": "i18n/en-US/examples/tree-virtualizer/large.vue",
         "source": "docs/i18n/en-US/components/tree-virtualizer.md"
+      }
+    ],
+    "/en-US/components/virtual-list": [
+      {
+        "key": "i18n/en-US/examples/virtual-list/basic.vue",
+        "source": "docs/i18n/en-US/components/virtual-list.md"
+      },
+      {
+        "key": "i18n/en-US/examples/virtual-list/dynamic.vue",
+        "source": "docs/i18n/en-US/components/virtual-list.md"
       }
     ],
     "/en-US/components/watermark": [

@@ -41,7 +41,7 @@
 
 - 加载态优先于空态：`loading` 为真时即使 `empty` 也为真，只显示加载指示。
 - 组件不自动判断内容是否为空；由使用方通过 `empty` 明确表达，避免在插槽内容异步渲染时误判。
-- 容器不接管滚动、分页或虚拟列表；caomei-ui 尚无平面列表虚拟化组件（虚拟化目前只有 `TreeVirtualizer`，候选登记见 [Backlog §1.11](../plan/backlog.md#_1-11-高级组件候选-管理端与效率向)）。临时可用 `reka-ui` 的 `ScrollAreaRoot` + `ScrollAreaViewport` + `ScrollAreaVirtualizer` 自备虚拟容器，长列表也可放在 `InfiniteScroll` 内。
+- 容器不接管滚动、分页或虚拟化；长列表放进 [`InfiniteScroll`](./infinite-scroll) 或 [`VirtualList`](./virtual-list)。
 - 文案复用既有 `dataView.empty` / `progress.loading`，未新增 locale 键。
 
 ## 无障碍

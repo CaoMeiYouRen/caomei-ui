@@ -41,7 +41,7 @@ A list container that standardises the title, body, loading and empty states wit
 
 - Loading wins over empty: while `loading` is true only the indicator renders, even if `empty` is also true.
 - The component never guesses whether content is empty; the consumer states it with `empty`, which avoids misjudging slots that render asynchronously.
-- The container does not handle scrolling, pagination or virtualisation; put long lists inside `InfiniteScroll` or a virtual-list container.
+- The container does not handle scrolling, pagination or virtualisation; put long lists inside [`InfiniteScroll`](/en-US/components/infinite-scroll) or [`VirtualList`](/en-US/components/virtual-list).
 - Text reuses the existing `dataView.empty` / `progress.loading` strings; no locale keys were added.
 
 ## Accessibility

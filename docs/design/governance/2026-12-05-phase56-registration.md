@@ -122,4 +122,4 @@
 - `roadmap.md`：§1 当前态与 Phase 56 行。
 - `governance/index.md`：第四十轮评估与 Phase 56 登记行。
 - `backlog.md`：移出通用虚拟列表、Combobox 命中区、placeholder 守卫、首页 `<main>` landmark；动效 P2 / P3 原非独立候选。
-- `.session`：Phase 56、0 / 13（gitignored）。
+- `.session`：Phase 56、0 / 13（登记时点值，gitignored；当前读数以 `.session` 为准）。

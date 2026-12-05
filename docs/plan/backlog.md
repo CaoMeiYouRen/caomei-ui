@@ -17,7 +17,6 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
-| Combobox 图标触发按钮命中区 | UI 设计审计 UI-S01（2026-12-05） | `.caomei-combobox__icon` 实测 13.33×13.33；输入框与锚点点击均可打开面板（`inputOpensPanel=true` / `triggerOpensPanel=true`），存在等价目标，故不构成 blocker。**修复 = 补 `.caomei-hit-target`（视觉不变）+ 等价目标断言；触发 = 一致性窗口或用户裁定** | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -61,8 +60,6 @@
 |------|------|:-:|:-:|:-:|
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | ui-validator 资产 follow-up | agent/skill 定义优化 | 2 | 1 | 延后 |
-| 文档站首页 `<main>` landmark | UI 设计审计 UI-O01（2026-12-05，观察项）。VitePress home layout 无 `<main>`，内容在 `#VPContent` 的 `div` 中；文档页正常。**归因上游 VitePress**；修复 = 主题层补 landmark 或等待上游；触发 = 上游支持或无障碍复核要求 | 1 | 1 | 延后 |
-| 文档示例 placeholder-as-label 守卫 | Phase 55 M3-2 评估（2026-12-05） | 现有 docs 示例大量使用 `CaomeiFormItem` / `FloatLabel` 等外层 label，纯模板正则误报高；可行路径 = `@vue/compiler-sfc` AST + 外层 label 白名单，**判据 = 存在 `label` / `aria-label`，不比较文案与 placeholder 是否相同**。成本高于本阶段范围。触发 = 出现第二例 placeholder-only 示例或文档 a11y 复核要求 | 2 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 来源：Phase 23 M5-1 follow-up（第八轮 N2）；现行守卫为**整文件 fail-closed**（`docs/**/examples/**` 出现 `http(s)://` 即判 `external-image-source` 失败），无法区分「图片源」与「合法非图片外链」。**触发条件 = 出现合法非图片外链用例**（如示例中引用外部 API / 文档链接）时需重新划面；**复算 = `pnpm docs:check:demo-external-images`**（受检面 363 个示例文件 / 下界 `MIN_SCANNED_EXAMPLES = 300`，含中英两侧示例目录覆盖断言）；取证与判定见[第八轮范围评估](../design/governance/2026-10-13-next-stage-scope-evaluation-8.md) §3.9 | 2 | 1 | 延后 |
@@ -97,22 +94,18 @@
 
 ### 1.11 高级组件候选（管理端与效率向）
 
-> 来源：[国际化、组件缺口与移动端调研](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §4（2026-11-18）。用户裁定「组件缺口后续列入计划完善」——本组只登记候选，**不立即启动、不分配阶段编号**。Reka 2.11.0 实测已导出对应 primitive（§4.1），封装成本主要在样式与文档。**2026-12-04 起本组含非 Reka primitive 候选**（通用虚拟列表）：成本在依赖提升与行高测量，不在样式与文档。
+> 来源：[国际化、组件缺口与移动端调研](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §4（2026-11-18）。用户裁定「组件缺口后续列入计划完善」——本组只登记候选，**不立即启动、不分配阶段编号**。Reka 2.11.0 实测已导出对应 primitive（§4.1），封装成本主要在样式与文档。**2026-12-04 曾登记基于 Reka `ScrollAreaVirtualizer` 的通用虚拟列表候选**：成本在行高测量与封装，不在新增依赖；该候选已于 2026-12-05 登记 Phase 56 并移出本组。
 
-> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本表只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本表「重要 / 紧急」为准。
+> **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本组只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本组「重要 / 紧急」为准。
 
-> **2026-12-04 新增在册候选**：下表登记 `通用虚拟列表`；此前本组无在册候选。`Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5；已于 2026-12-04 随 [Phase 54 M5-1](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) 复证完成并回填 §1.5（结论为不满足三条标准，维持延后）。
-
-| 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
-|------|------|------|:-:|:-:|:-:|
-| 通用虚拟列表（平面列表窗口化） | 2026-12-04 能力复核（本行依据均为可复算事实，见说明）；[Phase 36 M2-2 虚拟滚动评估](../design/governance/2026-11-17-phase36-m2-2-virtual-scroll-evaluation.md) | caomei-ui 自身**尚无**平面列表虚拟化封装（库内虚拟化只有 `TreeVirtualizer`：递归 `TreeNode` + 展开折叠 + 固定 `height` / `itemHeight`）；但 `reka-ui@2.12.0` 已导出 `ScrollAreaVirtualizer`（props：`options: T[]` / `overscan` / `estimateSize` / `horizontal`，内部使用 `@tanstack/vue-virtual` 的 `useVirtualizer` 并暴露 `virtualizer` 实例），可配合 `ScrollAreaRoot` + `ScrollAreaViewport` 封装，**无需新增直接依赖**（`@tanstack/vue-virtual@3.13.37` 由 `reka-ui` 传递引入，仅 `package.json` 未直接声明）。`DataTable` 截至 2026-12-04 仍为 `getRowModel()` 全量渲染、未接入虚拟化；其虚拟化在该评估 §7 判「2026-11-17 当阶段不实现、不加依赖」。**同时更正**：Phase 50 M1-3 把 `List` 的虚拟列表场景指向 `DataView`，但 `DataView` 全量渲染条目且不接管滚动（无窗口化），该配方不成立。**主路径** = 封装上述 Reka primitive，待决为封装设计（固定高度 / `estimateSize` 动态行高 / `data-density` 切换重设 / 键盘与 a11y / 是否暴露受控 API）；次选为自研固定行高窗口（仅覆盖单行固定行高场景）。**触发条件** = 用户裁定启动，或下游长列表出现真实 > 200 行用例（下游反馈或示例实测，立项前用夹具校准）。评分依据：重要 4 = 快速开发期以新组件为主的方向按字面覆盖 §1.11 全组（[2026-11-25 双轴评估](../design/governance/2026-11-25-backlog-priority-dual-axis.md) §1），且 caomei-ui 自身缺封装可复算；紧急 2 = 下游尚未进入编码，无硬时点 | 4 | 2 | 排期 |
+> **本组暂无在册候选。** `Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5，已于 2026-12-04 随 [Phase 54 M5-1](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) 复证完成并回填 §1.5（结论为不满足三条标准，维持延后）。
 
 > 此前已登记条目：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45、Editable / TagGroup / TreeVirtualizer / Picker / Sticky 已于 2026-11-27 登记 Phase 46（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) / [Phase 46 登记批次](../design/governance/2026-11-27-phase46-registration.md) §2）；`Collapsible` 与 `DatePicker` 月 / 年范围已于 2026-11-29 登记 Phase 47；`Combobox` 已于 2026-11-30 登记 Phase 48（见[Phase 48 登记批次](../design/governance/2026-11-30-phase48-registration.md) §2）。
 
 - **不建议纳入**：App Shell（`container` / `aside` / `header`）与 `Overlay` / `Fab`（结论见 §3）；业务件（`address-*` / `coupon-*` / `contact-*`）与 `TreeTable` / `Knob` / `OrganizationChart`（见 [组件设计 §6](../design/components.md)）。**`List` 已按 2026-12-01 用户裁定移入 §1.5 重新评估**，不在本句的不建议清单内。
 - **Sticky / SafeArea**：`Sticky` 已于 2026-11-27 登记 Phase 46 M7（按组件实现）；`SafeArea` 已于 2026-11-20 登记 Phase 38 M1-1 / M1-2，均不在本表重复。
 - **2026-11-26 用量复核**：`gh search code` 显示 csv-token-analytics 存在 shadcn `carousel` / `menubar` / `navigation-menu` / `hover-card` 同名文件（carousel 依赖 `embla-carousel-react@^8.6.0`），但均**无页面引用**；momei 检索到的 `watermark` 均为 AI 提示词文本。故本组「重要 4 / 紧急 2」的依据是**快速开发期方向与库间对齐**，不是下游实测用量；该口径已随 2026-11-26 登记写入 [Phase 45 登记批次](../design/governance/2026-11-26-phase45-registration.md) §1.2。
-- **文档同步项**：已同批修正 [组件设计 §5](../design/components.md) 的 primitive 清单（补 `FormRoot` / `Field*`、`MonthPicker` / `YearPicker`、`Splitter`、`TreeVirtualizer`、`TagGroup`、`Listbox`），并把候选决策回链本表。
+- **文档同步项**：已同批修正 [组件设计 §5](../design/components.md) 的 primitive 清单（补 `FormRoot` / `Field*`、`MonthPicker` / `YearPicker`、`Splitter`、`TreeVirtualizer`、`TagGroup`、`Listbox`），并把候选决策回链本组。
 
 ## 2. 维护约定
 

@@ -175,6 +175,7 @@ export const caomeiComponents = [
     'CaomeiToolbarToggleGroup',
     'CaomeiToolbarToggleItem',
     'CaomeiTour',
+    'CaomeiVirtualList',
     'CaomeiWatermark',
     'CaomeiTree',
     'CaomeiTreeVirtualizer',

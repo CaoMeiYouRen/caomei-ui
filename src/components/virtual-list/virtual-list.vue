@@ -138,6 +138,7 @@ defineExpose({
 <template>
     <ScrollAreaRoot
         class="caomei-virtual-list"
+        role="group"
         :type="scrollbar"
         :style="rootStyle"
     >
@@ -229,7 +230,6 @@ defineExpose({
     position: relative;
     flex: 1;
     border-radius: calc(var(--caomei-virtual-list-scrollbar-size, 8px) / 2);
-    background: var(--caomei-virtual-list-thumb, var(--caomei-color-text-muted));
-    opacity: 0.6;
+    background: var(--caomei-virtual-list-thumb, color-mix(in srgb, var(--caomei-color-text-muted) 60%, transparent));
 }
 </style>

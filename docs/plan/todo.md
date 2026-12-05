@@ -4,15 +4,44 @@
 
 ## 当前状态
 
-**当前无进行中阶段**（上一阶段已完成并归档；下一阶段待规划）。已发布版本 `1.6.0`（`latest`）；候选与长期任务见 [Backlog](./backlog.md) / [长期任务](./recurring.md)。
+**当前进行中阶段：Phase 57 下游反馈增强、质量基建与审计复验**（2026-12-06 登记；5 条主线 / 15 条原子条目；构成对账 4 + 4 + 4 + 2 + 1 = 15；**0 / 15 已交付**；本轮不发布 `1.7.0`，`latest` 维持 `1.6.0`）。范围与验收口径见 [Phase 57 登记批次](../design/governance/2026-12-06-phase57-registration.md) §1 / §2；评估见 [第四十一轮范围评估](../design/governance/2026-12-06-next-stage-scope-evaluation-41.md)。
+
+### 阶段进度
+
+| 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| M1 DataTable 下游反馈 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
+| M2 Avatar / FormItem 反馈 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
+| M3 依赖与回归基建 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
+| M4 审计复验 | 0 / 2 | 未开始 | — | 待执行 | 2 → 0 |
+| M5 阶段收口 | 0 / 1 | 未开始 | — | 待执行 | 1 → 0 |
+
+## Phase 57 原子条目
+
+| 编号 | 主线 | 条目 | 验收状态 |
+| :--- | :--- | :--- | :--- |
+| M1-1 | M1 DataTable 下游反馈 | DataTable `manualSorting` 透传 | 未开始 |
+| M1-2 | M1 DataTable 下游反馈 | DataTable `#header` / `#footer` 插槽 | 未开始 |
+| M1-3 | M1 DataTable 下游反馈 | DataTable 选择列宽度钩子 | 未开始 |
+| M1-4 | M1 DataTable 下游反馈 | DataTable 列 `minWidth` 契约 | 未开始 |
+| M2-1 | M2 Avatar / FormItem 反馈 | Avatar `xlarge` 档位 | 未开始 |
+| M2-2 | M2 Avatar / FormItem 反馈 | Avatar 图片 attrs 透传 | 未开始 |
+| M2-3 | M2 Avatar / FormItem 反馈 | FormItem `required` / `aria-required` slot props | 未开始 |
+| M2-4 | M2 Avatar / FormItem 反馈 | FormItem label 点击聚焦 | 未开始 |
+| M3-1 | M3 依赖与回归基建 | `glob` / `minimatch` 告警研判 | 未开始 |
+| M3-2 | M3 依赖与回归基建 | `commitizen` 5 升级 | 未开始 |
+| M3-3 | M3 依赖与回归基建 | 周回归 E2E build 前置 | 未开始 |
+| M3-4 | M3 依赖与回归基建 | VirtualList 视觉基线 | 未开始 |
+| M4-1 | M4 审计复验 | UI 审计复验与发版门禁解除 | 未开始 |
+| M4-2 | M4 审计复验 | 安全审计基线 | 未开始 |
+| M5-1 | M5 阶段收口 | 阶段收口与第 62 轮门槛复核 | 未开始 |
 
 ## 未完成项汇总
 
 > 本节仅为**状态指针**，用于跨阶段可见性，不构成条目登记、不构成启动授权。条件触发候选、已发布版本、长期任务与归档遗留均以各自单一载体为准，本节不再复写。
 
+- **发布**：`1.6.0` 已发布（`latest`）；`1.7.0` 待本轮审计复验解除发版门禁后，按下一发布窗口由用户决定。
 - **真机验收**：iOS `dvh` 真实收缩、触摸滚动惯性、OTP 自动填充、触摸拖拽仍无真机执行；`PinchZoom` 实现后需补真机手感核验，等待设备或真机反馈（候选与触发条件见 [Backlog](./backlog.md) §1.5）。
 - **下游复验**：`1.6.0` 发布后 `caomei-auth` / `dependfix` typecheck·build 通过（关键流 / 视觉未配置）；`momei` 移动端编辑器因未传可选 peer `kernel` 失败，需在下游接入 `kernel` 后重跑复验（本仓不修改下游仓库）。详见[下游复验记录](../design/governance/2026-12-05-phase56-m1-4-downstream-reverification.md)。
-- **周回归基础设施**：E2E job 未先 `pnpm build`，`mobile-perf` 3 个用例因缺 `dist` 非阻断失败；再评估触发 = 下次维护 workflow 或连续两周失败。
-- **依赖安全告警**：Dependabot `glob` #85（medium）/ `minimatch` #86（low）可暂缓；再评估触发 = 依赖升级窗口或升为 high / critical。
-- **UI 审计 findings 复验**：Phase 55 已修复并交付；待新的 `standard` / `deep` UI 审计复验并把状态更新为 `verified`。`UI-B01` / `UI-B02` 在 `verified` 前阻断 release；`UI-W03` 为必修 warning。见 [审计记录](../design/governance/2026-12-05-ui-design-audit.md)、[Phase 55 归档](../design/governance/2026-12-05-phase55-archive.md) 与 [Backlog](./backlog.md) §1.6。
 - **caomei-todo 下游同步**：其 `00-charter.md` / `AGENTS.md` / `02-architecture.md` 仍写「手势上游非目标」，需在 caomei-todo 侧开条目同步（本仓不修改下游仓库）。
+- **移动端组件扩充**：`Signature` / `IndexBar` / `Calendar` 事件视图 / `SwipeNavigate` 维持条件触发；下一决策点 = `caomei-todo` 进入开发并产生页面级需求（候选与触发条件见 [Backlog](./backlog.md) §1.5）。

@@ -138,7 +138,7 @@ A non-empty `error` implies an invalid state and renders a `role="alert"` error 
 
 - `required` renders a **visual asterisk only** (`aria-hidden`); it never injects `required` / `aria-required` automatically. The slot scope also provides `required` and `aria-required` for explicit binding (for example the native `required` on Input / Textarea, or the `required` prop on Checkbox / CheckboxGroup / RadioGroup / Switch), or hand it to `validate`.
 - `FormItem` renders a `<span id>` as the visible label and associates it through `aria-labelledby`; it does not render `<label for>` because group roots are not labelable. The unified form avoids an invalid `for`.
-- When click-to-focus on the label is required, use `FloatLabel`, or draw your own `<label for>` for a single control and pass the same explicit `id` to `FormItem` (note that InputNumber / TagsInput keep `id` on the field root, so this does not apply to them).
+- Clicking the visible label focuses the inner control found by `resolveControl()`; pass `:label-focus="false"` to disable it (a static string attribute is truthy and will not disable it). It only moves focus and does not change `aria-labelledby` or keyboard semantics; clicking has no effect when no control is available or the control is disabled, and Checkbox / Switch / Radio fields only receive focus without toggling their state. For a stronger association use `FloatLabel` or draw your own `<label for>` (note that InputNumber / TagsInput keep `id` on the field root, so this does not apply to them).
 - Hint / error only enter `aria-describedby` when actually rendered, so no dangling references are produced.
 
 ## Relationship with FloatLabel

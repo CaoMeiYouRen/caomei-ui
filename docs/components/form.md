@@ -138,7 +138,7 @@
 
 - `required` **只渲染可见星号**（`aria-hidden`），不会自动向控件注入 `required` / `aria-required`；插槽作用域同时提供 `required` 与 `aria-required` 供使用方显式绑定（例如 Input / Textarea 的原生 `required`，Checkbox / CheckboxGroup / RadioGroup / Switch 的 `required` prop），或直接交给 `validate`。
 - `FormItem` 渲染 `<span id>` 作为可见标签，统一通过 `aria-labelledby` 关联，不渲染 `<label for>`：组型控件的根不是 labelable 元素，统一方案避免无效 `for`。
-- 需要「点击标签聚焦控件」时，可改用 `FloatLabel`，或为单控件自绘 `<label for>` 并给 `FormItem` 传入同一个显式 `id`（注意 InputNumber / TagsInput 的 `id` 落在字段根，不适用于该方式）。
+- 点击可见标签会按 `resolveControl()` 的查找顺序聚焦内部控件，可用 `:label-focus="false"` 关闭（静态属性写法会得到字符串 `"false"`，不可关闭）；仅转移焦点，不改变 `aria-labelledby` 与键盘语义；无可用控件或控件禁用时点击无效果，Checkbox / Switch / Radio 字段只聚焦、不改变选中态。需要更强关联时也可改用 `FloatLabel` 或自绘 `<label for>`（注意 InputNumber / TagsInput 的 `id` 落在字段根，不适用于该方式）。
 - hint / error 都只在实际渲染时进入 `aria-describedby`，不会产生悬空引用。
 
 ## 与 FloatLabel 的关系

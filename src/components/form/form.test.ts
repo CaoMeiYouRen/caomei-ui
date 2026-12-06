@@ -253,6 +253,39 @@ describe('CaomeiFormItem', () => {
         expect(wrapper.get('.caomei-form-item').classes()).toContain('caomei-form-item--invalid')
     })
 
+    it('点击可见标签聚焦内部控件', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: { label: '名称' },
+            slots: { default: (slotProps: FormItemSlotProps) => h('input', { id: slotProps.id }) },
+            attachTo: document.body,
+        })
+        const input = wrapper.get('input').element
+
+        await wrapper.get('.caomei-form-item__label').trigger('click')
+
+        expect(document.activeElement).toBe(input)
+        expect(wrapper.get('.caomei-form-item__label').classes()).toContain(
+            'caomei-form-item__label--clickable',
+        )
+    })
+
+    it('labelFocus 为 false 时点击标签不聚焦也不显示手型', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: { label: '名称', labelFocus: false },
+            slots: { default: (slotProps: FormItemSlotProps) => h('input', { id: slotProps.id }) },
+            attachTo: document.body,
+        })
+        const input = wrapper.get('input').element as HTMLInputElement
+        input.blur()
+
+        await wrapper.get('.caomei-form-item__label').trigger('click')
+
+        expect(document.activeElement).not.toBe(input)
+        expect(wrapper.get('.caomei-form-item__label').classes()).not.toContain(
+            'caomei-form-item__label--clickable',
+        )
+    })
+
     it('required 不会自动注入到内部控件', async () => {
         const wrapper = mount(CaomeiFormItem, {
             props: { required: true, label: '名称' },

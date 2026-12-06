@@ -24,6 +24,11 @@ const portrait = withBase('/demo/avatar.svg')
                 alt="大尺寸头像"
                 size="lg"
             />
+            <CaomeiAvatar
+                :src="portrait"
+                alt="超大尺寸头像"
+                size="xlarge"
+            />
         </div>
         <div class="demo-row">
             <CaomeiAvatar

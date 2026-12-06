@@ -6,6 +6,12 @@ import type { ComponentSize } from '../../types'
  */
 export type AvatarShape = 'circle' | 'square'
 
+/**
+ * 头像尺寸：既有三档 + 更大的 `xlarge`（64px）
+ * @en Avatar size: the three existing steps plus a larger `xlarge` (64px)
+ */
+export type AvatarSize = ComponentSize | 'xlarge'
+
 export interface AvatarProps {
     /**
      * 图片地址；缺省或加载失败时显示回退内容
@@ -26,7 +32,7 @@ export interface AvatarProps {
      * 尺寸
      * @en Size
      */
-    size?: ComponentSize
+    size?: AvatarSize
     /**
      * 形状
      * @en Shape

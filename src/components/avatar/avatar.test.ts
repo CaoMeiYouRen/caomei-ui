@@ -207,7 +207,7 @@ describe('CaomeiAvatar', () => {
         expect(wrapper.get('.caomei-avatar__fallback').text()).toBe('A')
     })
 
-    it.each(['sm', 'md', 'lg'] as const)('应用尺寸类 %s', (size) => {
+    it.each(['sm', 'md', 'lg', 'xlarge'] as const)('应用尺寸类 %s', (size) => {
         const wrapper = mount(CaomeiAvatar, { props: { size } })
 
         expect(getRoot(wrapper).classes()).toContain(`caomei-avatar--${size}`)

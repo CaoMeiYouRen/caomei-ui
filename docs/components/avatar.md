@@ -13,20 +13,20 @@
 
 ## 尺寸与形状
 
-通过 `size` 切换尺寸（`sm` / `md` / `lg`），`shape` 切换形状（`circle` / `square`）。
+通过 `size` 切换尺寸（`sm` / `md` / `lg` / `xlarge`），`shape` 切换形状（`circle` / `square`）。
 
 <demo
     vue="../examples/avatar/sizes.vue"
     ssg="true"
 />
 
-三档边长 / 字号分别为 `sm` 24 / 12px、`md` 32 / 14px（默认）、`lg` 40 / 16px；**本库不提供 `xl` 档位**。与 PrimeVue（默认预设 Aura）的档位不是一一对应，需要更大尺寸时用 `--caomei-avatar-size` 覆盖（见「样式定制」），而不是新增档位：
+四档边长 / 字号分别为 `sm` 24 / 12px、`md` 32 / 14px（默认）、`lg` 40 / 16px、`xlarge` 64 / 20px。与 PrimeVue（默认预设 Aura）的档位不是一一对应，其他尺寸用 `--caomei-avatar-size` 覆盖（见「样式定制」）：
 
 | PrimeVue `size` | PrimeVue 边长 | 本库对应写法 |
 | --- | --- | --- |
 | `normal`（默认） | `2rem`（32px） | `size="md"`（默认） |
 | `large` | `3rem`（48px） | 无内置档位：`--caomei-avatar-size: 48px` |
-| `xlarge` | `4rem`（64px） | 无内置档位：`--caomei-avatar-size: 64px` |
+| `xlarge` | `4rem`（64px） | `size="xlarge"` |
 
 > 上表 px 为 16px 根字号下的 `rem` 换算，PrimeVue 取值来自其默认预设（Aura）；本库 `sm`（24px）无 PrimeVue 对应档。
 
@@ -52,11 +52,11 @@
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `--caomei-avatar-size` | 由 `size` 档位决定 | 头像边长（sm 24 / md 32 / lg 40） |
+| `--caomei-avatar-size` | 由 `size` 档位决定 | 头像边长（sm 24 / md 32 / lg 40 / xlarge 64） |
 | `--caomei-avatar-radius` | `999px` | 圆角（`shape="square"` 时为 `--caomei-radius-md`） |
 | `--caomei-avatar-bg` | `--caomei-color-bg-elevated` | 回退背景色 |
 | `--caomei-avatar-color` | `--caomei-color-text-muted` | 回退文字色 |
-| `--caomei-avatar-font-size` | 由 `size` 档位决定 | 回退文字字号（sm 12 / md 14 / lg 16） |
+| `--caomei-avatar-font-size` | 由 `size` 档位决定 | 回退文字字号（sm 12 / md 14 / lg 16 / xlarge 20） |
 
 ```css
 .caomei-avatar {
@@ -75,7 +75,7 @@
 | `image` | `src` |
 | `label` | `fallback`（缺省时取 `alt` 首字母大写） |
 | `icon`（字符串图标名） | 未实现：改用 `#fallback` 插槽 + `@lucide/vue` |
-| `size`（`normal` / `large` / `xlarge`） | `size`（`sm` / `md` / `lg`） |
+| `size`（`normal` / `large` / `xlarge`） | `size`（`sm` / `md` / `lg` / `xlarge`；`xlarge` 对应 PrimeVue `xlarge`，`large` 48px 仍用 CSS 变量覆盖） |
 | `shape`（`square` / `circle`） | 同名（`circle` / `square`） |
 | `aria-label` / `aria-labelledby` | 透传；图片替代文本用 `alt` |
 
@@ -85,7 +85,7 @@
 
 ## 移动端适配
 
-- 320 / 390 / 768 三档一致：头像为定尺寸方盒（`--caomei-avatar-size`，按 `size` 档取 24 / 32 / 40px），不随视口缩放（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 320 / 390 / 768 三档一致：头像为定尺寸方盒（`--caomei-avatar-size`，`sm` / `md` / `lg` 取 24 / 32 / 40px，`xlarge` 取 64px），不随视口缩放（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
 - 无专属窄屏规则：位置、间距与裁切由使用方容器决定，`shape` / `fit` 在三档一致。
 - 触摸目标：头像本身不是交互元素，命中面由外层（列表项、Cell、按钮）承担；`data-density="touch"` 不改变其尺寸。
 

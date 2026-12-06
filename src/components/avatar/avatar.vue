@@ -116,6 +116,11 @@ const rootClass = computed(() => [
     --caomei-avatar-font-size: 16px;
 }
 
+:where(.caomei-avatar--xlarge) {
+    --caomei-avatar-size: 64px;
+    --caomei-avatar-font-size: 20px;
+}
+
 :where(.caomei-avatar--square) {
     --caomei-avatar-radius: var(--caomei-radius-md);
 }

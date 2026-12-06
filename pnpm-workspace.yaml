@@ -40,12 +40,12 @@ overrides:
   # GHSA-3924-r96c-gp9w：minimatch >= 11.0.6 <= 11.0.9 的缓存键投毒（CWE-1321），修复版 11.0.10（Dependabot #86，开发作用域）
   # GHSA-cf2h-pxjq-68xw：minimatch >= 11.0.0 <= 11.0.6 的 ReDoS（high，Dependabot #80）
   # GHSA-c859-jr93-m5j4：minimatch >= 7.4.0 <= 11.0.7 的 ReDoS，修复版 11.0.8（Dependabot #81，开发作用域）
-  # commitizen 4.3.2 → glob 7.2.3 依赖 minimatch 3 的内部字段，不能跨 major 覆盖；3.1.5 低于 7.0.0，不在上述区间，保留并留痕（glob 7.2.3 自身的 GHSA-c6wh-w8c3-cv3g 由 M3-2 升级 commitizen 移除）
+  # commitizen 6 起不再依赖 cz-conventional-changelog（旧链带入 commitizen 4 → glob 7.2.3，GHSA-c6wh-w8c3-cv3g），
+  # 故不设 cz 覆盖；若未来回退 major，需重新评估 glob 7 链路
   # 7.4.0–9.x 当前无请求方，未设 selector（旧 major 跨覆盖风险高于收益），由周扫兜底
   minimatch@>=11.0.0 <11.0.10: ^11.0.10
   # 10.x 防回流守护：当前无请求方，命中时收敛到 11.0.10
   minimatch@^10: ^11.0.10
-  glob@7>minimatch: 3.1.5
   # 传递链 editorconfig 3.0.2（js-beautify）→ minimatch ^10、readdir-glob 3.0.0（nitropack → archiver）→ minimatch ^10；
   # 两者上游新版均已改用 minimatch ^11，故跨大版本收敛
   editorconfig@^3: ^4.0.2
@@ -76,3 +76,5 @@ minimumReleaseAgeExclude:
   - '@eslint/config-array@0.23.6'
   - eslint@10.15.0
   - tar@8.0.5
+  # commitizen 6.0.0 为新发布，冷却期内显式排除（M3-2 主动升级）
+  - commitizen@6.0.0

@@ -8,20 +8,26 @@
   "confirmedBy": "owner",
   "confirmedAt": "2026-12-05",
   "evidencePath": "docs/design/governance/",
-  "lastSecurityAudit": null,
-  "lastUiAudit": {
-    "date": "2026-12-05",
+  "lastSecurityAudit": {
+    "date": "2026-12-06",
     "depth": "deep",
-    "result": "reject",
-    "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
-    "revision": "390ad867"
+    "result": "pass",
+    "record": "docs/design/governance/2026-12-06-security-audit-baseline.md",
+    "revision": "36b7c802"
+  },
+  "lastUiAudit": {
+    "date": "2026-12-06",
+    "depth": "standard",
+    "result": "pass",
+    "record": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md",
+    "revision": "36b7c802"
   },
   "lastReleaseUiAudit": {
-    "date": "2026-12-05",
-    "depth": "deep",
-    "result": "reject",
-    "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
-    "revision": "390ad867"
+    "date": "2026-12-06",
+    "depth": "standard",
+    "result": "pass",
+    "record": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md",
+    "revision": "36b7c802"
   },
   "lastDeepAudit": "2026-12-05",
   "nextAudit": "2026-12-11",
@@ -29,45 +35,55 @@
     "blockers": [
       {
         "id": "UI-B01",
-        "status": "fixed",
+        "status": "verified",
         "releaseBlocking": true,
         "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
         "fixedIn": "f6ff5f02",
-        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md",
+        "verifiedIn": "36b7c802",
+        "verifyRecord": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md"
       },
       {
         "id": "UI-B02",
-        "status": "fixed",
+        "status": "verified",
         "releaseBlocking": true,
         "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
         "fixedIn": "565c070a",
-        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md",
+        "verifiedIn": "36b7c802",
+        "verifyRecord": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md"
       }
     ],
     "warnings": [
       {
         "id": "UI-W01",
-        "status": "fixed",
+        "status": "verified",
         "releaseBlocking": false,
         "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
         "fixedIn": "38e8db87",
-        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md",
+        "verifiedIn": "36b7c802",
+        "verifyRecord": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md"
       },
       {
         "id": "UI-W02",
-        "status": "fixed",
+        "status": "verified",
         "releaseBlocking": false,
         "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
         "fixedIn": "e6474856",
-        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md",
+        "verifiedIn": "36b7c802",
+        "verifyRecord": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md"
       },
       {
         "id": "UI-W03",
-        "status": "fixed",
+        "status": "verified",
         "releaseBlocking": false,
         "record": "docs/design/governance/2026-12-05-ui-design-audit.md",
         "fixedIn": "89604e84",
-        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md"
+        "fixRecord": "docs/design/governance/2026-12-05-phase55-archive.md",
+        "verifiedIn": "36b7c802",
+        "verifyRecord": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md"
       }
     ]
   }

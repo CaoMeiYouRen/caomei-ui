@@ -30,5 +30,5 @@ gh run view 47672913059 --log | grep '\[mobile-perf\]'
 ## 4. 边界
 
 - 该 run 的 `Core Regression` 因同一 head 的 `todo.md` 进度表格式问题失败（已在后续提交 `9943e9b2` 修复）；`Security Audit` 与 `E2E Test` 均成功，M3-3 只依赖 `E2E Test` 的 build 步骤与 mobile-perf。
-- 最终 head 的周回归 [47676764312](https://github.com/CaoMeiYouRen/caomei-ui/actions/runs/47676764312) 已重新 dispatch，用于确认全绿；本记录结论以 `E2E Test` 的 build + mobile-perf 通过为准。
+- 同一代码状态（含治理修复）的周回归 [47676764312](https://github.com/CaoMeiYouRen/caomei-ui/actions/runs/47676764312) 已 **全绿**（Core Regression / Security Audit / E2E Test 均 success）。
 - 超时 70 分钟基于本次 53m31s 实测；若后续 E2E 增量接近上限再评估。

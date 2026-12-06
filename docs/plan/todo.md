@@ -4,13 +4,13 @@
 
 ## 当前状态
 
-**当前进行中阶段：Phase 57 下游反馈增强、质量基建与审计复验**（2026-12-06 登记；5 条主线 / 15 条原子条目；构成对账 4 + 4 + 4 + 2 + 1 = 15；**0 / 15 已交付**；本轮不发布 `1.7.0`，`latest` 维持 `1.6.0`）。范围与验收口径见 [Phase 57 登记批次](../design/governance/2026-12-06-phase57-registration.md) §1 / §2；评估见 [第四十一轮范围评估](../design/governance/2026-12-06-next-stage-scope-evaluation-41.md)。
+**当前进行中阶段：Phase 57 下游反馈增强、质量基建与审计复验**（2026-12-06 登记；5 条主线 / 15 条原子条目；构成对账 4 + 4 + 4 + 2 + 1 = 15；**1 / 15 已交付**；本轮不发布 `1.7.0`，`latest` 维持 `1.6.0`）。范围与验收口径见 [Phase 57 登记批次](../design/governance/2026-12-06-phase57-registration.md) §1 / §2；评估见 [第四十一轮范围评估](../design/governance/2026-12-06-next-stage-scope-evaluation-41.md)。
 
 ### 阶段进度
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 DataTable 下游反馈 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
+| M1 DataTable 下游反馈 | 1 / 4 | 进行中 | 3e947fff | R2 Pass | 4 → 1 |
 | M2 Avatar / FormItem 反馈 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
 | M3 依赖与回归基建 | 0 / 4 | 未开始 | — | 待执行 | 4 → 0 |
 | M4 审计复验 | 0 / 2 | 未开始 | — | 待执行 | 2 → 0 |
@@ -20,7 +20,7 @@
 
 | 编号 | 主线 | 条目 | 验收状态 |
 | :--- | :--- | :--- | :--- |
-| M1-1 | M1 DataTable 下游反馈 | DataTable `manualSorting` 透传 | 未开始 |
+| M1-1 | M1 DataTable 下游反馈 | DataTable `manualSorting` 透传 | 已完成（3e947fff） |
 | M1-2 | M1 DataTable 下游反馈 | DataTable `#header` / `#footer` 插槽 | 未开始 |
 | M1-3 | M1 DataTable 下游反馈 | DataTable 选择列宽度钩子 | 未开始 |
 | M1-4 | M1 DataTable 下游反馈 | DataTable 列 `minWidth` 契约 | 未开始 |

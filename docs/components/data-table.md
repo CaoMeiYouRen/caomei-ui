@@ -22,6 +22,7 @@
 | `accessor` | `string \| (row) => unknown` | 取值字段名（支持 `a.b` 点号嵌套）或函数 |
 | `cell` | `(context) => VNodeChild` | 自定义单元格内容，`context` 含 `row` / `value` / `index`；同名列插槽存在时被其覆盖 |
 | `width` | `string` | 列宽，如 `120px` / `20%`；百分比不驱动截断与提示，见「长文本截断与提示」 |
+| `minWidth` | `string \| number` | 列最小宽度（数字按 `px`），同时作用于表头与单元格，并参与冻结列吸边偏移（仅 `px` 值参与偏移计算，其余形态只作用于渲染宽度） |
 | `align` | `'left' \| 'center' \| 'right'` | 水平对齐，默认 `left` |
 | `sortable` | `boolean` | 该列是否可排序（表头渲染为排序按钮） |
 | `sortFn` | `'alphanumeric' \| 'text' \| 'basic'` | 排序函数，默认 `alphanumeric` |
@@ -294,7 +295,7 @@
 
 ## 冻结列
 
-`frozen` 支持 `'left'` / `'right'`，使列在横向滚动时吸边。吸边偏移按冻结列声明的 px `width` 累计（非 px 或未声明按 150px 估算），请为冻结列显式设置 px `width`，并建议每侧不超过一列。存在冻结列时表格会按 px 宽度之和设置 `min-width` 以保证可横向滚动；同侧多列时按末端累计偏移。
+`frozen` 支持 `'left'` / `'right'`，使列在横向滚动时吸边。吸边偏移按冻结列的生效宽度累计：声明 px `width` 与 `minWidth`（px）取大，非 px 或未声明按 150px 估算；`minWidth` 为 rem / % 等非 px 形态时只影响渲染宽度、不参与偏移，请为冻结列显式设置 px `width`，并建议每侧不超过一列。存在冻结列时表格会按 px 宽度之和设置 `min-width` 以保证可横向滚动；同侧多列时按末端累计偏移。
 
 > 冻结列需要不透明背景：行背景默认值由 `transparent` 调整为 `--caomei-color-bg`，悬浮 / 选中态以该色为底混合；如需透明行背景，请覆盖 `--caomei-data-table-row-bg` 并自行确保吸边单元格不透视。
 

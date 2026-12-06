@@ -22,6 +22,7 @@ Common `DataTableColumn` fields:
 | `accessor` | `string \| (row) => unknown` | Value field name (dot-path nesting supported) or function |
 | `cell` | `(context) => VNodeChild` | Custom cell content; `context` contains `row` / `value` / `index`; overridden by a same-named column slot when present |
 | `width` | `string` | Column width, e.g. `120px` / `20%`; percentages do not drive truncation or tooltips — see "Truncation and tooltip" |
+| `minWidth` | `string \| number` | Minimum column width (a number means `px`), applied to header and cells and counted in the frozen-column offsets (only `px` values affect the offset math; other forms only widen the rendered column) |
 | `align` | `'left' \| 'center' \| 'right'` | Horizontal alignment, defaults to `left` |
 | `sortable` | `boolean` | Whether the column is sortable (header renders a sort button) |
 | `sortFn` | `'alphanumeric' \| 'text' \| 'basic'` | Sort function, defaults to `alphanumeric` |
@@ -294,7 +295,7 @@ With `scrollable`, the table's root container is capped at `scrollHeight` and be
 
 ## Frozen columns
 
-`frozen` accepts `'left'` / `'right'` to stick a column to the edge while scrolling horizontally. Offsets accumulate from the declared px `width` of frozen columns (non-px or missing widths fall back to 150px), so set an explicit px `width`; one frozen column per side is recommended. When frozen columns exist the table gets a `min-width` equal to the sum of px widths so it can scroll; multiple columns on the same side accumulate from the far end.
+`frozen` accepts `'left'` / `'right'` to stick a column to the edge while scrolling horizontally. Offsets accumulate from each frozen column's effective width: the larger of its declared px `width` and its px `minWidth`, falling back to 150px for non-px or missing widths; a rem / % `minWidth` only widens the rendered column and does not affect the offset, so set an explicit px `width`; one frozen column per side is recommended. When frozen columns exist the table gets a `min-width` equal to the sum of px widths so it can scroll; multiple columns on the same side accumulate from the far end.
 
 > Frozen columns need an opaque background: the row background default changed from `transparent` to `--caomei-color-bg`, and hover / selected states mix on top of it; override `--caomei-data-table-row-bg` if you need transparency, and make sure pinned cells stay opaque.
 

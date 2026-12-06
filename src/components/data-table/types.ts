@@ -123,6 +123,12 @@ export interface DataTableColumn<T> {
     cell?: (context: DataTableCellContext<T>) => VNodeChild
     /** 列宽，如 '120px' / '20%' */
     width?: string
+    /**
+     * 列最小宽度；数字按 `px`，字符串原样作为 CSS 长度。同时作用于表头与单元格，并参与冻结列吸边偏移
+     * @en Minimum column width; a number means `px`, a string is used as a CSS length. Applied to the
+     * header and body cells and counted in the frozen-column offsets
+     */
+    minWidth?: string | number
     /** 水平对齐，默认 left */
     align?: DataTableAlign
     /** 该列是否可排序 */

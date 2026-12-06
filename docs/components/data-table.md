@@ -148,7 +148,7 @@
 
 ## 行选择
 
-`selectionMode` 为 `multiple` / `single` 时首列渲染选择框；用 `v-model:selection` 双向绑定（`multiple` 为数组，`single` 为单行或 `null`）。`multiple` 模式表头提供全选框，作用域由 `selectAllScope` 决定：
+`selectionMode` 为 `multiple` / `single` 时首列渲染选择框；用 `v-model:selection` 双向绑定（`multiple` 为数组，`single` 为单行或 `null`）。选择列宽度用 `selectionColumnWidth`（数字按 `px`，字符串原样作为 CSS 长度），等价于覆盖 `--caomei-data-table-selection-column-width`，缺省保持 `1%`。`multiple` 模式表头提供全选框，作用域由 `selectAllScope` 决定：
 
 - **`page`（默认）**：只作用于**当前页**。客户端分页下切换页面不会清除其它页已选行，表头状态（全选 / 半选）也只反映当前页；未启用分页时等同于全选整表。默认值与既有行为逐项一致。
 - **`all`**：作用于当前 `data` 的**全部行**（客户端分页下即整表）。表头状态按整表计算，点击一次选中全部数据行，再点一次全部取消。

@@ -299,6 +299,13 @@ export interface DataTableProps<T> {
      */
     selectionMode?: DataTableSelectionMode
     /**
+     * 选择列宽度；数字按 `px`，字符串原样作为 CSS 长度，等价于在容器上覆盖
+     * `--caomei-data-table-selection-column-width`。缺省保持内置 `1%`
+     * @en Selection column width; a number means `px`, a string is used as a CSS length. Equivalent
+     * to overriding `--caomei-data-table-selection-column-width` on the container. Defaults to `1%`
+     */
+    selectionColumnWidth?: string | number
+    /**
      * 全选框可访问名，默认取当前语言的「全选」
      * @en Accessible name of the select-all checkbox; defaults to the current locale's "Select all"
      */

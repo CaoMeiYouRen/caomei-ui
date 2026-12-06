@@ -714,6 +714,58 @@ describe('CaomeiDataTable 表头 / 表尾插槽', () => {
     })
 })
 
+describe('CaomeiDataTable 选择列宽度', () => {
+    it('数字按 px 下发 CSS 变量', () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: 64,
+            },
+        })
+
+        const style = wrapper.find('.caomei-data-table').attributes('style') ?? ''
+        expect(style).toContain('--caomei-data-table-selection-column-width: 64px')
+    })
+
+    it('与 scrollable / scrollHeight 的内联样式合并', () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: 48,
+                scrollable: true,
+                scrollHeight: 200,
+            },
+        })
+
+        const style = wrapper.find('.caomei-data-table').attributes('style') ?? ''
+        expect(style).toContain('--caomei-data-table-selection-column-width: 48px')
+        expect(style).toContain('max-height: 200px')
+    })
+
+    it('字符串原样下发，缺省不写内联变量', () => {
+        const custom = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: '3rem',
+            },
+        })
+        expect(custom.find('.caomei-data-table').attributes('style')).toContain(
+            '--caomei-data-table-selection-column-width: 3rem',
+        )
+
+        const fallback = mount(DataTable, {
+            props: { data: baseData, columns: baseColumns, selectionMode: 'multiple' },
+        })
+        expect(fallback.find('.caomei-data-table').attributes('style')).toBeUndefined()
+    })
+})
+
 describe('CaomeiDataTable 列宽拖拽手柄', () => {
     it('默认不渲染手柄', () => {
         const wrapper = mount(DataTable, { props: { data: baseData, columns: baseColumns } })

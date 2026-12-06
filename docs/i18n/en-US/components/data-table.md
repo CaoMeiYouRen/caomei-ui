@@ -148,7 +148,7 @@ Mark a column with `expander: true` and that column's body cells render an **exp
 
 ## Row selection
 
-When `selectionMode` is `multiple` or `single`, a selection column is rendered first; bind it with `v-model:selection` (an array for `multiple`, a single row or `null` for `single`). In `multiple` mode the header provides a select-all checkbox whose scope is set by `selectAllScope`:
+When `selectionMode` is `multiple` or `single`, a selection column is rendered first; bind it with `v-model:selection` (an array for `multiple`, a single row or `null` for `single`). Set its width with `selectionColumnWidth` (a number means `px`, a string is used as a CSS length); it is equivalent to overriding `--caomei-data-table-selection-column-width` and defaults to `1%`. In `multiple` mode the header provides a select-all checkbox whose scope is set by `selectAllScope`:
 
 - **`page` (default)**: applies to the **current page only**. With client-side pagination, moving between pages keeps selections made on other pages, and the header state (all / partial) reflects the current page only; without pagination it behaves like selecting the whole table. The default matches the existing behavior item by item.
 - **`all`**: applies to **every row in the current `data`** (the whole table under client-side pagination). The header state is computed over the whole table; one click selects every data row, the next clears them all.

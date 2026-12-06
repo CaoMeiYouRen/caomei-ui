@@ -27,6 +27,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
     manualSorting: false,
     loading: false,
     selectionMode: undefined,
+    selectionColumnWidth: undefined,
     selection: undefined,
     paginator: false,
     rows: 10,
@@ -455,6 +456,21 @@ const isPageControlled = computed(() => props.page !== undefined)
 const effectivePageSize = computed(() =>
     props.paginator || props.lazy ? props.rows : Number.MAX_SAFE_INTEGER,
 )
+
+/** 选择列宽度以 CSS 变量下发，保持既有样式与特异性不变 */
+const rootStyle = computed<CSSProperties | undefined>(() => {
+    const width = props.selectionColumnWidth
+    const widthValue = typeof width === 'number'
+        ? (Number.isFinite(width) && width > 0 ? `${width}px` : undefined)
+        : width?.trim() || undefined
+    const widthVar = widthValue
+        ? ({ '--caomei-data-table-selection-column-width': widthValue } as CSSProperties)
+        : undefined
+    if (!widthVar) {
+        return scrollStyle.value
+    }
+    return { ...scrollStyle.value, ...widthVar }
+})
 
 const paginationState = computed<PaginationState>(() => ({
     pageIndex: Math.max((props.page ?? 1) - 1, 0),
@@ -1267,7 +1283,7 @@ function setPageSize(rows: number): void {
         class="caomei-data-table"
         :class="rootClass"
         tabindex="0"
-        :style="scrollStyle"
+        :style="rootStyle"
         :role="caption ? 'group' : undefined"
         :aria-label="caption || undefined"
         :aria-busy="loading || undefined"

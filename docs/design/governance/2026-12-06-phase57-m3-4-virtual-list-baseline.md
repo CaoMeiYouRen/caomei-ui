@@ -31,7 +31,7 @@ npx playwright test --config playwright.visual.config.ts
 VISUAL_NEGATIVE_CONTROL=1 npx playwright test --config playwright.visual.config.ts -g "virtual-list"
 ```
 
-- 结果：复跑 3 passed（字体覆盖 + 亮 / 暗）；**全量视觉 61 passed（4.5m）**；负向对照 **2 failed（预期）**。
+- 结果：复跑 `-g "virtual-list|字体已加载"` 3 passed（字体覆盖 + 亮 / 暗）；`npx playwright test --config playwright.visual.config.ts` 全量视觉 61 passed（4.5m）；`VISUAL_NEGATIVE_CONTROL=1 ... -g "virtual-list"` 负向对照 2 failed（预期）。
 - 环境：Playwright 1.65.1 / Chromium revision 1255 / 本机 Linux（与既有基线同环境）；字体子集自检覆盖 `item-`、数字与 `·`。
 
 ## 4. 边界

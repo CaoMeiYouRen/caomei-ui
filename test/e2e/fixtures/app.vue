@@ -893,6 +893,8 @@ const htP2Multi = ref(['选项一'])
 const htP2Auto = ref('')
 const htP2Combobox = ref<string | null>('选项一')
 const virtualListItems = Array.from({ length: 10_000 }, (_, index) => `row-${index}`)
+/** 视觉基线用的小列表：行数固定、内容确定，避免基线与 e2e 大列表耦合 */
+const visualListItems = Array.from({ length: 40 }, (_, index) => `item-${index}`)
 const virtualListDense = ref(false)
 const virtualListRowHeight = computed(() => (virtualListDense.value ? 48 : 32))
 const virtualListHeight = ref(288)
@@ -4804,6 +4806,20 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 切换高度
             </CaomeiButton>
         </section>
+        <section id="ds-virtual-list" class="fixture__case">
+            <CaomeiVirtualList
+                :items="visualListItems"
+                :item-height="28"
+                :height="196"
+                aria-label="虚拟列表示例"
+            >
+                <template #default="{item, index}">
+                    <div class="visual-list-row">
+                        {{ index }} · {{ item }}
+                    </div>
+                </template>
+            </CaomeiVirtualList>
+        </section>
     </main>
 </template>
 
@@ -5297,5 +5313,14 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     display: flex;
     flex-direction: column;
     gap: 2px;
+}
+
+.visual-list-row {
+    box-sizing: border-box;
+    height: 28px;
+    padding-inline: 8px;
+    border-bottom: 1px solid var(--caomei-color-border);
+    font-size: var(--caomei-font-size-sm);
+    line-height: 28px;
 }
 </style>

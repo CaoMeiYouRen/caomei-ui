@@ -4,7 +4,7 @@ An avatar shows the image of a user or entity, and displays fallback content whe
 
 ## Basic usage
 
-Provide the image via `src` and the alternative text via `alt`; fallback content is shown when `src` is missing or loading fails.
+Provide the image via `src` and the alternative text via `alt`; fallback content is shown when `src` is missing or loading fails. `loading` / `decoding` / `crossorigin` / `referrerpolicy` are forwarded to the inner `<img>`; the root element is unaffected.
 
 <demo
     vue="../examples/avatar/basic.vue"

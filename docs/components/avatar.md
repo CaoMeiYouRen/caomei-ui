@@ -4,7 +4,7 @@
 
 ## 基础用法
 
-通过 `src` 提供图片、`alt` 提供替代文本；未提供 `src` 或加载失败时显示回退内容。
+通过 `src` 提供图片、`alt` 提供替代文本；未提供 `src` 或加载失败时显示回退内容。`loading` / `decoding` / `crossorigin` / `referrerpolicy` 原样透传给内部 `<img>`，根节点不受影响。
 
 <demo
     vue="../examples/avatar/basic.vue"

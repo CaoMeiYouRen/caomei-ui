@@ -61,6 +61,10 @@ const rootClass = computed(() => [
             class="caomei-avatar__image"
             :src="src"
             :alt="alt"
+            :loading="loading"
+            :decoding="decoding"
+            :cross-origin="crossorigin"
+            :referrer-policy="referrerpolicy"
         />
         <AvatarFallback
             :delay-ms="resolvedDelayMs"

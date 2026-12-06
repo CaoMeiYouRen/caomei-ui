@@ -43,4 +43,24 @@ export interface AvatarProps {
      * @en Milliseconds to delay the fallback content, avoiding a flash while the image loads
      */
     delayMs?: number
+    /**
+     * 图片加载策略，透传给内部 `<img>`
+     * @en Image loading strategy, forwarded to the inner `<img>`
+     */
+    loading?: 'eager' | 'lazy'
+    /**
+     * 图片解码策略，透传给内部 `<img>`
+     * @en Image decoding strategy, forwarded to the inner `<img>`
+     */
+    decoding?: 'sync' | 'async' | 'auto'
+    /**
+     * `crossorigin` 属性，透传给内部 `<img>`
+     * @en `crossorigin` attribute, forwarded to the inner `<img>`
+     */
+    crossorigin?: 'anonymous' | 'use-credentials' | ''
+    /**
+     * `referrerpolicy` 属性，透传给内部 `<img>` 与预加载
+     * @en `referrerpolicy` attribute, forwarded to the inner `<img>` and the preload
+     */
+    referrerpolicy?: '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'
 }

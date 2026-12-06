@@ -24,6 +24,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
     striped: false,
     sortField: undefined,
     sortOrder: 'asc',
+    manualSorting: false,
     loading: false,
     selectionMode: undefined,
     selection: undefined,
@@ -596,6 +597,7 @@ const table = useTable({
     enableRowSelection: Boolean(props.selectionMode),
     enableMultiRowSelection: props.selectionMode === 'multiple',
     manualPagination: computed(() => props.lazy),
+    manualSorting: computed(() => props.manualSorting),
     /*
       未提供时显式镜像上游默认（`!manualPagination`）：Boolean prop 的缺省会被 Vue 转成 `false`
       （故在 withDefaults 中声明 `undefined`），而 vue-table 的选项合并会丢弃 `undefined`，

@@ -59,6 +59,8 @@ Besides the `cell` function in a column definition, you can customize cells and 
 
 Click the header of a `sortable` column to sort (ascending first; set `sortDescFirst` to sort descending first). Pass `sortField` + `sortOrder` for **controlled sorting** and listen to the `sort` event; write the new value back from that event. Adding or removing `sortField` at runtime switches between controlled and component-managed modes; when uncontrolled the `sort` event is still emitted for observation.
 
+For server-side sorting pass `manualSorting`: the component no longer reorders `data` locally — clicking a header only updates the sort state and emits `sort` (plus `update:multiSortMeta` in multi-column mode), and the caller fetches rows with the new sort and passes the already-sorted `data` back. It is independent of `lazy` (server-side pagination): `lazy` only covers pagination, so server-side sorting needs `manualSorting` explicitly.
+
 Sort keys cycle through "asc → desc → removed": a third click on a sorted column removes the sorting (the `sort` payload then carries an empty `sortOrder`).
 
 <demo
@@ -400,6 +402,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `#expansion="slotProps"` | `#expansion="{ data, index }"` (`data` matches; `index` is the display index, unlike the source index of `#cell-{key}`) |
 | `@row-expand` / `@row-collapse` | `@row-expand` / `@row-collapse`; payload `{ originalEvent, data }` where `data` is the row |
 | `sortMode="multiple"` + `v-model:multiSortMeta` | The same-named props; `field` accepts only a column key (PrimeVue also allows a field function) and `order` is `1 \| 0 \| -1` |
+| Server-side sorting (fetching rows yourself) | `manualSorting` (default `false`) + `sortField` / `sort`; rows are no longer reordered locally, their order comes from `data` (`lazy` only covers pagination here, so enable `manualSorting` separately) |
 | `:default-sort-order="-1"` | `sortDescFirst` (a **table-level** boolean; PrimeVue offers column-level and table-level numbers, this library only the table-level one) |
 | `removableSort` | **No toggle provided**; sort keys always cycle through "asc → desc → removed" (same as the single-column path) |
 

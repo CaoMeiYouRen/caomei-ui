@@ -325,4 +325,49 @@ describe('CaomeiDataTable 排序', () => {
             expect(renderedNames(wrapper)).toEqual(['Ada', 'Bob', 'Dan', 'Cara'])
         })
     })
+
+    describe('手动排序（manualSorting）', () => {
+        it('为真时只抛出 sort，不按排序列本地重排', async () => {
+            const wrapper = mountSort({ manualSorting: true })
+
+            await sortButtons(wrapper)[2].trigger('click')
+
+            expect(wrapper.emitted('sort')?.[0]?.[0]).toEqual({ sortField: 'age', sortOrder: 'asc' })
+            expect(renderedNames(wrapper)).toEqual(['Bob', 'Ada', 'Cara', 'Dan'])
+        })
+
+        it('为假（默认）时仍由本地排序决定渲染顺序', async () => {
+            const wrapper = mountSort({ manualSorting: false })
+
+            await sortButtons(wrapper)[2].trigger('click')
+
+            expect(renderedNames(wrapper)).toEqual(['Ada', 'Bob', 'Dan', 'Cara'])
+        })
+
+        it('与 lazy 同用时按服务端顺序渲染，排序只抛出事件', async () => {
+            const wrapper = mountSort({ manualSorting: true, lazy: true, rowKey: 'name' })
+
+            await sortButtons(wrapper)[2].trigger('click')
+
+            expect(wrapper.emitted('sort')?.[0]?.[0]).toEqual({ sortField: 'age', sortOrder: 'asc' })
+            expect(renderedNames(wrapper)).toEqual(['Bob', 'Ada', 'Cara', 'Dan'])
+        })
+
+        it('受控 sortField 只驱动排序状态，不改变渲染顺序', () => {
+            const wrapper = mountSort({ manualSorting: true, sortField: 'age', sortOrder: 'desc' })
+
+            expect(renderedNames(wrapper)).toEqual(['Bob', 'Ada', 'Cara', 'Dan'])
+        })
+
+        it('多列模式下只抛出 update:multiSortMeta，不本地重排', async () => {
+            const wrapper = mountSort({ manualSorting: true, sortMode: 'multiple' })
+
+            await sortButtons(wrapper)[2].trigger('click')
+
+            expect(wrapper.emitted('update:multiSortMeta')?.[0]?.[0]).toEqual([
+                { field: 'age', order: 1 },
+            ])
+            expect(renderedNames(wrapper)).toEqual(['Bob', 'Ada', 'Cara', 'Dan'])
+        })
+    })
 })

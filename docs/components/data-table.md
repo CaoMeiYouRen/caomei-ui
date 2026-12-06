@@ -59,6 +59,8 @@
 
 `sortable` 列点击表头即可排序（首次升序，可用 `sortDescFirst` 改为首次降序）。传入 `sortField` + `sortOrder` 进入**受控排序**并在变化时抛出 `sort` 事件；运行时传入或移除 `sortField` 会在受控与自持之间切换，受控时需在 `sort` 事件中回写 `sortField` / `sortOrder`。非受控时同样抛出 `sort`（供观察，排序状态由组件自持）。
 
+需要由服务端排序时传 `manualSorting`：组件不再对 `data` 本地重排，点击表头只更新排序状态并抛出 `sort`（多列模式另抛 `update:multiSortMeta`），由调用方按排序参数取数并回传已排序的 `data`。它与 `lazy`（服务端分页）相互独立：`lazy` 只接管分页，服务端排序需显式开启 `manualSorting`。
+
 排序键按「升 → 降 → 移除」循环：对已排序的列，第三击会把排序移除（`sort` 载荷的 `sortOrder` 为空字符串）。
 
 <demo
@@ -400,6 +402,7 @@
 | `#expansion="slotProps"` | `#expansion="{ data, index }"`（`data` 语义对齐；`index` 为显示序号，与 `#cell-{key}` 的数据源索引不同） |
 | `@row-expand` / `@row-collapse` | `@row-expand` / `@row-collapse`；载荷 `{ originalEvent, data }`，`data` 为该行数据 |
 | `sortMode="multiple"` + `v-model:multiSortMeta` | 同名；`field` 只接受列 key（PrimeVue 允许字段函数）、`order` 为 `1 \| 0 \| -1` |
+| 服务端排序（自行取数） | `manualSorting`（默认 `false`）+ `sortField` / `sort`；开启后不本地重排，行序由 `data` 决定（本库 `lazy` 只管分页，排序需单独开启 `manualSorting`） |
 | `:default-sort-order="-1"` | `sortDescFirst`（**表格级**布尔量；PrimeVue 为列级 / 表格级数值，本库不提供列级） |
 > `removableSort` | **未提供开关**；本库排序键固定按「升 → 降 → 移除」循环（与单列排序一致） |
 

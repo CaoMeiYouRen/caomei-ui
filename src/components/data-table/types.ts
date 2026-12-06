@@ -276,6 +276,14 @@ export interface DataTableProps<T> {
      */
     sortDescFirst?: boolean
     /**
+     * 手动排序：为 `true` 时组件不再对 `data` 本地重排，排序状态仍通过 `sort` / `update:multiSortMeta`
+     * 抛出，由调用方按服务端排序结果回传数据（对照 PrimeVue 的 `lazy` + `sortField` 语义），默认 `false`
+     * @en Manual sorting: when `true` the component no longer reorders `data` locally; the sort state is
+     * still emitted through `sort` / `update:multiSortMeta` and the caller supplies rows already sorted
+     * by the server (PrimeVue's `lazy` + `sortField` semantics). Defaults to `false`
+     */
+    manualSorting?: boolean
+    /**
      * 加载态；显示加载行并标注 aria-busy
      * @en Loading state; shows a loading row and sets aria-busy
      */

@@ -166,6 +166,15 @@
     ssg="true"
 />
 
+## 表头 / 表尾插槽
+
+表格容器内提供 `#header`（表格上方）与 `#footer`（表格下方）两个落点，用于放标题、工具栏或汇总信息；它们位于横向滚动容器内，宽度等于滚动可视区（不随表格内容宽度延伸），横向滚动后右侧可能留白。未提供插槽时不渲染对应容器，DOM 与不传插槽时一致。
+
+<demo
+    vue="../examples/data-table/header-footer.vue"
+    ssg="true"
+/>
+
 ## 密度与选择列
 
 不提供 `size` prop；密度通过 token 调整，选择列宽度与内边距同样可配。覆盖写在表格容器或任意祖先上即可，无需再为 `.caomei-data-table__th` / `__td` 写选择器：
@@ -323,7 +332,7 @@
 - `data` 为浅响应：更新时请替换数组引用（`data.value = [...]`），原地 `push` / `splice` 不会触发重新渲染。
 - `multiSortMeta` / `selection` / `expandedRows` / `expandedRowGroups` 同为浅响应：受控回写时请替换数组引用（原地增删不会触发重新渲染）。
 - `key` 与 `accessor` 使用字符串字段名，不做字段级类型校验；需要类型安全取值时用 `accessor` 函数。
-- 当前已支持列定义与列插槽、排序（含多列排序）、行分组、行展开、行选择、分页、冻结列与加载态。
+- 当前已支持列定义与列插槽、排序（含多列排序）、行分组、行展开、行选择、分页、冻结列、加载态与表级 `#header` / `#footer` 插槽。
 
 ## 长文本截断与提示
 
@@ -354,7 +363,7 @@
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `--caomei-data-table-border` | `--caomei-color-border` | 单元格分隔线颜色 |
+| `--caomei-data-table-border` | `--caomei-color-border` | 单元格 / 表头分隔线颜色 |
 | `--caomei-data-table-head-bg` | `--caomei-color-bg-elevated` | 表头背景色 |
 | `--caomei-data-table-row-bg` | `--caomei-color-bg` | 行背景色 |
 | `--caomei-data-table-striped-bg` | `--caomei-color-bg-elevated` | 斑马纹背景色 |
@@ -362,8 +371,9 @@
 | `--caomei-data-table-selected-bg` | 主色 8% 混合 | 选中行背景色 |
 | `--caomei-data-table-group-bg` | `--caomei-color-bg-elevated` | 分组标题行背景色 |
 | `--caomei-data-table-expansion-bg` | `--caomei-color-bg-elevated` | 行展开区背景色 |
-| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | 表头 / 单元格 / 分组标题 / 展开区 / 空态的块级内边距 |
-| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | 表头 / 单元格 / 分组标题 / 展开区 / 空态的行内内边距 |
+| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | 表头 / 单元格 / 分组标题 / 展开区 / 空态 / 表级 header-footer 的块级内边距 |
+| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | 表头 / 单元格 / 分组标题 / 展开区 / 空态 / 表级 header-footer 的行内内边距 |
+| `--caomei-data-table-toolbar-gap` | `--caomei-space-2` | 表级 header / footer 内部子项的间距 |
 | `--caomei-data-table-selection-column-width` | `1%` | 选择列宽度（表头与数据行） |
 | `--caomei-data-table-selection-cell-padding-inline` | `--caomei-space-2` | 选择列行内内边距 |
 | `--caomei-data-table-pagination-justify` | `flex-end` | 分页容器主轴对齐（PrimeVue 默认居中，可设为 `center`） |
@@ -383,7 +393,7 @@
 | `<Column field="x" :header="…">` | `columns` 数组中的 `{ key: 'x', header: … }`（`key` 兼作默认取值字段） |
 | `<template #body="{ data }">` / `#body="slotProps"` | `<template #cell-{key}="{ row, value, index }">`（`data` 对应 `row`，`slotProps.data` 同理） |
 | 列级 `<template #header>` | `<template #header-{key}="{ column }">` |
-| 表级 `<template #header>` / `#footer` | 无表级 header / footer 插槽；标题改用 `caption`，操作区放在表格容器外 |
+| 表级 `<template #header>` / `#footer` | `#header` / `#footer`（表格容器内，表格上 / 下方）；标题仍可用 `caption` |
 | `frozen` + `align-frozen="left" \| "right"` | `frozen: 'left' \| 'right'`（单个字段同时表达是否冻结与停靠方向） |
 | `<Column selection-mode="multiple" />` | 表格级 `selectionMode="multiple"`；选择列固定渲染在首列，宽度与内边距可用 `--caomei-data-table-selection-column-width` / `-selection-cell-padding-inline` 配置 |
 | 表头全选作用域（客户端分页） | 默认 `page` = **当前页**（跨页选择保留）；`selectAllScope="all"` = 当前 `data` 全部行；PrimeVue 的客户端分页表头全选作用于整表 |

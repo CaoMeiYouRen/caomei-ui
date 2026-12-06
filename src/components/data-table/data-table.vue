@@ -71,6 +71,10 @@ defineSlots<{
     groupheader?: (props: DataTableRowGroupSlotProps<T>) => unknown
     /** 行展开区内容；仅在提供该插槽时渲染展开行 */
     expansion?: (props: DataTableExpansionSlotProps<T>) => unknown
+    /** 表格容器内、表格上方的工具区；未提供时不渲染容器 */
+    header?: () => unknown
+    /** 表格容器内、表格下方的汇总区；未提供时不渲染容器 */
+    footer?: () => unknown
 }>()
 
 const slots = useSlots()
@@ -1268,6 +1272,9 @@ function setPageSize(rows: number): void {
         :aria-label="caption || undefined"
         :aria-busy="loading || undefined"
     >
+        <div v-if="$slots.header" class="caomei-data-table__header">
+            <slot name="header" />
+        </div>
         <table
             class="caomei-data-table__table"
             :style="tableMinWidth ? {minWidth: tableMinWidth} : undefined"
@@ -1516,6 +1523,9 @@ function setPageSize(rows: number): void {
                 </template>
             </tbody>
         </table>
+        <div v-if="$slots.footer" class="caomei-data-table__footer">
+            <slot name="footer" />
+        </div>
         <div v-if="paginator" class="caomei-data-table__pagination">
             <CaomeiPaginator
                 :page="currentPagination.pageIndex + 1"
@@ -1560,6 +1570,14 @@ function setPageSize(rows: number): void {
     padding: var(--caomei-space-2) 0;
     color: var(--caomei-color-text-muted);
     text-align: left;
+}
+
+.caomei-data-table__header,
+.caomei-data-table__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--caomei-data-table-toolbar-gap, var(--caomei-space-2));
+    padding: var(--caomei-data-table-cell-padding-block, var(--caomei-space-2)) var(--caomei-data-table-cell-padding-inline, var(--caomei-space-3));
 }
 
 .caomei-data-table__th,

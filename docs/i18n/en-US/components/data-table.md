@@ -166,6 +166,15 @@ Under `lazy`, pass an explicit `rowKey` (the default page-local index cannot ide
     ssg="true"
 />
 
+## Header / footer slots
+
+The table container exposes a `#header` spot above the table and a `#footer` spot below it, for a title, toolbar or summary; both sit inside the horizontal scroll container and span its visible width (they do not extend with the table content, so space can remain on the right after horizontal scrolling). When a slot is not provided its container is not rendered, so the DOM matches a table without slots.
+
+<demo
+    vue="../examples/data-table/header-footer.vue"
+    ssg="true"
+/>
+
 ## Density and selection column
 
 There is no `size` prop; density is adjusted through tokens, and the selection column width and padding are configurable too. Set the overrides on the table container or any ancestor — no `.caomei-data-table__th` / `__td` selectors needed:
@@ -354,7 +363,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 | Variable | Default | Description |
 |------|------|------|
-| `--caomei-data-table-border` | `--caomei-color-border` | Cell divider color |
+| `--caomei-data-table-border` | `--caomei-color-border` | Cell / header divider color |
 | `--caomei-data-table-head-bg` | `--caomei-color-bg-elevated` | Header background color |
 | `--caomei-data-table-row-bg` | `--caomei-color-bg` | Row background color |
 | `--caomei-data-table-striped-bg` | `--caomei-color-bg-elevated` | Striped row background color |
@@ -362,8 +371,9 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-data-table-selected-bg` | 8% primary color mix | Selected row background color |
 | `--caomei-data-table-group-bg` | `--caomei-color-bg-elevated` | Group header row background color |
 | `--caomei-data-table-expansion-bg` | `--caomei-color-bg-elevated` | Row expansion area background color |
-| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | Block padding of the header / cells / group row / expansion row / empty state |
-| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | Inline padding of the header / cells / group row / expansion row / empty state |
+| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | Block padding of the header / cells / group row / expansion row / empty state / table-level header-footer |
+| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | Inline padding of the header / cells / group row / expansion row / empty state / table-level header-footer |
+| `--caomei-data-table-toolbar-gap` | `--caomei-space-2` | Gap between items inside the table-level header / footer |
 | `--caomei-data-table-selection-column-width` | `1%` | Selection column width (header and data rows) |
 | `--caomei-data-table-selection-cell-padding-inline` | `--caomei-space-2` | Selection cell inline padding |
 | `--caomei-data-table-pagination-justify` | `flex-end` | Pagination container main-axis alignment (PrimeVue centers it by default; set to `center` to match) |
@@ -383,7 +393,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `<Column field="x" :header="…">` | An entry in the `columns` array: `{ key: 'x', header: … }` (`key` also serves as the default value field) |
 | `<template #body="{ data }">` / `#body="slotProps"` | `<template #cell-{key}="{ row, value, index }">` (`data` maps to `row`; `slotProps.data` likewise) |
 | Column-level `<template #header>` | `<template #header-{key}="{ column }">` |
-| Table-level `<template #header>` / `#footer` | No table-level header / footer slot; use `caption` for the title and place the action area outside the table container |
+| Table-level `<template #header>` / `#footer` | `#header` / `#footer` (inside the table container, above / below the table); `caption` still works for a title |
 | `frozen` + `align-frozen="left" \| "right"` | `frozen: 'left' \| 'right'` (one field expresses both frozen state and docking side) |
 | `<Column selection-mode="multiple" />` | Table-level `selectionMode="multiple"`; the selection column is always rendered first and **its width and styles are not configurable** (built-in `1%` width plus padding) |
 | Header select-all scope (client-side pagination) | Default `page` = **current page** (selections on other pages are kept); `selectAllScope="all"` = every row in the current `data`; PrimeVue's header select-all under client-side pagination covers the whole table |

@@ -915,7 +915,7 @@ ui.setDialog = (size, open) => {
                         hint="提示"
                         required
                     >
-                        <template #default="{id, name: fieldName, invalid, ...aria}">
+                        <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                             <CaomeiInput
                                 :id="id"
                                 v-model="captureFormName"
@@ -938,7 +938,7 @@ ui.setDialog = (size, open) => {
                         error="错误"
                         required
                     >
-                        <template #default="{id, name: fieldName, invalid, ...aria}">
+                        <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                             <CaomeiInput
                                 :id="id"
                                 v-model="captureFormName"

@@ -30,7 +30,7 @@ function onSubmit(): void {
                 hint="用于展示的显示名"
                 required
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="name"
@@ -45,7 +45,7 @@ function onSubmit(): void {
                 label="水果"
                 name="fruit"
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiSelect
                         :id="id"
                         v-model="fruit"
@@ -61,7 +61,7 @@ function onSubmit(): void {
                 name="notify"
                 hint="Switch 没有校验状态通道"
             >
-                <template #default="{id, name: fieldName, ...aria}">
+                <template #default="{id, name: fieldName, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiSwitch
                         :id="id"
                         v-model="notify"

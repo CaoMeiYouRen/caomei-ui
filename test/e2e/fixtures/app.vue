@@ -2781,7 +2781,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     :error="formError"
                     required
                 >
-                    <template #default="{id, name: fieldName, invalid, ...aria}">
+                    <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiInput
                             :id="id"
                             v-model="formName"
@@ -2797,7 +2797,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     name="fruit"
                     hint="单选选择器"
                 >
-                    <template #default="{id, name: fieldName, invalid, ...aria}">
+                    <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiSelect
                             :id="id"
                             v-model="formFruit"
@@ -2813,7 +2813,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     name="roles"
                     hint="组型控件用 aria-labelledby"
                 >
-                    <template #default="{id, name: fieldName, invalid, ...aria}">
+                    <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiCheckboxGroup
                             :id="id"
                             v-model="formRoles"
@@ -2829,7 +2829,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     name="notify"
                     hint="Switch 没有校验状态通道"
                 >
-                    <template #default="{id, name: fieldName, ...aria}">
+                    <template #default="{id, name: fieldName, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiSwitch
                             :id="id"
                             v-model="formNotify"
@@ -2888,7 +2888,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                         label="动效字段"
                         :error="formMotionError ? '动效错误提示' : ''"
                     >
-                        <template #default="{id, invalid, ...aria}">
+                        <template #default="{id, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                             <CaomeiInput
                                 :id="id"
                                 v-model="formMotionInput"
@@ -3799,7 +3799,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     :validate="builtinValidateName"
                     required
                 >
-                    <template #default="{id, name: fieldName, invalid, ...aria}">
+                    <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiInput
                             :id="id"
                             v-model="builtinName"
@@ -3816,7 +3816,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     hint="提交后由服务端回填错误"
                     :model-value="builtinEmail"
                 >
-                    <template #default="{id, name: fieldName, invalid, ...aria}">
+                    <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                         <CaomeiInput
                             :id="id"
                             v-model="builtinEmail"

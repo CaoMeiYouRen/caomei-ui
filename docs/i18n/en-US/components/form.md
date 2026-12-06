@@ -39,6 +39,8 @@ The default slot scope of `FormItem` provides `id` / `name` / `aria-labelledby` 
 | `required` | Passes `required` through so the control can bind it |
 | `aria-required` | `'true'` when required, otherwise `undefined`; the component never writes it onto the inner control |
 
+> When you spread `...aria`, strip `required` / `aria-required` explicitly (for example `{id, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}` or bind the keys one by one): a native `required` on the input triggers browser validation and blocks the `submit` event, while `aria-required` only applies when you bind it.
+
 ## Form props
 
 | Prop | Type | Default | Description |

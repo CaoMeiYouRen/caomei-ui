@@ -39,6 +39,8 @@
 | `required` | 原样透传 `required`，便于在控件上绑定 `required` |
 | `aria-required` | 必填时为 `'true'`，否则为 `undefined`；组件不自动写入内部控件 |
 
+> 用 `...aria` 透传时请显式摘除 `required` / `aria-required`（如 `{id, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}` 或逐项绑定）：`required` 落到原生输入会触发浏览器校验并阻止 `submit` 事件，`aria-required` 才会按需生效。
+
 ## Form 属性
 
 | 属性 | 类型 | 默认 | 说明 |

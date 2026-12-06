@@ -120,7 +120,7 @@ export interface FormItemProps {
 /**
  * `CaomeiFormItem` 默认插槽的作用域。
  *
- * 使用方把 `id` / `name` / `aria-*` / `invalid` 绑定到内部字段组件；组型控件用
+ * 使用方把 `id` / `name` / `aria-*` / `invalid` / `required` 绑定到内部字段组件；组型控件用
  * `aria-labelledby` 关联可见标签，`Switch` 没有校验状态通道，不要绑定 `invalid`。
  * @en Scope of the `CaomeiFormItem` default slot.
  *
@@ -154,4 +154,16 @@ export interface FormItemSlotProps {
      * @en Validation failure state (`invalid` or a non-empty `error`)
      */
     invalid: boolean
+    /**
+     * 是否必填（原样透传 `required`）；用于使用方在控件上绑定 `required` / `aria-required`
+     * @en Whether the field is required (passes `required` through); bind it to the control's
+     * `required` / `aria-required`
+     */
+    required: boolean
+    /**
+     * `aria-required` 值：必填时为 `'true'`，否则为 `undefined`（组件不自动写入内部控件）
+     * @en Value for `aria-required`: `'true'` when required, otherwise `undefined` (the component
+     * never writes it onto the inner control by itself)
+     */
+    'aria-required': 'true' | undefined
 }

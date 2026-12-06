@@ -26,8 +26,8 @@ const props = withDefaults(defineProps<FormItemProps>(), {
 
 defineSlots<{
     /**
-     * 字段内容；作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`
-     * @en Field content; the scope provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`
+     * 字段内容；作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`
+     * @en Field content; the scope provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`
      */
     default?: (props: FormItemSlotProps) => unknown
 }>()
@@ -92,6 +92,8 @@ const slotProps = computed<FormItemSlotProps>(() => ({
     'aria-labelledby': props.label ? labelId.value : undefined,
     'aria-describedby': describedBy.value,
     invalid: isInvalid.value,
+    required: props.required,
+    'aria-required': props.required ? 'true' : undefined,
 }))
 
 const validationMode = computed(() => props.validationMode ?? formContext?.validationMode() ?? 'onSubmit')

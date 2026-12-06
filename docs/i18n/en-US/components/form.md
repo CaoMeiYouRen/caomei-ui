@@ -4,7 +4,7 @@
 
 ## Basic usage
 
-The default slot scope of `FormItem` provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`. Bind the keys you need to the inner field component:
+The default slot scope of `FormItem` provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`. Bind the keys you need to the inner field component:
 
 <demo
     vue="../examples/form/basic.vue"
@@ -36,6 +36,8 @@ The default slot scope of `FormItem` provides `id` / `name` / `aria-labelledby` 
 | `aria-labelledby` | Id of the visible label; `undefined` when `label` is absent |
 | `aria-describedby` | Id list of the rendered hint / error; `undefined` when both are absent |
 | `invalid` | `true` when controlled `invalid` is set, local validation fails or a server error applies |
+| `required` | Passes `required` through so the control can bind it |
+| `aria-required` | `'true'` when required, otherwise `undefined`; the component never writes it onto the inner control |
 
 ## Form props
 
@@ -54,7 +56,7 @@ The default slot scope of `FormItem` provides `id` / `name` / `aria-labelledby` 
 | `label` | `string` | — | Visible label text; generates the `aria-labelledby` target |
 | `hint` | `string` | — | Helper hint text, associated through `aria-describedby` |
 | `error` | `string` | — | Controlled error text; non-empty means invalid and has the highest priority |
-| `required` | `boolean` | `false` | Renders a visual required marker only; no control semantics |
+| `required` | `boolean` | `false` | Renders the visible required marker and exposes it through the slot scope; does not inject control semantics |
 | `invalid` | `boolean` | `false` | Forces the invalid state (red without a message is allowed) |
 | `modelValue` | `unknown` | — | **Read-only** value channel: hands the value to `validate` and the form value map; never emits `update:modelValue` |
 | `validate` | `(value, values) => string \| string[] \| null \| undefined \| void \| Promise<…>` | — | Field validator; a message means invalid, an empty value means valid |
@@ -134,7 +136,7 @@ A non-empty `error` implies an invalid state and renders a `role="alert"` error 
 
 ## Required and labels
 
-- `required` renders a **visual asterisk only** (`aria-hidden`); it does not inject `required` / `aria-required`. Bind the required semantics per field family (for example the native `required` on Input / Textarea, or the `required` prop on Checkbox / CheckboxGroup / RadioGroup / Switch), or hand it to `validate`.
+- `required` renders a **visual asterisk only** (`aria-hidden`); it never injects `required` / `aria-required` automatically. The slot scope also provides `required` and `aria-required` for explicit binding (for example the native `required` on Input / Textarea, or the `required` prop on Checkbox / CheckboxGroup / RadioGroup / Switch), or hand it to `validate`.
 - `FormItem` renders a `<span id>` as the visible label and associates it through `aria-labelledby`; it does not render `<label for>` because group roots are not labelable. The unified form avoids an invalid `for`.
 - When click-to-focus on the label is required, use `FloatLabel`, or draw your own `<label for>` for a single control and pass the same explicit `id` to `FormItem` (note that InputNumber / TagsInput keep `id` on the field root, so this does not apply to them).
 - Hint / error only enter `aria-describedby` when actually rendered, so no dangling references are produced.

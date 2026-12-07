@@ -222,6 +222,10 @@ function onExpandedUpdate(keys: TreeItemKey[] = []): void {
     cursor: pointer;
 }
 
+.caomei-tree__item:where(:not([aria-disabled='true'], [aria-selected='true'])) > .caomei-tree__row:hover {
+    background: var(--caomei-tree-hover-bg, color-mix(in srgb, var(--caomei-color-text) 6%, transparent));
+}
+
 .caomei-tree__item[aria-selected='true'] > .caomei-tree__row {
     background: var(--caomei-tree-selected-bg, color-mix(in srgb, var(--caomei-color-primary) 12%, transparent));
     color: var(--caomei-tree-selected-color, var(--caomei-color-primary-text));

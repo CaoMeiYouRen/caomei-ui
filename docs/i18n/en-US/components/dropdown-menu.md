@@ -111,7 +111,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-dropdown-menu-item-gap` | `--caomei-space-2` | Gap between elements inside an item |
 | `--caomei-dropdown-menu-item-padding-x` | `--caomei-space-2` | Item horizontal padding |
 | `--caomei-dropdown-menu-item-padding-y` | `--caomei-space-2` | Item vertical padding |
-| `--caomei-dropdown-menu-item-highlighted-bg` | `--caomei-color-bg-elevated` | Item highlighted background |
+| `--caomei-dropdown-menu-item-highlighted-bg` | 8% text mix | Item highlighted background |
 | `--caomei-dropdown-menu-indicator-width` | `1em` | Width of the checkbox / radio indicator slot |
 | `--caomei-dropdown-menu-separator-color` | `--caomei-color-border` | Separator color |
 | `--caomei-dropdown-menu-trigger-gap` | `--caomei-space-1` | Gap between elements inside the trigger |

@@ -64,6 +64,6 @@ The menubar is a non-modal popup: opening a menu does **not** isolate the page, 
 | `--caomei-menubar-item-gap` | `--caomei-space-2` | Item text/shortcut gap |
 | `--caomei-menubar-item-padding-x` | `--caomei-space-2` | Item horizontal padding |
 | `--caomei-menubar-item-padding-y` | `--caomei-space-2` | Item vertical padding |
-| `--caomei-menubar-item-highlighted-bg` | `--caomei-color-bg-elevated` | Item highlight background |
+| `--caomei-menubar-item-highlighted-bg` | 8% text mix | Item highlight background |
 
 <ComponentApi name="menubar" />

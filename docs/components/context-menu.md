@@ -57,7 +57,7 @@ ContextMenu 在指定区域右键（触屏长按）处弹出上下文菜单，�
 | `--caomei-context-menu-bg` | `--caomei-color-bg-elevated` | 面板背景 |
 | `--caomei-context-menu-border` | `--caomei-color-border` | 面板边框 |
 | `--caomei-context-menu-item-padding-y` | `--caomei-space-2` | 条目纵向内边距 |
-| `--caomei-context-menu-item-highlighted-bg` | `--caomei-color-bg-elevated` | 键盘高亮底色（与面板同值时请覆盖） |
+| `--caomei-context-menu-item-highlighted-bg` | 文本色 8% 混合 | 键盘 / 悬停高亮底色 |
 | `--caomei-context-menu-danger-bg` | 由危险色派生的 12% 底 | 危险项高亮底色 |
 
 <ComponentApi name="context-menu" />

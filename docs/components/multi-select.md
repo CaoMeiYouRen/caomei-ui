@@ -82,6 +82,10 @@
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-multi-select-max-width` | `--caomei-select-max-width` | 字段最大宽度 |
+| `--caomei-multi-select-item-highlighted-bg` | 文本色 8% 混合 | 悬停 / 键盘高亮背景 |
+| `--caomei-multi-select-item-selected-bg` | `primary` 10% 混合 | 已选项背景 |
+| `--caomei-multi-select-item-selected-color` | `--caomei-color-primary-text` | 已选项文字色 |
+| `--caomei-multi-select-item-selected-highlighted-bg` | `primary` 16% 混合 | 已选项悬停 / 键盘高亮背景 |
 
 ```css
 .caomei-multi-select {

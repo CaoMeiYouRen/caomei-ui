@@ -82,6 +82,10 @@ On touch devices, set `data-density="touch"` on an ancestor to enlarge control h
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-multi-select-max-width` | `--caomei-select-max-width` | Maximum field width |
+| `--caomei-multi-select-item-highlighted-bg` | 8% text mix | Hover / keyboard highlight |
+| `--caomei-multi-select-item-selected-bg` | 10% primary mix | Selected option background |
+| `--caomei-multi-select-item-selected-color` | `--caomei-color-primary-text` | Selected option text color |
+| `--caomei-multi-select-item-selected-highlighted-bg` | 16% primary mix | Selected option hover / keyboard highlight |
 
 ```css
 .caomei-multi-select {

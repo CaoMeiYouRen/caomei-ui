@@ -58,6 +58,15 @@ The deciding rule is **commit semantics**: use Combobox when the value must belo
 - The `#option` slot customises option content (receives the raw option and `selected`); filtering still uses the `optionLabel` text.
 - Empty-string option values are dropped with a dev warning (same default as `Select`; no `allowEmptyValue`).
 
+## Style customization
+
+| Variable | Default | Description |
+|------|------|------|
+| `--caomei-combobox-item-highlighted-bg` | 8% text mix | Option hover / keyboard highlight |
+| `--caomei-combobox-item-selected-bg` | 10% `primary` mix | Selected option background |
+| `--caomei-combobox-item-selected-color` | `--caomei-color-primary-text` | Selected option text color |
+| `--caomei-combobox-item-selected-highlighted-bg` | 16% `primary` mix | Selected option hover / keyboard highlight |
+
 ## Mobile
 
 On touch screens the field follows the viewport and the panel stays inside it. Set `data-density="touch"` on an ancestor for larger touch targets; see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides).

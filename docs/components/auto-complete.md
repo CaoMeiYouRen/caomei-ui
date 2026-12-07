@@ -69,6 +69,10 @@
 |------|------|------|
 | `--caomei-auto-complete-max-width` | `--caomei-select-max-width` | 字段最大宽度 |
 | `--caomei-select-max-width` | `20rem` | 选择类控件的默认宽度上限 |
+| `--caomei-auto-complete-item-highlighted-bg` | 文本色 8% 混合 | 选项悬停 / 键盘高亮背景 |
+| `--caomei-auto-complete-item-selected-bg` | `primary` 10% 混合 | 已选项背景 |
+| `--caomei-auto-complete-item-selected-color` | `--caomei-color-primary-text` | 已选项文字色 |
+| `--caomei-auto-complete-item-selected-highlighted-bg` | `primary` 16% 混合 | 已选项悬停 / 键盘高亮背景 |
 
 ```css
 .caomei-auto-complete {

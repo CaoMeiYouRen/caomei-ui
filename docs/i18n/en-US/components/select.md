@@ -109,6 +109,15 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 >
 > Scroll: the page scroll is not locked when expanded by default (`bodyLock` defaults to `false`) to avoid layout jumps from the disappearing scrollbar; on mobile the background may therefore scroll — pass `body-lock` to lock it.
 
+## Style customization
+
+| Variable | Default | Description |
+|------|------|------|
+| `--caomei-select-item-highlighted-bg` | 8% text mix | Option hover / keyboard highlight |
+| `--caomei-select-item-selected-bg` | 10% `primary` mix | Selected option background |
+| `--caomei-select-item-selected-color` | `--caomei-color-primary-text` | Selected option text color |
+| `--caomei-select-item-selected-highlighted-bg` | 16% `primary` mix | Selected option hover / keyboard highlight |
+
 ## Migration from PrimeVue
 
 | PrimeVue | This component |

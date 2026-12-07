@@ -80,9 +80,9 @@
 | `--caomei-menu-item-gap` | `--caomei-space-2` | 普通项 / 子菜单触发器中「`#icon` 图标 + 文本」以及标签与指示器的间距；默认插槽内部的节点不受其控制（见「长文本截断与提示」） |
 | `--caomei-menu-item-padding` | `--caomei-space-2 --caomei-space-3` | 项内边距 |
 | `--caomei-menu-item-radius` | `--caomei-radius-md` | 项圆角 |
-| `--caomei-menu-item-hover-bg` | `--caomei-color-bg-elevated` | 悬停背景 |
+| `--caomei-menu-item-hover-bg` | 文本色 8% 混合 | 悬停背景 |
 | `--caomei-menu-item-hover-color` | `inherit` | 悬停文字色；当前项悬停保持 `current-color` |
-| `--caomei-menu-item-current-bg` | `--caomei-color-bg-elevated` | 当前项背景 |
+| `--caomei-menu-item-current-bg` | `primary` 10% 透明混合 | 当前项背景 |
 | `--caomei-menu-item-current-color` | `--caomei-color-primary-text` | 当前项文字色 |
 | `--caomei-menu-item-label-max-width` | `100%` | 项标签文本的宽度上限 |
 

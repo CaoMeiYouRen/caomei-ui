@@ -57,7 +57,7 @@ Disabled items stay in the menu but ignore clicks and keyboard selection; `data-
 | `--caomei-context-menu-bg` | `--caomei-color-bg-elevated` | Panel background |
 | `--caomei-context-menu-border` | `--caomei-color-border` | Panel border |
 | `--caomei-context-menu-item-padding-y` | `--caomei-space-2` | Item vertical padding |
-| `--caomei-context-menu-item-highlighted-bg` | `--caomei-color-bg-elevated` | Keyboard highlight (override when equal to the panel background) |
+| `--caomei-context-menu-item-highlighted-bg` | 8% text mix | Keyboard / hover highlight |
 | `--caomei-context-menu-danger-bg` | 12% tint of the danger color | Danger item highlight |
 
 <ComponentApi name="context-menu" />

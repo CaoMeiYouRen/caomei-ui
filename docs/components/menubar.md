@@ -64,6 +64,6 @@
 | `--caomei-menubar-item-gap` | `--caomei-space-2` | 条目文本与快捷键提示间距 |
 | `--caomei-menubar-item-padding-x` | `--caomei-space-2` | 条目横向内边距 |
 | `--caomei-menubar-item-padding-y` | `--caomei-space-2` | 条目纵向内边距 |
-| `--caomei-menubar-item-highlighted-bg` | `--caomei-color-bg-elevated` | 条目高亮底色 |
+| `--caomei-menubar-item-highlighted-bg` | 文本色 8% 混合 | 条目高亮底色 |
 
 <ComponentApi name="menubar" />

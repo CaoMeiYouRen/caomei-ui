@@ -250,7 +250,7 @@ function handleKeydown(event: KeyboardEvent): void {
 */
 
 .caomei-menu .caomei-menu__item:hover:not([aria-disabled='true'], [aria-current]) {
-    background: var(--caomei-menu-item-hover-bg, var(--caomei-color-bg-elevated));
+    background: var(--caomei-menu-item-hover-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
 
     /* 显式声明颜色：宿主 `.vp-doc a:hover`（0,2,1）会压过基础规则的 `color: inherit` */
     color: var(--caomei-menu-item-hover-color, inherit);
@@ -262,7 +262,7 @@ function handleKeydown(event: KeyboardEvent): void {
 }
 
 .caomei-menu .caomei-menu__item[aria-current] {
-    background: var(--caomei-menu-item-current-bg, var(--caomei-color-bg-elevated));
+    background: var(--caomei-menu-item-current-bg, color-mix(in srgb, var(--caomei-color-primary) 10%, transparent));
     color: var(--caomei-menu-item-current-color, var(--caomei-color-primary-text));
     font-weight: 600;
 }

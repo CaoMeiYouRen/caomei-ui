@@ -239,7 +239,7 @@ function onModelSelect(item: DropdownMenuModelItem, event: Event): void {
 }
 
 .caomei-dropdown-menu__item[data-highlighted] {
-    background: var(--caomei-dropdown-menu-item-highlighted-bg, var(--caomei-color-bg-elevated));
+    background: var(--caomei-dropdown-menu-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
 }
 
 .caomei-dropdown-menu__item[data-disabled] {

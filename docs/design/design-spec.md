@@ -41,10 +41,24 @@
 | `--caomei-color-border` | 边框 / 分隔线 | `#e5e7eb` | `#2a2a2e` |
 | `--caomei-color-<tone>-text` | tone 的**文字安全前景**（soft / outline / 文本型消费点） | `#1d4ed8` / `#166534` / `#92400e` / `#b91c1c` / `#4b5563`（primary / success / warning / danger / neutral） | 取对应 tone 亮阶（`var(--caomei-color-<tone>)`）；neutral 取 `text-muted` |
 | `--caomei-color-control-border` | **交互控件边界**（输入 / 复选 / 单选 / 开关轨道 / 滑块轨道 / 分段 / 触发器 / 上传区） | `#8a8b8d` | `#67676a` |
+| `--caomei-color-bg-hover` | **悬停底**（列表 / 菜单项、DatePicker 月 / 年面板的导航与网格项；8% 文本色混 `bg-elevated`，由主题块重算） | `color-mix(in srgb, #1a1a1a 8%, #f7f7f8)` | `color-mix(in srgb, #f5f5f5 8%, #17171a)` |
+| `--caomei-color-bg-selected` | **列表 / 菜单项选中底**（10% 主色混 `bg-elevated`，由主题块重算） | `color-mix(in srgb, #2563eb 10%, #f7f7f8)` | `color-mix(in srgb, #60a5fa 10%, #17171a)` |
 
 > `--caomei-color-<tone>` 随主题自适应；`--caomei-color-<tone>-solid` 跨主题稳定，保证实底与 `--caomei-color-on-solid` 的对比度；**替换品牌色时需同时覆盖对应的 `-solid`**。若自定义强调色会被当作底色承载文字 / 图标（`primary` 作底的按钮、选中态等），还需同时覆盖 `--caomei-color-primary-foreground`——它随主题变化（暗色为深色 `#0b0b0d`），只改 `primary` 不改它会与自定义色失配；Nuxt 模块可用 `primary-foreground` 别名覆盖——注意别名写入的是**单条 `:root` 声明**（同一值跨明暗），需要按明暗分别取值时仍以 CSS 覆盖为准。
 >
 > 已登记的稳定例外：`momei` 预设的 `primary-solid` 按源保真随明暗取 `primary-700`（`#3c4653` / `#59626e`），不满足跨主题稳定；两种形态配 `on-solid` 白字分别为 9.58:1 / 6.18:1，见 §5.2。
+
+**混色例外（2026-12-07，Phase 58 M3-2 登记）**：以下混色**有意不并入**上面两个语义 token，均有组件级覆盖钩子，改动时保持原样：
+
+| 消费点 | 现取值 | 不收敛理由 |
+| --- | --- | --- |
+| `tree` 行悬停 | 6% 文本色混 `transparent` | 基底是页面 / 面板本身，不是 `bg-elevated`；归并会改变渲染值 |
+| `data-table` 行悬停 | 4% 文本色混 `bg` | 大面积行连片，8% 过重；基底为 `bg` 而非 `bg-elevated` |
+| 列表项「选中 + 高亮」叠加 | 主色 16% 混 `bg-elevated`（独立取值，**不是** 10% 与 8% 的算术相加） | 需保留选中态与「选中 + 高亮」的强度差，暂不新增第三个 token |
+
+> **复核条件**：出现「同一基底 + 同一强度」的第二处消费、或视觉审计判定上述三处与周围底色不协调时，重新评估是否收敛；不变更比例前不需复核。
+>
+> 两个语义 token 在每个主题块（亮色 / 暗色 / 系统跟随）内各声明一次：`color-mix()` 里的 `var()` 在**声明元素**处求值，主题必须与它挂同一元素（本项目约定挂在根元素，见 `theme.css` 文件头）。因此只在根元素级切主题；组件级覆盖请直接覆写 `--caomei-color-bg-hover` / `--caomei-color-bg-selected`。
 
 **角色分离的取值矩阵（2026-10-28 G1-F）**：`--caomei-color-<tone>` 继续承担边框 / 填充 / soft 底；文字改用 `-text`，交互控件边界改用 `control-border`。各预设取值如下（完整值以 `theme.css` 与 `presets/*.css` 为准）：
 

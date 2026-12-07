@@ -222,6 +222,11 @@ function onExpandedUpdate(keys: TreeItemKey[] = []): void {
     cursor: pointer;
 }
 
+/*
+ * 有意不并入 `--caomei-color-bg-hover`：树行混的是 `transparent`（基底是页面 / 面板本身），
+ * 而列表项混的是 `bg-elevated`。归并会把两处变成同值并改变视觉，故保留组件级 6% 混色
+ * （口径见 docs/design/design-spec.md §2.2「混色例外」）。
+ */
 .caomei-tree__item:where(:not([aria-disabled='true'], [aria-selected='true'])) > .caomei-tree__row:hover {
     background: var(--caomei-tree-hover-bg, color-mix(in srgb, var(--caomei-color-text) 6%, transparent));
 }

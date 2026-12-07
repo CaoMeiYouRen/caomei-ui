@@ -18,6 +18,8 @@
   --caomei-color-primary-foreground: #ffffff;
   --caomei-color-bg: #ffffff;
   --caomei-color-bg-elevated: #f7f7f8;
+  --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
+  --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
   --caomei-color-text: #1a1a1a;
   --caomei-color-text-muted: #686f78;
   --caomei-color-border: #e5e7eb;
@@ -77,6 +79,8 @@
   --caomei-color-primary-foreground: #0b0b0d;
   --caomei-color-bg: #0b0b0d;
   --caomei-color-bg-elevated: #17171a;
+  --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
+  --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
   --caomei-color-text: #f5f5f5;
   --caomei-color-text-muted: #a1a1aa;
   --caomei-color-border: #2a2a2e;

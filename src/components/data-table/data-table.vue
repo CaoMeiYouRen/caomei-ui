@@ -1754,6 +1754,10 @@ function setPageSize(rows: number): void {
     background: var(--caomei-data-table-striped-bg, var(--caomei-color-bg-elevated));
 }
 
+/*
+ * 有意不并入 `--caomei-color-bg-hover`：表格行混的是 `bg` 且比例 4%（大面积行连成一片时 8% 会过重），
+ * 与浮层列表项的 `bg-elevated` / 8% 不是同一基底与强度（口径见 docs/design/design-spec.md §2.2「混色例外」）。
+ */
 :where(.caomei-data-table--hoverable) :where(.caomei-data-table__row:hover) {
     background: var(--caomei-data-table-row-hover-bg, color-mix(in srgb, var(--caomei-color-text) 4%, var(--caomei-color-bg)));
 }

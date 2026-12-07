@@ -7,10 +7,12 @@ import {
     applyRevisionCheck,
     daysBetween,
     evaluateAuditState,
+    formatReport,
     isRevisionAncestor,
     lastReleaseDateFromGit,
     readAuditState,
     todayInShanghai,
+    validateAuditRecordEntry,
 } from './check-audit-gate.mjs'
 
 const tempDirs = []
@@ -49,6 +51,20 @@ function createFixture(overrides = {}) {
             record,
             revision: 'abc123',
         },
+        lastUiAudit: {
+            date: '2026-12-10',
+            depth: 'standard',
+            result: 'pass',
+            record,
+            revision: 'abc123',
+        },
+        lastSecurityAudit: {
+            date: '2026-12-10',
+            depth: 'deep',
+            result: 'pass',
+            record,
+            revision: 'abc123',
+        },
         findings: {
             blockers: [],
             warnings: [],
@@ -71,6 +87,81 @@ describe('check-audit-gate 判定', () => {
             today: '2026-12-12',
             lastReleaseDate: '2026-12-05',
         })
+        expect(result.ok).toBe(true)
+        expect(result.errors).toEqual([])
+    })
+
+    it('lastUiAudit / lastSecurityAudit 结构一致时通过', () => {
+        const { root, state } = createFixture()
+        const result = evaluateAuditState(state, { root, today: '2026-12-12', lastReleaseDate: '2026-12-05' })
+        expect(result.errors).toEqual([])
+        expect(result.ok).toBe(true)
+    })
+
+    it('缺少 lastUiAudit 时失败', () => {
+        const { root, state } = createFixture()
+        delete state.lastUiAudit
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(false)
+        expect(result.errors.some((error) => error.includes('lastUiAudit'))).toBe(true)
+    })
+
+    it('lastUiAudit.record 指向不存在的文件时失败', () => {
+        const { root, state } = createFixture()
+        state.lastUiAudit.record = 'docs/design/governance/2026-12-10-missing.md'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(false)
+        expect(result.errors.some((error) => error.includes('lastUiAudit.record 不存在'))).toBe(true)
+    })
+
+    it('记录文件名日期与 date 不一致时失败', () => {
+        const { root, state } = createFixture()
+        state.lastUiAudit.date = '2026-12-09'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(false)
+        expect(result.errors.some((error) => error.includes('文件名日期与 date 不一致'))).toBe(true)
+    })
+
+    it('lastSecurityAudit.result 非法时给出提示', () => {
+        const { root, state } = createFixture()
+        state.lastSecurityAudit.result = 'partial'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(true)
+        expect(result.warnings.some((warning) => warning.includes('lastSecurityAudit.result'))).toBe(true)
+    })
+
+    it('lastSecurityAudit.date 晚于今天时给出提示', () => {
+        const { root, state } = createFixture()
+        state.lastSecurityAudit.date = '2026-12-20'
+        state.lastSecurityAudit.record = 'docs/design/governance/2026-12-20-audit.md'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(true)
+        expect(result.warnings.some((warning) => warning.includes('晚于今天'))).toBe(true)
+    })
+
+    it('lastSecurityAudit 结构问题只作提示，不阻断发布', () => {
+        const { root, state } = createFixture()
+        state.lastSecurityAudit.depth = 'manual'
+        state.lastSecurityAudit.record = 'docs/design/governance/missing.md'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.ok).toBe(true)
+        expect(result.errors).toEqual([])
+        expect(result.warnings.some((warning) => warning.includes('lastSecurityAudit.depth'))).toBe(true)
+        expect(result.warnings.some((warning) => warning.includes('lastSecurityAudit.record 不存在'))).toBe(true)
+    })
+
+    it('lastSecurityAudit 缺 depth 不算错（安全审计不分档）', () => {
+        const { root, state } = createFixture()
+        delete state.lastSecurityAudit.depth
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
+        expect(result.errors).toEqual([])
+        expect(result.warnings).toEqual([])
+    })
+
+    it('lastUiAudit.result 取项目既有取值 reject 时不报结构错误', () => {
+        const { root, state } = createFixture()
+        state.lastUiAudit.result = 'reject'
+        const result = evaluateAuditState(state, { root, today: '2026-12-12' })
         expect(result.ok).toBe(true)
         expect(result.errors).toEqual([])
     })
@@ -294,6 +385,32 @@ describe('check-audit-gate 工具函数', () => {
     })
 })
 
+describe('check-audit-gate 报告', () => {
+    it('通过时把安全审计结构提示附在报告尾部', () => {
+        const report = formatReport({
+            ok: true,
+            errors: [],
+            warnings: ['lastSecurityAudit.record 不存在：x.md'],
+            lastReleaseUiAudit: { date: '2026-12-06' },
+        })
+        expect(report).toContain('通过')
+        expect(report).toContain('提示（不阻断发布）')
+        expect(report).toContain('lastSecurityAudit.record 不存在')
+    })
+
+    it('未通过时同时列出错误与提示', () => {
+        const report = formatReport({
+            ok: false,
+            errors: ['findings 必须包含 blockers / warnings 数组'],
+            warnings: ['lastSecurityAudit.date 非法：x'],
+            lastReleaseUiAudit: null,
+        })
+        expect(report).toContain('未通过')
+        expect(report).toContain('findings 必须包含')
+        expect(report).toContain('lastSecurityAudit.date 非法')
+    })
+})
+
 describe('check-audit-gate CLI', () => {
     it('通过时 exit 0 并输出通过信息', () => {
         const { root } = createFixture()
@@ -310,6 +427,20 @@ describe('check-audit-gate CLI', () => {
                 lastReleaseUiAudit: {
                     date: '2026-12-10',
                     depth: 'standard',
+                    result: 'pass',
+                    record: 'docs/design/governance/2026-12-10-audit.md',
+                    revision: 'abc123',
+                },
+                lastUiAudit: {
+                    date: '2026-12-10',
+                    depth: 'standard',
+                    result: 'pass',
+                    record: 'docs/design/governance/2026-12-10-audit.md',
+                    revision: 'abc123',
+                },
+                lastSecurityAudit: {
+                    date: '2026-12-10',
+                    depth: 'deep',
                     result: 'pass',
                     record: 'docs/design/governance/2026-12-10-audit.md',
                     revision: 'abc123',
@@ -343,6 +474,20 @@ describe('check-audit-gate CLI', () => {
                     date: '2026-12-10',
                     depth: 'standard',
                     result: 'reject',
+                    record: 'docs/design/governance/2026-12-10-audit.md',
+                    revision: 'abc123',
+                },
+                lastUiAudit: {
+                    date: '2026-12-10',
+                    depth: 'standard',
+                    result: 'pass',
+                    record: 'docs/design/governance/2026-12-10-audit.md',
+                    revision: 'abc123',
+                },
+                lastSecurityAudit: {
+                    date: '2026-12-10',
+                    depth: 'deep',
+                    result: 'pass',
                     record: 'docs/design/governance/2026-12-10-audit.md',
                     revision: 'abc123',
                 },

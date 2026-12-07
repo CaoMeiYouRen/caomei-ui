@@ -32,6 +32,8 @@ export const REQUIRED_TIER = 'important'
 export const REQUIRED_EXPOSURE = 'public-web'
 export const DEFAULT_UI_CADENCE_DAYS = 7
 export const RELEASE_AUDIT_DEPTHS = ['standard', 'deep']
+export const AUDIT_DEPTHS = ['quick', 'standard', 'deep']
+export const AUDIT_RESULTS = ['pass', 'reject']
 export const PASS_RESULT = 'pass'
 export const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/u
 
@@ -122,18 +124,69 @@ export function collectReleaseBlockingFindings(state) {
         .filter((item) => item?.releaseBlocking === true)
 }
 
+
+/**
+ * 校验单条审计记录（`lastUiAudit` / `lastSecurityAudit`）的结构一致性。
+ *
+ * 只校验字段存在、类型、日期格式、日期不晚于今天、记录文件存在，以及记录文件名
+ * 的日期前缀与 `date` 一致；**不对结论强弱作判定**（口径见 `docs/standards/audit.md` §5）。
+ * `requireDepth: false` 用于安全审计——安全基线明确 `security-guardian` 不分档，
+ * 故缺失 `depth` 不算错（若显式声明则仍须是已知取值）。
+ *
+ * @param {string} label 字段名（用于错误信息）
+ * @param {unknown} entry 审计记录
+ * @param {{ root?: string, today: string, requireDepth?: boolean }} options 校验参数
+ * @returns {string[]} 错误列表
+ */
+export function validateAuditRecordEntry(label, entry, options = {}) {
+    const root = options.root ?? REPO_ROOT
+    const today = options.today
+    const requireDepth = options.requireDepth ?? true
+    const errors = []
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        return [`缺少 ${label}（最近一次审计记录）`]
+    }
+    const auditDate = entry.date
+    if (!parseDate(auditDate)) {
+        errors.push(`${label}.date 非法：${String(auditDate ?? '未声明')}（期望 YYYY-MM-DD）`)
+    } else if (today && parseDate(today) && auditDate > today) {
+        errors.push(`${label}.date 晚于今天（${auditDate} > ${today}）`)
+    }
+    if (requireDepth ? !AUDIT_DEPTHS.includes(entry.depth) : (entry.depth !== undefined && !AUDIT_DEPTHS.includes(entry.depth))) {
+        errors.push(`${label}.depth 必须为 ${AUDIT_DEPTHS.join(' / ')}（当前：${String(entry.depth ?? '未声明')}）`)
+    }
+    if (!AUDIT_RESULTS.includes(entry.result)) {
+        errors.push(`${label}.result 必须为 ${AUDIT_RESULTS.join(' / ')}（当前：${String(entry.result ?? '未声明')}）`)
+    }
+    if (!entry.record || typeof entry.record !== 'string') {
+        errors.push(`缺少 ${label}.record（审计记录路径）`)
+    } else if (!existsSync(join(root, entry.record))) {
+        errors.push(`${label}.record 不存在：${entry.record}`)
+    } else if (parseDate(auditDate)) {
+        const base = entry.record.split('/').pop() ?? ''
+        if (!base.startsWith(`${auditDate}-`)) {
+            errors.push(`${label}.record 文件名日期与 date 不一致：${entry.record}（期望以 ${auditDate}- 开头）`)
+        }
+    }
+    if (entry.revision !== undefined && String(entry.revision).trim() === '') {
+        errors.push(`${label}.revision 不得为空字符串`)
+    }
+    return errors
+}
+
 /**
  * 对审计状态做发布门禁判定。
  *
  * @param {Record<string, any>} state 审计状态
  * @param {{ root?: string, today?: string, lastReleaseDate?: string | null }} [options] 判定参数
- * @returns {{ ok: boolean, errors: string[], unresolved: string[], lastReleaseUiAudit: Record<string, any> | null, today: string }} 判定结果
+ * @returns {{ ok: boolean, errors: string[], warnings: string[], unresolved: string[], lastReleaseUiAudit: Record<string, any> | null, today: string }} 判定结果
  */
 export function evaluateAuditState(state, options = {}) {
     const root = options.root ?? REPO_ROOT
     const today = options.today ?? todayInShanghai()
     const lastReleaseDate = options.lastReleaseDate ?? null
     const errors = []
+    const warnings = []
 
     if (state?.tier !== REQUIRED_TIER) {
         errors.push(`tier 必须为 ${REQUIRED_TIER}（当前：${String(state?.tier ?? '未声明')}）`)
@@ -167,6 +220,15 @@ export function evaluateAuditState(state, options = {}) {
     for (const item of unresolved) {
         errors.push(`发布阻断项 ${String(item?.id ?? '(unknown)')} 状态为 ${String(item?.status ?? '未声明')}，须为 verified`)
     }
+
+    errors.push(...validateAuditRecordEntry('lastUiAudit', state?.lastUiAudit, { root, today }))
+    // 安全审计只做结构提示：`lastSecurityAudit` 不参与 release 门禁（见 docs/standards/audit.md §6），
+    // 由安全告警门禁（`pnpm check:security-alerts`）独立阻断 critical / high。
+    warnings.push(...validateAuditRecordEntry('lastSecurityAudit', state?.lastSecurityAudit, {
+        root,
+        today,
+        requireDepth: false,
+    }))
 
     const lastReleaseAudit = state?.lastReleaseUiAudit
     if (!lastReleaseAudit || typeof lastReleaseAudit !== 'object') {
@@ -207,6 +269,7 @@ export function evaluateAuditState(state, options = {}) {
     return {
         ok: errors.length === 0,
         errors,
+        warnings,
         unresolved: unresolved.map((item) => String(item?.id ?? '(unknown)')),
         lastReleaseUiAudit: lastReleaseAudit ?? null,
         today,
@@ -272,7 +335,7 @@ export function isRevisionAncestor(revision, root = REPO_ROOT) {
 /**
  * 把 revision 祖先校验追加到判定结果。
  *
- * @param {{ ok: boolean, errors: string[], lastReleaseUiAudit: Record<string, any> | null }} result 判定结果
+ * @param {{ ok: boolean, errors: string[], warnings?: string[], lastReleaseUiAudit: Record<string, any> | null }} result 判定结果
  * @param {string} [root] 仓库根
  * @returns {{ ok: boolean, errors: string[], lastReleaseUiAudit: Record<string, any> | null }} 更新后的结果
  */
@@ -314,17 +377,21 @@ export async function assertAuditGate(options = {}) {
 /**
  * 格式化人类可读报告。
  *
- * @param {{ ok: boolean, errors: string[], lastReleaseUiAudit: Record<string, any> | null }} result 判定结果
+ * @param {{ ok: boolean, errors: string[], warnings?: string[], lastReleaseUiAudit: Record<string, any> | null }} result 判定结果
  * @returns {string}
  */
 export function formatReport(result) {
+    const notes = Array.isArray(result.warnings) && result.warnings.length > 0
+        ? ['', '[check-audit-gate] 提示（不阻断发布）：', ...result.warnings.map((warning) => `  - ${warning}`)]
+        : []
     if (result.ok) {
         const date = result.lastReleaseUiAudit?.date ?? '（未记录）'
-        return `[check-audit-gate] 通过：最近发版前 UI 审计 ${date}；发布阻断项 0。`
+        return [`[check-audit-gate] 通过：最近发版前 UI 审计 ${date}；发布阻断项 0。`, ...notes].join('\n')
     }
     return [
         '[check-audit-gate] 未通过：',
         ...result.errors.map((error) => `  - ${error}`),
+        ...notes,
     ].join('\n')
 }
 

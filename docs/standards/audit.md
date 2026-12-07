@@ -34,7 +34,7 @@ UI 审计触发：页面 / 组件 / 布局 / 表单 / 弹窗 / 表格 / 导航�
 - 审计摘要：`docs/design/governance/YYYY-MM-DD-<scope>-audit.md`，必须被 [治理索引](../design/governance/index.md) 收录。
 - 机读状态：`docs/design/governance/audit-state.json`，记录最近一次 UI 审计、发版前审计、findings 状态与 `nextAudit`。
 - 原始证据：`test-results/` 或 `artifacts/`（均被 `.gitignore` 忽略），摘要中给出可复跑命令与关键实测值。
-- 审计结论为 `Reject` 时不得发版；发布阻断项必须 `verified`，warning 可登记为 follow-up。`releaseBlocking: true` 的 warning 按发布阻断项处理，同样必须 `verified`。
+- 发版前审计（`lastReleaseUiAudit`）结论为 `Reject` 时不得发版；`lastUiAudit` 的结论只作追溯，不单独阻断（门禁只校验其结构）；发布阻断项必须 `verified`，warning 可登记为 follow-up。`releaseBlocking: true` 的 warning 按发布阻断项处理，同样必须 `verified`。
 
 ## 5. 发版门禁
 
@@ -44,7 +44,8 @@ UI 审计触发：页面 / 组件 / 布局 / 表单 / 弹窗 / 表格 / 导航�
 - `findings` 中存在 `releaseBlocking: true` 且状态不是 `verified` 的条目；
 - `lastReleaseUiAudit` 缺失、结论不是 `Pass`、深度低于 `standard`，或日期早于最近一次发布；
 - `lastReleaseUiAudit.revision` 缺失或不是 HEAD 的祖先；是否覆盖本次发布 diff 由发版前审计任务确认；
-- `lastReleaseUiAudit` 距今天超过 7 天（脚本常量，状态文件不得放宽）。
+- `lastReleaseUiAudit` 距今天超过 7 天（脚本常量，状态文件不得放宽）；
+- `lastUiAudit` 结构不一致：缺字段、`date` 非法或晚于今天、`depth` 不在 `quick` / `standard` / `deep`、`result` 不在 `pass` / `reject`、`record` 不存在，或记录文件名的日期前缀与 `date` 不符；`revision` 若声明则不得为空字符串（**只校验结构，不判定结论强弱**）。
 
 门禁接入点：
 
@@ -56,7 +57,7 @@ UI 审计触发：页面 / 组件 / 布局 / 表单 / 弹窗 / 表格 / 导航�
 
 ## 6. 状态文件约定
 
-`audit-state.json` 的 `lastUiAudit` 记录最近一次 UI 审计，`lastReleaseUiAudit` 记录最近一次发版前 UI 审计，`lastSecurityAudit` 记录最近一次专项安全审计（供周任务追溯，不参与 release 门禁）。`tier` / `externalExposure` / `confirmedBy` / `confirmedAt` / `uiCadenceDays` 是 `AGENTS.md` §7.1 的机器镜像，门禁会校验取值；政策正文仍只在 `AGENTS.md`。`findings.blockers` 与 `findings.warnings` 中的条目使用 `open` / `fixed` / `verified` / `deferred` 四态；`deferred` 不得用于 `releaseBlocking` 条目。`uiCadence` 是人类可读节奏，门禁实际使用脚本常量 7 天；状态文件不得用 `uiCadenceDays` 放宽。
+`audit-state.json` 的 `lastUiAudit` 记录最近一次 UI 审计，`lastReleaseUiAudit` 记录最近一次发版前 UI 审计，`lastSecurityAudit` 记录最近一次专项安全审计（供周任务追溯，不参与 release 门禁；脚本只对其做结构提示——记录缺失 / `date` 非法或晚于今天 / `result` 非 `pass` 或 `reject` / `record` 缺失或不存在 / 记录文件名日期前缀不符 / 显式 `depth` 非法，均以「提示（不阻断发布）」打印；安全审计不分档，缺 `depth` 不算错）。`lastUiAudit` 参与 release 门禁，但同样只做结构校验。`tier` / `externalExposure` / `confirmedBy` / `confirmedAt` / `uiCadenceDays` 是 `AGENTS.md` §7.1 的机器镜像，门禁会校验取值；政策正文仍只在 `AGENTS.md`。`findings.blockers` 与 `findings.warnings` 中的条目使用 `open` / `fixed` / `verified` / `deferred` 四态；`deferred` 不得用于 `releaseBlocking` 条目。`uiCadence` 是人类可读节奏，门禁实际使用脚本常量 7 天；状态文件不得用 `uiCadenceDays` 放宽。
 
 审计任务只更新审计记录与状态，不修改组件源码。发现发布阻断项时，登记到 [Backlog](../plan/backlog.md) 与 [待办事项](../plan/todo.md) 的未完成项汇总，不在审计任务中直接修复。
 

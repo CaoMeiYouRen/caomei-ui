@@ -21,13 +21,15 @@
 
 | ID | 级别 | 位置 | 说明 | 缓解 / 跟踪 |
 | :--- | :--- | :--- | :--- | :--- |
-| SEC-B01 | medium | `.gitignore:13` | 仅 `*.local` 兜住 `.env.local`，`git check-ignore .env` 未忽略，与「禁提交 `.env`」红线不一致 | 补 `.env` / `.env.*` + `!.env.example`；下轮规划登记后修复 |
+| SEC-B01 | medium | `.gitignore:13` | 仅 `*.local` 兜住 `.env.local`，`git check-ignore .env` 未忽略，与「禁提交 `.env`」红线不一致 | **2026-12-07 已修复**：补 `.env` / `.env.*` + `!.env.example` |
 | SEC-B02 | low | `src/components/rich-text-editor/rich-text-editor.vue:108-127` | 复核 `md-editor-v3@7.1.2`：markdown-it 显式 `html: false`（原始 HTML 转义），并可选 `XSSPlugin`；真实残余面为 mermaid / katex / echarts 预览与 `iframe` 白名单（启用时） | 文档补「信任边界」说明；下游回显不可信内容时自行消毒 |
 | SEC-B03 | low | `color-picker-panel.vue:243`、`qrcode.vue:157`、`data-table.vue:1048`、`menu-item.vue:41` | style / src / href 直通 props，无 `javascript:` 协议校验（消费方数据边界） | href 类组件可加协议白名单 |
 | SEC-B04 | low | `.github/workflows/*.yml` | Actions 钉 major tag（`@v7` / `@v6`）非 SHA；符合项目规范，可再收紧（含第三方 `codecov/codecov-action@v7`） | 视需要改为 SHA 钉定 |
 | SEC-B05 | low | `docs/.vitepress/theme/components/demo-preview-page.vue:58-63` | URL `preset` 未校验即写 `dataset`（仅样式名，赋值本身安全） | 可加白名单校验 |
 
-> 状态：SEC-B01 待修复（下一规划批次）、SEC-B02 ~ B05 为低风险跟踪项（文档 / 白名单层面），均不阻断发布；无 critical / high。
+> 状态：SEC-B01 已于 2026-12-07 修复；SEC-B02 ~ B05 为低风险跟踪项（文档 / 白名单层面），均不阻断发布；无 critical / high。
+>
+> 2026-12-07 补充：`pnpm audit` 报告 dev 链 `ws` 1 high（GHSA-37g9-w4hg-h9qr），同日以 `ws@^8: ^8.23.0` 覆盖重锁至 8.23.1，复查 `pnpm audit` 为 0。
 
 ## 4. 门禁与复算
 

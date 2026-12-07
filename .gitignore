@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# 环境变量：禁止提交任何真实 .env（安全基线 SEC-B01）
+.env
+.env.*
+!.env.example
+
 # Test / coverage
 coverage
 test-results

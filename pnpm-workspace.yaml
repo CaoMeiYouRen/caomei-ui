@@ -57,6 +57,8 @@ overrides:
   # GHSA-25mm-r35j-6hgm（high）：tar >= 7.5.22 < 8.0.0 的路径处理问题（Dependabot #83，开发作用域）
   # 传递链 nuxt 4.7.0 → nitropack → @vercel/nft → @mapbox/node-pre-gyp；上游尚未发布 7.x 修复版，覆盖到 8.0.x
   tar@^7: ^8.0.5
+  # GHSA-37g9-w4hg-h9qr（high）：ws >=8.0.0 <8.23.0（dev 链 happy-dom / nuxt devtools），修复版 8.23.0
+  ws@^8: ^8.23.0
   # GHSA-ghv9-86vm-4v8m（critical）：cross-spawn 7.0.x 在 Windows 上生成批处理时存在命令注入（修复版 7.1.0）。
   # 传递链 cross-env 10.1.0 / eslint 10.16.0 及插件链、execa 8.0.1 / 9.6.1，均为开发作用域，取 7.x 最新修复版
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2

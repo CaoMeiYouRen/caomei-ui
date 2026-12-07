@@ -63,8 +63,6 @@
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
 | 安全基线低风险项（SEC-B03 ~ B05） | 安全基线审计（2026-12-06）：href 类组件协议白名单、Actions 钉 SHA、demo `preset` 白名单；均低风险、可在维护窗口收敛 | 3 | 2 | 延后 |
-| `ws` 升级（GHSA-37g9-w4hg-h9qr） | `pnpm audit`（2026-12-07）：dev 链 `happy-dom` / `nuxt` devtools → `ws` 8.22.x，`pnpm audit` 1 high；修复 = `ws: ^8.23.0` 覆盖并重锁 | 5 | 5 | 首排 |
-| `.env` 忽略规则补齐（SEC-B01） | 安全基线审计（2026-12-06）：`.gitignore` 仅 `*.local` 兜住 `.env.local`，`git check-ignore .env` 未忽略，与「禁提交 `.env`」红线不一致。修复 = 补 `.env` / `.env.*` + `!.env.example` | 5 | 4 | 首排 |
 | 富文本预览信任边界说明（SEC-B02） | 安全基线审计（2026-12-06）：`md-editor-v3` 默认 `html:false`，残余面为 mermaid / katex / echarts 预览与 iframe 白名单；需在组件页写明信任边界与下游消毒责任 | 4 | 3 | 排期 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |

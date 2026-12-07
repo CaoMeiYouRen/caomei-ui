@@ -102,7 +102,21 @@
 
 > **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本组只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本组「重要 / 紧急」为准。
 
-> **本组暂无在册候选。** `Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5，已于 2026-12-04 随 [Phase 54 M5-1](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) 复证完成并回填 §1.5（结论为不满足三条标准，维持延后）。
+> **在册候选（2026-12-07 登记）** 来源：[Phase 58 M1-1 组件缺口盘点](../design/governance/2026-12-07-phase58-m1-1-component-gap-inventory.md)（对照 PrimeVue 91 / Element Plus 82 与三仓下游用量，快照含命令与提交）。本组只登记候选，**不立即启动、不分配阶段编号**；评分口径见[规划规范 §3.1](../standards/planning.md)。
+
+| 候选 | 来源 | 说明（重要 / 紧急的依据） | 重要 | 紧急 | 建议 |
+| :--- | :--- | :--- | :-: | :-: | :--- |
+| `PageHeader` 管理端页面头 | M1-1 §3.1 | `momei/components/admin-page-header.vue` 自建；`dependfix/apps/platform/app/pages/*.vue` 15 页全部手写 `<h1>` + 副标题 + 操作区。能力面（描述 / 面包屑槽）取 Element Plus `PageHeader` 的槽位口径，**非 momei 现状**。重要 4 = 两仓真实证据的体验缺口；紧急 2 = 无下游等待、无时间窗 | 4 | 2 | 排期 |
+| 通知中心面板（铃铛 + 列表 + 已读） | M1-1 §3.1 | 仅 `momei/components/app-notifications.vue` 一仓自建；库内 `Toast` 只覆盖瞬时提示，**无列表 / 已读状态**，属无替代的能力缺口（**不与 Element Plus `Notification` 类比**）。重要 4 = 真实缺口但单仓证据；紧急 2 = 无等待方 | 4 | 2 | 排期 |
+| 语言切换器（UI 件） | M1-1 §3.1 | `caomei-auth/components/base/language-switcher.vue` 与 `momei/components/language-switcher.vue` 两仓同形；但库内 locale 基座 + `Select` / `DropdownMenu` 可组合，属「已有等价替代」。重要 3 = 一致性收益明确但有替代；紧急 2 = 无硬时点 | 3 | 2 | 延后 |
+| `FileUpload` 单行上传字段变体 | M1-1 §3.1 | `momei/components/app-uploader.vue` 为 `InputGroup` + `Input` + `Button` + 原生 `input[type=file]` + 拖放态；现有 `FileUpload` 是拖拽区 + 文件列表形态（`multiple` 默认 `false`），能否以变体承接**待评估**。重要 3 = 单仓证据且形态未决；紧急 2 = 无等待方 | 3 | 2 | 延后 |
+| `CommandMenu` 命令面板（⌘K） | M1-1 §3.2 | 纯库间对齐（PrimeVue 有 `CommandMenu`），三仓零页面级引用，库内无等价交互。按[规划规范 §3.1](../standards/planning.md) 锚点取**重要 1（可选增强）、紧急 1（无时间压力）**；不套用本组 2026-11-26 的「库间对齐 = 4」——那次口径针对的是已排期组件，本项无任何用量或方向授权 | 1 | 1 | 延后 |
+
+> 排序建议（待用户确认后按登记规范另立批次，可作阶段内追加）：`PageHeader` → 通知中心 → 语言切换器 / 单行上传变体（先出形态评估）→ `CommandMenu`。
+
+> 其余缺口见 M1-1 记录 §3.2：布局原语 / 字段附加件 / 提及 / 字段集均无下游证据，维持不在册；**滚动容器按 §3 的「`ScrollPanel` 型滚动面板」结论维持不纳入**（触发条件见该行），不得当未开候选重开；`TreeTable` / `Knob` / `OrgChart` 等长尾维持 [组件设计 §6](../design/components.md) 的不自研结论。
+
+> `Calendar` 事件视图经 [Phase 51 M4-1](../design/governance/2026-12-02-phase51-m4-1-mobile-conditional-trigger.md) 判定延后并回填 §1.5，已于 2026-12-04 随 [Phase 54 M5-1](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) 复证完成并回填 §1.5（结论为不满足三条标准，维持延后）。
 
 > 此前已登记条目：Carousel / Watermark / Menubar / NavigationMenu / HoverCard 已于 2026-11-26 登记 Phase 45、Editable / TagGroup / TreeVirtualizer / Picker / Sticky 已于 2026-11-27 登记 Phase 46（见[登记批次](../design/governance/2026-11-26-phase45-registration.md) / [Phase 46 登记批次](../design/governance/2026-11-27-phase46-registration.md) §2）；`Collapsible` 与 `DatePicker` 月 / 年范围已于 2026-11-29 登记 Phase 47；`Combobox` 已于 2026-11-30 登记 Phase 48（见[Phase 48 登记批次](../design/governance/2026-11-30-phase48-registration.md) §2）。
 

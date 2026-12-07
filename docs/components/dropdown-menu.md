@@ -111,7 +111,7 @@
 | `--caomei-dropdown-menu-item-gap` | `--caomei-space-2` | 条目内元素间距 |
 | `--caomei-dropdown-menu-item-padding-x` | `--caomei-space-2` | 条目水平内边距 |
 | `--caomei-dropdown-menu-item-padding-y` | `--caomei-space-2` | 条目垂直内边距 |
-| `--caomei-dropdown-menu-item-highlighted-bg` | `--caomei-color-bg-elevated` | 条目高亮背景 |
+| `--caomei-dropdown-menu-item-highlighted-bg` | 文本色 8% 混合 | 条目高亮背景 |
 | `--caomei-dropdown-menu-indicator-width` | `1em` | 勾选 / 单选指示位宽度 |
 | `--caomei-dropdown-menu-separator-color` | `--caomei-color-border` | 分隔线颜色 |
 | `--caomei-dropdown-menu-trigger-gap` | `--caomei-space-1` | 触发器内元素间距 |

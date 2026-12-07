@@ -109,6 +109,15 @@
 >
 > 滚动：展开时默认不锁定页面滚动（`bodyLock` 默认 `false`），避免滚动条消失引起布局跳动；移动端因此可能出现背景可滚动，如需锁定可传入 `body-lock`。
 
+## 样式定制
+
+| 变量 | 默认 | 说明 |
+|------|------|------|
+| `--caomei-select-item-highlighted-bg` | 文本色 8% 混合 | 选项悬停 / 键盘高亮背景 |
+| `--caomei-select-item-selected-bg` | `primary` 10% 混合 | 已选项背景 |
+| `--caomei-select-item-selected-color` | `--caomei-color-primary-text` | 已选项文字色 |
+| `--caomei-select-item-selected-highlighted-bg` | `primary` 16% 混合 | 已选项悬停 / 键盘高亮背景 |
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | 本组件 |

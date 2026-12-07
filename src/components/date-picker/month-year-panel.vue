@@ -400,7 +400,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 .caomei-month-year-panel__nav:hover:not(:disabled) {
     color: var(--caomei-color-text);
-    background: var(--caomei-color-bg-elevated);
+    background: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
 }
 
 .caomei-month-year-panel__nav:focus-visible {
@@ -435,7 +435,7 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 .caomei-month-year-panel__item:hover:not(:disabled) {
-    background: var(--caomei-color-bg-elevated);
+    background: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
 }
 
 .caomei-month-year-panel__item:focus-visible {

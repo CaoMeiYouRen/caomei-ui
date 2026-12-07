@@ -915,7 +915,16 @@ watch(normalizedOptions, () => {
 }
 
 .caomei-auto-complete__item[data-highlighted] {
-    background: var(--caomei-color-bg-elevated);
+    background: var(--caomei-auto-complete-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+}
+
+.caomei-auto-complete__item[data-state='checked'] {
+    background: var(--caomei-auto-complete-item-selected-bg, color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated)));
+    color: var(--caomei-auto-complete-item-selected-color, var(--caomei-color-primary-text));
+}
+
+.caomei-auto-complete__item[data-state='checked'][data-highlighted] {
+    background: var(--caomei-auto-complete-item-selected-highlighted-bg, color-mix(in srgb, var(--caomei-color-primary) 16%, var(--caomei-color-bg-elevated)));
 }
 
 .caomei-auto-complete__item[data-disabled] {

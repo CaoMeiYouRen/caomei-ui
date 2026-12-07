@@ -47,6 +47,7 @@ Pass recursive data through `items`: node keys come from `id` (`itemKey` can ren
 | `--caomei-tree-row-height` | `--caomei-control-height-md` | Minimum row height |
 | `--caomei-tree-indent` | `--caomei-space-4` | Indent per level |
 | `--caomei-tree-toggle-size` | `1rem` | Width reserved for the chevron |
+| `--caomei-tree-hover-bg` | 6% text mix | Row hover background |
 | `--caomei-tree-selected-bg` | 12% `primary` mix | Selected row background |
 | `--caomei-tree-selected-color` | `--caomei-color-primary-text` | Selected row text color |
 

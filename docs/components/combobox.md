@@ -58,6 +58,15 @@
 - `#option` 插槽可自定义选项内容（收到原始选项与 `selected`）；过滤仍以 `optionLabel` 文本为准。
 - 空字符串选项会被丢弃并在开发期告警（与 `Select` 默认口径一致，不提供 `allowEmptyValue`）。
 
+## 样式定制
+
+| 变量 | 默认 | 说明 |
+|------|------|------|
+| `--caomei-combobox-item-highlighted-bg` | 文本色 8% 混合 | 选项悬停 / 键盘高亮背景 |
+| `--caomei-combobox-item-selected-bg` | `primary` 10% 混合 | 已选项背景 |
+| `--caomei-combobox-item-selected-color` | `--caomei-color-primary-text` | 已选项文字色 |
+| `--caomei-combobox-item-selected-highlighted-bg` | `primary` 16% 混合 | 已选项悬停 / 键盘高亮背景 |
+
 ## 移动端适配
 
 触摸屏上组件随宽度收敛、面板落在视口内；如需更大的触摸目标，在祖先元素设置 `data-density="touch"`，详见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)。

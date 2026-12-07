@@ -47,6 +47,7 @@
 | `--caomei-tree-row-height` | `--caomei-control-height-md` | 每行最小高度 |
 | `--caomei-tree-indent` | `--caomei-space-4` | 每级缩进 |
 | `--caomei-tree-toggle-size` | `1rem` | 折叠箭头占位宽度 |
+| `--caomei-tree-hover-bg` | 文本色 6% 混合 | 行悬停背景 |
 | `--caomei-tree-selected-bg` | `primary` 12% 混合 | 选中行背景 |
 | `--caomei-tree-selected-color` | `--caomei-color-primary-text` | 选中行文字色 |
 

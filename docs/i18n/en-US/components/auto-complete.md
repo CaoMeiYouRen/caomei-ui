@@ -69,6 +69,10 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 |------|------|------|
 | `--caomei-auto-complete-max-width` | `--caomei-select-max-width` | Maximum field width |
 | `--caomei-select-max-width` | `20rem` | Default width cap for select-like controls |
+| `--caomei-auto-complete-item-highlighted-bg` | 8% text mix | Option hover / keyboard highlight |
+| `--caomei-auto-complete-item-selected-bg` | 10% `primary` mix | Selected option background |
+| `--caomei-auto-complete-item-selected-color` | `--caomei-color-primary-text` | Selected option text color |
+| `--caomei-auto-complete-item-selected-highlighted-bg` | 16% `primary` mix | Selected option hover / keyboard highlight |
 
 ```css
 .caomei-auto-complete {

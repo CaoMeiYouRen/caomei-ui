@@ -627,7 +627,16 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
 }
 
 .caomei-select__item[data-highlighted] {
-    background: var(--caomei-color-bg-elevated);
+    background: var(--caomei-select-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+}
+
+.caomei-select__item[data-state='checked'] {
+    background: var(--caomei-select-item-selected-bg, color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated)));
+    color: var(--caomei-select-item-selected-color, var(--caomei-color-primary-text));
+}
+
+.caomei-select__item[data-state='checked'][data-highlighted] {
+    background: var(--caomei-select-item-selected-highlighted-bg, color-mix(in srgb, var(--caomei-color-primary) 16%, var(--caomei-color-bg-elevated)));
 }
 
 /* 长选项文本省略号：面板宽度被可用宽限制后，文本须可收缩而非撑破面板 */

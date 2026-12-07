@@ -250,7 +250,7 @@ function handleKeydown(event: KeyboardEvent): void {
 */
 
 .caomei-menu .caomei-menu__item:hover:not([aria-disabled='true'], [aria-current]) {
-    background: var(--caomei-menu-item-hover-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-menu-item-hover-bg, var(--caomei-color-bg-hover));
 
     /* 显式声明颜色：宿主 `.vp-doc a:hover`（0,2,1）会压过基础规则的 `color: inherit` */
     color: var(--caomei-menu-item-hover-color, inherit);

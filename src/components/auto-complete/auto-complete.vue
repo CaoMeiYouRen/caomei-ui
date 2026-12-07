@@ -915,11 +915,11 @@ watch(normalizedOptions, () => {
 }
 
 .caomei-auto-complete__item[data-highlighted] {
-    background: var(--caomei-auto-complete-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-auto-complete-item-highlighted-bg, var(--caomei-color-bg-hover));
 }
 
 .caomei-auto-complete__item[data-state='checked'] {
-    background: var(--caomei-auto-complete-item-selected-bg, color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-auto-complete-item-selected-bg, var(--caomei-color-bg-selected));
     color: var(--caomei-auto-complete-item-selected-color, var(--caomei-color-primary-text));
 }
 

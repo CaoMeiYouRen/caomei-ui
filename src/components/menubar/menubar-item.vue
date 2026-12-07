@@ -42,7 +42,7 @@ withDefaults(defineProps<MenubarItemProps>(), {
 }
 
 .caomei-menubar__item[data-highlighted] {
-    background: var(--caomei-menubar-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-menubar-item-highlighted-bg, var(--caomei-color-bg-hover));
 }
 
 .caomei-menubar__item[data-disabled] {

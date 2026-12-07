@@ -11,7 +11,8 @@
  *
  * 品牌 / 设计预设见 `presets/`：`caomei` / `momei` / `sakura` / `forest` / `ink`
  * （`primary-solid` 的跨主题稳定例外见 docs/design/design-spec.md §5.2）；
- * 预设与暗色需挂在**同一元素**上（通常为 `<html>`）。
+ * 预设与暗色**必须**挂在**同一元素**上（通常为 `<html>`）：派生 token（如 `--caomei-color-bg-hover`）
+ * 在该元素的主题块内声明，`color-mix()` 里的 `var()` 在声明处求值，故只支持元素级切换主题。
  *
  * 组件样式禁令：`-solid` 实底不得与 `--caomei-color-primary-foreground` 交叉配对。
  * 自适应 / 稳定配对与对比度例外口径见 docs/design/design-spec.md §2.2 / §3.2。
@@ -31,6 +32,14 @@
     --caomei-color-on-solid: #fff;
     --caomei-color-bg: #fff;
     --caomei-color-bg-elevated: #f7f7f8;
+
+    /*
+     * 混色语义：列表 / 菜单项的悬停与选中底色。
+     * 由文本色 / 主色与浮层面混出，故在每个主题块内重算（主题挂载在同一元素，见文件头说明）。
+     * 逐组件仍可用自身钩子（如 `--caomei-select-item-highlighted-bg`）覆盖。
+     */
+    --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
+    --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
     --caomei-color-text: #1a1a1a;
     --caomei-color-text-muted: #686f78;
     --caomei-color-border: #e5e7eb;
@@ -186,6 +195,8 @@
     --caomei-color-primary-foreground: #0b0b0d;
     --caomei-color-bg: #0b0b0d;
     --caomei-color-bg-elevated: #17171a;
+    --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
+    --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
     --caomei-color-text: #f5f5f5;
     --caomei-color-text-muted: #a1a1aa;
     --caomei-color-border: #2a2a2e;
@@ -206,6 +217,8 @@
         --caomei-color-primary-foreground: #0b0b0d;
         --caomei-color-bg: #0b0b0d;
         --caomei-color-bg-elevated: #17171a;
+        --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
+        --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
         --caomei-color-text: #f5f5f5;
         --caomei-color-text-muted: #a1a1aa;
         --caomei-color-border: #2a2a2e;

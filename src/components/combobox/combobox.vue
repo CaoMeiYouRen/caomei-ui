@@ -603,11 +603,11 @@ onBeforeUnmount(() => {
 }
 
 .caomei-combobox__item[data-highlighted] {
-    background: var(--caomei-combobox-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-combobox-item-highlighted-bg, var(--caomei-color-bg-hover));
 }
 
 .caomei-combobox__item[data-state='checked'] {
-    background: var(--caomei-combobox-item-selected-bg, color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-combobox-item-selected-bg, var(--caomei-color-bg-selected));
     color: var(--caomei-combobox-item-selected-color, var(--caomei-color-primary-text));
 }
 

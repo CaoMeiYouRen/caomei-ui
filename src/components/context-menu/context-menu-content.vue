@@ -154,7 +154,7 @@ function onModelSelect(item: ContextMenuModelItem, event: Event): void {
 }
 
 .caomei-context-menu__item[data-highlighted] {
-    background: var(--caomei-context-menu-item-highlighted-bg, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated)));
+    background: var(--caomei-context-menu-item-highlighted-bg, var(--caomei-color-bg-hover));
 }
 
 .caomei-context-menu__item--danger {

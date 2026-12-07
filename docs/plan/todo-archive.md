@@ -21,7 +21,7 @@
 
 ---
 
-## 归档索引（Phase 0 ~ Phase 52）
+## 归档索引（Phase 0 ~ Phase 53）
 
 > 完整归档块见「深度归档」列；阶段交付摘要如下（每行一行，细节以深度归档与治理记录为准）。
 
@@ -81,76 +81,9 @@
 | Phase 50 | 2026-12-02 | 移动端手势组件基础、`SwipeAction` / `PullRefresh` / `InfiniteScroll` / `DragSort`、移动端核验与 `reka-ui` 2.12.0 适配（不发布） | [phase-50](./archive/todo-archive-phases-50.md) |
 | Phase 51 | 2026-12-02 ~ 12-03 | 移动端第二批：`PinchZoom`、`SwipeNavigate` 契约、安全收口与移动文档债（不发布） | [phase-51](./archive/todo-archive-phases-51.md) |
 | Phase 52 | 2026-12-03 | 移动端第三批取证、国际化与宽屏评估、测试稳定与文档收口（不发布） | [phase-52](./archive/todo-archive-phases-52.md) |
+| Phase 53 | 2026-12-03 ~ 12-04 | 体验现代化、移动端补全与国际化二期：真实内容压力回归、日期时间体验收口、动效审计、7 语落地、`SearchBar` / `List` / `NoticeBar`、移动端流畅度；17 条原子条目 | [phase-53](./archive/todo-archive-phases-53.md) |
 
 ---
-
-## Phase 53：体验现代化、移动端补全与国际化二期（**2026-12-04 完成并归档；本阶段不发布**）
-
-- 时间：2026-12-03 用户就[第三十八轮范围评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) 裁定 D1 = 方案 A + 备注「A+B」 / D2 保留并对齐 `DatePicker` 内嵌时间 / D3 `SearchBar` + `List` + `NoticeBar` / D4 7 语 + 复数 / D5 内容压力 + 200% 缩放 + 对比度 + 遮挡；2026-12-03 全部交付，2026-12-04 用户指令「推送后监控 CI，然后归档」。归档动作见 [Phase 53 归档批次](../design/governance/2026-12-04-phase53-archive.md)。
-- 范围与授权：**6 条主线 / 17 条原子条目**（构成对账 2 + 2 + 2 + 5 + 4 + 2 = 17）；本阶段**不发布**，`latest` 维持 `1.5.0`，`1.6.0` 继续积压。
-- 非目标：不发布、不实现 `IndexBar` / `Signature` / `Calendar` 事件视图 / `SwipeNavigate` / `NumberKeyboard` / `FloatingBubble`、不引入 ICU、不改公共 API、不改下游仓库。
-
-### M1 真实用户内容压力回归（2 条）
-
-- **M1-1 内容压力装置**（`07f5565b`）：`content-stress.e2e.ts` + helper + 8 面夹具，运行时伪本地化保留 DOM / 事件，负向对照证明重叠 / 裁切判据。RG `standard` `Pass`。
-- **M1-2 遮挡 / 对比度 / 边框断言**（`f105ee2f`）：320 / 390 / 768 + 200% 根字号；文字 4.5:1、语义边框 3:1；同批修复 SearchBar 长取消文案溢出与 NoticeBar 边框 1.50:1。RG `standard` `Pass`。
-
-### M2 日期时间体验收口（2 条）
-
-- **M2-1 `DatePicker` 内嵌时间对齐**（`9e138134`）：日序下拉 3.25rem → 3.75rem，单测守住宽度 token。RG `quick` `Pass`。
-- **M2-2 `TimePicker` 无入口留白**（`fd8e4c67`）：input / wheel 按内容收敛，both 保留 11.5rem；几何 E2E 断言留白 ≤0.5px。RG `standard` `Pass`。
-
-### M3 动效与现代化审计（2 条）
-
-- **M3-1 动效审计**（`0d46de80`）：99 组件逐项登记 transition / keyframes / token / reduce 分支，输出 P1 / P2 / P3 清单。RG `standard` `Pass`。
-- **M3-2 动效首批修正**（`963b113e`）：5 个组件补 token 过渡；修复 SwipeAction 内联 transition 覆盖 reduce 的缺陷，补双路径回归。RG `standard` `Pass`。
-
-### M4 国际化二期（5 条）
-
-- **M4-1 复数 / 插值工具**（`2320ca9c`）：内部 `plural.ts`，`Intl.PluralRules` + 缺词形回落。RG `standard` `Pass`。
-- **M4-2 语言批次 1**（`facadadc` / `5e47a46a`）：`it-IT` / `nl-NL` / `pl-PL` 各 139 键，分发与台账同步。RG `standard` `Pass`。
-- **M4-3 语言批次 2**（`18c75f9e` / `18f11296`）：`tr-TR` / `vi-VN`，缺包回落登记。RG `standard` `Pass`。
-- **M4-4 语言批次 3**（`f62fce3d` / `7790be20`）：`th-TH` / `id-ID`，`id-ID` 图表回落 `EN`。RG `standard` `Pass`。
-- **M4-5 映射 / 文档 / 台账**（`bdeaf483` / `4d8f4311`）：下界 17 / 15，17 语 / 20 exports 键同步。RG `standard` `Pass`。
-
-### M5 移动端组件补全（4 条）
-
-- **M5-1 `SearchBar` 实现**（`752efeee`）：复用 Input / Button / ProgressSpinner，覆盖输入、清除、取消、提交、loading、空态、禁用。RG `standard` `Pass`。
-- **M5-2 `SearchBar` 文档面**（`12fba088` / `2104ddc0` / `08803d6c`）：中英页、示例、四类登记面、E2E、a11y、矩阵；移动指南旧配方改写。RG `standard` `Pass`。
-- **M5-3 `List` + `NoticeBar` 实现**（`93c9ab26`）：列表三态与通告条语义色调 / 关闭 / action。RG `standard` `Pass`。
-- **M5-4 `List` + `NoticeBar` 文档面**（`f2446d39` / `d68c2199` / `ed74f9b6`）：中英页、示例、登记面、E2E、a11y、矩阵。RG `standard` `Pass`。
-
-### M6 移动端流畅度（2 条）
-
-- **M6-1 性能探针与预算**（`7abada51`）：`check:mobile-perf`，首屏 / 长列表 / 动画帧 / gzip 包体，预算落 JSON。RG `standard` `Pass`。
-- **M6-2 触摸 / 滚动 / 键盘避让**（`e627f34f`）：9 个移动组件核对；Cell 按下反馈、SearchBar 聚焦余量 + E2E；真机未覆盖项登记。RG `standard` `Pass`。
-
-### 阶段总结
-
-- **6 条主线 / 17 条原子条目全部交付**；本阶段不发布，`latest` 维持 `1.5.0`。
-- **质量门**：`pnpm verify` 全绿（**4282 例单测**、build、docs build、governance 全链）；定向 E2E / a11y / 性能 / locale 守卫通过。
-- **CI**：`a9982922` 的 Test `47154406558`、Security Alerts `47154406740`、TODO `47154406840`、CodeQL `47154403874` 全 success；`f57789f7` 的 Deploy `47152772112` success。
-- **长期任务**：第 57 轮门槛复核（2026-12-04），两组任务无待执行批次，条件触发 1 项维持；详见 [`recurring.md`](./recurring.md) §3。
-
-### 回扫口径（三段式）
-
-- **机检面**：`check:governance-records` / `check:planning-numbers` / `check:stage-counts` / `check:stage-progress` / `check:archive-index` / `check:archive-sections` / `check:archive-rg-counts` / `check:governance-counts` / `docs:check` / `governance:check` 全绿。
-- **人工面**：`todo.md`（无进行中阶段）/ `roadmap.md`（§1 当前态与 Phase 53 行）/ `todo-archive.md`（本块入窗、Phase 48 迁出）/ `archive/index.md`（phase-48 行与迁出时点）/ `governance/index.md`（归档记录行）/ `.session` 同批切换。
-- **未处理面**：历史治理记录中的时点陈述按既有边界不回改。
-
-### 未覆盖边界
-
-- **真机**：iOS `dvh`、触摸滚动惯性、OTP 自动填充、触摸拖拽手感、低端机帧率 / 内存仍无真机执行。
-- **国际化**：7 语文案未做母语审校；`nl` / `vi` / `th` 编辑器与 `id` 图表为缺包回落。
-- **内容压力**：默认装饰性边框 1.24:1 未改（全局 token 议题）；省略号组件不纳入「不裁切」断言。
-- **动效**：P2 硬编码时长 / P3 未声明 reduce 兜底未逐项回收。
-
-### 遗留与后续候选
-
-- **真机与跨内核取证**：见 [Backlog](./backlog.md) §1.5。
-- **国际化母语审校、RTL 与 `xl` 断点**：见 [Backlog](./backlog.md) §1.4 / §1.6。
-- **边框 token 3:1 评估**：全局视觉变更，需单独立项并重冻结视觉基线。
-- **`1.6.0` 发布**：继续积压，发包须用户最终授权。
 
 ## Phase 54：宽屏与文档体验、对比度方案、跨内核与移动取复证（**2026-12-05 完成并归档；本阶段不发布**）
 
@@ -392,3 +325,50 @@
 ### 遗留与后续候选
 
 - `1.7.0` 发布窗口由用户决定；SEC-B02 ~ B05、组件缺口复盘、DataTable 剩余两项进入下一阶段评估 / Backlog；`momei` 仍需补可选 peer `kernel`；`ws` 与 SEC-B01 已于 2026-12-07 阶段外修复。
+
+## Phase 58：安全质量收尾与组件能力规划（**2026-12-07 完成并归档；本阶段不发布**）
+
+- 时间：2026-12-07 登记（用户决策 D1 = D 新能力优先 + 备注「B+C+D」/ D2 = 本阶段不发布 / D3 = 安全项立即插队 / D4 = Phase 57 现在归档 / D5 = 组件缺口复盘纳入阶段内）；2026-12-07 交付 8 / 9，同日用户指令「开始归档」，M4-1 的归档迁出随本批次完成。范围见 [Phase 58 登记批次](../design/governance/2026-12-07-phase58-registration.md) §1 / §2，评估见 [第四十二轮范围评估](../design/governance/2026-12-07-next-stage-scope-evaluation-42.md)；归档记录见 [Phase 58 归档批次](../design/governance/2026-12-07-phase58-archive.md)。
+- 范围与授权：**4 条主线 / 9 条原子条目**（构成对账 2 + 2 + 4 + 1 = 9）。
+- 非目标：不发布 `1.7.0`；不在 M1 完成前登记组件实现条目、不预分配下一阶段编号；不做 RTL / 真机验收 / TS 7 / semantic-release 26 / Tailwind preset / Storybook / 多版本文档；不改下游仓库；不拆分 `cmyr` 全局技能与 agent 资产。
+
+### M1 组件缺口复盘（2 条）
+
+- M1-1 组件缺口盘点（`5d020f54`）：对照 PrimeVue 91 / Element Plus 82 与三仓下游用量（含命令、快照日期与提交），产出缺口矩阵与重复实现清单；结论 = 基础控件面已饱和，缺口集中在管理端骨架（页面头 / 通知中心 / 语言切换器）与领域外壳（建议留下游）。
+- M1-2 组件候选登记（`2d8bca46`）：5 项候选按重要 / 紧急评分入 Backlog §1.11（页面头 4/2 排期、通知中心 4/2 排期、语言切换器 3/2、单行上传变体 3/2、命令面板 1/1），声明不构成启动授权。
+
+### M2 安全收尾（2 条）
+
+- M2-1 富文本信任边界与低风险安全项（`afc5cf85` 组件页中英 + `7c38ce68` 决策留痕）：写明内核 markdown-it 默认 scheme 校验、mermaid / katex / echarts 默认渲染面、下游三条消毒路径与 iframe 口径；SEC-B02 以文档收口，SEC-B03 / B04 / B05 三项 low 留痕为「豁免 + 理由 + 复核条件」。
+- M2-2 `ws` / `.env` 复核（`7c38ce68`）：`ws` 解析 8.23.1（覆盖在 `pnpm-workspace.yaml`）、`.env` / `.env.local` 忽略与 `.env.example` 取反在本地与 CI 一致、面板告警全 0；无同源告警重开。
+
+### M3 质量与治理（4 条）
+
+- M3-1 混色语义 token（`baf7e705`）：新增 `--caomei-color-bg-hover`（8% 文本色）/ `--caomei-color-bg-selected`（10% 主色），在亮色 / 暗色 / 系统跟随三块各声明一次；9 组件内联混色改为消费 token，8 个逐组件覆盖钩子全部保留；计算样式探针三种主题逐分量相等、`capture:styles` 398 项 0 差异、视觉 61 通过。
+- M3-2 例外基底与文档（`844b9002`）：tree 6% over transparent、data-table 4% over bg 与 16% 选中叠加显式登记为有意不收敛（含复核条件）；design-spec §2.2 与 theming.md 同步 token 行。
+- M3-3 审计门禁结构校验（`0c6f537e`）：`check-audit-gate` 校验 `lastUiAudit` / `lastSecurityAudit` 的记录路径、日期格式与文件名日期一致性；安全审计只作提示（不参与发版阻断）且按其不分档口径放宽 `depth`；`audit.md` §4 / §5 / §6 同步；35 例单测。
+- M3-4 check-design 档位校验补强（`5154dbd7`）：`SIZE_TIER_MODIFIERS` 抽出并同时供 G1 / G5 使用，组件级扩展档 `xlarge` 不再落盲区（`ComponentSize` 保持三档）；同步注释 / 开发规范 §7 / 设计规范 G5 行，补 5 例正反单测。
+
+### M4 阶段收口（1 条）
+
+- M4-1 阶段收口与第 63 轮门槛复核：`todo.md` / `roadmap.md` / 归档载体 / `.session` 同批同步（载体提交 `00acee70`）；第 63 轮门槛复核留痕（待执行批次 0 项、条件触发 1 项维持）；归档迁出见本块。期间两次推送后 CI 红点（规划编号命中 `592f065f`、长期任务表空行截断 `d0e46e86`）已当场修复。
+
+### 阶段总结
+
+- **交付**：9 / 9（8 条在 2026-12-07 18:00 定时推进轮交付，M4-1 归档迁出随本批次完成）；**质量门**：`pnpm test` 246 文件 / 4406 例通过，`capture:styles` 398 项 0 差异，`test:visual` 61 通过，`governance:check` / `docs:check` 全链通过，`check:audit-gate` 通过，安全告警 0 critical / high、`pnpm audit` 0 漏洞；CI `d0e46e86` 的 Test / Security / Deploy / TODO / CodeQL 全 success。
+- **Review Gate**：逐条 Pass；轮次 M1-1 R2 / M1-2 R2 / M2-1 + M2-2 R2（同批）/ M3-1 R1 / M3-2 R1 / M3-3 R2 / M3-4 R1；首轮 blocker 依次 2 / 2 / 2 / 0 / 0 / 2 / 0，共性原因 = 把「库内已有能力 / 既有取值口径」写成未核验断言（`Password` 强度表、`markdown-it` scheme 校验、`controlAttrs` 属性透传、`reject` 取值）。
+- **长期任务**：第 63 轮（2026-12-07）；第 62 轮登记的「hover / 选中混色在 9 个组件重复」已由 M3-1 交付并收敛，循证 `color-mix(...8%)` 命中 0 文件 / 0 处；条件触发 1 项维持。
+
+### 回扫口径（三段式）
+
+- **机检面**：`check:governance-records` / `check:planning-numbers` / `check:stage-counts` / `check:stage-progress` / `check:archive-index` / `check:archive-sections` / `check:archive-rg-counts` / `check:governance-counts` / `docs:check` / `governance:check` 全绿。
+- **人工面**：`todo.md`（无进行中阶段）/ `roadmap.md`（§1 当前态与 Phase 58 行、§5 窗口与压缩记录）/ `todo-archive.md`（Phase 58 入窗、Phase 53 迁出、索引行）/ `archive/index.md`（phase-53 行 + 迁移日志）/ `governance/index.md`（归档记录）/ `backlog.md`（§1.11 五候选 + §1.6 采样面候选）/ `recurring.md`（第 63 轮）/ `.session` 同批切换。
+- **未处理面**：历史治理记录中的时点陈述按既有边界不回改；Phase 53 深度归档块正文不改写（仅链接深度调整）。
+
+### 未覆盖边界
+
+- 不发布 `1.7.0`；`capture:styles` 采样面不含列表 / 菜单项底色（已登记 Backlog §1.6 候选）；M3-1 的浏览器验证只做计算样式与像素抽样，未做人工美观确认；真机、RTL、多语母语审校未覆盖。
+
+### 遗留与后续候选
+
+- `1.7.0` 发布窗口由用户决定（发布前须先跑 `check:audit-gate` 与安全门禁）；组件批次形态待用户确认（Backlog §1.11 五项候选）；`momei` 仍需补可选 peer `kernel`；下游 `caomei-todo` 文档仍写「手势上游非目标」。

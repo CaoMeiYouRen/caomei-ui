@@ -22,6 +22,19 @@ const modules = {
     ...import.meta.glob('../../../i18n/en-US/examples/**/*.vue'),
 } as Record<string, () => Promise<unknown>>
 
+/**
+ * glob 的键是相对当前文件的路径（`../../../examples/...`），注册表 key 是
+ * `examples/...` / `i18n/en-US/examples/...`；按后缀建立映射，避免前缀不一致
+ * 导致所有 demo 都命中「注册表中找不到该示例」。
+ */
+const moduleByKey = new Map<string, () => Promise<unknown>>()
+for (const [path, loader] of Object.entries(modules)) {
+    const match = /(?:^|\/)((?:i18n\/en-US\/)?examples\/.+\.vue)$/u.exec(path)
+    if (match) {
+        moduleByKey.set(match[1], loader)
+    }
+}
+
 const { lang } = useData()
 const mounted = ref(false)
 const params = ref(new URLSearchParams())
@@ -116,7 +129,7 @@ watch([demoKey, registryKeys], () => {
         error.value = copy.value.unknown
         return
     }
-    const loader = modules[`./${demoKey.value}`] as (() => Promise<{ default: unknown }>) | undefined
+    const loader = moduleByKey.get(demoKey.value) as (() => Promise<{ default: unknown }>) | undefined
     if (!loader) {
         error.value = copy.value.unknown
         return

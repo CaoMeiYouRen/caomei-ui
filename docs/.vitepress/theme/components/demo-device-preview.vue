@@ -57,27 +57,34 @@ function injectTriggers(): void {
     }
     const containers = Array.from(document.querySelectorAll('.vitepress-demo-plugin__container'))
     const demos = demosOfRoute()
-    const expected = Math.min(containers.length, demos.length)
-    if (expected === 0 || document.querySelectorAll(`[${MARKER}]`).length === expected) {
+    const pairs = containers.slice(0, demos.length).flatMap((container, index) => {
+        // 落在插件的按钮条内，避免绝对定位压住示例内容；找不到按钮条时跳过而不是悬浮覆盖。
+        const actionBar = container.querySelector<HTMLElement>('.vitepress-demo-plugin-description__handle-btn')
+        return actionBar ? [{ actionBar, demo: demos[index] }] : []
+    })
+    if (pairs.length === 0) {
+        removeTriggers()
+        return
+    }
+    // 路由切换后容器数量可能相同但 demo 不同：按 key 比对，避免复用旧按钮。
+    const currentKeys = Array.from(document.querySelectorAll(`[${MARKER}]`)).map((element) => element.getAttribute('data-demo-key'))
+    if (currentKeys.length === pairs.length && pairs.every((pair, index) => pair.demo.key === currentKeys[index])) {
         return
     }
     removeTriggers()
-    containers.forEach((container, index) => {
-        if (index >= demos.length) {
-            return
-        }
-        const demo = demos[index]
+    for (const { actionBar, demo } of pairs) {
         const button = document.createElement('button')
         button.type = 'button'
         button.setAttribute(MARKER, '')
+        button.setAttribute('data-demo-key', demo.key)
         button.className = 'demo-device-preview__trigger'
         button.textContent = copy.value.trigger
         button.setAttribute('aria-label', copy.value.trigger)
         button.addEventListener('click', () => {
             openDemo(demo.key)
         })
-        container.prepend(button)
-    })
+        actionBar.append(button)
+    }
 }
 
 function openDemo(key: string): void {
@@ -205,17 +212,18 @@ watch(isDark, () => {
 }
 
 .demo-device-preview__trigger {
-    position: absolute;
-    top: var(--caomei-space-2);
-    right: var(--caomei-space-2);
-    z-index: 20;
-    padding: 2px 8px;
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    margin-inline-start: var(--caomei-space-1);
+    padding: 0 var(--caomei-space-2);
     border: 1px solid var(--caomei-color-control-border);
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg);
     color: var(--caomei-color-text);
     font: inherit;
     font-size: var(--caomei-font-size-sm);
+    line-height: 1;
     cursor: pointer;
 }
 

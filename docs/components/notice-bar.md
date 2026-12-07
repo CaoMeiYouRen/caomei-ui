@@ -62,6 +62,6 @@
 
 - 根为 `width: 100%`，左右内边距对称，320 / 390 / 768 三档随容器收敛。
 - 操作区与关闭按钮 `flex-shrink: 0`，长内容优先换行而不是挤压按钮。
-- 触摸密度：放在 `data-density="touch"` 子树内，关闭按钮随命中区政策放大。
+- 触摸密度：放在 `data-density="touch"` 子树内时，字号 token 提升，关闭按钮的图标按 `1em` 随字号放大；不可见命中区固定取 `--caomei-hit-target-min`（24px），不随密度轴变化。
 
 <ComponentApi name="notice-bar" />

@@ -62,6 +62,6 @@ A persistent or dismissible short notice inside a page: semantic tone, icon, clo
 
 - The root is `width: 100%` with symmetric inline padding and follows the container at 320 / 390 / 768.
 - The action area and close button are `flex-shrink: 0`, so long content wraps instead of squeezing the buttons.
-- Touch density: inside a `data-density="touch"` subtree the close button scales with the hit-target policy.
+- Touch density: inside a `data-density="touch"` subtree the font-size token grows, so the close icon scales with it via `1em`; the invisible hit area stays at `--caomei-hit-target-min` (24px) and does not follow the density axis.
 
 <ComponentApi name="notice-bar" />

@@ -132,6 +132,7 @@ docs/
 - `/components/` 侧栏按 **8 个组件分组**组织，组间顺序固定为本节表格自上而下的顺序（不采用「按使用频率」等主观口径；新增分组须先在本节登记，登记位置即最终位置）；组内按**英文组件名字母序**排列。
 - 组内顺序的唯一依据是英文字母序——实现顺序、历史登记顺序、翻译先后均不参与定序；不设「同族微调」例外，如确需例外须先在本节登记为固定规则。
 - **已登记固定例外（同族相邻）**：`TimePicker` 紧随 `DatePicker`（2026-11-21 用户决策：时间 / 日期选择器同族相邻，按用途归入「选择器」并保持相邻）；除此之外仍按英文字母序。该例外同时约束中英侧栏、组件总览与画廊登记表，改动须先改本节。
+- **「移动端组件」分组判据（2026-12-07 用户决策）**：本组是**移动端优先**组件——设计以移动端效果为先，桌面端只做可用性与样式适配；其余 7 组均为**桌面优先**，移动端只做可用性与样式适配。判定看优先级落点：① 默认形态、尺寸与交互按移动场景设计（底部面板、吸底标签栏、路由页头与安全区、捏合、下拉、横滑、长按拖拽）；② 移动优先风格件（mobile-primary，不要求移动专属实现）：默认形态按移动场景设计（移动搜索、通知条），并以消费触摸密度 / 安全区 token 作为可观察落点（`SearchBar` / `NoticeBar`）。**通用容器与通用加载件按功能归组**（`List` / `InfiniteScroll` 归入「数据展示」），它们不是移动优先设计，不因「移动页面常用」进入本组。分组只决定归属，不表示已完成多尺寸验证；窄屏口径与逐项读数见[响应式设计 §3](./responsive.md) 与[移动端就绪矩阵](../guide/mobile-readiness.md)。判据变更须先改本节，再同步侧栏、总览与画廊登记表。
 - 中英两侧侧栏使用同一分组划分与同一组件顺序：中文条目标题形如 `Button 按钮`，英文为 `Button`；组件概览的列表列序遵循同一顺序，翻译侧同步约定见 §10。
 - 分组划分（含英文分组名）以本表为准，实现落在 `docs/.vitepress/config.ts` 的中英两处 sidebar；新增组件时先定分组、再按字母序落在组内正确位置，本节与实现两处同步。
 - 本节范围限于 8 个组件分组；同侧栏内新增的非组件分组位置按下列固定顺序登记，登记位置即最终位置：
@@ -147,12 +148,12 @@ docs/
 | 表单输入 | Form Inputs | Checkbox、CheckboxGroup、Editable、FileUpload、FloatLabel、Form、Input、InputGroup、InputNumber、InputOtp、Password、RadioGroup、Rating、Slider、Switch、TagsInput、Textarea、Transfer |
 | 选择器 | Selectors | AutoComplete、Calendar、Cascader、ColorPicker、Combobox、DatePicker、TimePicker、MultiSelect、Picker、Select、SelectButton、TagGroup、ToggleButton、TreeSelect |
 | 反馈与浮层 | Feedback & Overlays | Alert、ConfirmDialog、ContextMenu、Dialog、Drawer、HoverCard、Message、Popconfirm、Popover、Toast、Tooltip、Tour |
-| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、VirtualList、Watermark |
+| 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、InfiniteScroll、List、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、VirtualList、Watermark |
 | 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
-| 移动端组件 | Mobile Components | ActionSheet、DragSort、InfiniteScroll、List、NavBar、NoticeBar、PinchZoom、PullRefresh、SearchBar、SwipeAction、Tabbar |
+| 移动端组件 | Mobile Components | ActionSheet、DragSort、NavBar、NoticeBar、PinchZoom、PullRefresh、SearchBar、SwipeAction、Tabbar |
 | 高级组件 | Advanced | Chart、QRCode、RichTextEditor |
 
-> 分组映射与决策背景（用户决策：6 分组 + 组内字母序）见 [2026-09-16 新需求评估记录](./governance/2026-09-16-new-requirements-evaluation.md)（附录 A 为当时的决策快照）。**2026-09-30 用户决策追加「高级组件 / Advanced」**（承载外部依赖内核类组件；2026-11-30 起 QRCode 归入本组），置于原有 6 组之后、能力说明之前；**2026-11-30 用户决策新增「移动端组件 / Mobile Components」**（ActionSheet / NavBar / Tabbar），插在「导航与操作」与「高级组件」之间——原第 7 组顺延为第 8 组。组件分组总数因此为 8。
+> 分组映射与决策背景（用户决策：6 分组 + 组内字母序）见 [2026-09-16 新需求评估记录](./governance/2026-09-16-new-requirements-evaluation.md)（附录 A 为当时的决策快照）。**2026-09-30 用户决策追加「高级组件 / Advanced」**（承载外部依赖内核类组件；2026-11-30 起 QRCode 归入本组），置于原有 6 组之后、能力说明之前；**2026-11-30 用户决策新增「移动端组件 / Mobile Components」**（ActionSheet / NavBar / Tabbar），插在「导航与操作」与「高级组件」之间——原第 7 组顺延为第 8 组。组件分组总数因此为 8。**2026-12-07 用户决策**：按本节判据把 `List` / `InfiniteScroll` 移出移动组、归入「数据展示」，移动组收敛为 9 个成员。
 
 > **新增组件的登记面不止「§11 侧栏 / 组件总览页 / 画廊登记表」三项**：还有 [组件设计 §5](./components.md) 的组件清单（含「（已实现）」标记）。四项分别由 `docs:check:structure`（侧栏不变式）/ `check:components-overview`（总览页成员 ↔ §11）/ `check-showcase-registry`（画廊登记表）/ `check:design-catalog`（组件清单 §5 ↔ §11 成员集合与「（已实现）」标记，`governance:check` 链内）对账。**守卫边界**：`check:design-catalog` 只覆盖「§5 行 ↔ §11 成员」双向漂移；§11 新增的 Tier 1/2 组件不写入 §5（Tier 3 清单），该方向无机器可读映射，收口「新增组件」类条目时仍须人工确认 §5 是否应新增该行。
 

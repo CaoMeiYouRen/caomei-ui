@@ -288,6 +288,30 @@
         }
     },
     {
+        "name": "InfiniteScroll",
+        "group": {
+            "zh": "数据展示",
+            "en": "Data Display"
+        },
+        "example": "infinite-scroll/basic.vue",
+        "description": {
+            "zh": "滚动到底部自动加载下一页，支持加载中、加载完毕与失败重试。",
+            "en": "Loads the next page when the list reaches the bottom, with loading, finished and retry states."
+        }
+    },
+    {
+        "name": "List",
+        "group": {
+            "zh": "数据展示",
+            "en": "Data Display"
+        },
+        "example": "list/basic.vue",
+        "description": {
+            "zh": "列表容器：统一标题、加载与空态，子项由 Cell 或自定义行组成。",
+            "en": "A list container with a title, loading and empty states; rows are Cells or custom markup."
+        }
+    },
+    {
         "name": "ProgressBar",
         "group": {
             "zh": "数据展示",
@@ -369,30 +393,6 @@
         "description": {
             "zh": "可拖拽排序的列表：触屏长按 + 桌面原生拖拽，并内置上移 / 下移按钮作为键盘替代。",
             "en": "A sortable list with touch long-press and native desktop dragging, plus built-in move buttons as the keyboard alternative."
-        }
-    },
-    {
-        "name": "InfiniteScroll",
-        "group": {
-            "zh": "移动端组件",
-            "en": "Mobile Components"
-        },
-        "example": "infinite-scroll/basic.vue",
-        "description": {
-            "zh": "滚动到底部自动加载下一页，支持加载中、加载完毕与失败重试。",
-            "en": "Loads the next page when the list reaches the bottom, with loading, finished and retry states."
-        }
-    },
-    {
-        "name": "List",
-        "group": {
-            "zh": "移动端组件",
-            "en": "Mobile Components"
-        },
-        "example": "list/basic.vue",
-        "description": {
-            "zh": "列表容器：统一标题、加载与空态，子项由 Cell 或自定义行组成。",
-            "en": "A list container with a title, loading and empty states; rows are Cells or custom markup."
         }
     },
     {

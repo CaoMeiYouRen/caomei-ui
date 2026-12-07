@@ -6,6 +6,8 @@
 
 The library is **desktop-first**: the default form is the desktop form, and narrow screens are handled with `@media (width <= <breakpoint>)`.
 
+**Exception**: the [Mobile Components](/components/index#移动端组件) group is **mobile-first** — its default form targets mobile, and desktop only gets usability and styling adaptation. All other components follow the desktop-first rule above (criterion in [Documentation site §11](/design/documentation-site#_11-组件分区与排序)).
+
 | Tier | Literal | Meaning | Typical devices |
 | :--- | :--- | :--- | :--- |
 | sm | `640px` | Phone | 320 ~ 640px viewports |

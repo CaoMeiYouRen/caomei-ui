@@ -7,7 +7,7 @@
 - Rows = **registered matrix pages** (currently **102 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. The 11 pages added on 2026-12-03 (`picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) complete the matrix.
 - Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **70 rows** carry a §3 pattern (Source gives the number) and **32 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
+- Counts: **66 rows** carry a §3 pattern (Source gives the number) and **36 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
 - Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 102 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort). The two sets differ; see the note at the end.
 
 ## Matrix
@@ -49,7 +49,7 @@
 | `divider` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `drawer` | Inline min(90vw, size); block min(90vh, size) | same | same | Narrows by viewport ratio | — | §3 #2 |
 | `dropdown-menu` | Panel ≤ available width; long options ellipsized | same | content-driven (min-width 9rem) | Panel stays within available width | — | §3 #3 |
-| `drag-sort` | Width follows the container; move buttons do not shrink, handle compression is up to the slot content | same | same | Touch long-press starts dragging; keyboard uses the move buttons | Not measured separately | §3 #10 (gesture layer) |
+| `drag-sort` | Width follows the container; move buttons do not shrink, handle compression is up to the slot content | same | same | Touch long-press starts dragging; keyboard uses the move buttons | Not measured separately | No dedicated rule (gesture layer) |
 | `editable` | Inline flex, capped at 100%; preview text uses `overflow-wrap: anywhere` | same | same | Text wraps, no horizontal overflow | — | No dedicated rule |
 | `empty` | Title / description wrap, no horizontal overflow | same | same | Only padding tightens | — | §3 #21 |
 | `file-upload` | File name min-width:0 + ellipsis | same | same | Long text ellipsized | — | §3 #13 |
@@ -57,7 +57,7 @@
 | `form` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
 | `hover-card` | Panel max-width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
 | `image` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `infinite-scroll` | Sentinel triggers loading when it enters the viewport; the status area follows the content | same | same | Does not own scrolling: the consumer provides the scroll container | Not measured separately | §3 #10 (outside the gesture layer) |
+| `infinite-scroll` | Sentinel triggers loading when it enters the viewport; the status area follows the content | same | same | Does not own scrolling: the consumer provides the scroll container | Not measured separately | No dedicated rule (does not own the gesture layer) |
 | `list` | Follows the container | same | same | No dedicated narrow rule: width follows the container; rows are Cells or custom markup | Not measured separately | No dedicated rule |
 | `input` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14 / #16 |
 | `input-group` | Width 100%, follows the container; no max-width | same | same | Follows the container | — | §3 #14（口径 · §3 未逐条登记） |
@@ -78,7 +78,7 @@
 | `popover` | Panel max-width = min(20rem, available width), scrollable | same | same | Portal panel converges to available width | — | §3 #23 |
 | `progress-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `progress-spinner` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `pull-refresh` | Root is the scroll container; pull distance is clamped to `max` | same | same | Leaves native scrolling alone unless at the top; `overscroll-behavior-y: contain` | Not measured separately | §3 #10 (gesture layer) |
+| `pull-refresh` | Root is the scroll container; pull distance is clamped to `max` | same | same | Leaves native scrolling alone unless at the top; `overscroll-behavior-y: contain` | Not measured separately | No dedicated rule (gesture layer) |
 | `search-bar` | follows the container | same | same | No dedicated narrow rule: the input row uses `min-width: 0` and the cancel button keeps its content width | Not measured separately | No dedicated rule |
 | `qrcode` | Fixed size (160px by default via `size`), does not scale with the viewport | same | same | Fixed-size element; position and spacing follow the container | Overflows when larger than the container; constrain it on the consumer side | §3 #15 |
 | `radio-group` | Block-level flex; width follows the container, options laid out by content | same | same | Follows the container; the optional button group wraps (`row wrap`) | — | §3 #14 / #16（口径 · §3 未逐条登记） |
@@ -95,7 +95,7 @@
 | `statistic` | Width follows the container; the value wraps via `overflow-wrap: anywhere` | same | same | Long values wrap instead of overflowing | — | §3 #15 |
 | `stepper` | Compresses with the container (no auto direction) | same | equal-width horizontal | Consumer switches to vertical | No automatic direction change; degrades in very narrow containers (not fixed for now, see Backlog §1.5) | §3 #10 |
 | `sticky` | Width follows the container; `position: sticky` is bounded by its containing block | same | same | No dedicated narrow-screen rule; the offset comes from `--caomei-sticky-offset` and width is unchanged | Not measured separately | No dedicated rule |
-| `swipe-action` | Content follows the horizontal gesture; action width comes from the content | same | same | Vertical scrolling wins: an axis rejection hands control back to the page; keyboard focus opens the side | Not measured separately | §3 #10 (gesture layer) |
+| `swipe-action` | Content follows the horizontal gesture; action width comes from the content | same | same | Vertical scrolling wins: an axis rejection hands control back to the page; keyboard focus opens the side | Not measured separately | No dedicated rule (gesture layer) |
 | `switch` | Fixed 40×22 visual box with a ≥24×24 hit area | same | same | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
 | `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `tabs` | List scrolls horizontally | same | single line | Horizontal scroll | — | §3 #12 |
@@ -119,7 +119,7 @@
 
 ## Known gaps and usage advice
 
-- The 32 rows without a dedicated rule: readability for container-driven and inline-block rows depends on your container, while fixed rows depend on the viewport, so self-test the key pages at 320.
+- The 36 rows without a dedicated rule: readability for container-driven and inline-block rows depends on your container, while fixed rows depend on the viewport, so self-test the key pages at 320.
 - The former 7 "source rule, not in §3" registration gaps were back-filled into §3 on 2026-11-23: `transfer` (#22), `popover` / `popconfirm` / `tooltip` (#23), `cascader` (#24), `time-picker` (#25) and `descriptions` (#26); the Source column now points at pattern numbers. Adding a component page from now on requires updating this table, and §3 when that component has a dedicated behaviour.
 - Intentional inner scrolling: ButtonGroup / SplitButton / Tabs / DataTable (container scrolls horizontally, members are never clipped).
 - Consumer responsibilities: DataTable card layout, full-screen Dialog, Stepper direction change, over-long option widths.

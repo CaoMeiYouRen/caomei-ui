@@ -85,6 +85,8 @@
 - [DataView 数据视图](./data-view)：数据视图用同一组数据在列表与网格两种布局间切换：`layout` 决定渲染 `list` 还是 `grid` 插槽，条目结构与网格列数由插槽内容自行定义。自建实现，不依赖 Reka UI。
 - [Descriptions 描述列表](./descriptions)：描述列表以标签 / 内容成对展示只读字段，支持列数、跨列、带边框与水平 / 垂直布局。
 - [Empty 空态](./empty)：页面或区块级空态，提供图标 / 图片、标题、说明与操作区；容器内空态由 DataView 承担。
+- [InfiniteScroll 无限滚动](./infinite-scroll)：哨兵进入视口时触发加载，`loading` / `finished` / `error` 三态与失败重试；不接管滚动容器，可与虚拟列表组合。
+- [List 列表](./list)：列表容器，统一标题、加载态与空态；子项由 `Cell` 或自定义行组成，不接管分页与滚动。
 - [Paginator 分页](./paginator)：分页用于在数据分片间切换，基于 Reka UI Pagination 封装。
 - [ProgressBar 进度条](./progress-bar)：进度条用于展示确定的进度值或不确定的等待状态，基于 Reka UI Progress 封装，与 ProgressSpinner 同源。
 - [ProgressSpinner 加载指示](./progress-spinner)：加载指示器用于表示正在进行的异步操作，基于 Reka UI Progress 封装（不确定进度）。
@@ -114,8 +116,6 @@
 
 - [ActionSheet 操作面板](./action-sheet)：从底部弹出的操作列表，以 Drawer 的底部抽屉组合实现；支持分组、危险项、取消项与选择后关闭。
 - [DragSort 拖拽排序](./drag-sort)：可拖拽排序的列表，触屏长按 + 桌面原生拖拽，内置自动滚动与上移 / 下移按钮作为键盘替代。
-- [InfiniteScroll 无限滚动](./infinite-scroll)：哨兵进入视口时触发加载，`loading` / `finished` / `error` 三态与失败重试；不接管滚动容器，可与虚拟列表组合。
-- [List 列表](./list)：列表容器，统一标题、加载态与空态；子项由 `Cell` 或自定义行组成，不接管分页与滚动。
 - [NavBar 导航栏](./nav-bar)：路由级页头，左侧返回、中间标题、右侧操作，可选吸顶与安全区；不接 vue-router，`back` 事件交给使用方。
 - [NoticeBar 通告条](./notice-bar)：页面内常驻或可关闭的短通知，支持语义色调、图标、关闭与操作区；不承担 live region 反馈。
 - [PinchZoom 图片缩放](./pinch-zoom)：移动端图片查看器，双指捏合、放大后拖动、双击放大 / 复位，带缩放按钮与键盘兜底；只处理手势与倍数，不接管路由与相册。

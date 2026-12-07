@@ -17,7 +17,7 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
-| DataTable 分页区间文案 + 受控排序第三次点击清除 | `caomei-auth` 下游反馈（2026-12-06 读取） | 现有分页器无「x 到 y 共 n 条」区间文案；受控排序不支持第三次点击清除。**触发条件 = 下游再次提出或排期窗口**；`manualSorting` / 容器插槽 / 选择列宽 / 列 `minWidth` 已登记当前阶段 | 3 | 2 | 延后 |
+| DataTable 分页区间文案 + 受控排序第三次点击清除 | `caomei-auth` 下游反馈（2026-12-06 读取） | 现有分页器无「x 到 y 共 n 条」区间文案；受控排序不支持第三次点击清除。**触发条件 = 下游再次提出或排期窗口** | 3 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -62,6 +62,10 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
+| 安全基线低风险项（SEC-B03 ~ B05） | 安全基线审计（2026-12-06）：href 类组件协议白名单、Actions 钉 SHA、demo `preset` 白名单；均低风险、可在维护窗口收敛 | 3 | 2 | 延后 |
+| `ws` 升级（GHSA-37g9-w4hg-h9qr） | `pnpm audit`（2026-12-07）：dev 链 `happy-dom` / `nuxt` devtools → `ws` 8.22.x，`pnpm audit` 1 high；修复 = `ws: ^8.23.0` 覆盖并重锁 | 5 | 5 | 首排 |
+| `.env` 忽略规则补齐（SEC-B01） | 安全基线审计（2026-12-06）：`.gitignore` 仅 `*.local` 兜住 `.env.local`，`git check-ignore .env` 未忽略，与「禁提交 `.env`」红线不一致。修复 = 补 `.env` / `.env.*` + `!.env.example` | 5 | 4 | 首排 |
+| 富文本预览信任边界说明（SEC-B02） | 安全基线审计（2026-12-06）：`md-editor-v3` 默认 `html:false`，残余面为 mermaid / katex / echarts 预览与 iframe 白名单；需在组件页写明信任边界与下游消毒责任 | 4 | 3 | 排期 |
 | 文档站多版本托管 | 历史版本站点 / 版本切换器。**触发条件：同时维护 ≥2 个对外版本，或下游按版本 pin 并要求旧版文档**。**2026-09-22 用户裁定 D1-B**：因「文档站与工作区源码强绑定」的架构约束暂不启动，形态与多源核对见[形态再评估](../design/governance/2026-09-22-docs-versioning-reevaluation.md) | 2 | 1 | 延后 |
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
@@ -70,7 +74,6 @@
 | `typescript` 7 升级（阻塞：工具链 API） | 来源：同上评估（2026-11-13）；当前 **6.0.3**，目标 **7.0.2**。实测 npm 包根导出仅 `version` / `unstable/*`，`createProgram`、`sys` 缺失；`vue-tsc` 3.3.14 入口依赖 `ts.run` / `ts.sys`。**2026-12-04 复核**：[TS 7.0 发布说明](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)明确「Vue / MDX / Astro / Svelte 等内嵌语言工作流暂不能使用 TS 7」（7.0 不带程序化 API，计划随 7.1 提供）；`typescript-eslint` 8.74.0 peer 仍为 `>=4.8.4 <6.1.0`，其「Support TypeScript 7.0」请求（[#13196](https://github.com/typescript-eslint/typescript-eslint/issues/13196)）于 2026-11-14 以 NOT_PLANNED 关闭，TS 7.1 仅经 `projectService.EXPERIMENTAL_backend='tsgo'` 实验后端支持（要求 `@typescript/native` ≥7.1.0-dev）；`vue-tsc` 官方兼容路径仍是第三方 `typescript-native-bridge`（TS 6.0.3 fork + cgo 桥，个人维护；TS 7 安装 20 个平台二进制包）。许可证仍 Apache-2.0。**触发条件 = `typescript-eslint` 解除 `<6.1.0` 上限且 `vue-tsc` 原生支持 TS 7 程序化 API**（或本仓裁定采用 bridge 方案并完成全量验证）；不设时间点，不做试运行分支（side-by-side `tsc` 不覆盖 `.vue`，双编译器维护成本高于收益） | 3 | 2 | 延后 |
 | dev 形态 hydration 守护 | 来源：Phase 32 M2-2（[M2-2 记录](../design/governance/2026-11-13-phase32-m2-2-home-hydration.md) §5 第 3 条）——生产构建的 Vue 静默修补使告警恒为 0，dev 真机对照为一次性流程。候选 = 把 dev 形态对照固化为命令（或常驻用例）。**触发条件 = 首页结构 / 主题层新增客户端状态，或再次出现 hydration 可疑反馈** | 3 | 2 | 延后 |
 | `semantic-release` 26 升级（阻塞：稳定版回归） | 来源：2026-11-27 12:00 巡检评估；当前 **25.0.9**，目标 **26.0.1**。v26 要求 Node ≥ 26.13，改用 npm CLI 12 与 `@semantic-release/core` beta 引擎（26.0.1 实际仍依赖 `@semantic-release/core@1.0.0-beta.x` 及配套 beta 插件）。**2026-12-04 复核**：latest 仍为 26.0.1（26.0.2 只有 beta.1）；影响 `extends` 的 [#4351](https://github.com/semantic-release/semantic-release/issues/4351)（共享配置插件被默认插件覆盖）仍 open（2026-12-02 更新），另有 [#4372](https://github.com/semantic-release/semantic-release/issues/4372)（`isBranchUpToDate` 把 `fix/master` 等后缀分支误判为同分支）、[#4371](https://github.com/semantic-release/semantic-release/issues/4371)（配置文件 `ci: false` 被忽略）；npm 12 另含 `allow-git` 默认收紧、`npm publish --json` 输出变更等破坏项。当前配置 `extends` + 本地插件全集依赖 pnpm 严格布局下的解析，正落在 #4351 影响面。许可证仍 MIT。**触发条件 = 26.0.2 进入 stable 且经过一个 26.0.x patch 周期**，届时走分支升级并在发布窗口前用 dry-run 验证 OIDC 发布；评分依据：重要 3 = 发布链维护性收益、无功能收益；紧急 2 = 无硬时点 | 3 | 2 | 延后 |
-| `commitizen` 5 升级（低风险，待窗口） | 来源：2026-12-04 12:00 巡检评估；当前 **4.3.2**，目标 **5.0.2**。v5 仅要求 Node `^22.23.5 \|\| ^24.22.3 \|\| >=26.13.1`（本地与 CI 均 26.13.1，满足），破坏面为 Node 下限与 ESM-only 依赖，**适配器 API 未变**——`.czrc` 指向的 `cz-conventional-changelog-cmyr`（peer `commitizen >=4`）可继续使用；许可证仍 MIT。升级时需同步 `package.json` 的 `engines.node`（`>=22` 与上游区间不一致，按上游区间声明或注明「只抬下限」的宽松策略）。**触发条件 = 下一次工具链维护窗口，单独 PR**（不阻塞发布）；评分依据：重要 1 = 仅开发体验与供应链维护性；紧急 1 = 无硬时点 | 1 | 1 | 延后 |
 | `conventional-changelog` `!` 补丁撤回 | 来源：issue #73 研判。**触发条件 = 升级 preset 后其 parser `headerPattern` 原生识别 `type(scope)!:`，且 `pnpm exec vitest run scripts/release/generate-changelog.test.mjs` 与 `pnpm changelog` 通过**；动作 = 删除 `generate-changelog.mjs` 的 `headerPattern` 覆盖，复跑定向测试并核对 `CHANGELOG.md` diff | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）

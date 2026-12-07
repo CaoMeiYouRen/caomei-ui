@@ -22,6 +22,7 @@
 | `accessor` | `string \| (row) => unknown` | 取值字段名（支持 `a.b` 点号嵌套）或函数 |
 | `cell` | `(context) => VNodeChild` | 自定义单元格内容，`context` 含 `row` / `value` / `index`；同名列插槽存在时被其覆盖 |
 | `width` | `string` | 列宽，如 `120px` / `20%`；百分比不驱动截断与提示，见「长文本截断与提示」 |
+| `minWidth` | `string \| number` | 列最小宽度（数字按 `px`），同时作用于表头与单元格，并参与冻结列吸边偏移（仅 `px` 值参与偏移计算，其余形态只作用于渲染宽度） |
 | `align` | `'left' \| 'center' \| 'right'` | 水平对齐，默认 `left` |
 | `sortable` | `boolean` | 该列是否可排序（表头渲染为排序按钮） |
 | `sortFn` | `'alphanumeric' \| 'text' \| 'basic'` | 排序函数，默认 `alphanumeric` |
@@ -58,6 +59,8 @@
 ## 排序
 
 `sortable` 列点击表头即可排序（首次升序，可用 `sortDescFirst` 改为首次降序）。传入 `sortField` + `sortOrder` 进入**受控排序**并在变化时抛出 `sort` 事件；运行时传入或移除 `sortField` 会在受控与自持之间切换，受控时需在 `sort` 事件中回写 `sortField` / `sortOrder`。非受控时同样抛出 `sort`（供观察，排序状态由组件自持）。
+
+需要由服务端排序时传 `manualSorting`：组件不再对 `data` 本地重排，点击表头只更新排序状态并抛出 `sort`（多列模式另抛 `update:multiSortMeta`），由调用方按排序参数取数并回传已排序的 `data`。它与 `lazy`（服务端分页）相互独立：`lazy` 只接管分页，服务端排序需显式开启 `manualSorting`。
 
 排序键按「升 → 降 → 移除」循环：对已排序的列，第三击会把排序移除（`sort` 载荷的 `sortOrder` 为空字符串）。
 
@@ -146,7 +149,7 @@
 
 ## 行选择
 
-`selectionMode` 为 `multiple` / `single` 时首列渲染选择框；用 `v-model:selection` 双向绑定（`multiple` 为数组，`single` 为单行或 `null`）。`multiple` 模式表头提供全选框，作用域由 `selectAllScope` 决定：
+`selectionMode` 为 `multiple` / `single` 时首列渲染选择框；用 `v-model:selection` 双向绑定（`multiple` 为数组，`single` 为单行或 `null`）。选择列宽度用 `selectionColumnWidth`（数字按 `px`，字符串原样作为 CSS 长度），等价于覆盖 `--caomei-data-table-selection-column-width`，缺省保持 `1%`。`multiple` 模式表头提供全选框，作用域由 `selectAllScope` 决定：
 
 - **`page`（默认）**：只作用于**当前页**。客户端分页下切换页面不会清除其它页已选行，表头状态（全选 / 半选）也只反映当前页；未启用分页时等同于全选整表。默认值与既有行为逐项一致。
 - **`all`**：作用于当前 `data` 的**全部行**（客户端分页下即整表）。表头状态按整表计算，点击一次选中全部数据行，再点一次全部取消。
@@ -161,6 +164,15 @@
 
 <demo
     vue="../examples/data-table/selection.vue"
+    ssg="true"
+/>
+
+## 表头 / 表尾插槽
+
+表格容器内提供 `#header`（表格上方）与 `#footer`（表格下方）两个落点，用于放标题、工具栏或汇总信息；它们位于横向滚动容器内，宽度等于滚动可视区（不随表格内容宽度延伸），横向滚动后右侧可能留白。未提供插槽时不渲染对应容器，DOM 与不传插槽时一致。
+
+<demo
+    vue="../examples/data-table/header-footer.vue"
     ssg="true"
 />
 
@@ -283,7 +295,7 @@
 
 ## 冻结列
 
-`frozen` 支持 `'left'` / `'right'`，使列在横向滚动时吸边。吸边偏移按冻结列声明的 px `width` 累计（非 px 或未声明按 150px 估算），请为冻结列显式设置 px `width`，并建议每侧不超过一列。存在冻结列时表格会按 px 宽度之和设置 `min-width` 以保证可横向滚动；同侧多列时按末端累计偏移。
+`frozen` 支持 `'left'` / `'right'`，使列在横向滚动时吸边。吸边偏移按冻结列的生效宽度累计：声明 px `width` 与 `minWidth`（px）取大，非 px 或未声明按 150px 估算；`minWidth` 为 rem / % 等非 px 形态时只影响渲染宽度、不参与偏移，请为冻结列显式设置 px `width`，并建议每侧不超过一列。存在冻结列时表格会按 px 宽度之和设置 `min-width` 以保证可横向滚动；同侧多列时按末端累计偏移。
 
 > 冻结列需要不透明背景：行背景默认值由 `transparent` 调整为 `--caomei-color-bg`，悬浮 / 选中态以该色为底混合；如需透明行背景，请覆盖 `--caomei-data-table-row-bg` 并自行确保吸边单元格不透视。
 
@@ -321,7 +333,7 @@
 - `data` 为浅响应：更新时请替换数组引用（`data.value = [...]`），原地 `push` / `splice` 不会触发重新渲染。
 - `multiSortMeta` / `selection` / `expandedRows` / `expandedRowGroups` 同为浅响应：受控回写时请替换数组引用（原地增删不会触发重新渲染）。
 - `key` 与 `accessor` 使用字符串字段名，不做字段级类型校验；需要类型安全取值时用 `accessor` 函数。
-- 当前已支持列定义与列插槽、排序（含多列排序）、行分组、行展开、行选择、分页、冻结列与加载态。
+- 当前已支持列定义与列插槽、排序（含多列排序）、行分组、行展开、行选择、分页、冻结列、加载态与表级 `#header` / `#footer` 插槽。
 
 ## 长文本截断与提示
 
@@ -352,7 +364,7 @@
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `--caomei-data-table-border` | `--caomei-color-border` | 单元格分隔线颜色 |
+| `--caomei-data-table-border` | `--caomei-color-border` | 单元格 / 表头分隔线颜色 |
 | `--caomei-data-table-head-bg` | `--caomei-color-bg-elevated` | 表头背景色 |
 | `--caomei-data-table-row-bg` | `--caomei-color-bg` | 行背景色 |
 | `--caomei-data-table-striped-bg` | `--caomei-color-bg-elevated` | 斑马纹背景色 |
@@ -360,8 +372,9 @@
 | `--caomei-data-table-selected-bg` | 主色 8% 混合 | 选中行背景色 |
 | `--caomei-data-table-group-bg` | `--caomei-color-bg-elevated` | 分组标题行背景色 |
 | `--caomei-data-table-expansion-bg` | `--caomei-color-bg-elevated` | 行展开区背景色 |
-| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | 表头 / 单元格 / 分组标题 / 展开区 / 空态的块级内边距 |
-| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | 表头 / 单元格 / 分组标题 / 展开区 / 空态的行内内边距 |
+| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | 表头 / 单元格 / 分组标题 / 展开区 / 空态 / 表级 header-footer 的块级内边距 |
+| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | 表头 / 单元格 / 分组标题 / 展开区 / 空态 / 表级 header-footer 的行内内边距 |
+| `--caomei-data-table-toolbar-gap` | `--caomei-space-2` | 表级 header / footer 内部子项的间距 |
 | `--caomei-data-table-selection-column-width` | `1%` | 选择列宽度（表头与数据行） |
 | `--caomei-data-table-selection-cell-padding-inline` | `--caomei-space-2` | 选择列行内内边距 |
 | `--caomei-data-table-pagination-justify` | `flex-end` | 分页容器主轴对齐（PrimeVue 默认居中，可设为 `center`） |
@@ -381,7 +394,7 @@
 | `<Column field="x" :header="…">` | `columns` 数组中的 `{ key: 'x', header: … }`（`key` 兼作默认取值字段） |
 | `<template #body="{ data }">` / `#body="slotProps"` | `<template #cell-{key}="{ row, value, index }">`（`data` 对应 `row`，`slotProps.data` 同理） |
 | 列级 `<template #header>` | `<template #header-{key}="{ column }">` |
-| 表级 `<template #header>` / `#footer` | 无表级 header / footer 插槽；标题改用 `caption`，操作区放在表格容器外 |
+| 表级 `<template #header>` / `#footer` | `#header` / `#footer`（表格容器内，表格上 / 下方）；标题仍可用 `caption` |
 | `frozen` + `align-frozen="left" \| "right"` | `frozen: 'left' \| 'right'`（单个字段同时表达是否冻结与停靠方向） |
 | `<Column selection-mode="multiple" />` | 表格级 `selectionMode="multiple"`；选择列固定渲染在首列，宽度与内边距可用 `--caomei-data-table-selection-column-width` / `-selection-cell-padding-inline` 配置 |
 | 表头全选作用域（客户端分页） | 默认 `page` = **当前页**（跨页选择保留）；`selectAllScope="all"` = 当前 `data` 全部行；PrimeVue 的客户端分页表头全选作用于整表 |
@@ -400,6 +413,7 @@
 | `#expansion="slotProps"` | `#expansion="{ data, index }"`（`data` 语义对齐；`index` 为显示序号，与 `#cell-{key}` 的数据源索引不同） |
 | `@row-expand` / `@row-collapse` | `@row-expand` / `@row-collapse`；载荷 `{ originalEvent, data }`，`data` 为该行数据 |
 | `sortMode="multiple"` + `v-model:multiSortMeta` | 同名；`field` 只接受列 key（PrimeVue 允许字段函数）、`order` 为 `1 \| 0 \| -1` |
+| 服务端排序（自行取数） | `manualSorting`（默认 `false`）+ `sortField` / `sort`；开启后不本地重排，行序由 `data` 决定（本库 `lazy` 只管分页，排序需单独开启 `manualSorting`） |
 | `:default-sort-order="-1"` | `sortDescFirst`（**表格级**布尔量；PrimeVue 为列级 / 表格级数值，本库不提供列级） |
 > `removableSort` | **未提供开关**；本库排序键固定按「升 → 降 → 移除」循环（与单列排序一致） |
 

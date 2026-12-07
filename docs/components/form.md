@@ -4,7 +4,7 @@
 
 ## 基础用法
 
-`FormItem` 的默认插槽作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`，把需要的键绑定到内部字段组件即可：
+`FormItem` 的默认插槽作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`，把需要的键绑定到内部字段组件即可：
 
 <demo
     vue="../examples/form/basic.vue"
@@ -36,6 +36,10 @@
 | `aria-labelledby` | 可见标签的 id；无 `label` 时为 `undefined` |
 | `aria-describedby` | 实际渲染的 hint / error 的 id 列表；二者都缺省时为 `undefined` |
 | `invalid` | 受控 `invalid` / 本地校验失败 / 服务端错误任一成立时为 `true` |
+| `required` | 原样透传 `required`，便于在控件上绑定 `required` |
+| `aria-required` | 必填时为 `'true'`，否则为 `undefined`；组件不自动写入内部控件 |
+
+> 用 `...aria` 透传时请显式摘除 `required` / `aria-required`（如 `{id, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}` 或逐项绑定）：`required` 落到原生输入会触发浏览器校验并阻止 `submit` 事件，`aria-required` 才会按需生效。
 
 ## Form 属性
 
@@ -54,7 +58,7 @@
 | `label` | `string` | — | 可见标签文本；提供时生成 `aria-labelledby` 目标 |
 | `hint` | `string` | — | 辅助提示文本，经 `aria-describedby` 关联 |
 | `error` | `string` | — | 受控错误文本；非空即失败，优先级最高 |
-| `required` | `boolean` | `false` | 仅渲染可见必填标记，不注入控件语义 |
+| `required` | `boolean` | `false` | 渲染可见必填标记，并通过插槽作用域交给使用方绑定，不注入控件语义 |
 | `invalid` | `boolean` | `false` | 强制失败态（可只标红不显示文案） |
 | `modelValue` | `unknown` | — | **只读**值通道：把字段当前值交给 `validate` 与表单值集；不会 emit `update:modelValue` |
 | `validate` | `(value, values) => string \| string[] \| null \| undefined \| void \| Promise<…>` | — | 字段校验函数；返回文案即失败、返回空值即通过 |
@@ -134,9 +138,9 @@
 
 ## 必填与标签
 
-- `required` **只渲染可见星号**（`aria-hidden`），不会向控件注入 `required` / `aria-required`；必填语义由使用方按字段族绑定（例如 Input / Textarea 的原生 `required`，Checkbox / CheckboxGroup / RadioGroup / Switch 的 `required` prop），或直接交给 `validate`。
+- `required` **只渲染可见星号**（`aria-hidden`），不会自动向控件注入 `required` / `aria-required`；插槽作用域同时提供 `required` 与 `aria-required` 供使用方显式绑定（例如 Input / Textarea 的原生 `required`，Checkbox / CheckboxGroup / RadioGroup / Switch 的 `required` prop），或直接交给 `validate`。
 - `FormItem` 渲染 `<span id>` 作为可见标签，统一通过 `aria-labelledby` 关联，不渲染 `<label for>`：组型控件的根不是 labelable 元素，统一方案避免无效 `for`。
-- 需要「点击标签聚焦控件」时，可改用 `FloatLabel`，或为单控件自绘 `<label for>` 并给 `FormItem` 传入同一个显式 `id`（注意 InputNumber / TagsInput 的 `id` 落在字段根，不适用于该方式）。
+- 点击可见标签会按 `resolveControl()` 的查找顺序聚焦内部控件，可用 `:label-focus="false"` 关闭（静态属性写法会得到字符串 `"false"`，不可关闭）；仅转移焦点，不改变 `aria-labelledby` 与键盘语义；无可用控件或控件禁用时点击无效果，Checkbox / Switch / Radio 字段只聚焦、不改变选中态。需要更强关联时也可改用 `FloatLabel` 或自绘 `<label for>`（注意 InputNumber / TagsInput 的 `id` 落在字段根，不适用于该方式）。
 - hint / error 都只在实际渲染时进入 `aria-describedby`，不会产生悬空引用。
 
 ## 与 FloatLabel 的关系

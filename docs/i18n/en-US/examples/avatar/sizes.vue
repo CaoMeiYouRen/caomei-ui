@@ -25,6 +25,11 @@ const portrait = withBase('/demo/avatar.svg')
                 alt="Large avatar"
                 size="lg"
             />
+            <CaomeiAvatar
+                :src="portrait"
+                alt="Extra large avatar"
+                size="xlarge"
+            />
         </div>
         <div class="demo-row">
             <CaomeiAvatar

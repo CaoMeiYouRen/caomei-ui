@@ -667,6 +667,105 @@ describe('CaomeiDataTable 列插槽', () => {
     })
 })
 
+describe('CaomeiDataTable 表头 / 表尾插槽', () => {
+    it('未提供插槽时不渲染容器，DOM 与现状一致', () => {
+        const wrapper = mount(DataTable, {
+            props: { data: baseData, columns: baseColumns },
+        })
+
+        expect(wrapper.find('.caomei-data-table__header').exists()).toBe(false)
+        expect(wrapper.find('.caomei-data-table__footer').exists()).toBe(false)
+        expect(wrapper.find('.caomei-data-table').element.firstElementChild?.className).toContain(
+            'caomei-data-table__table',
+        )
+    })
+
+    it('分页器存在时表尾位于表格与分页器之间', () => {
+        const wrapper = mount(DataTable, {
+            props: { data: baseData, columns: baseColumns, paginator: true, rows: 1 },
+            slots: { footer: '<span>汇总</span>' },
+        })
+
+        const children = [...wrapper.find('.caomei-data-table').element.children].map(
+            (node) => (node as HTMLElement).className,
+        )
+        expect(children[0]).toContain('caomei-data-table__table')
+        expect(children[1]).toContain('caomei-data-table__footer')
+        expect(children[2]).toContain('caomei-data-table__pagination')
+    })
+
+    it('提供插槽时分别渲染在表格上方与下方', () => {
+        const wrapper = mount(DataTable, {
+            props: { data: baseData, columns: baseColumns },
+            slots: {
+                header: '<span class="probe-header">工具栏</span>',
+                footer: '<span class="probe-footer">汇总</span>',
+            },
+        })
+
+        const children = [...wrapper.find('.caomei-data-table').element.children].map(
+            (node) => (node as HTMLElement).className,
+        )
+        expect(children[0]).toContain('caomei-data-table__header')
+        expect(children[1]).toContain('caomei-data-table__table')
+        expect(children[2]).toContain('caomei-data-table__footer')
+        expect(wrapper.find('.probe-header').text()).toBe('工具栏')
+        expect(wrapper.find('.probe-footer').text()).toBe('汇总')
+    })
+})
+
+describe('CaomeiDataTable 选择列宽度', () => {
+    it('数字按 px 下发 CSS 变量', () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: 64,
+            },
+        })
+
+        const style = wrapper.find('.caomei-data-table').attributes('style') ?? ''
+        expect(style).toContain('--caomei-data-table-selection-column-width: 64px')
+    })
+
+    it('与 scrollable / scrollHeight 的内联样式合并', () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: 48,
+                scrollable: true,
+                scrollHeight: 200,
+            },
+        })
+
+        const style = wrapper.find('.caomei-data-table').attributes('style') ?? ''
+        expect(style).toContain('--caomei-data-table-selection-column-width: 48px')
+        expect(style).toContain('max-height: 200px')
+    })
+
+    it('字符串原样下发，缺省不写内联变量', () => {
+        const custom = mount(DataTable, {
+            props: {
+                data: baseData,
+                columns: baseColumns,
+                selectionMode: 'multiple',
+                selectionColumnWidth: '3rem',
+            },
+        })
+        expect(custom.find('.caomei-data-table').attributes('style')).toContain(
+            '--caomei-data-table-selection-column-width: 3rem',
+        )
+
+        const fallback = mount(DataTable, {
+            props: { data: baseData, columns: baseColumns, selectionMode: 'multiple' },
+        })
+        expect(fallback.find('.caomei-data-table').attributes('style')).toBeUndefined()
+    })
+})
+
 describe('CaomeiDataTable 列宽拖拽手柄', () => {
     it('默认不渲染手柄', () => {
         const wrapper = mount(DataTable, { props: { data: baseData, columns: baseColumns } })

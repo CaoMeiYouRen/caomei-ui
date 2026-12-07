@@ -23,7 +23,7 @@ function onSubmit(): void {
                 :error="error"
                 required
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="name"

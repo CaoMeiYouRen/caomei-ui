@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<FormItemProps>(), {
     id: undefined,
     name: undefined,
     label: '',
+    labelFocus: true,
     hint: '',
     error: '',
     required: false,
@@ -26,8 +27,8 @@ const props = withDefaults(defineProps<FormItemProps>(), {
 
 defineSlots<{
     /**
-     * 字段内容；作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`
-     * @en Field content; the scope provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid`
+     * 字段内容；作用域提供 `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`
+     * @en Field content; the scope provides `id` / `name` / `aria-labelledby` / `aria-describedby` / `invalid` / `required` / `aria-required`
      */
     default?: (props: FormItemSlotProps) => unknown
 }>()
@@ -92,6 +93,8 @@ const slotProps = computed<FormItemSlotProps>(() => ({
     'aria-labelledby': props.label ? labelId.value : undefined,
     'aria-describedby': describedBy.value,
     invalid: isInvalid.value,
+    required: props.required,
+    'aria-required': props.required ? 'true' : undefined,
 }))
 
 const validationMode = computed(() => props.validationMode ?? formContext?.validationMode() ?? 'onSubmit')
@@ -194,6 +197,14 @@ const CONTROL_SELECTORS = [
 ]
 /** 兜底按钮：排除 hit-target（清除 / 删除类破坏性按钮） */
 const FALLBACK_BUTTON_SELECTOR = 'button:not([disabled]):not(.caomei-hit-target)'
+
+/** 点击可见标签聚焦控件；只做焦点转移，不改变键盘 / ARIA 语义（标签本身仍不可聚焦） */
+function onLabelClick(): void {
+    if (!props.labelFocus) {
+        return
+    }
+    resolveControl()?.focus()
+}
 
 function resolveControl(): HTMLElement | null {
     const root = itemRef.value
@@ -307,6 +318,8 @@ onBeforeUnmount(() => {
             v-if="label"
             :id="labelId"
             class="caomei-form-item__label"
+            :class="{'caomei-form-item__label--clickable': labelFocus}"
+            @click="onLabelClick"
         >
             {{ label }}
             <span
@@ -353,6 +366,10 @@ onBeforeUnmount(() => {
     font-size: var(--caomei-form-item-label-font-size, var(--caomei-font-size-sm));
     font-weight: 500;
     line-height: 1.4;
+}
+
+.caomei-form-item__label--clickable {
+    cursor: pointer;
 }
 
 .caomei-form-item__required {

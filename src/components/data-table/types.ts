@@ -123,6 +123,12 @@ export interface DataTableColumn<T> {
     cell?: (context: DataTableCellContext<T>) => VNodeChild
     /** 列宽，如 '120px' / '20%' */
     width?: string
+    /**
+     * 列最小宽度；数字按 `px`，字符串原样作为 CSS 长度。同时作用于表头与单元格，并参与冻结列吸边偏移
+     * @en Minimum column width; a number means `px`, a string is used as a CSS length. Applied to the
+     * header and body cells and counted in the frozen-column offsets
+     */
+    minWidth?: string | number
     /** 水平对齐，默认 left */
     align?: DataTableAlign
     /** 该列是否可排序 */
@@ -276,6 +282,14 @@ export interface DataTableProps<T> {
      */
     sortDescFirst?: boolean
     /**
+     * 手动排序：为 `true` 时组件不再对 `data` 本地重排，排序状态仍通过 `sort` / `update:multiSortMeta`
+     * 抛出，由调用方按服务端排序结果回传数据（对照 PrimeVue 的 `lazy` + `sortField` 语义），默认 `false`
+     * @en Manual sorting: when `true` the component no longer reorders `data` locally; the sort state is
+     * still emitted through `sort` / `update:multiSortMeta` and the caller supplies rows already sorted
+     * by the server (PrimeVue's `lazy` + `sortField` semantics). Defaults to `false`
+     */
+    manualSorting?: boolean
+    /**
      * 加载态；显示加载行并标注 aria-busy
      * @en Loading state; shows a loading row and sets aria-busy
      */
@@ -290,6 +304,13 @@ export interface DataTableProps<T> {
      * @en Row selection mode; when provided a selection column is rendered first
      */
     selectionMode?: DataTableSelectionMode
+    /**
+     * 选择列宽度；数字按 `px`，字符串原样作为 CSS 长度，等价于在容器上覆盖
+     * `--caomei-data-table-selection-column-width`。缺省保持内置 `1%`
+     * @en Selection column width; a number means `px`, a string is used as a CSS length. Equivalent
+     * to overriding `--caomei-data-table-selection-column-width` on the container. Defaults to `1%`
+     */
+    selectionColumnWidth?: string | number
     /**
      * 全选框可访问名，默认取当前语言的「全选」
      * @en Accessible name of the select-all checkbox; defaults to the current locale's "Select all"

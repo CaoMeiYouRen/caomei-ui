@@ -393,6 +393,10 @@
         "source": "docs/components/data-table.md"
       },
       {
+        "key": "examples/data-table/header-footer.vue",
+        "source": "docs/components/data-table.md"
+      },
+      {
         "key": "examples/data-table/density.vue",
         "source": "docs/components/data-table.md"
       },
@@ -1846,6 +1850,10 @@
       },
       {
         "key": "i18n/en-US/examples/data-table/selection.vue",
+        "source": "docs/i18n/en-US/components/data-table.md"
+      },
+      {
+        "key": "i18n/en-US/examples/data-table/header-footer.vue",
         "source": "docs/i18n/en-US/components/data-table.md"
       },
       {

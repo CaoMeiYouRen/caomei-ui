@@ -24,8 +24,10 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
     striped: false,
     sortField: undefined,
     sortOrder: 'asc',
+    manualSorting: false,
     loading: false,
     selectionMode: undefined,
+    selectionColumnWidth: undefined,
     selection: undefined,
     paginator: false,
     rows: 10,
@@ -70,6 +72,10 @@ defineSlots<{
     groupheader?: (props: DataTableRowGroupSlotProps<T>) => unknown
     /** 行展开区内容；仅在提供该插槽时渲染展开行 */
     expansion?: (props: DataTableExpansionSlotProps<T>) => unknown
+    /** 表格容器内、表格上方的工具区；未提供时不渲染容器 */
+    header?: () => unknown
+    /** 表格容器内、表格下方的汇总区；未提供时不渲染容器 */
+    footer?: () => unknown
 }>()
 
 const slots = useSlots()
@@ -149,9 +155,14 @@ const resizeStep = computed(() => {
     return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : DEFAULT_RESIZE_STEP
 })
 
+/** 列级下限：全局最小列宽与列定义最小宽度取大 */
+function columnResizeFloor(key: string): number {
+    return Math.max(resizeMinWidth.value, columnMinWidthPx(key) ?? 0)
+}
+
 /** 手柄的 ARIA 当前值：按最小列宽夹取，保证 `valuemin ≤ valuenow` 的合法区间 */
 function resizeHandleValue(key: string): number {
-    return Math.max(resizeMinWidth.value, currentColumnWidth(key))
+    return Math.max(columnResizeFloor(key), currentColumnWidth(key))
 }
 
 /** 当前列宽：与渲染同源（受控 / 内部值 → 列定义 `px` → 估算），避免 tanstack 默认 `size` 失真 */
@@ -170,7 +181,7 @@ function writeColumnWidth(next: Record<string, number>): void {
 
 /** 应用列宽并返回实际生效值（按最小列宽夹取） */
 function setColumnWidth(key: string, width: number): number {
-    const applied = Math.max(resizeMinWidth.value, Math.round(width))
+    const applied = Math.max(columnResizeFloor(key), Math.round(width))
     writeColumnWidth({ ...effectiveSizing.value, [key]: applied })
     return applied
 }
@@ -451,6 +462,21 @@ const effectivePageSize = computed(() =>
     props.paginator || props.lazy ? props.rows : Number.MAX_SAFE_INTEGER,
 )
 
+/** 选择列宽度以 CSS 变量下发，保持既有样式与特异性不变 */
+const rootStyle = computed<CSSProperties | undefined>(() => {
+    const width = props.selectionColumnWidth
+    const widthValue = typeof width === 'number'
+        ? (Number.isFinite(width) && width > 0 ? `${width}px` : undefined)
+        : width?.trim() || undefined
+    const widthVar = widthValue
+        ? ({ '--caomei-data-table-selection-column-width': widthValue } as CSSProperties)
+        : undefined
+    if (!widthVar) {
+        return scrollStyle.value
+    }
+    return { ...scrollStyle.value, ...widthVar }
+})
+
 const paginationState = computed<PaginationState>(() => ({
     pageIndex: Math.max((props.page ?? 1) - 1, 0),
     pageSize: effectivePageSize.value,
@@ -596,6 +622,7 @@ const table = useTable({
     enableRowSelection: Boolean(props.selectionMode),
     enableMultiRowSelection: props.selectionMode === 'multiple',
     manualPagination: computed(() => props.lazy),
+    manualSorting: computed(() => props.manualSorting),
     /*
       未提供时显式镜像上游默认（`!manualPagination`）：Boolean prop 的缺省会被 Vue 转成 `false`
       （故在 withDefaults 中声明 `undefined`），而 vue-table 的选项合并会丢弃 `undefined`，
@@ -919,6 +946,30 @@ function definitionColumnWidth(key: string): number {
     return Number.isFinite(parsed) ? parsed : DEFAULT_PINNED_WIDTH
 }
 
+/** 列定义最小宽度：数字归一到 px，字符串原样；非法值忽略 */
+function resolvedColumnMinWidth(key: string): string | undefined {
+    const value = columnMap.value.get(key)?.minWidth
+    if (typeof value === 'number') {
+        return Number.isFinite(value) && value > 0 ? `${value}px` : undefined
+    }
+    return value?.trim() || undefined
+}
+
+/** 最小宽度的像素值（仅 `px` 参与吸边偏移计算，其余形态交给浏览器） */
+function columnMinWidthPx(key: string): number | undefined {
+    const value = resolvedColumnMinWidth(key)
+    if (!value?.endsWith('px')) {
+        return undefined
+    }
+    const parsed = Number.parseFloat(value)
+    return Number.isFinite(parsed) ? parsed : undefined
+}
+
+/** 参与冻结列偏移的生效宽度：声明宽度与最小宽度取大 */
+function effectiveColumnWidth(key: string): number {
+    return Math.max(columnWidth(key), columnMinWidthPx(key) ?? 0)
+}
+
 function columnWidth(key: string): number {
     const sized = sizingOverrides.value.get(key)
     if (sized !== undefined) {
@@ -937,13 +988,13 @@ function pinnedStyle(key: string): CSSProperties | undefined {
     let offset = 0
     if (side === 'start') {
         for (let i = 0; i < index; i++) {
-            offset += columnWidth(keys[i])
+            offset += effectiveColumnWidth(keys[i])
         }
         return { left: `${offset}px` }
     }
     // `end` 侧视觉顺序与 DOM 相反：从末端累计，保证末尾列贴最右
     for (let i = keys.length - 1; i > index; i--) {
-        offset += columnWidth(keys[i])
+        offset += effectiveColumnWidth(keys[i])
     }
     return { right: `${offset}px` }
 }
@@ -958,8 +1009,13 @@ function pinnedStyle(key: string): CSSProperties | undefined {
 const ABSOLUTE_LENGTH = /^\d+(?:\.\d+)?(?:px|rem|em|ch|ex|cm|mm|in|pt|pc)$/
 
 function truncateWidth(key: string): string | undefined {
+    // 截断只由绝对长度 `width` 触发（百分比 / 缺省保持换行）；minWidth 仅在其上放宽上限
     const width = resolvedColumnWidth(key)?.trim()
-    return width && ABSOLUTE_LENGTH.test(width) ? width : undefined
+    if (!width || !ABSOLUTE_LENGTH.test(width)) {
+        return undefined
+    }
+    const minWidth = resolvedColumnMinWidth(key)?.trim()
+    return minWidth && ABSOLUTE_LENGTH.test(minWidth) ? `max(${width}, ${minWidth})` : width
 }
 
 /** 文本盒的类名：带列宽上限的列才加截断配方，避免把默认单元格静默改成单行 */
@@ -985,19 +1041,29 @@ function textStyle(key: string): CSSProperties | undefined {
 function columnStyle(key: string): CSSProperties | undefined {
     const def = columnMap.value.get(key)
     const pinned = pinnedStyle(key)
-    if (!def && !pinned) {
+    const minWidth = resolvedColumnMinWidth(key)
+    if (!def && !pinned && !minWidth) {
         return undefined
     }
-    return { ...def?.headerStyle, width: resolvedColumnWidth(key), ...pinned }
+    const style: CSSProperties = { ...def?.headerStyle, width: resolvedColumnWidth(key), ...pinned }
+    if (minWidth) {
+        style.minWidth = minWidth
+    }
+    return style
 }
 
 function cellStyle(key: string): CSSProperties | undefined {
     const bodyStyle = columnMap.value.get(key)?.bodyStyle
     const pinned = pinnedStyle(key)
-    if (!bodyStyle && !pinned) {
+    const minWidth = resolvedColumnMinWidth(key)
+    if (!bodyStyle && !pinned && !minWidth) {
         return undefined
     }
-    return { ...bodyStyle, ...pinned }
+    const style: CSSProperties = { ...bodyStyle, ...pinned }
+    if (minWidth) {
+        style.minWidth = minWidth
+    }
+    return style
 }
 
 function isSortable(key: string): boolean {
@@ -1261,11 +1327,14 @@ function setPageSize(rows: number): void {
         class="caomei-data-table"
         :class="rootClass"
         tabindex="0"
-        :style="scrollStyle"
+        :style="rootStyle"
         :role="caption ? 'group' : undefined"
         :aria-label="caption || undefined"
         :aria-busy="loading || undefined"
     >
+        <div v-if="$slots.header" class="caomei-data-table__header">
+            <slot name="header" />
+        </div>
         <table
             class="caomei-data-table__table"
             :style="tableMinWidth ? {minWidth: tableMinWidth} : undefined"
@@ -1360,7 +1429,7 @@ function setPageSize(rows: number): void {
                             role="separator"
                             aria-orientation="vertical"
                             :aria-label="locale.table.columnResize.replace('{column}', headerTitle(header.column.id))"
-                            :aria-valuemin="resizeMinWidth"
+                            :aria-valuemin="columnResizeFloor(header.column.id)"
                             aria-valuemax="2000"
                             :aria-valuenow="resizeHandleValue(header.column.id)"
                             tabindex="0"
@@ -1514,6 +1583,9 @@ function setPageSize(rows: number): void {
                 </template>
             </tbody>
         </table>
+        <div v-if="$slots.footer" class="caomei-data-table__footer">
+            <slot name="footer" />
+        </div>
         <div v-if="paginator" class="caomei-data-table__pagination">
             <CaomeiPaginator
                 :page="currentPagination.pageIndex + 1"
@@ -1558,6 +1630,14 @@ function setPageSize(rows: number): void {
     padding: var(--caomei-space-2) 0;
     color: var(--caomei-color-text-muted);
     text-align: left;
+}
+
+.caomei-data-table__header,
+.caomei-data-table__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--caomei-data-table-toolbar-gap, var(--caomei-space-2));
+    padding: var(--caomei-data-table-cell-padding-block, var(--caomei-space-2)) var(--caomei-data-table-cell-padding-inline, var(--caomei-space-3));
 }
 
 .caomei-data-table__th,

@@ -33,6 +33,7 @@ const SAMPLE_SECTIONS = [
     { id: 'ds-back-top-button', name: 'back-top' },
     { id: 'ds-time-picker', name: 'time-picker' },
     { id: 'ds-rating', name: 'rating' },
+    { id: 'ds-virtual-list', name: 'virtual-list' },
 ] as const
 
 /**
@@ -42,7 +43,7 @@ const SAMPLE_SECTIONS = [
 const FONT_PATH_SECTIONS = ['ds-font-latin', 'ds-font-latin-input', 'ds-font-mixed'] as const
 
 /** 受检面下界守卫：登记表被静默收窄即失败。 */
-const MIN_SECTIONS = 16
+const MIN_SECTIONS = 17
 
 /**
  * 会渲染 `value` 文本的 input 类型。`hidden` / `checkbox` / `radio` / `range` / `color` /
@@ -88,6 +89,7 @@ const NEGATIVE_CONTROL_CSS = [
     '#ds-back-top-button { padding: 24px !important; }',
     '#ds-time-picker { padding: 24px !important; }',
     '#ds-rating { padding: 24px !important; }',
+    '#ds-virtual-list { padding: 24px !important; }',
 ].join('\n')
 
 /**

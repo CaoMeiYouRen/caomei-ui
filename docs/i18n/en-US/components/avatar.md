@@ -4,7 +4,7 @@ An avatar shows the image of a user or entity, and displays fallback content whe
 
 ## Basic usage
 
-Provide the image via `src` and the alternative text via `alt`; fallback content is shown when `src` is missing or loading fails.
+Provide the image via `src` and the alternative text via `alt`; fallback content is shown when `src` is missing or loading fails. `loading` / `decoding` / `crossorigin` / `referrerpolicy` are forwarded to the inner `<img>`; the root element is unaffected.
 
 <demo
     vue="../examples/avatar/basic.vue"
@@ -13,20 +13,20 @@ Provide the image via `src` and the alternative text via `alt`; fallback content
 
 ## Sizes and shapes
 
-Switch the size with `size` (`sm` / `md` / `lg`) and the shape with `shape` (`circle` / `square`).
+Switch the size with `size` (`sm` / `md` / `lg` / `xlarge`) and the shape with `shape` (`circle` / `square`).
 
 <demo
     vue="../examples/avatar/sizes.vue"
     ssg="true"
 />
 
-The three steps are `sm` 24 / 12px, `md` 32 / 14px (default) and `lg` 40 / 16px for edge length / font size; **this library has no `xl` step**. The mapping to PrimeVue (default Aura preset) is not one-to-one — for larger sizes override `--caomei-avatar-size` (see "Style customization") instead of adding a step:
+The four steps are `sm` 24 / 12px, `md` 32 / 14px (default), `lg` 40 / 16px and `xlarge` 64 / 20px for edge length / font size. The mapping to PrimeVue (default Aura preset) is not one-to-one — for other sizes override `--caomei-avatar-size` (see "Style customization"):
 
 | PrimeVue `size` | PrimeVue edge length | This library |
 | --- | --- | --- |
 | `normal` (default) | `2rem` (32px) | `size="md"` (default) |
 | `large` | `3rem` (48px) | No built-in step: `--caomei-avatar-size: 48px` |
-| `xlarge` | `4rem` (64px) | No built-in step: `--caomei-avatar-size: 64px` |
+| `xlarge` | `4rem` (64px) | `size="xlarge"` |
 
 > Edge lengths above convert `rem` at a 16px root font size; the PrimeVue values come from its default preset (Aura). This library's `sm` (24px) has no PrimeVue counterpart.
 
@@ -52,11 +52,11 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 | Variable | Default | Description |
 |------|------|------|
-| `--caomei-avatar-size` | from the `size` step | Avatar edge length (sm 24 / md 32 / lg 40) |
+| `--caomei-avatar-size` | from the `size` step | Avatar edge length (sm 24 / md 32 / lg 40 / xlarge 64) |
 | `--caomei-avatar-radius` | `999px` | Border radius (`--caomei-radius-md` when `shape="square"`) |
 | `--caomei-avatar-bg` | `--caomei-color-bg-elevated` | Fallback background color |
 | `--caomei-avatar-color` | `--caomei-color-text-muted` | Fallback text color |
-| `--caomei-avatar-font-size` | from the `size` step | Fallback font size (sm 12 / md 14 / lg 16) |
+| `--caomei-avatar-font-size` | from the `size` step | Fallback font size (sm 12 / md 14 / lg 16 / xlarge 20) |
 
 ```css
 .caomei-avatar {
@@ -75,7 +75,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `image` | `src` |
 | `label` | `fallback` (falls back to the first letter of `alt`, uppercased) |
 | `icon` (string icon class) | Not implemented: use the `#fallback` slot with `@lucide/vue` |
-| `size` (`normal` / `large` / `xlarge`) | `size` (`sm` / `md` / `lg`) |
+| `size` (`normal` / `large` / `xlarge`) | `size` (`sm` / `md` / `lg` / `xlarge`; `xlarge` matches PrimeVue, the 48px `large` step still uses the CSS variable) |
 | `shape` (`square` / `circle`) | Same names (`circle` / `square`) |
 | `aria-label` / `aria-labelledby` | Forwarded as-is; use `alt` for the image alternative text |
 
@@ -85,7 +85,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 ## Mobile
 
-- At 320 / 390 / 768 the same: the avatar is a fixed-size box (`--caomei-avatar-size`, 24 / 32 / 40px by the `size` tier) that does not scale with the viewport (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- At 320 / 390 / 768 the same: the avatar is a fixed-size box (`--caomei-avatar-size`, 24 / 32 / 40px by the `sm` / `md` / `lg` tier, 64px for `xlarge`) that does not scale with the viewport (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
 - There is no narrow-screen rule of its own: position, spacing and cropping come from the consumer's container, and `shape` / `fit` behave the same at all three widths.
 - Touch target: the avatar itself is not interactive; the hit area comes from the outer element (list item, Cell, button), and `data-density="touch"` does not change its size.
 

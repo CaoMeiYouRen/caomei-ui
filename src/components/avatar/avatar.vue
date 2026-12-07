@@ -61,6 +61,10 @@ const rootClass = computed(() => [
             class="caomei-avatar__image"
             :src="src"
             :alt="alt"
+            :loading="loading"
+            :decoding="decoding"
+            :cross-origin="crossorigin"
+            :referrer-policy="referrerpolicy"
         />
         <AvatarFallback
             :delay-ms="resolvedDelayMs"
@@ -114,6 +118,11 @@ const rootClass = computed(() => [
 :where(.caomei-avatar--lg) {
     --caomei-avatar-size: 40px;
     --caomei-avatar-font-size: 16px;
+}
+
+:where(.caomei-avatar--xlarge) {
+    --caomei-avatar-size: 64px;
+    --caomei-avatar-font-size: 20px;
 }
 
 :where(.caomei-avatar--square) {

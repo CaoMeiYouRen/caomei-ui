@@ -77,7 +77,7 @@
 
 - **DataTable**：`manualSorting` 默认 `false`，既有 `lazy` 行为不变；`#header` / `#footer` 不提供时无 DOM 变化；`selectionColumnWidth` 默认维持 `1%`；`minWidth` 缺省不设。均为新增契约，无删除 / 重命名 / required 收紧。
 - **Avatar**：`xlarge` 为新增档位；图片 attrs 从根节点迁到内部 `<img>` 只影响显式传入这些 attrs 的调用方（预期行为修正，需在发布说明标注）。
-- **FormItem**：`required` / `aria-required` 为新增 slot props；label 点击聚焦默认开启，属行为增强，提供 `labelFocus=false` 关闭。下游若已有自定义 label 交互，需在升级时检查。
+- **FormItem**：`required` / `aria-required` 为新增 slot props；label 点击聚焦默认开启，属行为增强，提供 `:label-focus="false"` 关闭（静态字符串属性不可关闭）。下游若已有自定义 label 交互，需在升级时检查。
 - **依赖**：仅 dev 侧 `commitizen` 与 overrides；运行时依赖不变；公共 API 无破坏性变更。
 - **发布**：本轮不发布，下游可在下一次版本发布后回收 workaround（如 `caomei-auth` 的按钮行高 / DataTable 中性 accessor、`momei` 的 Avatar 包装与 `manualSorting` 分支）。
 

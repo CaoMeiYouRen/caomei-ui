@@ -233,12 +233,16 @@ describe('CaomeiFormItem', () => {
         expect(Object.keys(scope ?? {}).sort()).toEqual([
             'aria-describedby',
             'aria-labelledby',
+            'aria-required',
             'id',
             'invalid',
             'name',
+            'required',
         ])
         expect(scope?.name).toBe('name')
         expect(scope?.invalid).toBe(true)
+        expect(scope?.required).toBe(true)
+        expect(scope?.['aria-required']).toBe('true')
         expect(scope?.['aria-labelledby']).toBeTruthy()
         expect(scope?.['aria-describedby']).toContain(' ')
         expect(wrapper.get('.caomei-form-item__label').text()).toContain('名称')
@@ -247,6 +251,67 @@ describe('CaomeiFormItem', () => {
         expect(wrapper.get('.caomei-form-item__error').text()).toBe('名称不能为空')
         expect(wrapper.get('.caomei-form-item__error').attributes('role')).toBe('alert')
         expect(wrapper.get('.caomei-form-item').classes()).toContain('caomei-form-item--invalid')
+    })
+
+    it('点击可见标签聚焦内部控件', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: { label: '名称' },
+            slots: { default: (slotProps: FormItemSlotProps) => h('input', { id: slotProps.id }) },
+            attachTo: document.body,
+        })
+        const input = wrapper.get('input').element
+
+        await wrapper.get('.caomei-form-item__label').trigger('click')
+
+        expect(document.activeElement).toBe(input)
+        expect(wrapper.get('.caomei-form-item__label').classes()).toContain(
+            'caomei-form-item__label--clickable',
+        )
+    })
+
+    it('labelFocus 为 false 时点击标签不聚焦也不显示手型', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: { label: '名称', labelFocus: false },
+            slots: { default: (slotProps: FormItemSlotProps) => h('input', { id: slotProps.id }) },
+            attachTo: document.body,
+        })
+        const input = wrapper.get('input').element as HTMLInputElement
+        input.blur()
+
+        await wrapper.get('.caomei-form-item__label').trigger('click')
+
+        expect(document.activeElement).not.toBe(input)
+        expect(wrapper.get('.caomei-form-item__label').classes()).not.toContain(
+            'caomei-form-item__label--clickable',
+        )
+    })
+
+    it('required 不会自动注入到内部控件', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: { required: true, label: '名称' },
+            slots: { default: (slotProps: FormItemSlotProps) => h('input', { id: slotProps.id }) },
+        })
+        await nextTick()
+
+        const input = wrapper.get('input')
+        expect(input.attributes('required')).toBeUndefined()
+        expect(input.attributes('aria-required')).toBeUndefined()
+    })
+
+    it('非必填时 required 为 false 且不提供 aria-required', async () => {
+        let scope: FormItemSlotProps | undefined
+        mount(CaomeiFormItem, {
+            slots: {
+                default: (slotProps: FormItemSlotProps) => {
+                    scope = slotProps
+                    return h('input')
+                },
+            },
+        })
+        await nextTick()
+
+        expect(scope?.required).toBe(false)
+        expect(scope?.['aria-required']).toBeUndefined()
     })
 
     it('error 非空时即使 invalid 为 false 也按失败态处理', async () => {

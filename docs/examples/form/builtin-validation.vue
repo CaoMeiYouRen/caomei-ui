@@ -46,7 +46,7 @@ function onSubmit(): void {
                 :validate="validateName"
                 required
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="name"
@@ -62,7 +62,7 @@ function onSubmit(): void {
                 name="password"
                 :model-value="password"
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="password"
@@ -80,7 +80,7 @@ function onSubmit(): void {
                 :model-value="confirm"
                 :validate="validateConfirm"
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="confirm"
@@ -97,7 +97,7 @@ function onSubmit(): void {
                 hint="提交后由服务端回填错误；再次输入即自动清除"
                 :model-value="email"
             >
-                <template #default="{id, name: fieldName, invalid, ...aria}">
+                <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
                     <CaomeiInput
                         :id="id"
                         v-model="email"

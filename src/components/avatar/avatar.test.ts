@@ -86,6 +86,34 @@ describe('CaomeiAvatar', () => {
         expect(image.attributes('role')).toBe('img')
     })
 
+    it('图片加载相关属性透传到内部 img，根节点不受影响', () => {
+        const wrapper = mount(CaomeiAvatar, {
+            props: {
+                src: 'https://example.com/a.png',
+                alt: '头像',
+                loading: 'lazy',
+                decoding: 'async',
+                crossorigin: 'anonymous',
+                referrerpolicy: 'no-referrer',
+                class: 'custom',
+            },
+        })
+
+        const image = wrapper.get('.caomei-avatar__image')
+        expect(image.attributes('loading')).toBe('lazy')
+        expect(image.attributes('decoding')).toBe('async')
+        expect(image.attributes('crossorigin')).toBe('anonymous')
+        expect(image.attributes('referrerpolicy')).toBe('no-referrer')
+        // Reka 以 props 驱动预加载，二者必须同时进入加载判定
+        expect(lastImage().crossOrigin).toBe('anonymous')
+        expect(lastImage().referrerPolicy).toBe('no-referrer')
+        const root = getRoot(wrapper)
+        expect(root.classes()).toContain('custom')
+        for (const attr of ['loading', 'decoding', 'crossorigin', 'referrerpolicy']) {
+            expect(root.attributes(attr)).toBeUndefined()
+        }
+    })
+
     it('无 src 时不渲染图片', () => {
         const wrapper = mount(CaomeiAvatar, { props: { alt: '头像' } })
 
@@ -207,7 +235,7 @@ describe('CaomeiAvatar', () => {
         expect(wrapper.get('.caomei-avatar__fallback').text()).toBe('A')
     })
 
-    it.each(['sm', 'md', 'lg'] as const)('应用尺寸类 %s', (size) => {
+    it.each(['sm', 'md', 'lg', 'xlarge'] as const)('应用尺寸类 %s', (size) => {
         const wrapper = mount(CaomeiAvatar, { props: { size } })
 
         expect(getRoot(wrapper).classes()).toContain(`caomei-avatar--${size}`)

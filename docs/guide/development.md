@@ -3,6 +3,7 @@
 ## 环境要求
 
 - Node.js >= 22.22.2（stylelint 18 起；CI 使用 `lts/*`）
+- `pnpm commit` 使用的 commitizen 要求 `^22.23.5 || ^24.22.3 || >=26.13.1`（仅本地交互式提交；CI 不调用）
 - pnpm（版本以根 `package.json` 的 `packageManager` 为准）
 
 ## 初始化

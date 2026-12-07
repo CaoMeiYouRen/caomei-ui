@@ -22,6 +22,7 @@ Common `DataTableColumn` fields:
 | `accessor` | `string \| (row) => unknown` | Value field name (dot-path nesting supported) or function |
 | `cell` | `(context) => VNodeChild` | Custom cell content; `context` contains `row` / `value` / `index`; overridden by a same-named column slot when present |
 | `width` | `string` | Column width, e.g. `120px` / `20%`; percentages do not drive truncation or tooltips — see "Truncation and tooltip" |
+| `minWidth` | `string \| number` | Minimum column width (a number means `px`), applied to header and cells and counted in the frozen-column offsets (only `px` values affect the offset math; other forms only widen the rendered column) |
 | `align` | `'left' \| 'center' \| 'right'` | Horizontal alignment, defaults to `left` |
 | `sortable` | `boolean` | Whether the column is sortable (header renders a sort button) |
 | `sortFn` | `'alphanumeric' \| 'text' \| 'basic'` | Sort function, defaults to `alphanumeric` |
@@ -58,6 +59,8 @@ Besides the `cell` function in a column definition, you can customize cells and 
 ## Sorting
 
 Click the header of a `sortable` column to sort (ascending first; set `sortDescFirst` to sort descending first). Pass `sortField` + `sortOrder` for **controlled sorting** and listen to the `sort` event; write the new value back from that event. Adding or removing `sortField` at runtime switches between controlled and component-managed modes; when uncontrolled the `sort` event is still emitted for observation.
+
+For server-side sorting pass `manualSorting`: the component no longer reorders `data` locally — clicking a header only updates the sort state and emits `sort` (plus `update:multiSortMeta` in multi-column mode), and the caller fetches rows with the new sort and passes the already-sorted `data` back. It is independent of `lazy` (server-side pagination): `lazy` only covers pagination, so server-side sorting needs `manualSorting` explicitly.
 
 Sort keys cycle through "asc → desc → removed": a third click on a sorted column removes the sorting (the `sort` payload then carries an empty `sortOrder`).
 
@@ -146,7 +149,7 @@ Mark a column with `expander: true` and that column's body cells render an **exp
 
 ## Row selection
 
-When `selectionMode` is `multiple` or `single`, a selection column is rendered first; bind it with `v-model:selection` (an array for `multiple`, a single row or `null` for `single`). In `multiple` mode the header provides a select-all checkbox whose scope is set by `selectAllScope`:
+When `selectionMode` is `multiple` or `single`, a selection column is rendered first; bind it with `v-model:selection` (an array for `multiple`, a single row or `null` for `single`). Set its width with `selectionColumnWidth` (a number means `px`, a string is used as a CSS length); it is equivalent to overriding `--caomei-data-table-selection-column-width` and defaults to `1%`. In `multiple` mode the header provides a select-all checkbox whose scope is set by `selectAllScope`:
 
 - **`page` (default)**: applies to the **current page only**. With client-side pagination, moving between pages keeps selections made on other pages, and the header state (all / partial) reflects the current page only; without pagination it behaves like selecting the whole table. The default matches the existing behavior item by item.
 - **`all`**: applies to **every row in the current `data`** (the whole table under client-side pagination). The header state is computed over the whole table; one click selects every data row, the next clears them all.
@@ -161,6 +164,15 @@ Under `lazy`, pass an explicit `rowKey` (the default page-local index cannot ide
 
 <demo
     vue="../examples/data-table/selection.vue"
+    ssg="true"
+/>
+
+## Header / footer slots
+
+The table container exposes a `#header` spot above the table and a `#footer` spot below it, for a title, toolbar or summary; both sit inside the horizontal scroll container and span its visible width (they do not extend with the table content, so space can remain on the right after horizontal scrolling). When a slot is not provided its container is not rendered, so the DOM matches a table without slots.
+
+<demo
+    vue="../examples/data-table/header-footer.vue"
     ssg="true"
 />
 
@@ -283,7 +295,7 @@ With `scrollable`, the table's root container is capped at `scrollHeight` and be
 
 ## Frozen columns
 
-`frozen` accepts `'left'` / `'right'` to stick a column to the edge while scrolling horizontally. Offsets accumulate from the declared px `width` of frozen columns (non-px or missing widths fall back to 150px), so set an explicit px `width`; one frozen column per side is recommended. When frozen columns exist the table gets a `min-width` equal to the sum of px widths so it can scroll; multiple columns on the same side accumulate from the far end.
+`frozen` accepts `'left'` / `'right'` to stick a column to the edge while scrolling horizontally. Offsets accumulate from each frozen column's effective width: the larger of its declared px `width` and its px `minWidth`, falling back to 150px for non-px or missing widths; a rem / % `minWidth` only widens the rendered column and does not affect the offset, so set an explicit px `width`; one frozen column per side is recommended. When frozen columns exist the table gets a `min-width` equal to the sum of px widths so it can scroll; multiple columns on the same side accumulate from the far end.
 
 > Frozen columns need an opaque background: the row background default changed from `transparent` to `--caomei-color-bg`, and hover / selected states mix on top of it; override `--caomei-data-table-row-bg` if you need transparency, and make sure pinned cells stay opaque.
 
@@ -352,7 +364,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 | Variable | Default | Description |
 |------|------|------|
-| `--caomei-data-table-border` | `--caomei-color-border` | Cell divider color |
+| `--caomei-data-table-border` | `--caomei-color-border` | Cell / header divider color |
 | `--caomei-data-table-head-bg` | `--caomei-color-bg-elevated` | Header background color |
 | `--caomei-data-table-row-bg` | `--caomei-color-bg` | Row background color |
 | `--caomei-data-table-striped-bg` | `--caomei-color-bg-elevated` | Striped row background color |
@@ -360,8 +372,9 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-data-table-selected-bg` | 8% primary color mix | Selected row background color |
 | `--caomei-data-table-group-bg` | `--caomei-color-bg-elevated` | Group header row background color |
 | `--caomei-data-table-expansion-bg` | `--caomei-color-bg-elevated` | Row expansion area background color |
-| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | Block padding of the header / cells / group row / expansion row / empty state |
-| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | Inline padding of the header / cells / group row / expansion row / empty state |
+| `--caomei-data-table-cell-padding-block` | `--caomei-space-2` | Block padding of the header / cells / group row / expansion row / empty state / table-level header-footer |
+| `--caomei-data-table-cell-padding-inline` | `--caomei-space-3` | Inline padding of the header / cells / group row / expansion row / empty state / table-level header-footer |
+| `--caomei-data-table-toolbar-gap` | `--caomei-space-2` | Gap between items inside the table-level header / footer |
 | `--caomei-data-table-selection-column-width` | `1%` | Selection column width (header and data rows) |
 | `--caomei-data-table-selection-cell-padding-inline` | `--caomei-space-2` | Selection cell inline padding |
 | `--caomei-data-table-pagination-justify` | `flex-end` | Pagination container main-axis alignment (PrimeVue centers it by default; set to `center` to match) |
@@ -381,7 +394,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `<Column field="x" :header="…">` | An entry in the `columns` array: `{ key: 'x', header: … }` (`key` also serves as the default value field) |
 | `<template #body="{ data }">` / `#body="slotProps"` | `<template #cell-{key}="{ row, value, index }">` (`data` maps to `row`; `slotProps.data` likewise) |
 | Column-level `<template #header>` | `<template #header-{key}="{ column }">` |
-| Table-level `<template #header>` / `#footer` | No table-level header / footer slot; use `caption` for the title and place the action area outside the table container |
+| Table-level `<template #header>` / `#footer` | `#header` / `#footer` (inside the table container, above / below the table); `caption` still works for a title |
 | `frozen` + `align-frozen="left" \| "right"` | `frozen: 'left' \| 'right'` (one field expresses both frozen state and docking side) |
 | `<Column selection-mode="multiple" />` | Table-level `selectionMode="multiple"`; the selection column is always rendered first and **its width and styles are not configurable** (built-in `1%` width plus padding) |
 | Header select-all scope (client-side pagination) | Default `page` = **current page** (selections on other pages are kept); `selectAllScope="all"` = every row in the current `data`; PrimeVue's header select-all under client-side pagination covers the whole table |
@@ -400,6 +413,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `#expansion="slotProps"` | `#expansion="{ data, index }"` (`data` matches; `index` is the display index, unlike the source index of `#cell-{key}`) |
 | `@row-expand` / `@row-collapse` | `@row-expand` / `@row-collapse`; payload `{ originalEvent, data }` where `data` is the row |
 | `sortMode="multiple"` + `v-model:multiSortMeta` | The same-named props; `field` accepts only a column key (PrimeVue also allows a field function) and `order` is `1 \| 0 \| -1` |
+| Server-side sorting (fetching rows yourself) | `manualSorting` (default `false`) + `sortField` / `sort`; rows are no longer reordered locally, their order comes from `data` (`lazy` only covers pagination here, so enable `manualSorting` separately) |
 | `:default-sort-order="-1"` | `sortDescFirst` (a **table-level** boolean; PrimeVue offers column-level and table-level numbers, this library only the table-level one) |
 | `removableSort` | **No toggle provided**; sort keys always cycle through "asc → desc → removed" (same as the single-column path) |
 

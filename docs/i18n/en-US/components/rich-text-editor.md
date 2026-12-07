@@ -46,6 +46,23 @@ A **lightweight wrapper** around the third-party `md-editor-v3` Markdown editor:
 - Does not override the editor's internal color tokens ("compatible theme" is deferred; trigger is a downstream report that the editor's visuals diverge from the host).
 - No standalone read-only rendering component; use `readonly` for article display for now.
 
+## Security and trust boundary
+
+This component hands the Markdown source to `md-editor-v3` (kernel: markdown-it) and performs **no extra runtime sanitisation**; protocol-level protection comes from the kernel's defaults, while deciding what is trustworthy and sanitising it further is the consumer's job.
+
+- **Input assumption**: content is **trusted** (the author's own notes, admin-entered text). Raw HTML is off by default, so `<script>`, `on*` handlers and `<iframe>` in the Markdown source are not compiled or executed.
+- **Protocol-level protection (kernel default)**: markdown-it's link validator blocks `vbscript:` / `javascript:` / `file:` / `data:` and only allows `data:image/(gif|png|jpeg|webp)`. Links and images written in **Markdown syntax** are therefore already protected by scheme, with nothing extra for the consumer to do.
+- **Rendering surfaces that are on by default** (kernel behaviour):
+  - `mermaid` fences → SVG (the kernel runs mermaid at its `strict` security level);
+  - `katex` fences → formulas;
+  - `echarts` fences → charts;
+  - This component has no `href` / `src` style URL props; images and links all come from the Markdown source and therefore go through that validation.
+- **Consumer responsibility**: judge trust before rendering user-submitted Markdown back. From cheapest to most thorough:
+  1. only let trusted authors write (personal notes, internal admin), no extra work;
+  2. clean the source before rendering: strip `mermaid` / `katex` / `echarts` fences and inline HTML;
+  3. for stricter output cleaning, pass the kernel's `sanitize` through (post-processes the compiled HTML; hook up DOMPurify / sanitize-html), or turn a surface off with `no-mermaid` / `no-katex` / `no-echarts`. These are **undocumented kernel escape hatches** that change with the kernel version, not stable API of this component.
+- **iframe allow-list**: with the current configuration iframe has no execution surface (raw HTML is off). If a host turns raw HTML on or rewrites the render pipeline, the iframe allow-list and protocol checks are the host's responsibility.
+
 ## Dependencies and styling
 
 - `md-editor-v3` (kernel) is an **optional peer dependency**: install it before using this component (`pnpm add md-editor-v3`). `@vavt/cm-extension` (extra locale pack) ships with this library for the eight on-demand locales other than `zh-CN` / `en-US` (`zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`); no manual install needed.

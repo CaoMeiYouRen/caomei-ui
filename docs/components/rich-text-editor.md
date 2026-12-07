@@ -46,6 +46,23 @@
 - 不覆盖编辑器内部颜色 token（「兼容主题」后置，触发条件为下游提出编辑器视觉与宿主不一致）。
 - 不提供独立的只读渲染组件；文章展示场景可先用 `readonly`。
 
+## 安全与信任边界
+
+本组件把 Markdown 源交给 `md-editor-v3`（内核 markdown-it）渲染，**不做额外的运行时消毒**；协议层防护由内核默认行为承担，内容可信度与二次消毒由消费方判定。
+
+- **输入假定**：面向**可信内容**（作者本人的笔记 / 管理端录入）。原生 HTML 默认关闭，Markdown 源里的 `<script>`、`on*` 事件属性与 `<iframe>` 不会被编译执行。
+- **协议层防护（内核默认开启）**：markdown-it 的默认链接校验会拦截 `vbscript:` / `javascript:` / `file:` / `data:`，仅放行 `data:image/(gif|png|jpeg|webp)`；因此 **Markdown 语法写出的链接与图片已有 scheme 防护**，无需消费方额外处理。
+- **默认开启的渲染面**（内核行为）：
+  - `mermaid` 代码块 → 渲染为 SVG（内核按 mermaid `strict` 安全级别执行）；
+  - `katex` 代码块 → 公式渲染；
+  - `echarts` 代码块 → 图表渲染；
+  - 本组件不提供 `href` / `src` 一类 URL prop；图片与链接均来自 Markdown 源，因此都经过上述校验。
+- **下游消毒责任**：回显用户提交的 Markdown 前必须自行判定可信度。按成本从低到高：
+  1. 只允许可信作者写入（个人笔记、内部管理端），不做额外处理；
+  2. 渲染前清洗源码：剥离 `mermaid` / `katex` / `echarts` 围栏与内联 HTML；
+  3. 需要更严的产物清洗时，通过属性透传使用内核的 `sanitize`（对编译后 HTML 做后处理，可接 DOMPurify / sanitize-html），或用 `no-mermaid` / `no-katex` / `no-echarts` 直接关闭对应渲染面。这些是**非文档化的内核逃生舱**（随内核版本变化），不属本组件的稳定 API。
+- **iframe 白名单**：当前配置下 iframe 不具备执行面（原生 HTML 关闭）。若下游自行放开 HTML 或改写渲染管线，iframe 白名单与协议校验由下游维护。
+
 ## 依赖与样式定制
 
 - `md-editor-v3`（内核）为**可选 peer 依赖**：浏览器使用前需自行安装（`pnpm add md-editor-v3`）并注入 `kernel`。`@vavt/cm-extension`（扩展语言包）随本库安装，用于除 `zh-CN` / `en-US` 外的 8 门按需语言（`zh-TW` / `ja-JP` / `ko-KR` / `es-ES` / `fr-FR` / `de-DE` / `ru-RU` / `pt-BR`），无需手工安装。

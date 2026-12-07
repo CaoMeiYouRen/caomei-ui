@@ -4,44 +4,14 @@
 
 ## 当前状态
 
-**当前进行中阶段：Phase 57 下游反馈增强、质量基建与审计复验**（2026-12-06 登记；5 条主线 / 15 条原子条目；构成对账 4 + 4 + 4 + 2 + 1 = 15；**14 / 15 已交付**；本轮不发布 `1.7.0`，`latest` 维持 `1.6.0`）。范围与验收口径见 [Phase 57 登记批次](../design/governance/2026-12-06-phase57-registration.md) §1 / §2；评估见 [第四十一轮范围评估](../design/governance/2026-12-06-next-stage-scope-evaluation-41.md)。
-
-### 阶段进度
-
-| 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 DataTable 下游反馈 | 4 / 4 | 已闭环 | 3e947fff · 800613f8 · 2b5a30de · 9fbba548 | 均 Pass（R1–R4） | 4 → 4 |
-| M2 Avatar / FormItem 反馈 | 4 / 4 | 已闭环 | 3ed9c030 · 7b2b333e · 6386d315 · 323d0f84 | Pass | 4 → 4 |
-| M3 依赖与回归基建 | 4 / 4 | 已闭环 | f9ad94db · 36b7c802 · b8e6b824 · 本次 | Pass | 4 → 4 |
-| M4 审计复验 | 2 / 2 | 已闭环 | a12025f0 | R5 Pass | 2 → 2 |
-| M5 阶段收口 | 0 / 1 | 已阻塞 | — | 待归档授权 | 1 → 0 |
-
-## Phase 57 原子条目
-
-| 编号 | 主线 | 条目 | 验收状态 | 提交 |
-| :--- | :--- | :--- | :--- | :--- |
-| M1-1 | M1 DataTable 下游反馈 | DataTable `manualSorting` 透传 | 已交付 | 3e947fff |
-| M1-2 | M1 DataTable 下游反馈 | DataTable `#header` / `#footer` 插槽 | 已交付 | 800613f8 |
-| M1-3 | M1 DataTable 下游反馈 | DataTable 选择列宽度钩子 | 已交付 | 2b5a30de |
-| M1-4 | M1 DataTable 下游反馈 | DataTable 列 `minWidth` 契约 | 已交付 | 9fbba548 |
-| M2-1 | M2 Avatar / FormItem 反馈 | Avatar `xlarge` 档位 | 已交付 | 3ed9c030 |
-| M2-2 | M2 Avatar / FormItem 反馈 | Avatar 图片 attrs 透传 | 已交付 | 7b2b333e |
-| M2-3 | M2 Avatar / FormItem 反馈 | FormItem `required` / `aria-required` slot props | 已交付 | 6386d315 |
-| M2-4 | M2 Avatar / FormItem 反馈 | FormItem label 点击聚焦 | 已交付 | 323d0f84 |
-| M3-1 | M3 依赖与回归基建 | `glob` / `minimatch` 告警研判 | 已交付 | f9ad94db |
-| M3-2 | M3 依赖与回归基建 | `commitizen` 6 升级 | 已交付 | 36b7c802 |
-| M3-3 | M3 依赖与回归基建 | 周回归 E2E build 前置 | 已交付 | 本次 |
-| M3-4 | M3 依赖与回归基建 | VirtualList 视觉基线 | 已交付 | b8e6b824 |
-| M4-1 | M4 审计复验 | UI 审计复验与发版门禁解除 | 已交付 | a12025f0 |
-| M4-2 | M4 审计复验 | 安全审计基线 | 已交付 | a12025f0 |
-| M5-1 | M5 阶段收口 | 阶段收口与第 62 轮门槛复核 | 已阻塞 | — 待合并与归档授权 |
+**当前无进行中阶段**。上一阶段（下游反馈增强、质量基建与审计复验）已于 2026-12-07 完成并归档（15 / 15，不发布，`latest` 维持 `1.6.0`）；下一阶段范围评估见 [第四十二轮范围评估](../design/governance/2026-12-07-next-stage-scope-evaluation-42.md)，阶段编号与条目须待用户决策后按规划规范登记。
 
 ## 未完成项汇总
 
-> 本节仅为**状态指针**，用于跨阶段可见性，不构成条目登记、不构成启动授权。条件触发候选、已发布版本、长期任务与归档遗留均以各自单一载体为准，本节不再复写。
+> 本节仅为**状态指针**，用于跨阶段可见性，不构成条目登记、不构成启动授权。
 
-- **发布**：`1.6.0` 已发布（`latest`）；发版门禁已于 2026-12-06 解除（`check:audit-gate` 通过），`1.7.0` 按下一发布窗口由用户决定。
-- **真机验收**：iOS `dvh` 真实收缩、触摸滚动惯性、OTP 自动填充、触摸拖拽仍无真机执行；`PinchZoom` 实现后需补真机手感核验，等待设备或真机反馈（候选与触发条件见 [Backlog](./backlog.md) §1.5）。
-- **下游复验**：`1.6.0` 发布后 `caomei-auth` / `dependfix` typecheck·build 通过（关键流 / 视觉未配置）；`momei` 移动端编辑器因未传可选 peer `kernel` 失败，需在下游接入 `kernel` 后重跑复验（本仓不修改下游仓库）。详见[下游复验记录](../design/governance/2026-12-05-phase56-m1-4-downstream-reverification.md)。
-- **caomei-todo 下游同步**：其 `00-charter.md` / `AGENTS.md` / `02-architecture.md` 仍写「手势上游非目标」，需在 caomei-todo 侧开条目同步（本仓不修改下游仓库）。
-- **移动端组件扩充**：`Signature` / `IndexBar` / `Calendar` 事件视图 / `SwipeNavigate` 维持条件触发；下一决策点 = `caomei-todo` 进入开发并产生页面级需求（候选与触发条件见 [Backlog](./backlog.md) §1.5）。
+- **发布**：`1.6.0` 已发布（`latest`）；`1.7.0` 按下一发布窗口由用户决定。
+- **安全**：SEC-B01（`.env` 忽略）与 `ws` high 已于 2026-12-07 阶段外修复；SEC-B02 ~ B05 为低风险跟踪项。
+- **真机验收**：iOS `dvh` 真实收缩、触摸滚动惯性、OTP 自动填充、触摸拖拽仍无真机执行（Backlog §1.5）。
+- **下游复验**：`momei` 需补可选 peer `kernel` 后重跑；`caomei-todo` 文档仍写「手势上游非目标」。
+- **移动端组件扩充**：四项条件候选维持触发条件，等待页面级证据（见 [Backlog](./backlog.md) §1.5）。

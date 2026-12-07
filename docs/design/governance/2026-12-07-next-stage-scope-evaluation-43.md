@@ -11,7 +11,7 @@
 | master | `9320ae60`（Phase 58 归档批次） | `git log --oneline -1` |
 | 阶段 | Phase 58 归档完成，**无进行中阶段** | `docs/plan/todo.md` / `docs/plan/roadmap.md` §1 |
 | 发布 | `latest` = `1.6.0`（2026-12-05 发布） | `npm view caomei-ui version --registry=https://registry.npmjs.org`（2026-12-07） |
-| 未发布内容 | `v1.6.0..HEAD` **52 个提交**，其中 `feat` 11 个、`fix` 6 个（DataTable 四项、Avatar 两项、Form 三项、列表/菜单高亮、`.env`/`ws` 安全修复、审计策略门禁、发布说明组合段、混色语义 token 等） | `git log --oneline v1.6.0..HEAD` |
+| 未发布内容 | `v1.6.0..9320ae60` **52 个提交**，其中 `feat` 11 个、`fix` 6 个（DataTable 四项、Avatar 两项、Form 三项、列表/菜单高亮、`.env`/`ws` 安全修复、审计策略门禁、发布说明组合段、混色语义 token 等） | `git log --oneline v1.6.0..9320ae60` |
 | open issue / PR | **0 / 0** | `gh issue list --state open` / `gh pr list --state open` |
 | 安全 | Dependabot / Code Scanning 全 0（open 0 / dismissed 0）；`pnpm audit` 0 漏洞 | `pnpm check:security-alerts`、`pnpm audit --registry=https://registry.npmjs.org` |
 | 审计 | UI `2026-12-06 standard pass`；安全 `2026-12-06 deep pass`；**`nextAudit` = 2026-12-11** | `docs/design/governance/audit-state.json`、`pnpm check:audit-gate` |

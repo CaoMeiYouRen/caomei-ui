@@ -17,8 +17,6 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
-| `1.7.0` 发布与下游复验 | 第四十二轮评估 C2 / Phase 57 交付未发布 | 发布前门禁已具备（audit gate / 安全 / 周回归）；需版本句、CHANGELOG、三仓复验与 registry 冒烟；**触发条件 = 用户发布窗口决策** | 5 | 4 | 首排 |
-| DataTable 分页区间文案 + 受控排序第三次点击清除 | `caomei-auth` 下游反馈（2026-12-06 读取） | 现有分页器无「x 到 y 共 n 条」区间文案；受控排序不支持第三次点击清除。**触发条件 = 下游再次提出或排期窗口** | 3 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -71,8 +69,6 @@
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | Phase 24 M2-1 归档后承接的**待触发检测义务**：`ubuntu-latest` 自 2026-10-19 起分批迁移 Ubuntu 26.04；检测点 = 周级 `e2e` 作业 `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后按重冻结 5 步执行视觉基线并留痕。**触发条件 = 该检测点命中** | 3 | 2 | 延后 |
 | `typescript` 7 升级（阻塞：工具链 API） | 来源：同上评估（2026-11-13）；当前 **6.0.3**，目标 **7.0.2**。实测 npm 包根导出仅 `version` / `unstable/*`，`createProgram`、`sys` 缺失；`vue-tsc` 3.3.14 入口依赖 `ts.run` / `ts.sys`。**2026-12-04 复核**：[TS 7.0 发布说明](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)明确「Vue / MDX / Astro / Svelte 等内嵌语言工作流暂不能使用 TS 7」（7.0 不带程序化 API，计划随 7.1 提供）；`typescript-eslint` 8.74.0 peer 仍为 `>=4.8.4 <6.1.0`，其「Support TypeScript 7.0」请求（[#13196](https://github.com/typescript-eslint/typescript-eslint/issues/13196)）于 2026-11-14 以 NOT_PLANNED 关闭，TS 7.1 仅经 `projectService.EXPERIMENTAL_backend='tsgo'` 实验后端支持（要求 `@typescript/native` ≥7.1.0-dev）；`vue-tsc` 官方兼容路径仍是第三方 `typescript-native-bridge`（TS 6.0.3 fork + cgo 桥，个人维护；TS 7 安装 20 个平台二进制包）。许可证仍 Apache-2.0。**触发条件 = `typescript-eslint` 解除 `<6.1.0` 上限且 `vue-tsc` 原生支持 TS 7 程序化 API**（或本仓裁定采用 bridge 方案并完成全量验证）；不设时间点，不做试运行分支（side-by-side `tsc` 不覆盖 `.vue`，双编译器维护成本高于收益） | 3 | 2 | 延后 |
 | dev 形态 hydration 守护 | 来源：Phase 32 M2-2（[M2-2 记录](../design/governance/2026-11-13-phase32-m2-2-home-hydration.md) §5 第 3 条）——生产构建的 Vue 静默修补使告警恒为 0，dev 真机对照为一次性流程。候选 = 把 dev 形态对照固化为命令（或常驻用例）。**触发条件 = 首页结构 / 主题层新增客户端状态，或再次出现 hydration 可疑反馈** | 3 | 2 | 延后 |
-| `semantic-release` 26 升级（阻塞：稳定版回归） | 来源：2026-11-27 12:00 巡检评估；当前 **25.0.9**，目标 **26.0.1**。v26 要求 Node ≥ 26.13，改用 npm CLI 12 与 `@semantic-release/core` beta 引擎（26.0.1 实际仍依赖 `@semantic-release/core@1.0.0-beta.x` 及配套 beta 插件）。**2026-12-04 复核**：latest 仍为 26.0.1（26.0.2 只有 beta.1）；影响 `extends` 的 [#4351](https://github.com/semantic-release/semantic-release/issues/4351)（共享配置插件被默认插件覆盖）仍 open（2026-12-02 更新），另有 [#4372](https://github.com/semantic-release/semantic-release/issues/4372)（`isBranchUpToDate` 把 `fix/master` 等后缀分支误判为同分支）、[#4371](https://github.com/semantic-release/semantic-release/issues/4371)（配置文件 `ci: false` 被忽略）；npm 12 另含 `allow-git` 默认收紧、`npm publish --json` 输出变更等破坏项。当前配置 `extends` + 本地插件全集依赖 pnpm 严格布局下的解析，正落在 #4351 影响面。许可证仍 MIT。**触发条件 = 26.0.2 进入 stable 且经过一个 26.0.x patch 周期**，届时走分支升级并在发布窗口前用 dry-run 验证 OIDC 发布；评分依据：重要 3 = 发布链维护性收益、无功能收益；紧急 2 = 无硬时点 | 3 | 2 | 延后 |
-| `capture:styles` 采样面补齐（列表 / 菜单项底色） | 来源：Phase 58 M3-1 审查 warning —— 该装置采样面不含列表项 / 菜单项的悬停与选中底色，故混色 token 收敛只能以「0 差异」佐证「未破坏已采样面」，不能证明该项本身等价（当轮改由计算样式探针与 ui-validator 补足）。候选 = 把 select / multi-select / combobox / auto-complete / menu / menubar / dropdown-menu / context-menu 的 `[data-highlighted]` 与选中态纳入采样并重冻结基线。**触发条件 = 再次改动列表 / 菜单项底色相关样式，或需要把该面纳入常驻回归** | 3 | 2 | 延后 |
 | `conventional-changelog` `!` 补丁撤回 | 来源：issue #73 研判。**触发条件 = 升级 preset 后其 parser `headerPattern` 原生识别 `type(scope)!:`，且 `pnpm exec vitest run scripts/release/generate-changelog.test.mjs` 与 `pnpm changelog` 通过**；动作 = 删除 `generate-changelog.mjs` 的 `headerPattern` 覆盖，复跑定向测试并核对 `CHANGELOG.md` diff | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）
@@ -103,17 +99,14 @@
 
 > **象限提示（快速开发期）**：本组是本仓「新组件 / 新功能」主入口。已登记到当前阶段的组件以 [`todo.md`](./todo.md) 为准，本组只保留未进入阶段的候选。各条「记录 P2」为来源记录（2026-11-18 调研）的单轴分级，非现行排序；排序以本组「重要 / 紧急」为准。
 
-> **在册候选（2026-12-07 登记）** 来源：[Phase 58 M1-1 组件缺口盘点](../design/governance/2026-12-07-phase58-m1-1-component-gap-inventory.md)（对照 PrimeVue 91 / Element Plus 82 与三仓下游用量，快照含命令与提交）。本组只登记候选，**不立即启动、不分配阶段编号**；评分口径见[规划规范 §3.1](../standards/planning.md)。
+> **在册候选（2026-12-07 登记）** 来源：[Phase 58 M1-1 组件缺口盘点](../design/governance/2026-12-07-phase58-m1-1-component-gap-inventory.md)（对照 PrimeVue 91 / Element Plus 82 与三仓下游用量，快照含命令与提交）。页面头 / 通知中心 / 语言切换器三项已于 2026-12-07 登记 Phase 59 并移出本组。本组只登记候选，**不立即启动、不分配阶段编号**；评分口径见[规划规范 §3.1](../standards/planning.md)。
 
 | 候选 | 来源 | 说明（重要 / 紧急的依据） | 重要 | 紧急 | 建议 |
 | :--- | :--- | :--- | :-: | :-: | :--- |
-| `PageHeader` 管理端页面头 | M1-1 §3.1 | `momei/components/admin-page-header.vue` 自建；`dependfix/apps/platform/app/pages/*.vue` 15 页全部手写 `<h1>` + 副标题 + 操作区。能力面（描述 / 面包屑槽）取 Element Plus `PageHeader` 的槽位口径，**非 momei 现状**。重要 4 = 两仓真实证据的体验缺口；紧急 2 = 无下游等待、无时间窗 | 4 | 2 | 排期 |
-| 通知中心面板（铃铛 + 列表 + 已读） | M1-1 §3.1 | 仅 `momei/components/app-notifications.vue` 一仓自建；库内 `Toast` 只覆盖瞬时提示，**无列表 / 已读状态**，属无替代的能力缺口（**不与 Element Plus `Notification` 类比**）。重要 4 = 真实缺口但单仓证据；紧急 2 = 无等待方 | 4 | 2 | 排期 |
-| 语言切换器（UI 件） | M1-1 §3.1 | `caomei-auth/components/base/language-switcher.vue` 与 `momei/components/language-switcher.vue` 两仓同形；但库内 locale 基座 + `Select` / `DropdownMenu` 可组合，属「已有等价替代」。重要 3 = 一致性收益明确但有替代；紧急 2 = 无硬时点 | 3 | 2 | 延后 |
 | `FileUpload` 单行上传字段变体 | M1-1 §3.1 | `momei/components/app-uploader.vue` 为 `InputGroup` + `Input` + `Button` + 原生 `input[type=file]` + 拖放态；现有 `FileUpload` 是拖拽区 + 文件列表形态（`multiple` 默认 `false`），能否以变体承接**待评估**。重要 3 = 单仓证据且形态未决；紧急 2 = 无等待方 | 3 | 2 | 延后 |
 | `CommandMenu` 命令面板（⌘K） | M1-1 §3.2 | 纯库间对齐（PrimeVue 有 `CommandMenu`），三仓零页面级引用，库内无等价交互。按[规划规范 §3.1](../standards/planning.md) 锚点取**重要 1（可选增强）、紧急 1（无时间压力）**；不套用本组 2026-11-26 的「库间对齐 = 4」——那次口径针对的是已排期组件，本项无任何用量或方向授权 | 1 | 1 | 延后 |
 
-> 排序建议（待用户确认后按登记规范另立批次，可作阶段内追加）：`PageHeader` → 通知中心 → 语言切换器 / 单行上传变体（先出形态评估）→ `CommandMenu`。
+> 排序建议（待用户确认后按登记规范另立批次）：单行上传变体（先出形态评估）→ `CommandMenu`。
 
 > 其余缺口见 M1-1 记录 §3.2：布局原语 / 字段附加件 / 提及 / 字段集均无下游证据，维持不在册；**滚动容器按 §3 的「`ScrollPanel` 型滚动面板」结论维持不纳入**（触发条件见该行），不得当未开候选重开；`TreeTable` / `Knob` / `OrgChart` 等长尾维持 [组件设计 §6](../design/components.md) 的不自研结论。
 

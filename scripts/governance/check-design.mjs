@@ -8,11 +8,12 @@
  * 2. 组件原始色值：`src/components/**` 的样式块出现 `#hex` 为错误；`rgb()/rgba()/hsl()` 受预算约束（超出预算为错误）；
  * 3. 档位常量：`src/types.ts` 的 `ComponentSize` / `ComponentVariant` / `ComponentTone` 必须与设计规范一致；
  * 4. 旧命名泄漏：组件类型中的 `'small'` / `'large'` 尺寸命名、以及组件样式选择器中的 `--small` / `--large` 为错误；
- * 5. 档位块直接声明属性（G1）：`:where(.caomei-<comp>[__<el>]--<档位/变体>)` 规则内出现非自定义属性为错误；
+ * 5. 档位块直接声明属性（G1）：`:where(.caomei-<comp>[__<el>]--<档位/变体>)` 规则内出现非自定义属性为错误
+ *    （尺寸档含组件级扩展档 `xlarge`）；
  * 6. scoped 变量声明（G2）：组件样式块内声明**非全局 token** 的 `--caomei-*` 时选择器必须含 `:where(`（基类不预声明默认值）；
  * 7. 禁用态字面量（G3）：`opacity: 0.5 / 0.6` 字面量为错误（跳过 `@keyframes` 块）；
  * 8. 层级字面量（G4）：数字 `z-index` 为错误，必须走 `var(--caomei-z-*)` 或关键字；
- * 9. 尺寸档位选择器归一（G5）：`.caomei-<comp>[__<el>]--(sm|md|lg)` 未被 `:where(...)` 包裹为错误
+ * 9. 尺寸档位选择器归一（G5）：`.caomei-<comp>[__<el>]--(sm|md|lg|xlarge)` 未被 `:where(...)` 包裹为错误
  *    （G1 / G2 只检查「已用 `:where()`」的块，本项拦的是「根本没用 `:where()`」的形态）；
  * 10. 同规则内同名属性重复声明（G6）：后写覆盖先写、前者恒为死代码，为错误
  *    （含自定义属性；本项目组件样式层已统一依赖 `color-mix()`，故不保留渐进增强回退分支）。
@@ -43,13 +44,23 @@ export const OPACITY_BUDGET = 0
 export const Z_INDEX_BUDGET = 0
 
 /**
+ * 尺寸档位修饰符：`ComponentSize` 的三档 + 组件级扩展档 `xlarge`。
+ *
+ * `xlarge` 不在 `src/types.ts` 的 `ComponentSize` 内（那是跨组件的受控枚举，G3 的
+ * `findTypeScaleIssues` 仍按它校验），而由组件自有尺寸联合类型扩展（如 `AvatarSize = ComponentSize | 'xlarge'`）。
+ * 纳入本表的目的是让 `--xlarge` 档位块同样受 G1（仅声明变量）与 G5（`:where()` 归一）约束，
+ * 否则扩展档位会成为两条守卫的盲区。
+ */
+const SIZE_TIER_MODIFIERS = ['sm', 'md', 'lg', 'xlarge']
+
+/**
  * 档位 / 变体选择器允许的修饰符集合（G1 的规则面）：
- * 取 `src/types.ts` 的受控枚举——尺寸 `sm|md|lg`、变体 `primary|secondary|ghost`、语气 `neutral|primary|success|warning|danger`。
+ * 尺寸取 `SIZE_TIER_MODIFIERS`、变体 `primary|secondary|ghost`、语气 `neutral|primary|success|warning|danger`。
  * 组件自有的结构型修饰符（如 `circular` / `vertical` / `striped` / `hoverable` / `padding-*`）不在此列，
  * 属「低特异性布局覆盖」而非档位变量块，故不纳入 G1（依据见 docs/design/governance/2026-09-20-m2-1-component-quality-audit.md §3.5）。
  */
 const NON_CUSTOM_MODIFIERS = [
-    'sm', 'md', 'lg',
+    ...SIZE_TIER_MODIFIERS,
     'primary', 'secondary', 'ghost',
     'neutral', 'success', 'warning', 'danger',
 ].join('|')
@@ -485,7 +496,7 @@ export function findScopedVariableDeclarations(entries, globalTokens) {
 
 /**
  * G5：尺寸档位选择器必须 `:where()` 归一（预算 0）。
- * 规则面：选择器中的 `.caomei-<comp>[__<el>]--(sm|md|lg)` 出现点，其前方须紧邻 `:where(`（允许空白）。
+ * 规则面：选择器中的 `.caomei-<comp>[__<el>]--(sm|md|lg|xlarge)` 出现点，其前方须紧邻 `:where(`（允许空白）。
  * 依据：以 `^:where(` 为规则面的档位块属性守卫与只覆盖变量声明的 scoped 变量守卫，
  * 都无法拦截「档位类直接作为选择器主体」的形态（该形态在归一化收敛前累计 28 条 / 8 组件）。
  * 规范与收敛记录见 docs/standards/development.md §7、
@@ -495,7 +506,10 @@ export function findScopedVariableDeclarations(entries, globalTokens) {
  */
 export function findNonWhereSizeSelectors(entries) {
     const issues = []
-    const SIZE_CLASS_RE = /\.caomei-[a-z0-9-]+(?:__[a-z0-9-]+)?--(?:sm|md|lg)(?![a-z0-9-])/g
+    const SIZE_CLASS_RE = new RegExp(
+        `\\.caomei-[a-z0-9-]+(?:__[a-z0-9-]+)?--(?:${SIZE_TIER_MODIFIERS.join('|')})(?![a-z0-9-])`,
+        'g',
+    )
     for (const rule of collectRuleEntries(entries)) {
         // 属性选择器的取值可能含 `where(` 或类名形态，先剥离引号内容再分析
         const selector = rule.selector.replace(/"[^"]*"|'[^']*'/g, '""')

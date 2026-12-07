@@ -169,6 +169,15 @@ describe('check-design 档位块属性守卫（G1）', () => {
         expect(findTierBlockPropertyDeclarations(vue(rules))).toEqual([])
     })
 
+    it('反例：组件级扩展档 xlarge 同样受 G1 约束', () => {
+        expect(findTierBlockPropertyDeclarations(vue(':where(.caomei-avatar--xlarge) { width: 64px; }'))).toHaveLength(1)
+    })
+
+    it('正例：扩展档 xlarge 只声明变量时放行', () => {
+        const rules = ':where(.caomei-avatar--xlarge) { --caomei-avatar-size: 64px; }'
+        expect(findTierBlockPropertyDeclarations(vue(rules))).toEqual([])
+    })
+
     it('正例：结构型 :where() 覆盖（非受控枚举修饰符）不误报', () => {
         const rules = ':where(.caomei-skeleton--circular) .caomei-skeleton__line { border-radius: 50%; }'
         expect(findTierBlockPropertyDeclarations(vue(rules))).toEqual([])
@@ -197,6 +206,21 @@ describe('check-design 尺寸档位选择器归一守卫（G5）', () => {
     it('反例：档位类直接作为选择器主体（归一化收敛前的真实形态）', () => {
         const rules = '.caomei-input--sm { height: 24px; padding: 0 8px; }'
         expect(findNonWhereSizeSelectors(vue(rules))).toHaveLength(1)
+    })
+
+    it('反例：组件级扩展档 xlarge 未被 :where() 归一', () => {
+        const rules = '.caomei-avatar--xlarge { --caomei-avatar-size: 64px; }'
+        expect(findNonWhereSizeSelectors(vue(rules))).toHaveLength(1)
+    })
+
+    it('正例：扩展档 xlarge 已用 :where() 归一', () => {
+        const rules = ':where(.caomei-avatar--xlarge) { --caomei-avatar-size: 64px; }'
+        expect(findNonWhereSizeSelectors(vue(rules))).toEqual([])
+    })
+
+    it('正例：xlarge 前缀更长的类名不命中规则面', () => {
+        const rules = '.caomei-avatar--xlarger { --caomei-avatar-size: 64px; }'
+        expect(findNonWhereSizeSelectors(vue(rules))).toEqual([])
     })
 
     it('反例：后代限定形态（归一化收敛前的 textarea / input-number 形态）', () => {

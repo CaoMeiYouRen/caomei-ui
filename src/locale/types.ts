@@ -143,6 +143,7 @@ export interface CaomeiLocaleMessages {
         last: string
         page: string
         rowsPerPage: string
+        range: string
     }
     password: {
         show: string

@@ -116,6 +116,7 @@ const nlNL: CaomeiLocaleMessages = {
         last: 'Laatste pagina',
         page: 'Pagina {page}',
         rowsPerPage: 'Rijen per pagina',
+        range: '{start}–{end} van {total}',
     },
     password: {
         show: 'Wachtwoord tonen',

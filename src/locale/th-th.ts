@@ -116,6 +116,7 @@ const thTH: CaomeiLocaleMessages = {
         last: 'หน้าสุดท้าย',
         page: 'หน้า {page}',
         rowsPerPage: 'แถวต่อหน้า',
+        range: '{start}–{end} จาก {total}',
     },
     password: {
         show: 'แสดงรหัสผ่าน',

@@ -116,6 +116,7 @@ const viVN: CaomeiLocaleMessages = {
         last: 'Trang cuối',
         page: 'Trang {page}',
         rowsPerPage: 'Số hàng mỗi trang',
+        range: '{start}–{end} trên {total}',
     },
     password: {
         show: 'Hiện mật khẩu',

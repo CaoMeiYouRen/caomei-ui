@@ -116,6 +116,7 @@ const ruRU: CaomeiLocaleMessages = {
         last: 'Последняя страница',
         page: 'Страница {page}',
         rowsPerPage: 'Строк на странице',
+        range: '{start}–{end} из {total}',
     },
     password: {
         show: 'Показать пароль',

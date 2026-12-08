@@ -116,6 +116,7 @@ const enUS: CaomeiLocaleMessages = {
         last: 'Last page',
         page: 'Page {page}',
         rowsPerPage: 'Rows per page',
+        range: '{start}–{end} of {total}',
     },
     password: {
         show: 'Show password',

@@ -116,6 +116,7 @@ const zhTW: CaomeiLocaleMessages = {
         last: '末頁',
         page: '第 {page} 頁',
         rowsPerPage: '每頁筆數',
+        range: '{start} 到 {end} 共 {total} 筆',
     },
     password: {
         show: '顯示密碼',

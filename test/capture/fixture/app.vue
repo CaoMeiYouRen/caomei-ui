@@ -11,6 +11,7 @@ import {
     CaomeiCheckbox,
     CaomeiCheckboxGroup,
     CaomeiCol,
+    CaomeiCombobox,
     CaomeiColorPicker,
     CaomeiConfirmDialog,
     CaomeiDataTable,
@@ -19,6 +20,9 @@ import {
     CaomeiDrawer,
     CaomeiDropdownMenu,
     CaomeiDropdownMenuContent,
+    CaomeiDropdownMenuLabel,
+    CaomeiDropdownMenuRadioGroup,
+    CaomeiDropdownMenuRadioItem,
     CaomeiDropdownMenuTrigger,
     CaomeiFloatLabel,
     CaomeiForm,
@@ -78,9 +82,10 @@ const options = [
     { label: '选项三', value: 'c' },
 ]
 
-const selectValue = ref<string | null>(null)
-const multiValue = ref<string[]>([])
-const autoValue = ref<string>()
+const selectValue = ref<string | null>('b')
+const comboboxValue = ref<string | null>('b')
+const multiValue = ref<string[]>(['b'])
+const autoValue = ref<string>('b')
 const segmentValue = ref<string>('a')
 const floatValue = ref('')
 const inputValue = ref('')
@@ -582,6 +587,14 @@ ui.setDialog = (size, open) => {
                     label="多选"
                 />
             </div>
+            <div class="case" data-cap="panel:combobox">
+                <CaomeiCombobox
+                    v-model="comboboxValue"
+                    :options="options"
+                    placeholder="组合框"
+                    label="组合框"
+                />
+            </div>
             <div class="case" data-cap="panel:auto-complete">
                 <CaomeiAutoComplete
                     v-model="autoValue"
@@ -610,6 +623,22 @@ ui.setDialog = (size, open) => {
                 <CaomeiDropdownMenu>
                     <CaomeiDropdownMenuTrigger>更多</CaomeiDropdownMenuTrigger>
                     <CaomeiDropdownMenuContent :model="dropItems" />
+                </CaomeiDropdownMenu>
+            </div>
+            <div class="case" data-cap="panel:dropdown-states">
+                <CaomeiDropdownMenu>
+                    <CaomeiDropdownMenuTrigger>菜单状态</CaomeiDropdownMenuTrigger>
+                    <CaomeiDropdownMenuContent>
+                        <CaomeiDropdownMenuLabel>排序</CaomeiDropdownMenuLabel>
+                        <CaomeiDropdownMenuRadioGroup model-value="name">
+                            <CaomeiDropdownMenuRadioItem value="name">
+                                按名称
+                            </CaomeiDropdownMenuRadioItem>
+                            <CaomeiDropdownMenuRadioItem value="time">
+                                按时间
+                            </CaomeiDropdownMenuRadioItem>
+                        </CaomeiDropdownMenuRadioGroup>
+                    </CaomeiDropdownMenuContent>
                 </CaomeiDropdownMenu>
             </div>
         </section>

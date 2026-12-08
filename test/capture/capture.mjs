@@ -492,6 +492,97 @@ export const PANEL_SAMPLES = [
 ]
 
 /**
+ * 菜单项状态采样：展开菜单后高亮首个条目、并读取选中项，覆盖 `[data-highlighted]` 与 `[aria-checked]`。
+ * 选择器对应夹具 `[data-cap="panel:dropdown-states"]`。
+ */
+export const PANEL_ITEM_STATE_SAMPLES = [
+    {
+        key: 'menu.item.highlighted',
+        trigger: '[data-cap="panel:dropdown-states"] .caomei-dropdown-menu__trigger',
+        panel: '.caomei-dropdown-menu__content',
+        item: '.caomei-dropdown-menu__item[data-highlighted]',
+        hover: '.caomei-dropdown-menu__item',
+        props: ['background-color', 'color'],
+    },
+    // 选中态的唯一视觉线索是单选指示器图标：直接采图标，缺失即 __missing
+    {
+        key: 'menu.item.checked-indicator',
+        trigger: '[data-cap="panel:dropdown-states"] .caomei-dropdown-menu__trigger',
+        panel: '.caomei-dropdown-menu__content',
+        item: '.caomei-dropdown-menu__item[aria-checked="true"] .caomei-dropdown-menu__indicator svg',
+        props: ['width', 'height', 'color'],
+    },
+    {
+        key: 'select.item.highlighted',
+        trigger: '[data-cap="panel:select"] .caomei-select',
+        panel: '.caomei-select__content',
+        item: '.caomei-select__item[data-highlighted]',
+        hover: '.caomei-select__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'select.item.checked',
+        trigger: '[data-cap="panel:select"] .caomei-select',
+        panel: '.caomei-select__content',
+        item: '.caomei-select__item[data-state="checked"]',
+        // 打开时 Reka 会高亮已选项；先把指针移到首项，采到纯粹的选中态
+        hover: '.caomei-select__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'multi-select.item.highlighted',
+        trigger: '[data-cap="panel:multi-select"] .caomei-multi-select',
+        panel: '.caomei-multi-select__content',
+        item: '.caomei-multi-select__item[data-highlighted]',
+        hover: '.caomei-multi-select__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'multi-select.item.checked',
+        trigger: '[data-cap="panel:multi-select"] .caomei-multi-select',
+        panel: '.caomei-multi-select__content',
+        item: '.caomei-multi-select__item[data-state="checked"]',
+        // 打开时 Reka 会高亮已选项；先把指针移到首项，采到纯粹的选中态
+        hover: '.caomei-multi-select__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'combobox.item.highlighted',
+        trigger: '[data-cap="panel:combobox"] .caomei-combobox',
+        panel: '.caomei-combobox__content',
+        item: '.caomei-combobox__item[data-highlighted]',
+        hover: '.caomei-combobox__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'combobox.item.checked',
+        trigger: '[data-cap="panel:combobox"] .caomei-combobox',
+        panel: '.caomei-combobox__content',
+        item: '.caomei-combobox__item[data-state="checked"]',
+        // 打开时 Reka 会高亮已选项；先把指针移到首项，采到纯粹的选中态
+        hover: '.caomei-combobox__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'auto-complete.item.highlighted',
+        trigger: '[data-cap="panel:auto-complete"] .caomei-auto-complete',
+        panel: '.caomei-auto-complete__content',
+        item: '.caomei-auto-complete__item[data-highlighted]',
+        hover: '.caomei-auto-complete__item',
+        props: ['background-color', 'color'],
+    },
+    {
+        key: 'auto-complete.item.checked',
+        trigger: '[data-cap="panel:auto-complete"] .caomei-auto-complete',
+        panel: '.caomei-auto-complete__content',
+        item: '.caomei-auto-complete__item[data-state="checked"]',
+        // 打开时 Reka 会高亮已选项；先把指针移到首项，采到纯粹的选中态
+        hover: '.caomei-auto-complete__item',
+        props: ['background-color', 'color'],
+    },
+]
+
+/**
  * 按钮 hover / active 计算样式采样：只取 `md` 档（颜色不随尺寸变化），覆盖 **3 变体 × 6 语气**。
  *
  * 采这两个态的原因：`:hover` / `:active` 的取值由 `color-mix()` 在浏览器内派生，happy-dom 既不算
@@ -566,6 +657,7 @@ export function declaredKeys() {
         ...FOCUS_WITHIN_SAMPLES.map((item) => item.key),
         ...TOAST_SAMPLES.map((item) => item.key),
         ...PANEL_SAMPLES.map((item) => `panel.${item.name}`),
+        ...PANEL_ITEM_STATE_SAMPLES.map((item) => item.key),
         'confirm-dialog.content',
         ...OVERLAY_SAMPLES.map((item) => item.key),
         ...TRIGGER_SAMPLES.flatMap((item) => [`trigger.${item.name}.attrs`, `trigger.${item.name}.style`, `trigger.${item.name}.open`, `trigger.${item.name}.closed`]),
@@ -764,6 +856,21 @@ async function collect(page, cdp, rootNodeId) {
         await page.waitForSelector(sample.panel, { state: 'visible' })
         await sleep(SETTLE_MS)
         await readStyle(`panel.${sample.name}`, sample.panel, sample.props)
+        await page.keyboard.press('Escape')
+        await page.waitForSelector(sample.panel, { state: 'detached' })
+    }
+
+    // ── 菜单项状态：展开一次菜单，先测高亮态再测选中态 ────────────────
+    for (const sample of PANEL_ITEM_STATE_SAMPLES) {
+        await page.locator(sample.trigger).first().click()
+        await page.waitForSelector(sample.panel, { state: 'visible' })
+        await sleep(SETTLE_MS)
+        if (sample.hover) {
+            await page.locator(sample.hover).first().hover()
+            await page.waitForSelector(sample.item, { state: 'visible' })
+            await sleep(SETTLE_MS)
+        }
+        await readStyle(sample.key, sample.item, sample.props)
         await page.keyboard.press('Escape')
         await page.waitForSelector(sample.panel, { state: 'detached' })
     }

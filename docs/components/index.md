@@ -107,6 +107,7 @@
 - [Anchor 锚点导航](./anchor)：把标题索引为目录，滚动时高亮当前章节，点击平滑跳转；支持窗口 / 自定义滚动容器、嵌套缩进、受控激活项与 hash 同步。
 - [Breadcrumb 面包屑](./breadcrumb)：面包屑展示当前页面的层级位置，容器为 `nav` + 有序列表，末级经 `aria-current` 标记当前页。
 - [DropdownMenu 下拉菜单](./dropdown-menu)：下拉菜单由触发器展开一组操作，支持分组、禁用、勾选、单选与分隔线，基于 Reka UI DropdownMenu 封装。
+- [LanguageSwitcher 语言切换器](./language-switcher)：下拉式语言切换器，候选默认取已注册语言并以自称展示，`v-model` 回写选择。
 - [Menu 导航菜单](./menu)：导航菜单用于组织页面级导航（侧栏 / 顶栏），采用 disclosure 导航结构，支持方向键序列与子菜单就地展开。
 - [Menubar 菜单栏](./menubar)：桌面式横向菜单栏，一组触发器共享弹出菜单、同一时刻只展开一个；支持受控展开、方向键 / Home / End / Esc 与禁用条目。
 - [NavigationMenu 导航菜单](./navigation-menu)：站点级导航菜单，一组触发器共享内容视口，悬停 / 点击切换展开、切换不跳动；内容用 `#content` 插槽，当前页链接映射 `aria-current`。

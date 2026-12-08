@@ -149,7 +149,7 @@ docs/
 | 选择器 | Selectors | AutoComplete、Calendar、Cascader、ColorPicker、Combobox、DatePicker、TimePicker、MultiSelect、Picker、Select、SelectButton、TagGroup、ToggleButton、TreeSelect |
 | 反馈与浮层 | Feedback & Overlays | Alert、ConfirmDialog、ContextMenu、Dialog、Drawer、HoverCard、Message、NotificationPanel、Popconfirm、Popover、Toast、Tooltip、Tour |
 | 数据展示 | Data Display | Countdown、DataTable、DataView、Descriptions、Empty、InfiniteScroll、List、Paginator、ProgressBar、ProgressSpinner、Result、Skeleton、Statistic、Timeline、Tree、TreeVirtualizer、VirtualList、Watermark |
-| 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
+| 导航与操作 | Navigation & Actions | Accordion、Anchor、Breadcrumb、DropdownMenu、LanguageSwitcher、Menu、Menubar、NavigationMenu、Stepper、Tabs、Toolbar |
 | 移动端组件 | Mobile Components | ActionSheet、DragSort、NavBar、NoticeBar、PinchZoom、PullRefresh、SearchBar、SwipeAction、Tabbar |
 | 高级组件 | Advanced | Chart、QRCode、RichTextEditor |
 

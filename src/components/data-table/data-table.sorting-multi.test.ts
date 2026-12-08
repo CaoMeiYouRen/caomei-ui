@@ -219,7 +219,7 @@ describe('CaomeiDataTable 排序', () => {
                 { field: 'name', order: 1 },
             ])
 
-            // 受控模式：渲染顺序由父级回写后的 prop 决定
+            // 受控模式：点击乐观更新，父级回写后覆盖为回写值
             await wrapper.setProps({ multiSortMeta: second })
             expect(renderedNames(wrapper)).toEqual(['Cara', 'Dan', 'Ada', 'Bob'])
         })
@@ -266,7 +266,7 @@ describe('CaomeiDataTable 排序', () => {
             expect(wrapper.findAll('.caomei-data-table__sort-index--reserved')).toHaveLength(2)
         })
 
-        it('受控模式下点击只抛出事件、渲染由父级决定，回写后生效', async () => {
+        it('受控模式下点击乐观更新渲染，父级回写后保持同步', async () => {
             const wrapper = mountSort({ sortMode: 'multiple', multiSortMeta: [] })
 
             await sortButtons(wrapper)[2].trigger('click')
@@ -274,8 +274,8 @@ describe('CaomeiDataTable 排序', () => {
             expect(wrapper.emitted('update:multiSortMeta')?.[0]?.[0]).toEqual([
                 { field: 'age', order: 1 },
             ])
-            // 父级未回写时渲染顺序不变
-            expect(renderedNames(wrapper)).toEqual(['Bob', 'Ada', 'Cara', 'Dan'])
+            // 受控排序与单列一致：点击立即更新显示，不依赖父级回写才有反馈
+            expect(renderedNames(wrapper)).toEqual(['Ada', 'Bob', 'Dan', 'Cara'])
 
             await wrapper.setProps({ multiSortMeta: [{ field: 'age', order: 1 }] })
 

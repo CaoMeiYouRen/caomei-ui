@@ -58,11 +58,11 @@
 
 ## 排序
 
-`sortable` 列点击表头即可排序（首次升序，可用 `sortDescFirst` 改为首次降序）。传入 `sortField` + `sortOrder` 进入**受控排序**并在变化时抛出 `sort` 事件；运行时传入或移除 `sortField` 会在受控与自持之间切换，受控时需在 `sort` 事件中回写 `sortField` / `sortOrder`。非受控时同样抛出 `sort`（供观察，排序状态由组件自持）。
+`sortable` 列点击表头即可排序（首次升序，可用 `sortDescFirst` 改为首次降序）。传入 `sortField` + `sortOrder` 进入**受控排序**并在变化时抛出 `sort` 事件；运行时传入或移除 `sortField` 会在受控与自持之间切换，受控时建议在 `sort` 事件中回写 `sortField` / `sortOrder` 以同步数据；组件在回写前已乐观更新显示。非受控时同样抛出 `sort`（供观察，排序状态由组件自持）。
 
 需要由服务端排序时传 `manualSorting`：组件不再对 `data` 本地重排，点击表头只更新排序状态并抛出 `sort`（多列模式另抛 `update:multiSortMeta`），由调用方按排序参数取数并回传已排序的 `data`。它与 `lazy`（服务端分页）相互独立：`lazy` 只接管分页，服务端排序需显式开启 `manualSorting`。
 
-排序键按「升 → 降 → 移除」循环：对已排序的列，第三击会把排序移除（`sort` 载荷的 `sortOrder` 为空字符串）。
+排序键按「升 → 降 → 移除」循环：对已排序的列，第三击会把排序移除（`sort` 载荷的 `sortOrder` 为空字符串）。受控排序同样遵循三态循环：第三击即抛出空排序，父级不回写时表头回到未排序。受控排序采用乐观显示：点击立即更新表头排序态（未开启 `manualSorting` 时行序同步重排），`sort` 事件回写后与父级数据同步；`selection` 与分页仍以父级 props 为准。父级要强制复位时先回写空排序再写目标排序，同值回写不生效。
 
 <demo
     vue="../examples/data-table/sorting.vue"
@@ -76,7 +76,7 @@
 - **按住 Cmd / Ctrl 点击表头**把该列追加为下一个排序键（已在列表中的列则切换其方向，不影响其它键）；**不按修饰键**点击则收敛为该列的单列排序（对齐 PrimeVue 语义）。
 - `order` 取 `1`（升序）/ `-1`（降序）；`order: 0` 的条目会被忽略。新键首次参与排序的方向由 `sortDescFirst` 决定（默认 `false` 升序）。
 - 已参与排序的表头显示优先级序号；多列同时排序时各表头分别带 `aria-sort`。
-- 提供 `multiSortMeta` 即进入**受控模式**（点击只抛出 `update:multiSortMeta`，需自行回写），移除后回到自持；两种模式都会抛出 `update:multiSortMeta`。
+- 提供 `multiSortMeta` 即进入**受控模式**：点击立即乐观更新显示并抛出 `update:multiSortMeta`，父级回写后保持同步；移除后回到自持。两种模式都会抛出 `update:multiSortMeta`。
 - 多列模式下 `sort` 载荷额外带 `multiSortMeta`（完整排序键），`sortField` / `sortOrder` 仍取第一优先级的键。
 - `sortMode` 需在挂载时确定；`sortMode="multiple"` 与单列模式互斥。
 

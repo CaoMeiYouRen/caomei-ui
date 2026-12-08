@@ -278,6 +278,53 @@ describe('CaomeiDataTable', () => {
         expect(wrapper.emitted('sort')?.[0]?.[0]).toEqual({ sortField: 'age', sortOrder: 'desc' })
     })
 
+    it('受控 asc 态下第三次点击回到未排序并抛出空排序', async () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: [...baseData],
+                columns: [
+                    { key: 'name', header: '姓名' },
+                    { key: 'age', header: '年龄', sortable: true },
+                ],
+                sortField: 'age',
+                sortOrder: 'asc',
+            },
+        })
+
+        const header = () => wrapper.findAll('.caomei-data-table__th')[1]
+        expect(header().attributes('aria-sort')).toBe('ascending')
+
+        await wrapper.findAll('.caomei-data-table__sort')[0].trigger('click')
+        expect(wrapper.emitted('sort')?.[0]?.[0]).toEqual({ sortField: 'age', sortOrder: 'desc' })
+        expect(header().attributes('aria-sort')).toBe('descending')
+
+        await wrapper.findAll('.caomei-data-table__sort')[0].trigger('click')
+        expect(wrapper.emitted('sort')?.[1]?.[0]).toEqual({ sortField: '', sortOrder: '' })
+        expect(header().attributes('aria-sort')).toBe('none')
+    })
+
+    it('受控回写后显示跟随父级 props', async () => {
+        const wrapper = mount(DataTable, {
+            props: {
+                data: [...baseData],
+                columns: [
+                    { key: 'name', header: '姓名' },
+                    { key: 'age', header: '年龄', sortable: true },
+                ],
+                sortField: 'age',
+                sortOrder: 'asc',
+            },
+        })
+
+        // 连点两次后本地为未排序，父级回写 desc（与初始 props 不同）证明 props 覆盖生效
+        await wrapper.findAll('.caomei-data-table__sort')[0].trigger('click')
+        await wrapper.findAll('.caomei-data-table__sort')[0].trigger('click')
+        expect(wrapper.findAll('.caomei-data-table__th')[1].attributes('aria-sort')).toBe('none')
+
+        await wrapper.setProps({ sortOrder: 'desc' })
+        expect(wrapper.findAll('.caomei-data-table__th')[1].attributes('aria-sort')).toBe('descending')
+    })
+
     it('受控 desc 态下点击抛出清空事件（父组件不回写）', async () => {
         const wrapper = mount(DataTable, {
             props: {

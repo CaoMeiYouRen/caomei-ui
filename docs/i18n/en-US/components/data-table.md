@@ -58,11 +58,11 @@ Besides the `cell` function in a column definition, you can customize cells and 
 
 ## Sorting
 
-Click the header of a `sortable` column to sort (ascending first; set `sortDescFirst` to sort descending first). Pass `sortField` + `sortOrder` for **controlled sorting** and listen to the `sort` event; write the new value back from that event. Adding or removing `sortField` at runtime switches between controlled and component-managed modes; when uncontrolled the `sort` event is still emitted for observation.
+Click the header of a `sortable` column to sort (ascending first; set `sortDescFirst` to sort descending first). Pass `sortField` + `sortOrder` for **controlled sorting** and listen to the `sort` event; writing the new value back syncs your data, while the component has already updated its display optimistically. Adding or removing `sortField` at runtime switches between controlled and component-managed modes; when uncontrolled the `sort` event is still emitted for observation.
 
 For server-side sorting pass `manualSorting`: the component no longer reorders `data` locally — clicking a header only updates the sort state and emits `sort` (plus `update:multiSortMeta` in multi-column mode), and the caller fetches rows with the new sort and passes the already-sorted `data` back. It is independent of `lazy` (server-side pagination): `lazy` only covers pagination, so server-side sorting needs `manualSorting` explicitly.
 
-Sort keys cycle through "asc → desc → removed": a third click on a sorted column removes the sorting (the `sort` payload then carries an empty `sortOrder`).
+Sort keys cycle through "asc → desc → removed": a third click on a sorted column removes the sorting (the `sort` payload then carries an empty `sortOrder`). Controlled sorting follows the same cycle: the third click emits an empty sort, and the header returns to unsorted when the parent does not write back. To force a reset from the parent, write an empty sort back first and then the target sort; a same-value write-back is a no-op. Controlled sorting updates optimistically: the header state changes on click (and, without `manualSorting`, the rows reorder too), and it syncs with the parent once the `sort` event is written back; `selection` and pagination still follow the parent props.
 
 <demo
     vue="../examples/data-table/sorting.vue"
@@ -76,7 +76,7 @@ Set `sortMode="multiple"` for multi-column sorting and bind the sort keys (in pr
 - **Hold Cmd / Ctrl while clicking a header** to append that column as the next sort key (a column already in the list has its direction flipped instead, leaving the other keys untouched); clicking **without** the modifier collapses the sorting to that column alone (matching PrimeVue).
 - `order` is `1` (ascending) / `-1` (descending); entries with `order: 0` are ignored. The first direction of a new key comes from `sortDescFirst` (default `false`, ascending).
 - Sorted headers show their priority number; with several columns sorted, each header carries its own `aria-sort`.
-- Providing `multiSortMeta` enables the **controlled mode** (a click only emits `update:multiSortMeta`, so write it back yourself); removing it falls back to component-managed state. Both modes emit `update:multiSortMeta`.
+- Providing `multiSortMeta` enables the **controlled mode**: a click updates the display optimistically and emits `update:multiSortMeta`, staying in sync after the parent writes back; removing it falls back to component-managed state. Both modes emit `update:multiSortMeta`.
 - In multi-column mode the `sort` payload additionally carries `multiSortMeta` (the full sort keys), while `sortField` / `sortOrder` still reflect the first key.
 - `sortMode` must be set at mount; `sortMode="multiple"` is mutually exclusive with the single-column path.
 

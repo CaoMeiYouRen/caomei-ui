@@ -173,7 +173,7 @@
 
 ### 软键盘与可见性
 
-- 库内**不监听** `visualViewport`，也不做 JS 视口分支；地址栏收起 / 展开的差异统一交给 `dvh`（Drawer / Dialog / Toast / 图片预览已内置 `dvh` 回退）。
+- 地址栏收起 / 展开的差异统一交给 `dvh`（Drawer / Dialog / Toast / 图片预览已内置 `dvh` 回退）；**软键盘**收缩的是 visual viewport，底部 `CaomeiDrawer` 会订阅它并把可视高度与底部内缩写入 `--caomei-visual-viewport-height` / `--caomei-visual-viewport-bottom-inset`，使面板与提交按钮上移到键盘之上（模拟视口覆盖，真机见 Backlog）。
 - 页面高度用 `min-height: 100dvh` 而不是 `100vh`；输入框聚焦时浏览器自行滚动到可见区，不要再用手写 `scrollIntoView` 抢占。
 - 输入框字号保持 ≥16px（`data-density="touch"` 已把 `--caomei-font-size-md` 提到 16px）可避免 iOS 聚焦缩放。
 

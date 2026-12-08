@@ -47,7 +47,7 @@
 | `descriptions` | Forced single column ≤640 | Forced single column ≤640 | Multiple columns | Media query switches to one column | — | §3 #26 |
 | `dialog` | Dialog narrows (100vw − 2×space-4) | same | min(90vw, preset width) | Width follows the viewport; footer wraps | — | §3 #1 / #17 |
 | `divider` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `drawer` | Inline min(90vw, size); block min(90vh, size) | same | same | Narrows by viewport ratio | — | §3 #2 |
+| `drawer` | Inline min(90vw, size); bottom min(90vh, size, visual viewport) | same | same | Narrows by viewport ratio; bottom lifts with the soft keyboard | Keyboard coverage simulated, not on a real device | §3 #2 |
 | `dropdown-menu` | Panel ≤ available width; long options ellipsized | same | content-driven (min-width 9rem) | Panel stays within available width | — | §3 #3 |
 | `drag-sort` | Width follows the container; move buttons do not shrink, handle compression is up to the slot content | same | same | Touch long-press starts dragging; keyboard uses the move buttons | Not measured separately | No dedicated rule (gesture layer) |
 | `editable` | Inline flex, capped at 100%; preview text uses `overflow-wrap: anywhere` | same | same | Text wraps, no horizontal overflow | — | No dedicated rule |

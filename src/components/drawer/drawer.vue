@@ -9,13 +9,17 @@ import {
     DialogTitle,
     DialogTrigger,
 } from 'reka-ui'
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
+import { trackVisualViewportHeight } from '../../_shared/use-visual-viewport-height'
 import type { DrawerProps } from './types'
 
 defineOptions({ name: 'CaomeiDrawer', inheritAttrs: false })
+
+// 底部抽屉需要跟随软键盘上移：视口高度写入 CSS 变量，模板样式经它计算底距
+onMounted(trackVisualViewportHeight)
 
 const icons = useInternalIcons()
 
@@ -204,7 +208,16 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
 
 .caomei-drawer__content--bottom {
     bottom: 0;
+    max-height: min(90vh, var(--caomei-drawer-size, 420px));
     padding-bottom: calc(var(--caomei-space-4) + var(--caomei-safe-area-bottom, 0px));
+}
+
+/* 键盘弹出时 visual viewport 收缩、布局视口不变：底距与高度只在支持 dvh 的内核里跟随 */
+@supports (height: 100dvh) {
+    .caomei-drawer__content--bottom {
+        bottom: var(--caomei-visual-viewport-bottom-inset, 0px);
+        max-height: min(90dvh, var(--caomei-drawer-size, 420px), var(--caomei-visual-viewport-height, 100dvh));
+    }
 }
 
 .caomei-drawer__header {

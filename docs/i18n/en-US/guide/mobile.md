@@ -173,7 +173,7 @@ Compose a header, search bar, list, bottom action bar and tab bar into a runnabl
 
 ### Soft keyboard and visibility
 
-- The library does **not** listen to `visualViewport` and has no JavaScript viewport branch; address-bar changes are handled by `dvh` (Drawer / Dialog / Toast / image preview already ship the `dvh` fallback).
+- Address-bar changes are handled by `dvh` (Drawer / Dialog / Toast / image preview already ship the `dvh` fallback). The **soft keyboard** shrinks the visual viewport instead: a bottom `CaomeiDrawer` subscribes to it, writes the visible height and bottom inset into `--caomei-visual-viewport-height` / `--caomei-visual-viewport-bottom-inset` and lifts the panel and its submit button above the keyboard (simulated viewport coverage; real devices stay in the backlog).
 - Use `min-height: 100dvh` instead of `100vh`; when an input is focused the browser scrolls it into view, so do not fight it with a manual `scrollIntoView`.
 - Keep input font size ≥16px (`data-density="touch"` already raises `--caomei-font-size-md` to 16px) to avoid iOS focus zoom.
 

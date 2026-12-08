@@ -2236,6 +2236,9 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 title="底部抽屉"
             >
                 <p>抽屉内容</p>
+                <CaomeiButton id="drawer-bottom-submit">
+                    保存
+                </CaomeiButton>
             </CaomeiDrawer>
         </section>
 

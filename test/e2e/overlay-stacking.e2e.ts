@@ -269,6 +269,18 @@ test.describe('模态内浮层层级', () => {
             await expect(panel, `${panelCase.name} 面板应唯一且已挂载`).toHaveCount(1)
             await expect(panel, `${panelCase.name} 面板应打开`).toBeVisible()
 
+            // 通知面板结构断言：面板须 portal 到模态之外，且触发器留在隔离面外（其余 primitive 策略由各自用例覆盖）
+            if (panelCase.name === 'notification-panel') {
+                expect(
+                    await panel.evaluate((element, selector) => Boolean(element.closest(selector)), DIALOG_CONTENT),
+                    `${panelCase.name} 面板应 portal 到模态内容之外`,
+                ).toBe(false)
+                expect(
+                    await trigger.evaluate((element) => Boolean(element.closest('[inert]'))),
+                    `${panelCase.name} 触发器不应落入 inert 子树`,
+                ).toBe(false)
+            }
+
             const panelRect = await rectOf(panel)
 
             // 前置守卫：面板必须与模态内容区域真实重叠，否则命中测试失去判别力
@@ -309,6 +321,21 @@ test.describe('模态内浮层层级', () => {
      * 判定：声明层（计算 `z-index === 'auto'`）**加**绘制顺序命中（面板可见区中心必须被模态层
      * 命中，而非面板自身）——只断言 `z-index` 不足以证明绘制结果，命中测试是其充分性证据。
      */
+    test('通知面板再次点击触发器可关闭', async ({ page }) => {
+        await page.locator(DIALOG_TRIGGER).first().click()
+        const dialog = page.locator(DIALOG_CONTENT)
+        await expect(dialog).toBeVisible()
+
+        const trigger = page.locator('#overlay-notification-panel .caomei-notification-panel__trigger')
+        const panel = page.locator('.caomei-notification-panel')
+
+        await trigger.click()
+        await expect(panel).toBeVisible()
+        await trigger.click()
+        await expect(panel).toBeHidden()
+        await expect(dialog, '关闭面板不应连带关闭模态').toBeVisible()
+    })
+
     test('内联 ColorPicker 面板不参与浮层层叠', async ({ page }) => {
         // 模态触发器的点击会把页面滚回上方，内联面板必须与触发器同屏才能做命中测试。
         // 用更高的视口把两段同时纳入，避免依赖滚动位置。

@@ -1,4 +1,5 @@
 import {
+    Bell,
     Calendar as CalendarIcon,
     Check,
     ChevronDown,
@@ -36,6 +37,7 @@ import { computed, inject, provide, toValue, type Component, type ComputedRef, t
  * 两者视觉回归分别覆盖 Message / Toast 四语气。
  */
 export const internalIcons = Object.freeze({
+    bell: Bell,
     calendar: CalendarIcon,
     check: Check,
     chevronDown: ChevronDown,

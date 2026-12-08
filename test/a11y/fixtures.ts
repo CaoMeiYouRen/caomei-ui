@@ -95,6 +95,7 @@ import {
     CaomeiMultiSelect,
     CaomeiNavBar,
     CaomeiNoticeBar,
+    CaomeiPageHeader,
     CaomeiSearchBar,
     CaomeiPaginator,
     CaomeiPassword,
@@ -351,6 +352,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiMultiSelect', root: CaomeiMultiSelect, definition: { components: { CaomeiMultiSelect }, template: '<CaomeiMultiSelect label="城市" :options="options" />', setup: () => ({ options }) } },
     { name: 'CaomeiNavBar', root: CaomeiNavBar, definition: { components: { CaomeiNavBar }, template: '<CaomeiNavBar title="设置" />' } },
     { name: 'CaomeiNoticeBar', root: CaomeiNoticeBar, definition: { components: { CaomeiNoticeBar }, template: '<CaomeiNoticeBar tone="warning" closable>磁盘空间不足 10%</CaomeiNoticeBar>' } },
+    { name: 'CaomeiPageHeader', root: CaomeiPageHeader, definition: { components: { CaomeiPageHeader }, template: '<CaomeiPageHeader title="项目概览" description="查看项目状态与最近动态"><template #breadcrumb>首页 / 项目</template><template #actions><button type="button">新建</button></template></CaomeiPageHeader>' } },
     { name: 'CaomeiSearchBar', root: CaomeiSearchBar, definition: { components: { CaomeiSearchBar }, template: '<CaomeiSearchBar model-value="季度报告" placeholder="搜索任务" />' } },
     { name: 'CaomeiPaginator', root: CaomeiPaginator, definition: { components: { CaomeiPaginator }, template: '<CaomeiPaginator :total="30" :rows="10" :page="1" />' } },
     { name: 'CaomeiPassword', root: CaomeiPassword, definition: { components: { CaomeiPassword }, template: '<CaomeiPassword label="密码" />' } },
@@ -670,4 +672,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 108
+export const A11Y_FIXTURE_BUDGET = 109

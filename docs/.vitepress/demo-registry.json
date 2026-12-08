@@ -851,6 +851,12 @@
         "source": "docs/components/notice-bar.md"
       }
     ],
+    "/components/page-header": [
+      {
+        "key": "examples/page-header/basic.vue",
+        "source": "docs/components/page-header.md"
+      }
+    ],
     "/components/paginator": [
       {
         "key": "examples/paginator/basic.vue",
@@ -2309,6 +2315,12 @@
       {
         "key": "i18n/en-US/examples/notice-bar/basic.vue",
         "source": "docs/i18n/en-US/components/notice-bar.md"
+      }
+    ],
+    "/en-US/components/page-header": [
+      {
+        "key": "i18n/en-US/examples/page-header/basic.vue",
+        "source": "docs/i18n/en-US/components/page-header.md"
       }
     ],
     "/en-US/components/paginator": [

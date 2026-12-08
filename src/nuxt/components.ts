@@ -105,6 +105,7 @@ export const caomeiComponents = [
     'CaomeiMultiSelect',
     'CaomeiNavBar',
     'CaomeiNoticeBar',
+    'CaomeiPageHeader',
     'CaomeiPaginator',
     'CaomeiPassword',
     'CaomeiPicker',

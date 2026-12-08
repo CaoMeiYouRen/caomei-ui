@@ -54,8 +54,8 @@
 | `SwipeNavigate`（跨页滑动） | [Phase 54 M5-1 复证](../design/governance/2026-12-04-phase54-m5-1-mobile-evidence.md) | 触发条件未满足，当前只保留契约；三仓无 `touchstart` / `touchmove` / `swipeleft` / `swiperight` 页面级用法。**触发条件 = 出现跨页左右切换的移动页面，且 `Tabs` / 路由方案无法满足手势连续性** | 3 | 2 | 延后 |
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 此前判不纳入独立组件；`NumberKeyboard` 可由 `InputNumber` + 系统键盘覆盖、`FloatingBubble` 由固定定位 `Button` 承接。**触发条件 = 用户改判或出现明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；触发条件：下游无障碍审计提出 | 2 | 1 | 延后 |
-| Toolbar 在 769–1023px 的容器收敛档 | 实测发现 | 与 ButtonGroup 同源的 md 档空档（换行 + `max-width: 100%` 均在 `@media (width <= 768px)` 内）；该区间内容超宽时同会溢出容器，本批夹具内容可容未致溢出；触发条件：出现真实溢出用例或用户裁定同档位补齐（口径与登记方式见[响应式设计 §2](../design/responsive.md)） | 2 | 1 | 延后 |
-| 软键盘遮挡 | [调研记录](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §5.4 第 4 条 | 库内 `visualViewport` 0 处；当前口径是靠布局与滚动降级，不做视口监听。**caomei-todo 文档未提出该诉求**，真机是否被遮挡未取证。触发条件 = 真机反馈或用户裁定启动评估 | 3 | 2 | 延后 |
+| Toolbar 在 769–1023px 的容器收敛档 | 实测发现 | 2026-12-08 已由 Phase 59 M3-1 交付（换行档扩到 `1024px 以下`，见[响应式设计 §3 #7](../design/responsive.md)），待阶段归档时移出 Backlog | 2 | 1 | 已交付待归档 |
+| 软键盘遮挡 | [调研记录](../design/governance/2026-11-18-i18n-component-and-mobile-research.md) §5.4 第 4 条 | 2026-12-08 Phase 59 M3-2 已做**模拟视口**修复：底部 `CaomeiDrawer` 订阅 `visualViewport`，把高度与底部内缩写入 `--caomei-visual-viewport-*` 并抬升面板；真机（iOS Safari）遮挡仍未取证，触发条件 = 真机复验 | 3 | 2 | 模拟已交付，真机待验 |
 | 真机验收（iOS `dvh` 真实收缩 / 触摸滚动惯性 / OTP 自动填充） | Phase 42 M2 仅完成浏览器设备视口模拟（非真机），三项行为无真机执行 | **等待外部条件**：需设备或真机反馈后执行；本仓不设自研自动化 | 3 | 2 | 延后 |
 | 移动端组件多尺寸适配专项排查 | 2026-12-07 用户反馈 | 「移动端组件」收敛为 9 个**移动优先**成员后，逐项在 320 / 360 / 375 / 390 / 414 / 768 与代表分辨率下核对溢出、裁切、命中区与安全区，并核对桌面端确实只做可用性与样式适配；当前 9 个成员均无**宽度断点** `@media`（窄屏规则集中在 `Cell` / `CellGroup` / `Transfer` / `Descriptions` 等桌面优先组件），`NavBar` 标题上限 60% + 尾部操作、`Tabbar` 多条目均分、`NoticeBar` 长文本 + 操作区需要实测取证。产出 = 逐组件实测记录、缺口清单与修复批次建议 | 4 | 3 | 排期 |
 

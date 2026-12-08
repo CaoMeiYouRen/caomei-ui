@@ -65,9 +65,9 @@ The `#start` / `#center` / `#end` slots split the toolbar into left / center / r
 
 ## Mobile
 
-- At 320 / 390 / 768 the horizontal form may wrap at `≤768` (`flex-wrap: wrap` + `max-width: 100%`, and each of the three sections wraps too), staying on one line on desktop; members keep `flex-shrink: 0` (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- At 320 / 390 / 768 / 900 / 1023 the horizontal form may wrap below `1024px` (`flex-wrap: wrap` + `max-width: 100%`, and each of the three sections wraps too), staying on one line from 1024px up; members keep `flex-shrink: 0` (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
 - Joined members (`CaomeiButtonGroup` / `CaomeiSplitButton`) would break their joined borders and radii if wrapped, so they scroll inside the group instead (up to 1024px; matrix #7).
-- Known boundary: 769–1023 is an md-tier gap where wrapping does not trigger and the consumer must constrain the content width; the vertical form (`--vertical`) sets no wrapping.
+- Known boundary: the former 769–1023 md-tier gap now wraps with the same breakpoint; the vertical form (`--vertical`) sets no wrapping.
 
 ## Style customization
 

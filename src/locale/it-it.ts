@@ -116,6 +116,7 @@ const itIT: CaomeiLocaleMessages = {
         last: 'Ultima pagina',
         page: 'Pagina {page}',
         rowsPerPage: 'Righe per pagina',
+        range: '{start}–{end} di {total}',
     },
     password: {
         show: 'Mostra password',

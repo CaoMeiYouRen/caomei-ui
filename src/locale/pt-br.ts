@@ -116,6 +116,7 @@ const ptBR: CaomeiLocaleMessages = {
         last: 'Última página',
         page: 'Página {page}',
         rowsPerPage: 'Linhas por página',
+        range: '{start}–{end} de {total}',
     },
     password: {
         show: 'Mostrar senha',

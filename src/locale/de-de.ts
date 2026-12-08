@@ -116,6 +116,7 @@ const deDE: CaomeiLocaleMessages = {
         last: 'Letzte Seite',
         page: 'Seite {page}',
         rowsPerPage: 'Zeilen pro Seite',
+        range: '{start}–{end} von {total}',
     },
     password: {
         show: 'Passwort anzeigen',

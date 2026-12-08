@@ -759,6 +759,12 @@
         "source": "docs/components/input-otp.md"
       }
     ],
+    "/components/language-switcher": [
+      {
+        "key": "examples/language-switcher/basic.vue",
+        "source": "docs/components/language-switcher.md"
+      }
+    ],
     "/components/list": [
       {
         "key": "examples/list/basic.vue",
@@ -849,6 +855,12 @@
       {
         "key": "examples/notice-bar/basic.vue",
         "source": "docs/components/notice-bar.md"
+      }
+    ],
+    "/components/notification-panel": [
+      {
+        "key": "examples/notification-panel/basic.vue",
+        "source": "docs/components/notification-panel.md"
       }
     ],
     "/components/page-header": [
@@ -2225,6 +2237,12 @@
         "source": "docs/i18n/en-US/components/input-otp.md"
       }
     ],
+    "/en-US/components/language-switcher": [
+      {
+        "key": "i18n/en-US/examples/language-switcher/basic.vue",
+        "source": "docs/i18n/en-US/components/language-switcher.md"
+      }
+    ],
     "/en-US/components/list": [
       {
         "key": "i18n/en-US/examples/list/basic.vue",
@@ -2315,6 +2333,12 @@
       {
         "key": "i18n/en-US/examples/notice-bar/basic.vue",
         "source": "docs/i18n/en-US/components/notice-bar.md"
+      }
+    ],
+    "/en-US/components/notification-panel": [
+      {
+        "key": "i18n/en-US/examples/notification-panel/basic.vue",
+        "source": "docs/i18n/en-US/components/notification-panel.md"
       }
     ],
     "/en-US/components/page-header": [

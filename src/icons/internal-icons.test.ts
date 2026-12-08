@@ -9,6 +9,7 @@ const OverrideIcon = defineComponent({ template: '<svg data-override="icon" />' 
 const AltOverrideIcon = defineComponent({ template: '<svg data-alt-override="icon" />' })
 
 const EXPECTED_KEYS = [
+    'bell',
     'calendar',
     'check',
     'chevronDown',

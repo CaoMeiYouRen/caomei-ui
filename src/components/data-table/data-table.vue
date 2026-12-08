@@ -502,7 +502,9 @@ watch(paginationState, (next) => {
     }
 })
 
-const currentSorting = computed(() => (isSortControlled.value ? sortingState.value : internalSorting.value))
+// 排序用内部态承载，受控 props 变化时由上方 watch 同步覆盖：
+// 否则受控升序下每次点击都从旧 props 重新推导，三态循环永远到不了「未排序」。
+const currentSorting = computed(() => internalSorting.value)
 const currentSelection = computed(() =>
     isSelectionControlled.value ? rowSelectionState.value : internalSelection.value,
 )
@@ -571,9 +573,8 @@ const state = computed(() => ({
 
 function onSortingChange(updater: Updater<SortingState>): void {
     const next = typeof updater === 'function' ? updater(currentSorting.value) : updater
-    if (!isSortControlled.value) {
-        internalSorting.value = next
-    }
+    // 受控模式下也先落到内部态：父级回写 props 时 watch 会覆盖；不回写则保留本次三态循环结果
+    internalSorting.value = next
     emitSortChange(next)
 }
 
@@ -1592,6 +1593,7 @@ function setPageSize(rows: number): void {
                 :items-per-page="currentPagination.pageSize"
                 :total="totalRows"
                 :rows-per-page-options="rowsPerPageOptions"
+                :clamp-page="false"
                 @update:page="goToPage"
                 @update:items-per-page="setPageSize"
             />

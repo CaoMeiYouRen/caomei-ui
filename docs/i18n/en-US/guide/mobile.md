@@ -16,7 +16,7 @@ The library is **desktop-first**: the default form is the desktop form, and narr
 
 > The table above is a **summary** (the "typical devices" column is indicative); see [Responsive design §2](/design/responsive) (Chinese) for the authoritative definitions.
 
-- **769 ~ 1023px is the "no-tier" band**: apart from registered exceptions (`CaomeiButtonGroup` / `CaomeiSplitButton` converge at `1024px`), components keep their desktop form there; page-level layout (column counts, sidebar visibility) is up to you.
+- **769 ~ 1023px is the "no-tier" band**: apart from registered exceptions (`CaomeiButtonGroup` / `CaomeiSplitButton` converge at `1024px`; `Toolbar` wraps below `1024px`), components keep their desktop form there; page-level layout (column counts, sidebar visibility) is up to you.
 - There are **no generic `breakpoint` props** and no viewport listeners; narrow-screen behaviour is handled by components themselves (inset width / wrapping / in-group scrolling / truncation).
 - **Grid**: `CaomeiRow` / `CaomeiCol` expose breakpoint `span` / `offset` / `order` (`sm` / `md` / `lg`, narrower tiers win); you declare the values in your template. **Note the opposite direction**: the props' `lg` means the "**override** tier at ≤1024px", whereas the table's `lg` means the "**default** form at ≥1024px" — same value, opposite direction (see [Responsive design §2](/design/responsive), Chinese).
 - **`CaomeiDialog`'s `breakpoints`**: generates media queries from the viewport limits you pass (narrowest match wins), useful when aligning dialog widths with an existing project.
@@ -173,7 +173,7 @@ Compose a header, search bar, list, bottom action bar and tab bar into a runnabl
 
 ### Soft keyboard and visibility
 
-- The library does **not** listen to `visualViewport` and has no JavaScript viewport branch; address-bar changes are handled by `dvh` (Drawer / Dialog / Toast / image preview already ship the `dvh` fallback).
+- Address-bar changes are handled by `dvh` (Drawer / Dialog / Toast / image preview already ship the `dvh` fallback). The **soft keyboard** shrinks the visual viewport instead: a bottom `CaomeiDrawer` subscribes to it, writes the visible height and bottom inset into `--caomei-visual-viewport-height` / `--caomei-visual-viewport-bottom-inset` and lifts the panel and its submit button above the keyboard (simulated viewport coverage; real devices stay in the backlog).
 - Use `min-height: 100dvh` instead of `100vh`; when an input is focused the browser scrolls it into view, so do not fight it with a manual `scrollIntoView`.
 - Keep input font size ≥16px (`data-density="touch"` already raises `--caomei-font-size-md` to 16px) to avoid iOS focus zoom.
 

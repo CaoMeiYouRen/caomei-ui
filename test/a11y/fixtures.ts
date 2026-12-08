@@ -75,6 +75,7 @@ import {
     CaomeiHoverCardContent,
     CaomeiHoverCardTrigger,
     CaomeiInfiniteScroll,
+    CaomeiLanguageSwitcher,
     CaomeiList,
     CaomeiInput,
     CaomeiInputGroup,
@@ -95,6 +96,7 @@ import {
     CaomeiMultiSelect,
     CaomeiNavBar,
     CaomeiNoticeBar,
+    CaomeiNotificationPanel,
     CaomeiPageHeader,
     CaomeiSearchBar,
     CaomeiPaginator,
@@ -351,7 +353,18 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiMessage', root: CaomeiMessage, definition: { components: { CaomeiMessage }, template: '<CaomeiMessage title="提示" />' } },
     { name: 'CaomeiMultiSelect', root: CaomeiMultiSelect, definition: { components: { CaomeiMultiSelect }, template: '<CaomeiMultiSelect label="城市" :options="options" />', setup: () => ({ options }) } },
     { name: 'CaomeiNavBar', root: CaomeiNavBar, definition: { components: { CaomeiNavBar }, template: '<CaomeiNavBar title="设置" />' } },
+    { name: 'CaomeiLanguageSwitcher', root: CaomeiLanguageSwitcher, definition: { components: { CaomeiLanguageSwitcher }, template: '<CaomeiLanguageSwitcher model-value="zh-CN" label="语言" :locales="[\'zh-CN\', \'en-US\']" />' } },
     { name: 'CaomeiNoticeBar', root: CaomeiNoticeBar, definition: { components: { CaomeiNoticeBar }, template: '<CaomeiNoticeBar tone="warning" closable>磁盘空间不足 10%</CaomeiNoticeBar>' } },
+    {
+        name: 'CaomeiNotificationPanel',
+        root: CaomeiNotificationPanel,
+        definition: {
+            components: { CaomeiNotificationPanel },
+            setup: () => ({ items: [{ id: 'n1', title: '构建完成', description: '主分支构建通过', time: '2 分钟前' }, { id: 'n2', title: '新的评论', time: '1 小时前', read: true }] }),
+            template: '<CaomeiNotificationPanel :items="items" title="通知" label="通知中心" mark-all-label="全部已读" :open="true" />',
+        },
+        requiredSelectors: ['.caomei-notification-panel', '.caomei-notification-panel__item'],
+    },
     { name: 'CaomeiPageHeader', root: CaomeiPageHeader, definition: { components: { CaomeiPageHeader }, template: '<CaomeiPageHeader title="项目概览" description="查看项目状态与最近动态"><template #breadcrumb>首页 / 项目</template><template #actions><button type="button">新建</button></template></CaomeiPageHeader>' } },
     { name: 'CaomeiSearchBar', root: CaomeiSearchBar, definition: { components: { CaomeiSearchBar }, template: '<CaomeiSearchBar model-value="季度报告" placeholder="搜索任务" />' } },
     { name: 'CaomeiPaginator', root: CaomeiPaginator, definition: { components: { CaomeiPaginator }, template: '<CaomeiPaginator :total="30" :rows="10" :page="1" />' } },
@@ -672,4 +685,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 109
+export const A11Y_FIXTURE_BUDGET = 111

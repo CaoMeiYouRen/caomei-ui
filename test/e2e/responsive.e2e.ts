@@ -710,6 +710,23 @@ test.describe('换行类容器：纵向不裁切', () => {
     }
 })
 
+test.describe('Toolbar 收敛档边界', () => {
+    test('769–1023 换行，768 与 1024 相邻档不回归', async ({ page }) => {
+        const wrapAt = async (width: number): Promise<string> => {
+            await page.setViewportSize({ width, height: 900 })
+            return page.locator('#wrap-toolbar .caomei-toolbar').evaluate((element) => getComputedStyle(element).flexWrap)
+        }
+
+        expect(await wrapAt(768)).toBe('wrap')
+        expect(await wrapAt(769)).toBe('wrap')
+        expect(await wrapAt(900)).toBe('wrap')
+        expect(await wrapAt(1023)).toBe('wrap')
+        await expectPageNoHorizontalOverflow(page)
+        expect(await wrapAt(1024)).toBe('nowrap')
+        await expectPageNoHorizontalOverflow(page)
+    })
+})
+
 test.describe('滚动类容器：成员不被裁切', () => {
     for (const scrollCase of SCROLL_CASES) {
         test(`${scrollCase.name} 成员自身不被裁切`, async ({ page }) => {

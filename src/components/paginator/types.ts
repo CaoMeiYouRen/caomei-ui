@@ -20,6 +20,14 @@ export interface PaginatorProps {
      */
     rowsPerPageLabel?: string
     /**
+     * 页码越界时是否钳到有效页并抛出 `update:page`；默认 `true`。
+     * 需要「父级回收越界页码」语义（如 DataTable 的 lazy/分页行为）时置 `false`。
+     * @default true
+     * @en Whether an out-of-range page is clamped to a valid page and emitted via `update:page`;
+     * defaults to `true`. Set it to `false` when the parent owns the out-of-range page.
+     */
+    clampPage?: boolean
+    /**
      * 当前页两侧显示的页码数量
      * @en Number of page numbers shown on each side of the current page
      */

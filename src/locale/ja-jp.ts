@@ -116,6 +116,7 @@ const jaJP: CaomeiLocaleMessages = {
         last: '最後のページ',
         page: '{page} ページ',
         rowsPerPage: '1 ページあたりの件数',
+        range: '{start}〜{end} / 全{total}件',
     },
     password: {
         show: 'パスワードを表示',

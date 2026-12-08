@@ -116,6 +116,7 @@ const trTR: CaomeiLocaleMessages = {
         last: 'Son sayfa',
         page: 'Sayfa {page}',
         rowsPerPage: 'Sayfa başına satır',
+        range: '{start}–{end} / toplam {total}',
     },
     password: {
         show: 'Parolayı göster',

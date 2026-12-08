@@ -116,6 +116,7 @@ const koKR: CaomeiLocaleMessages = {
         last: '마지막 페이지',
         page: '{page} 페이지',
         rowsPerPage: '페이지당 항목 수',
+        range: '{start}–{end} / 총 {total}개',
     },
     password: {
         show: '비밀번호 표시',

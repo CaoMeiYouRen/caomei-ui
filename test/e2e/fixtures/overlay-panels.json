@@ -77,6 +77,11 @@
             "trigger": "#overlay-hover-card .caomei-hover-card__trigger",
             "panel": ".caomei-hover-card__content",
             "open": "hover"
+        },
+        {
+            "name": "notification-panel",
+            "trigger": "#overlay-notification-panel .caomei-notification-panel__trigger",
+            "panel": ".caomei-notification-panel"
         }
     ]
 }

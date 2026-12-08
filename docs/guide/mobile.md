@@ -16,7 +16,7 @@
 
 > 上表为**摘要**（「典型设备」列为示意区间）；档位定义的权威口径见[响应式设计 §2](../design/responsive.md)。
 
-- **769 ~ 1023px 为「无档区间」**：除已登记例外（`CaomeiButtonGroup` / `CaomeiSplitButton` 收敛到 `1024px`）外，组件在该区间**维持桌面形态**；页面级形态（是否改列数、是否显示侧栏）由你的布局决定。
+- **769 ~ 1023px 为「无档区间」**：除已登记例外（`CaomeiButtonGroup` / `CaomeiSplitButton` 收敛到 `1024px`；`Toolbar` 换行档覆盖 `1024px 以下`）外，组件在该区间**维持桌面形态**；页面级形态（是否改列数、是否显示侧栏）由你的布局决定。
 - 库内**没有通用 `breakpoint` props**，也不监听视口宽度；窄屏行为由组件自身在容器放不下时收敛（宽度内收 / 换行 / 组内滚动 / 截断）。
 - **栅格**：`CaomeiRow` / `CaomeiCol` 提供断点 `span` / `offset` / `order`（`sm` / `md` / `lg`，窄档覆盖宽档），断点取值由你在模板中声明。**注意方向不同**：props 的 `lg` 指「≤1024px 的**覆盖**档」，与上表 `lg`「≥1024px 的**默认形态**」绑同一数值、方向相反（口径见[响应式设计 §2](../design/responsive.md)）。
 - **`CaomeiDialog` 的 `breakpoints`**：按你传入的视口上限生成媒体查询（命中多个时取最窄档），用于把对话框宽度对齐旧项目习惯。
@@ -173,7 +173,7 @@
 
 ### 软键盘与可见性
 
-- 库内**不监听** `visualViewport`，也不做 JS 视口分支；地址栏收起 / 展开的差异统一交给 `dvh`（Drawer / Dialog / Toast / 图片预览已内置 `dvh` 回退）。
+- 地址栏收起 / 展开的差异统一交给 `dvh`（Drawer / Dialog / Toast / 图片预览已内置 `dvh` 回退）；**软键盘**收缩的是 visual viewport，底部 `CaomeiDrawer` 会订阅它并把可视高度与底部内缩写入 `--caomei-visual-viewport-height` / `--caomei-visual-viewport-bottom-inset`，使面板与提交按钮上移到键盘之上（模拟视口覆盖，真机见 Backlog）。
 - 页面高度用 `min-height: 100dvh` 而不是 `100vh`；输入框聚焦时浏览器自行滚动到可见区，不要再用手写 `scrollIntoView` 抢占。
 - 输入框字号保持 ≥16px（`data-density="touch"` 已把 `--caomei-font-size-md` 提到 16px）可避免 iOS 聚焦缩放。
 

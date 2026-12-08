@@ -1,6 +1,6 @@
 {
-    "capturedAt": "2026-11-30T10:58:13.590Z",
-    "chromiumVersion": "158.0.8127.18",
+    "capturedAt": "2026-12-08T18:07:12.930Z",
+    "chromiumVersion": "159.0.8154.6",
     "viewport": "1280x800",
     "entries": {
         "size.auto-complete.sm": {
@@ -2504,6 +2504,47 @@
         },
         "panel.dropdown-menu": {
             "background-color": "rgb(247, 247, 248)"
+        },
+        "menu.item.highlighted": {
+            "background-color": "color(srgb 0.899294 0.899294 0.902902)",
+            "color": "rgb(26, 26, 26)"
+        },
+        "menu.item.checked-indicator": {
+            "width": "14px",
+            "height": "14px",
+            "color": "rgb(29, 78, 216)"
+        },
+        "select.item.highlighted": {
+            "background-color": "color(srgb 0.899294 0.899294 0.902902)",
+            "color": "rgb(26, 26, 26)"
+        },
+        "select.item.checked": {
+            "background-color": "color(srgb 0.886275 0.910588 0.967451)",
+            "color": "rgb(29, 78, 216)"
+        },
+        "multi-select.item.highlighted": {
+            "background-color": "color(srgb 0.899294 0.899294 0.902902)",
+            "color": "rgb(26, 26, 26)"
+        },
+        "multi-select.item.checked": {
+            "background-color": "color(srgb 0.886275 0.910588 0.967451)",
+            "color": "rgb(29, 78, 216)"
+        },
+        "combobox.item.highlighted": {
+            "background-color": "color(srgb 0.899294 0.899294 0.902902)",
+            "color": "rgb(26, 26, 26)"
+        },
+        "combobox.item.checked": {
+            "background-color": "color(srgb 0.886275 0.910588 0.967451)",
+            "color": "rgb(29, 78, 216)"
+        },
+        "auto-complete.item.highlighted": {
+            "background-color": "color(srgb 0.899294 0.899294 0.902902)",
+            "color": "rgb(26, 26, 26)"
+        },
+        "auto-complete.item.checked": {
+            "background-color": "color(srgb 0.886275 0.910588 0.967451)",
+            "color": "rgb(29, 78, 216)"
         },
         "toast.viewport": {
             "position": "fixed",

@@ -504,3 +504,76 @@ describe('CaomeiPaginator 数字本地化', () => {
         wrapper.unmount()
     })
 })
+
+describe('CaomeiPaginator 区间文案', () => {
+    it('默认页码渲染「x 到 y 共 n 条」', () => {
+        const wrapper = mount(CaomeiPaginator, { props: { total: 30, itemsPerPage: 10 } })
+
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('1 到 10 共 30 条')
+    })
+
+    it('翻页后区间跟随受控页码', async () => {
+        const wrapper = mount(CaomeiPaginator, { props: { total: 30, itemsPerPage: 10, page: 2 } })
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('11 到 20 共 30 条')
+
+        await wrapper.setProps({ page: 3 })
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('21 到 30 共 30 条')
+    })
+
+    it('按注入语言渲染并保留千分位', () => {
+        const wrapper = mount(CaomeiPaginator, {
+            props: { total: 1234, itemsPerPage: 10, page: 2 },
+            global: {
+                provide: {
+                    [caomeiLocaleKey]: computed(() => caomeiLocales['en-US']),
+                    [caomeiLocaleCodeKey]: computed(() => 'en-US'),
+                },
+            },
+        })
+
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('11–20 of 1,234')
+    })
+
+    it('总数为 0 时不渲染区间文案', () => {
+        const wrapper = mount(CaomeiPaginator, { props: { total: 0 } })
+
+        expect(wrapper.find('.caomei-paginator__range').exists()).toBe(false)
+    })
+
+    it('提供 report 插槽时让位，不输出内置区间', () => {
+        const wrapper = mount(CaomeiPaginator, {
+            props: { total: 30, itemsPerPage: 10, page: 2 },
+            slots: { report: ({ total }: { total: number }) => `共 ${total} 条` },
+        })
+
+        expect(wrapper.find('.caomei-paginator__range').exists()).toBe(false)
+        expect(wrapper.get('.caomei-paginator__report').text()).toBe('共 30 条')
+    })
+
+    it('页码超出末页时钳到末页', async () => {
+        const wrapper = mount(CaomeiPaginator, { props: { total: 30, itemsPerPage: 10, page: 5 } })
+        await nextTick()
+
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('21 到 30 共 30 条')
+    })
+
+    it('每页条数非正时按 1 兜底', () => {
+        const wrapper = mount(CaomeiPaginator, { props: { total: 5, itemsPerPage: 0 } })
+
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('1 到 1 共 5 条')
+    })
+
+    it('当前语言缺少区间键时回退默认语言', () => {
+        const base = caomeiLocales['en-US']
+        if (!base) {
+            throw new Error('缺少 en-US 内建文案')
+        }
+        const fallback = { ...base, pagination: { ...base.pagination, range: '' } }
+        const wrapper = mount(CaomeiPaginator, {
+            props: { total: 30, itemsPerPage: 10 },
+            global: { provide: { [caomeiLocaleKey]: computed(() => fallback) } },
+        })
+
+        expect(wrapper.get('.caomei-paginator__range').text()).toBe('1 到 10 共 30 条')
+    })
+})

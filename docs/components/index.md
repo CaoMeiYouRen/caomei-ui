@@ -73,6 +73,7 @@
 - [Drawer 抽屉](./drawer)：抽屉从页面边缘滑出，用于承载次要内容、设置面板或导航；封装 Reka UI 的 Dialog primitive，并提供四向 `position`。
 - [HoverCard 悬停卡片](./hover-card)：悬停或聚焦后浮出补充信息，支持延迟、方位与箭头；非模态，背景保持可交互。
 - [Message 提示条](./message)：提示条用于在当前页面内展示一条与上下文相关的反馈信息，并承载 live region 播报（默认 `role="status"`，可切 `alert`）；内联常驻提示请用 Alert。
+- [NotificationPanel 通知中心](./notification-panel)：铃铛触发器 + 未读 / 已读列表 + 空态 + 全部已读，文案经 props 注入。
 - [Popconfirm 气泡确认](./popconfirm)：气泡确认在触发按钮旁弹出轻量二次确认，支持危险语气、加载态与受控开合。
 - [Popover 浮层](./popover)：浮层用于承载与触发元素相关的临时内容（说明、表单、操作），基于 Reka UI Popover 封装，由 `CaomeiPopover` 与 `CaomeiPopoverTrigger` / `CaomeiPopoverContent` / `CaomeiPopoverArrow` / `CaomeiPopoverClose` 组合使用。
 - [Toast 轻提示](./toast)：轻提示用于对用户操作给出简短反馈，基于 Reka UI Toast 封装，并提供 `useToast()` 服务式调用。提示由视口内的可访问区域承载，支持自动关闭、滑动关闭、操作按钮与语义语气。
@@ -106,6 +107,7 @@
 - [Anchor 锚点导航](./anchor)：把标题索引为目录，滚动时高亮当前章节，点击平滑跳转；支持窗口 / 自定义滚动容器、嵌套缩进、受控激活项与 hash 同步。
 - [Breadcrumb 面包屑](./breadcrumb)：面包屑展示当前页面的层级位置，容器为 `nav` + 有序列表，末级经 `aria-current` 标记当前页。
 - [DropdownMenu 下拉菜单](./dropdown-menu)：下拉菜单由触发器展开一组操作，支持分组、禁用、勾选、单选与分隔线，基于 Reka UI DropdownMenu 封装。
+- [LanguageSwitcher 语言切换器](./language-switcher)：下拉式语言切换器，候选默认取已注册语言并以自称展示，`v-model` 回写选择。
 - [Menu 导航菜单](./menu)：导航菜单用于组织页面级导航（侧栏 / 顶栏），采用 disclosure 导航结构，支持方向键序列与子菜单就地展开。
 - [Menubar 菜单栏](./menubar)：桌面式横向菜单栏，一组触发器共享弹出菜单、同一时刻只展开一个；支持受控展开、方向键 / Home / End / Esc 与禁用条目。
 - [NavigationMenu 导航菜单](./navigation-menu)：站点级导航菜单，一组触发器共享内容视口，悬停 / 点击切换展开、切换不跳动；内容用 `#content` 插槽，当前页链接映射 `aria-current`。

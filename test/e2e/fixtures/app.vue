@@ -94,6 +94,7 @@ import {
     CaomeiPassword,
     CaomeiPicker,
     CaomeiPinchZoom,
+    CaomeiNotificationPanel,
     CaomeiPopover,
     CaomeiPopoverContent,
     CaomeiPopoverTrigger,
@@ -434,6 +435,10 @@ const contextMenuItems = [
 function runContextMenuCommand(event: { item: { label?: string } }) {
     contextMenuLog.value = event.item.label ?? ''
 }
+
+const overlayNotificationItems = [
+    { id: 'scan-1', title: '扫描完成', description: '12 个仓库无高危告警' },
+]
 
 const overlayContextMenuItems = [
     { label: '查看详情' },
@@ -1616,6 +1621,14 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                             </CaomeiPopoverContent>
                         </CaomeiPopover>
                     </div>
+                    <div id="overlay-notification-panel">
+                        <CaomeiNotificationPanel
+                            :items="overlayNotificationItems"
+                            title="通知"
+                            label="通知中心"
+                            mark-all-label="全部已读"
+                        />
+                    </div>
                     <div id="overlay-hover-card">
                         <CaomeiHoverCard :open-delay="0" :close-delay="0">
                             <CaomeiHoverCardTrigger>悬停卡片</CaomeiHoverCardTrigger>
@@ -2223,6 +2236,9 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 title="底部抽屉"
             >
                 <p>抽屉内容</p>
+                <CaomeiButton id="drawer-bottom-submit">
+                    保存
+                </CaomeiButton>
             </CaomeiDrawer>
         </section>
 

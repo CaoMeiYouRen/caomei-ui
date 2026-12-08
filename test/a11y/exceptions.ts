@@ -46,6 +46,13 @@ export const A11Y_EXCEPTIONS: A11yException[] = [
         judgment: 'axe 4.14 默认启用该规则；触发器 `aria-label` 含可见日期文本，value-text 角色下静态扫描无法确认逐词对齐，人工复核名称覆盖可见文本，按待复核登记；依据见 `docs/design/governance/2026-11-12-phase31-m5-2-dependency-pr-closure.md` §2.2',
     },
     {
+        component: 'CaomeiLanguageSwitcher',
+        rule: 'label-content-name-mismatch',
+        kind: 'incomplete',
+        count: 1,
+        judgment: 'axe 4.14 默认启用该规则；触发器 `aria-label` 为「前缀 + 当前语言自称」，可见文本为当前语言名，CJK 分词下静态扫描无法确认逐词对齐。人工复核名称包含可见文本，按待复核登记',
+    },
+    {
         component: 'CaomeiPaginator',
         rule: 'label-content-name-mismatch',
         kind: 'incomplete',

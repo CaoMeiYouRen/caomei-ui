@@ -28,6 +28,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDirectExecution, parseCliOptions } from '../../scripts/shared/cli.mjs'
 import { DEFAULT_BASELINE_FILE, DEFAULT_SNAPSHOT_FILE, diffEntries, formatDiffs, readEntries } from './diff.mjs'
+import { PANEL_ITEM_STATE_SAMPLES } from './panel-item-samples.mjs'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 export const REPO_ROOT = path.resolve(dirname, '..', '..')
@@ -566,6 +567,7 @@ export function declaredKeys() {
         ...FOCUS_WITHIN_SAMPLES.map((item) => item.key),
         ...TOAST_SAMPLES.map((item) => item.key),
         ...PANEL_SAMPLES.map((item) => `panel.${item.name}`),
+        ...PANEL_ITEM_STATE_SAMPLES.map((item) => item.key),
         'confirm-dialog.content',
         ...OVERLAY_SAMPLES.map((item) => item.key),
         ...TRIGGER_SAMPLES.flatMap((item) => [`trigger.${item.name}.attrs`, `trigger.${item.name}.style`, `trigger.${item.name}.open`, `trigger.${item.name}.closed`]),
@@ -764,6 +766,21 @@ async function collect(page, cdp, rootNodeId) {
         await page.waitForSelector(sample.panel, { state: 'visible' })
         await sleep(SETTLE_MS)
         await readStyle(`panel.${sample.name}`, sample.panel, sample.props)
+        await page.keyboard.press('Escape')
+        await page.waitForSelector(sample.panel, { state: 'detached' })
+    }
+
+    // ── 菜单项状态：展开一次菜单，先测高亮态再测选中态 ────────────────
+    for (const sample of PANEL_ITEM_STATE_SAMPLES) {
+        await page.locator(sample.trigger).first().click()
+        await page.waitForSelector(sample.panel, { state: 'visible' })
+        await sleep(SETTLE_MS)
+        if (sample.hover) {
+            await page.locator(sample.hover).first().hover()
+            await page.waitForSelector(sample.item, { state: 'visible' })
+            await sleep(SETTLE_MS)
+        }
+        await readStyle(sample.key, sample.item, sample.props)
         await page.keyboard.press('Escape')
         await page.waitForSelector(sample.panel, { state: 'detached' })
     }

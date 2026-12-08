@@ -116,6 +116,7 @@ const zhCN: CaomeiLocaleMessages = {
         last: '末页',
         page: '第 {page} 页',
         rowsPerPage: '每页条数',
+        range: '{start} 到 {end} 共 {total} 条',
     },
     password: {
         show: '显示密码',

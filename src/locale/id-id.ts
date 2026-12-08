@@ -116,6 +116,7 @@ const idID: CaomeiLocaleMessages = {
         last: 'Halaman terakhir',
         page: 'Halaman {page}',
         rowsPerPage: 'Baris per halaman',
+        range: '{start}–{end} dari {total}',
     },
     password: {
         show: 'Tampilkan kata sandi',

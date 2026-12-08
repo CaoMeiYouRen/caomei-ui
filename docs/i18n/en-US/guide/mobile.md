@@ -16,7 +16,7 @@ The library is **desktop-first**: the default form is the desktop form, and narr
 
 > The table above is a **summary** (the "typical devices" column is indicative); see [Responsive design §2](/design/responsive) (Chinese) for the authoritative definitions.
 
-- **769 ~ 1023px is the "no-tier" band**: apart from registered exceptions (`CaomeiButtonGroup` / `CaomeiSplitButton` converge at `1024px`), components keep their desktop form there; page-level layout (column counts, sidebar visibility) is up to you.
+- **769 ~ 1023px is the "no-tier" band**: apart from registered exceptions (`CaomeiButtonGroup` / `CaomeiSplitButton` converge at `1024px`; `Toolbar` wraps below `1024px`), components keep their desktop form there; page-level layout (column counts, sidebar visibility) is up to you.
 - There are **no generic `breakpoint` props** and no viewport listeners; narrow-screen behaviour is handled by components themselves (inset width / wrapping / in-group scrolling / truncation).
 - **Grid**: `CaomeiRow` / `CaomeiCol` expose breakpoint `span` / `offset` / `order` (`sm` / `md` / `lg`, narrower tiers win); you declare the values in your template. **Note the opposite direction**: the props' `lg` means the "**override** tier at ≤1024px", whereas the table's `lg` means the "**default** form at ≥1024px" — same value, opposite direction (see [Responsive design §2](/design/responsive), Chinese).
 - **`CaomeiDialog`'s `breakpoints`**: generates media queries from the viewport limits you pass (narrowest match wins), useful when aligning dialog widths with an existing project.

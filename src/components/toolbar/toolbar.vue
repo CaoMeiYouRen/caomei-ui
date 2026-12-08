@@ -102,12 +102,12 @@ const forwardedAttrs = useLabelAttrs(() => props.label)
 }
 
 /*
-  窄屏允许横向形态换行：成员为 `flex-shrink: 0`，不加换行时整条工具栏会被压出容器；成员总宽
-  可超过平板可用宽，故按响应式设计 §2 的 md 档（≤768px）收敛。仅在实际放不下时生效，桌面不变。
-  纵向形态（`--vertical`）不参与：其换行由使用方的高度约束决定，本组件不预设。
-  依据见响应式设计 §3 矩阵 #7。
+  窄屏与平板无档区间允许横向形态换行：成员为 `flex-shrink: 0`，不加换行时整条工具栏会被压出容器。
+  收敛档取 `width < 1024px`：既覆盖 md 档（≤768px），也覆盖原 769–1023px 空档（定稿为换行），
+  1024px 起维持桌面单行。仅在实际放不下时生效；纵向形态（`--vertical`）不参与，其换行由使用方
+  的高度约束决定。依据见响应式设计 §3 矩阵 #7。
 */
-@media (width <= 768px) {
+@media (width < 1024px) {
     .caomei-toolbar--horizontal {
         flex-wrap: wrap;
         max-width: 100%;

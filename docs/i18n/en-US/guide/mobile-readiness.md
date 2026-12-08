@@ -24,7 +24,7 @@
 | `badge` | Inline box: content width plus a minimum (sm / md are 16 / 20px, lg uses the control height-sm token); does not scale with the viewport | same | same | Laid out by content | Overflows by content in an extremely narrow container; never shrinks text | §3 #15 |
 | `breadcrumb` | Hit area ≥24×24 (visual box unchanged) | same | — | Invisible extension | P0 / P1 / P2 delivered | §3 #16 |
 | `button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `button-group` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
+| `button-group` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar wraps (<1024); group scrolls | Wrap or scroll, members never clipped | — | §3 #7 |
 | `calendar` | Inline, content-sized (about 198×213), does not scale with the viewport | same | same | No panel scroll fallback; overlay and scrolling belong to DatePicker | Overflows under a 198px container | §3 #6 |
 | `card` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
 | `carousel` | Track follows the container width; with the default single slide each slide is 100% wide; navigators float above the content | same | same | No dedicated narrow-screen rule: carousel width follows the container, overflow is clipped by the track | not measured separately | No dedicated rule |
@@ -93,7 +93,7 @@
 | `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | Wraps and shares the row (≤768) | Wrap + auto height; desktop one line of equal widths | Very long options still overflow at 320 | §3 #8 |
 | `skeleton` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
 | `slider` | width:100%, 120px track floor | same | same | Follows the container | Track overflows under a 120px container | §3 #14 / #16 |
-| `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar single line; group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
+| `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar wraps (<1024); group scrolls | Wrap or scroll, members never clipped | — | §3 #7 |
 | `splitter` | Root fills width/height; panels use `min-width: 0` + inner scrolling | same | same | Follows the container; panes compress by ratio and scroll internally | Readability at extreme widths depends on the minimum ratio | No dedicated rule |
 | `statistic` | Width follows the container; the value wraps via `overflow-wrap: anywhere` | same | same | Long values wrap instead of overflowing | — | §3 #15 |
 | `stepper` | Compresses with the container (no auto direction) | same | equal-width horizontal | Consumer switches to vertical | No automatic direction change; degrades in very narrow containers (not fixed for now, see Backlog §1.5) | §3 #10 |
@@ -110,7 +110,7 @@
 | `timeline` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
 | `toast` | Fixed overlay, width min(24rem, 100% − 2×offset) | same | same | Max height 100dvh − 2×offset (minus safe areas), content scrolls inside | Not measured separately | No dedicated rule |
 | `toggle-button` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Not measured separately | No dedicated rule |
-| `toolbar` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Wraps (≤768); group scrolls | Wrap or scroll, members never clipped | 769–1023 is a no-breakpoint range | §3 #7 |
+| `toolbar` | Toolbar wraps; group scrolls horizontally | Toolbar wraps (<1024); group scrolls (≤1024) | Toolbar wraps (<1024); group scrolls | Wrap or scroll, members never clipped | — | §3 #7 |
 | `tooltip` | Panel max-width = min(20rem, available width) | same | same | Converges to available width | — | §3 #23 |
 | `tour` | Card `min(20rem, 100% − 2×space-4)`, same height cap, scrolls inside | same | same | Fixed overlay card insets to the viewport and scrolls internally | Not measured separately | §3 #23 (scope · fixed overlay) |
 | `transfer` | Stacks vertically (two columns → one) | stacked | two columns | Single column ≤640 + actions in a row; lists keep 10–16rem internal scroll | — | §3 #22 |

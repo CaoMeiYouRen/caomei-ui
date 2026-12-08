@@ -46,6 +46,8 @@ describe('CaomeiNotificationPanel', () => {
         await openPanel(wrapper)
 
         expect(panel()?.getAttribute('aria-label')).toBe('通知')
+        expect(panel()?.getAttribute('tabindex')).toBe('-1')
+        expect(document.activeElement).toBe(panel())
         expect(entries()).toHaveLength(2)
         expect(document.querySelector('.caomei-notification-panel__title')?.textContent).toBe('通知')
         expect(document.querySelectorAll('[data-unread="true"]')).toHaveLength(1)

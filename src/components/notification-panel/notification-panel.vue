@@ -51,7 +51,16 @@ const open = computed<boolean>({
 const contentRef = ref<{ $el?: unknown } | null>(null)
 /** 触发器包裹层即隔离面的额外根：打开后仍可点击铃铛关闭（否则会被父级隔离波及） */
 const triggerRoot = ref<HTMLElement | null>(null)
-const { release, sync } = useOpenStateIsolation(contentRef, () => [triggerRoot.value], () => open.value)
+const { release } = useOpenStateIsolation(contentRef, () => [triggerRoot.value], () => open.value)
+
+/** 初始焦点落在面板容器而非首个按钮，避免读屏从「全部已读」开始 */
+function onOpenAutoFocus(event: Event): void {
+    event.preventDefault()
+    const element = contentRef.value?.$el
+    if (element instanceof HTMLElement) {
+        element.focus()
+    }
+}
 
 const internalReadIds = ref<string[]>([])
 const isReadControlled = computed(() => props.readIds !== undefined)
@@ -117,10 +126,11 @@ function markAll(): void {
                 ref="contentRef"
                 class="caomei-notification-panel"
                 :aria-label="title || label || undefined"
+                tabindex="-1"
                 side="bottom"
                 align="end"
                 :side-offset="8"
-                @open-auto-focus="sync"
+                @open-auto-focus="onOpenAutoFocus"
                 @close-auto-focus="release"
             >
                 <div v-if="title || markAllLabel" class="caomei-notification-panel__header">
@@ -221,8 +231,9 @@ function markAll(): void {
     min-width: 16px;
     padding: 0 4px;
     border-radius: var(--caomei-radius-full);
-    background: var(--caomei-color-danger);
-    color: var(--caomei-color-primary-foreground);
+    border: 1px solid var(--caomei-color-danger-text);
+    background: var(--caomei-color-bg);
+    color: var(--caomei-color-danger-text);
     font-size: var(--caomei-font-size-sm);
     line-height: 16px;
     text-align: center;

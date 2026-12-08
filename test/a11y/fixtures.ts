@@ -75,6 +75,7 @@ import {
     CaomeiHoverCardContent,
     CaomeiHoverCardTrigger,
     CaomeiInfiniteScroll,
+    CaomeiLanguageSwitcher,
     CaomeiList,
     CaomeiInput,
     CaomeiInputGroup,
@@ -352,6 +353,7 @@ export const A11Y_FIXTURES: A11yFixture[] = [
     { name: 'CaomeiMessage', root: CaomeiMessage, definition: { components: { CaomeiMessage }, template: '<CaomeiMessage title="提示" />' } },
     { name: 'CaomeiMultiSelect', root: CaomeiMultiSelect, definition: { components: { CaomeiMultiSelect }, template: '<CaomeiMultiSelect label="城市" :options="options" />', setup: () => ({ options }) } },
     { name: 'CaomeiNavBar', root: CaomeiNavBar, definition: { components: { CaomeiNavBar }, template: '<CaomeiNavBar title="设置" />' } },
+    { name: 'CaomeiLanguageSwitcher', root: CaomeiLanguageSwitcher, definition: { components: { CaomeiLanguageSwitcher }, template: '<CaomeiLanguageSwitcher model-value="zh-CN" label="语言" :locales="[\'zh-CN\', \'en-US\']" />' } },
     { name: 'CaomeiNoticeBar', root: CaomeiNoticeBar, definition: { components: { CaomeiNoticeBar }, template: '<CaomeiNoticeBar tone="warning" closable>磁盘空间不足 10%</CaomeiNoticeBar>' } },
     {
         name: 'CaomeiNotificationPanel',
@@ -683,4 +685,4 @@ export const EXCLUDED_COMPONENTS: { name: string, reason: string }[] = [
 ]
 
 /** 受检审计单元规模（新增 / 删除夹具必须同步此预算，使受检面变化在 diff 中显式可见）。 */
-export const A11Y_FIXTURE_BUDGET = 110
+export const A11Y_FIXTURE_BUDGET = 111

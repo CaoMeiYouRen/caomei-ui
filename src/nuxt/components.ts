@@ -89,6 +89,7 @@ export const caomeiComponents = [
     'CaomeiInputGroup',
     'CaomeiInputNumber',
     'CaomeiInputOtp',
+    'CaomeiLanguageSwitcher',
     'CaomeiList',
     'CaomeiMenu',
     'CaomeiMenuItem',

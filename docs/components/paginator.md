@@ -40,6 +40,10 @@
 
 > 未提供 `rowsPerPageOptions` 时不渲染选择器，行为与既有版本一致；`itemsPerPage` 仍为受控 prop，配合 `v-model:items-per-page` 使用时由父级接收新值。
 
+## 区间文案
+
+默认按当前语言显示「x 到 y 共 n 条」；总数为 0 时不渲染。数字跟随当前语言的千分位格式，文本可用 locale 的 `pagination.range` 覆盖；使用 `#report` 插槽时内置区间让位，由插槽承担。
+
 ## 报表插槽
 
 `#report` 插槽渲染在页码列表之前，作用域为 `{ page, pages, total }`（1 基页码 / 总页数 / 总条数；`total = 0` 时 `pages` 为 1）。需要「第 x 到 y 条，共 z 条」时，可在插槽内按 `page` 与 `itemsPerPage` 计算首行 / 末行（首行 `(page - 1) * itemsPerPage + 1`、末行 `min(page * itemsPerPage, total)`），对应 PrimeVue 的 `currentPageReportTemplate`；更复杂的模板可继续由父级完全自渲染。页码越界时请对首行与末行同时做下限兜底。

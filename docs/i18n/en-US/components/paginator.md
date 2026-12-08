@@ -40,6 +40,10 @@ When `rowsPerPageOptions` is provided, a rows-per-page selector is rendered at t
 
 > Without `rowsPerPageOptions` no selector is rendered and behavior matches the previous release; `itemsPerPage` stays a controlled prop, so bind `v-model:items-per-page` to receive the new value.
 
+## Range text
+
+Shows "x–y of n" in the current locale; nothing renders when the total is 0. Numbers follow the locale's grouping, and the copy can be overridden via `pagination.range`. When the `#report` slot is used, the built-in range yields to it.
+
 ## Report slot
 
 The `#report` slot renders before the page list with the scope `{ page, pages, total }` (1-based page / page count / total items; `pages` is 1 when `total` is 0). To show "showing x to y of z", compute the first / last row from `page` and `itemsPerPage` inside the slot (first row `(page - 1) * itemsPerPage + 1`, last row `min(page * itemsPerPage, total)`); this is the PrimeVue `currentPageReportTemplate` equivalent, and more complex templates can still be rendered entirely by the parent. Clamp both ends when the page can go out of range.

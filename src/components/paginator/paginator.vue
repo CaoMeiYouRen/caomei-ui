@@ -11,6 +11,7 @@ import {
 } from 'reka-ui'
 import { computed, useAttrs } from 'vue'
 import { useLocale, useLocaleCode } from '../../composables/use-locale'
+import { defaultLocaleMessages } from '../../locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
 import type { OptionValue } from '../_shared/option'
@@ -56,6 +57,22 @@ const previousLabel = computed(() => props.previousLabel ?? locale.value.paginat
 const nextLabel = computed(() => props.nextLabel ?? locale.value.pagination.next)
 const lastLabel = computed(() => props.lastLabel ?? locale.value.pagination.last)
 const pageLabel = computed(() => props.pageLabel ?? locale.value.pagination.page)
+/** 区间文案模板：当前语言缺失时回退默认语言 */
+const rangeTemplate = computed(() => locale.value.pagination.range || defaultLocaleMessages.pagination.range)
+/** 「x 到 y 共 n 条」：总数为 0 时不渲染；页超出范围时首尾钳到末条 */
+const rangeText = computed(() => {
+    if (!Number.isFinite(props.total) || props.total <= 0) {
+        return ''
+    }
+    const rows = Number.isFinite(props.itemsPerPage) && props.itemsPerPage > 0 ? props.itemsPerPage : 1
+    const first = Math.min(Math.max(page.value - 1, 0) * rows, Math.max(props.total - 1, 0))
+    const start = first + 1
+    const end = Math.min(props.total, Math.max(page.value, 1) * rows)
+    return rangeTemplate.value
+        .replaceAll('{start}', numberFormatter.value.format(start))
+        .replaceAll('{end}', numberFormatter.value.format(end))
+        .replaceAll('{total}', numberFormatter.value.format(props.total))
+})
 const rowsPerPageLabel = computed(
     () => props.rowsPerPageLabel ?? locale.value.pagination.rowsPerPage,
 )
@@ -94,6 +111,7 @@ function onRowsPerPageChange(value: OptionValue | null | undefined): void {
         :sibling-count="siblingCount"
         :show-edges="showEdges"
         :disabled="disabled"
+        clamp-page
         class="caomei-paginator"
     >
         <template #default="{page: currentPage, pageCount}">
@@ -106,6 +124,10 @@ function onRowsPerPageChange(value: OptionValue | null | undefined): void {
                     :total="total"
                 />
             </div>
+            <span
+                v-if="rangeText && !$slots.report"
+                class="caomei-paginator__range"
+            >{{ rangeText }}</span>
             <PaginationList
                 v-slot="{items}"
                 as="ul"
@@ -216,6 +238,13 @@ function onRowsPerPageChange(value: OptionValue | null | undefined): void {
 */
 .caomei-paginator__rows-per-page :deep(.caomei-select) {
     --caomei-field-height: var(--caomei-paginator-control-size, 32px);
+}
+
+.caomei-paginator__range {
+    display: inline-flex;
+    align-items: center;
+    color: var(--caomei-color-text-muted);
+    font-size: var(--caomei-font-size-sm);
 }
 
 .caomei-paginator__report {

@@ -73,6 +73,7 @@
 - [Drawer 抽屉](./drawer)：抽屉从页面边缘滑出，用于承载次要内容、设置面板或导航；封装 Reka UI 的 Dialog primitive，并提供四向 `position`。
 - [HoverCard 悬停卡片](./hover-card)：悬停或聚焦后浮出补充信息，支持延迟、方位与箭头；非模态，背景保持可交互。
 - [Message 提示条](./message)：提示条用于在当前页面内展示一条与上下文相关的反馈信息，并承载 live region 播报（默认 `role="status"`，可切 `alert`）；内联常驻提示请用 Alert。
+- [NotificationPanel 通知中心](./notification-panel)：铃铛触发器 + 未读 / 已读列表 + 空态 + 全部已读，文案经 props 注入。
 - [Popconfirm 气泡确认](./popconfirm)：气泡确认在触发按钮旁弹出轻量二次确认，支持危险语气、加载态与受控开合。
 - [Popover 浮层](./popover)：浮层用于承载与触发元素相关的临时内容（说明、表单、操作），基于 Reka UI Popover 封装，由 `CaomeiPopover` 与 `CaomeiPopoverTrigger` / `CaomeiPopoverContent` / `CaomeiPopoverArrow` / `CaomeiPopoverClose` 组合使用。
 - [Toast 轻提示](./toast)：轻提示用于对用户操作给出简短反馈，基于 Reka UI Toast 封装，并提供 `useToast()` 服务式调用。提示由视口内的可访问区域承载，支持自动关闭、滑动关闭、操作按钮与语义语气。

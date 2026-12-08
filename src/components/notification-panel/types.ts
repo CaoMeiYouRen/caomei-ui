@@ -24,9 +24,9 @@ export interface NotificationPanelItem {
      */
     time?: string
     /**
-     * 是否已读；受控时以 `readIds` 为准。
+     * 初始已读标记；与 `readIds` 取并集后判断。
      * @default false
-     * @en Whether the entry is read; `readIds` wins when controlled.
+     * @en Initial read flag; merged with `readIds` when deciding.
      */
     read?: boolean
 }
@@ -66,9 +66,9 @@ export interface NotificationPanelProps {
      */
     label?: string
     /**
-     * 面板标题，同时作为面板的可访问名。
+     * 面板标题文本；面板可访问名由触发器关联（`aria-labelledby`）。
      * @default ''
-     * @en Panel heading, also used as the panel's accessible name.
+     * @en Panel heading text; the panel's accessible name is tied to the trigger (`aria-labelledby`).
      */
     title?: string
     /**

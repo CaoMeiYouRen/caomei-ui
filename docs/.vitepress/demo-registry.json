@@ -851,6 +851,12 @@
         "source": "docs/components/notice-bar.md"
       }
     ],
+    "/components/notification-panel": [
+      {
+        "key": "examples/notification-panel/basic.vue",
+        "source": "docs/components/notification-panel.md"
+      }
+    ],
     "/components/page-header": [
       {
         "key": "examples/page-header/basic.vue",
@@ -2315,6 +2321,12 @@
       {
         "key": "i18n/en-US/examples/notice-bar/basic.vue",
         "source": "docs/i18n/en-US/components/notice-bar.md"
+      }
+    ],
+    "/en-US/components/notification-panel": [
+      {
+        "key": "i18n/en-US/examples/notification-panel/basic.vue",
+        "source": "docs/i18n/en-US/components/notification-panel.md"
       }
     ],
     "/en-US/components/page-header": [

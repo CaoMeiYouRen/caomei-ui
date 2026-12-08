@@ -15,9 +15,9 @@ D1 取「纯组件批次」为主干，叠加用户备注的三项质量 / 移�
 | :--- | :-: | :--- | :--- | :--- |
 | M1-1 `PageHeader` 实现与测试 | 4 / 2 | 标题 / 描述 / 操作区 / 面包屑槽四段式；插槽作用域最小集；响应式与 320px 不截断；单测覆盖插槽与语义 | `src/components/page-header/**`、`src/index.ts`、`src/nuxt/components.ts`、`test/a11y/fixtures.ts` | 无 |
 | M1-2 `PageHeader` 文档与登记面 | 4 / 2 | 中英组件页 + 示例 + 侧栏 / 总览 / 台账（10 语 locale 不涉及） | `docs/**`（组件页 / 示例 / 侧栏 / 总览 / §11 / §5 / 移动端矩阵）、`docs/.vitepress/**` | M1-1 |
-| M1-3 通知中心面板实现与测试 | 4 / 2 | 铃铛触发器 + 列表（未读 / 已读）+ 空态 + 「全部已读」；键盘与读屏可达；单测覆盖已读状态迁移 | `src/components/notification-panel/**` | 无 |
+| M1-3 通知中心面板实现与测试 | 4 / 2 | 铃铛触发器 + 列表（未读 / 已读）+ 空态 + 「全部已读」；键盘与读屏可达；单测覆盖已读状态迁移 | `src/components/notification-panel/**`、`src/index.ts`、`src/nuxt/components.ts`、`test/a11y/fixtures.ts`、`src/icons/**`、`scripts/governance/check-overlay-z-index.test.mjs`、E2E 浮层夹具与清单 | 无 |
 | M1-4 通知中心面板文档与示例 | 4 / 2 | 中英组件页 + 示例 + 登记面 | `docs/**` | M1-3 |
-| M1-5 语言切换器实现与文档 | 3 / 2 | 基于 `DropdownMenu` + `useLocale` 的组合件；10 语清单来自 locale 台账；中英文档 + 示例 | `src/components/language-switcher/**`、`docs/**` | 无 |
+| M1-5 语言切换器实现与文档 | 3 / 2 | 基于 `DropdownMenu` + `useLocale` 的组合件；10 语清单来自 locale 台账；中英文档 + 示例 | `src/components/language-switcher/**`、`src/index.ts`、`src/nuxt/components.ts`、`test/a11y/fixtures.ts`、`test/a11y/exceptions.ts`、`docs/**` | 无 |
 | M2-1 DataTable 分页区间文案 | 3 / 2 | 「x 到 y 共 n 条」区间文案接入 Paginator（含 10 语 locale 键与回退）；受控 / 非受控两种模式行为一致 | `src/components/paginator/**`、`src/locale/**` | 无 |
 | M2-2 DataTable 受控排序第三次点击清除 | 3 / 2 | 受控排序下第三次点击回到未排序并 emit 空排序；非受控行为不变；单测覆盖三态循环 | `src/components/data-table/**` | 无 |
 | M3-1 `Toolbar` 769–1023px 容器收敛档 | 3 / 2 | 该区间工具栏按容器宽度收敛（溢出折叠或换行，二选一需在 P 阶段定稿）；769 / 1023 边界与 768 / 1024 相邻档不回归 | `src/components/toolbar/**`、`docs/**` | 无 |

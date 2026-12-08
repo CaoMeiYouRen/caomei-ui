@@ -1593,6 +1593,7 @@ function setPageSize(rows: number): void {
                 :items-per-page="currentPagination.pageSize"
                 :total="totalRows"
                 :rows-per-page-options="rowsPerPageOptions"
+                :clamp-page="false"
                 @update:page="goToPage"
                 @update:items-per-page="setPageSize"
             />

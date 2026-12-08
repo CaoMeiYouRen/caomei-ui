@@ -29,6 +29,7 @@ const props = withDefaults(defineProps<PaginatorProps>(), {
     showEdges: false,
     disabled: false,
     tooltip: true,
+    clampPage: true,
 })
 
 const page = defineModel<number>('page', { default: 1 })
@@ -111,7 +112,7 @@ function onRowsPerPageChange(value: OptionValue | null | undefined): void {
         :sibling-count="siblingCount"
         :show-edges="showEdges"
         :disabled="disabled"
-        clamp-page
+        :clamp-page="clampPage"
         class="caomei-paginator"
     >
         <template #default="{page: currentPage, pageCount}">

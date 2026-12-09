@@ -202,9 +202,20 @@ const rootClass = computed(() => [
     min-width: 0;
 }
 
+/*
+  内部文本节点显式声明 line-height / font-size：宿主页面的 `p` / `h*` 排版规则（如 `.vp-doc p`
+  的 28px 行高、Tailwind Typography）会直接命中这些节点，把标题行盒拉高，使图标与标题错行。
+*/
 .caomei-message__title {
     margin: 0;
+    font-size: inherit;
     font-weight: 600;
+    line-height: inherit;
+}
+
+.caomei-message__content {
+    font-size: inherit;
+    line-height: inherit;
 }
 
 .caomei-message__title + .caomei-message__content {

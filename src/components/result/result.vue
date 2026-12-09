@@ -121,12 +121,21 @@ const toneClass = computed(() => `caomei-result--${props.status}`)
     --caomei-result-icon-color: var(--caomei-color-text-muted);
 }
 
+/*
+  内部标题用 `<h2>` 承载语义，须复位宿主页面 `h2` 排版（如 `.vp-doc h2` 的
+  `padding-top: 24px` / `border-top` / `letter-spacing`），否则会在组件标题上方
+  出现多余分隔线与留白。
+*/
 .caomei-result__title {
     max-width: 100%;
     margin: 0;
+    padding: 0;
+    border: 0;
     color: var(--caomei-result-title-color, var(--caomei-color-text));
     font-weight: var(--caomei-font-weight-medium, 600);
     font-size: var(--caomei-result-title-size, var(--caomei-font-size-lg));
+    line-height: 1.5;
+    letter-spacing: normal;
     overflow-wrap: anywhere;
 }
 
@@ -135,6 +144,7 @@ const toneClass = computed(() => `caomei-result--${props.status}`)
     margin: 0;
     color: var(--caomei-color-text-muted);
     font-size: var(--caomei-result-description-size, var(--caomei-font-size-sm));
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 

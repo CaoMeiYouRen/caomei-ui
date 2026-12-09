@@ -90,6 +90,7 @@ import {
     CaomeiNavBar,
     CaomeiNoticeBar,
     CaomeiSearchBar,
+    CaomeiPageHeader,
     CaomeiPaginator,
     CaomeiPassword,
     CaomeiPicker,
@@ -4835,6 +4836,48 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     </div>
                 </template>
             </CaomeiVirtualList>
+        </section>
+        <!--
+          宿主正文排版下的内部文本（见 `test/e2e/host-prose-typography.e2e.ts`）：文档站
+          `.vp-doc p` / `.vp-doc h2` 与 Tailwind Typography 会把行高、上下留白与分隔线
+          直接压到组件内部 `<p>` / `<h2>` 上，使图标与标题错行、标题上方多出分隔线。
+          `.host-prose` 复刻这些宿主规则（含判别力对照段落），与其它受检面同属
+          「追加在模板末尾」的约定，不改动既有元素绝对位置。
+        -->
+        <section id="host-prose-typography" class="fixture__case host-prose">
+            <CaomeiMessage
+                id="host-prose-message"
+                tone="warning"
+                title="环境提示"
+                description="当前为沙箱环境，数据不会写入生产库。"
+            />
+            <CaomeiAlert
+                id="host-prose-alert"
+                tone="primary"
+                title="计划内维护"
+                description="本周日 02:00–04:00 暂停写入。"
+                closable
+            />
+            <CaomeiCard
+                id="host-prose-card"
+                title="卡片标题"
+                subtitle="卡片副标题"
+            />
+            <CaomeiResult
+                id="host-prose-result"
+                status="success"
+                title="订单已提交"
+                description="我们会在 1 个工作日内处理。"
+            />
+            <CaomeiPageHeader
+                id="host-prose-page-header"
+                title="页面标题"
+                description="页面描述"
+                :heading-level="2"
+            />
+            <p class="host-prose-control">
+                宿主正文段落（判别力对照）
+            </p>
         </section>
     </main>
 </template>

@@ -107,12 +107,19 @@ const headingTag = computed(() => {
     min-width: 0;
 }
 
+/*
+  标题标签由 `headingLevel` 生成 `h1`–`h6`：须复位宿主页面标题排版（如 `.vp-doc h2` 的
+  `padding-top` / `border-top` / `letter-spacing`），否则标题上方会多出分隔线与留白。
+*/
 .caomei-page-header__title {
     margin: 0;
+    padding: 0;
+    border: 0;
     color: var(--caomei-color-text);
     font-size: var(--caomei-page-header-title-size, var(--caomei-font-size-lg));
     font-weight: 600;
     line-height: 1.35;
+    letter-spacing: normal;
     overflow-wrap: anywhere;
 }
 

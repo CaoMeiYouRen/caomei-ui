@@ -150,6 +150,7 @@ const rootClass = computed(() => [
     margin: 0;
     color: var(--caomei-color-text-muted);
     font-size: var(--caomei-font-size-md);
+    line-height: 1.4;
 }
 
 .caomei-card__extra {

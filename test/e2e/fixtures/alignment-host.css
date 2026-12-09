@@ -16,3 +16,23 @@
 .alignment-prose a:hover {
     color: rgb(52 81 178);
 }
+
+/*
+  复刻宿主正文排版（`.vp-doc p` / `.vp-doc h2` / Tailwind Typography 的典型值），
+  作用于 `#host-prose-typography` 夹具：组件内部 `<p>` / `<h2>` 若不复位，会被这些
+  规则直接命中（行高、上下留白、分隔线），使图标与标题错行。
+*/
+.host-prose p {
+    margin: 16px 0;
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.host-prose h2 {
+    margin: 48px 0 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(60 60 67 / 12%);
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.02em;
+}

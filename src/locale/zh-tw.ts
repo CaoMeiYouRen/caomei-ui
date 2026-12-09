@@ -90,8 +90,10 @@ const zhTW: CaomeiLocaleMessages = {
         close: '關閉',
         zoomIn: '放大',
         zoomOut: '縮小',
-        resetZoom: '還原縮放',
+        resetZoom: '還原檢視',
         zoomToolbar: '縮放工具列',
+        rotateLeft: '向左旋轉',
+        rotateRight: '向右旋轉',
     },
     input: {
         clear: '清除',

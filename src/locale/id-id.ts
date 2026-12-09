@@ -90,8 +90,10 @@ const idID: CaomeiLocaleMessages = {
         close: 'Tutup',
         zoomIn: 'Perbesar',
         zoomOut: 'Perkecil',
-        resetZoom: 'Atur ulang zoom',
+        resetZoom: 'Atur ulang tampilan',
         zoomToolbar: 'Kontrol zoom',
+        rotateLeft: 'Putar ke kiri',
+        rotateRight: 'Putar ke kanan',
     },
     input: {
         clear: 'Bersihkan',

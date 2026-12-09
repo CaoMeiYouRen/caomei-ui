@@ -90,8 +90,10 @@ const ptBR: CaomeiLocaleMessages = {
         close: 'Fechar',
         zoomIn: 'Ampliar',
         zoomOut: 'Reduzir',
-        resetZoom: 'Redefinir zoom',
+        resetZoom: 'Redefinir visualização',
         zoomToolbar: 'Controles de zoom',
+        rotateLeft: 'Girar à esquerda',
+        rotateRight: 'Girar à direita',
     },
     input: {
         clear: 'Limpar',

@@ -66,7 +66,7 @@ import {
 | `drawer` | `label` `close` | Drawer |
 | `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
-| `image` | `label` `preview` `close` `zoomIn` `zoomOut` `resetZoom` `zoomToolbar` | Image |
+| `image` | `label` `preview` `close` `zoomIn` `zoomOut` `resetZoom` `zoomToolbar` `rotateLeft` `rotateRight` | Image |
 | `input` | `clear` | Input |
 | `inputNumber` | `increase` `decrease` | InputNumber |
 | `inputOtp` | `cellLabel` | InputOtp |
@@ -130,25 +130,25 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | Locale | Native name | Distribution | Key coverage | Review status |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Pre-registered | 144 / 144 | Source |
-| `en-US` | English | Pre-registered | 144 / 144 | Not separately reviewed |
-| `zh-TW` | 繁體中文 | Subpath | 144 / 144 | Reviewed |
-| `ja-JP` | 日本語 | Subpath | 144 / 144 | Reviewed |
-| `ko-KR` | 한국어 | Subpath | 144 / 144 | Reviewed |
-| `es-ES` | Español | Subpath | 144 / 144 | Not reviewed |
-| `fr-FR` | Français | Subpath | 144 / 144 | Not reviewed |
-| `de-DE` | Deutsch | Subpath | 144 / 144 | Not reviewed |
-| `ru-RU` | Русский | Subpath | 144 / 144 | Not reviewed |
-| `pt-BR` | Português (Brasil) | Subpath | 144 / 144 | Not reviewed |
-| `it-IT` | Italiano | Subpath | 144 / 144 | Not reviewed |
-| `nl-NL` | Nederlands | Subpath | 144 / 144 | Not reviewed |
-| `pl-PL` | Polski | Subpath | 144 / 144 | Not reviewed |
-| `tr-TR` | Türkçe | Subpath | 144 / 144 | Not reviewed |
-| `vi-VN` | Tiếng Việt | Subpath | 144 / 144 | Not reviewed |
-| `th-TH` | ไทย | Subpath | 144 / 144 | Not reviewed |
-| `id-ID` | Bahasa Indonesia | Subpath | 144 / 144 | Not reviewed |
+| `zh-CN` | 简体中文 | Pre-registered | 146 / 146 | Source |
+| `en-US` | English | Pre-registered | 146 / 146 | Not separately reviewed |
+| `zh-TW` | 繁體中文 | Subpath | 146 / 146 | Reviewed |
+| `ja-JP` | 日本語 | Subpath | 146 / 146 | Reviewed |
+| `ko-KR` | 한국어 | Subpath | 146 / 146 | Reviewed |
+| `es-ES` | Español | Subpath | 146 / 146 | Not reviewed |
+| `fr-FR` | Français | Subpath | 146 / 146 | Not reviewed |
+| `de-DE` | Deutsch | Subpath | 146 / 146 | Not reviewed |
+| `ru-RU` | Русский | Subpath | 146 / 146 | Not reviewed |
+| `pt-BR` | Português (Brasil) | Subpath | 146 / 146 | Not reviewed |
+| `it-IT` | Italiano | Subpath | 146 / 146 | Not reviewed |
+| `nl-NL` | Nederlands | Subpath | 146 / 146 | Not reviewed |
+| `pl-PL` | Polski | Subpath | 146 / 146 | Not reviewed |
+| `tr-TR` | Türkçe | Subpath | 146 / 146 | Not reviewed |
+| `vi-VN` | Tiếng Việt | Subpath | 146 / 146 | Not reviewed |
+| `th-TH` | ไทย | Subpath | 146 / 146 | Not reviewed |
+| `id-ID` | Bahasa Indonesia | Subpath | 146 / 146 | Not reviewed |
 
-> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
+> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off. On 2026-12-09 `image` gained `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar`; on 2026-12-10 it gained `rotateLeft` / `rotateRight` (zh-CN / en-US are the source text; the other 15 locales are drafted in house style and await native review).
 
 ## On-demand locales
 

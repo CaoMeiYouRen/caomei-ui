@@ -29,6 +29,8 @@ const EXPECTED_KEYS = [
     'minus',
     'plus',
     'radio',
+    'rotateCcw',
+    'rotateCw',
     'search',
     'star',
     'success',

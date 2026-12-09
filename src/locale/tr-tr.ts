@@ -90,8 +90,10 @@ const trTR: CaomeiLocaleMessages = {
         close: 'Kapat',
         zoomIn: 'Yakınlaştır',
         zoomOut: 'Uzaklaştır',
-        resetZoom: 'Yakınlaştırmayı sıfırla',
+        resetZoom: 'Görünümü sıfırla',
         zoomToolbar: 'Yakınlaştırma araçları',
+        rotateLeft: 'Sola döndür',
+        rotateRight: 'Sağa döndür',
     },
     input: {
         clear: 'Temizle',

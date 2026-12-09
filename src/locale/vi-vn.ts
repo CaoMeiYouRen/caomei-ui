@@ -90,8 +90,10 @@ const viVN: CaomeiLocaleMessages = {
         close: 'Đóng',
         zoomIn: 'Phóng to',
         zoomOut: 'Thu nhỏ',
-        resetZoom: 'Đặt lại thu phóng',
+        resetZoom: 'Đặt lại chế độ xem',
         zoomToolbar: 'Thanh công cụ thu phóng',
+        rotateLeft: 'Xoay sang trái',
+        rotateRight: 'Xoay sang phải',
     },
     input: {
         clear: 'Xóa',

@@ -90,8 +90,10 @@ const plPL: CaomeiLocaleMessages = {
         close: 'Zamknij',
         zoomIn: 'Powiększ',
         zoomOut: 'Pomniejsz',
-        resetZoom: 'Resetuj powiększenie',
+        resetZoom: 'Resetuj widok',
         zoomToolbar: 'Elementy sterujące powiększeniem',
+        rotateLeft: 'Obróć w lewo',
+        rotateRight: 'Obróć w prawo',
     },
     input: {
         clear: 'Wyczyść',

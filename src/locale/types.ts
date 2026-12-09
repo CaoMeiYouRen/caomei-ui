@@ -119,6 +119,8 @@ export interface CaomeiLocaleMessages {
         zoomOut: string
         resetZoom: string
         zoomToolbar: string
+        rotateLeft: string
+        rotateRight: string
     }
     input: {
         clear: string

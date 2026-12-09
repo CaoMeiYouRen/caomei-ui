@@ -90,8 +90,10 @@ const jaJP: CaomeiLocaleMessages = {
         close: '閉じる',
         zoomIn: '拡大',
         zoomOut: '縮小',
-        resetZoom: 'ズームをリセット',
+        resetZoom: '表示をリセット',
         zoomToolbar: 'ズームツールバー',
+        rotateLeft: '左に回転',
+        rotateRight: '右に回転',
     },
     input: {
         clear: 'クリア',

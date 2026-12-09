@@ -54,6 +54,8 @@ const zoomInLabel = computed(() => locale.value.image.zoomIn)
 const zoomOutLabel = computed(() => locale.value.image.zoomOut)
 const resetZoomLabel = computed(() => locale.value.image.resetZoom)
 const zoomToolbarLabel = computed(() => locale.value.image.zoomToolbar)
+const rotateLeftLabel = computed(() => locale.value.image.rotateLeft)
+const rotateRightLabel = computed(() => locale.value.image.rotateRight)
 
 /** 缩放上下限与步长：1 = 适应窗口；上限至少 4 倍，且不低于「1:1 原始像素」所需倍数 */
 const MIN_ZOOM = 0.5
@@ -63,11 +65,19 @@ const ZOOM_STEP = 0.25
 const WHEEL_STEP = 0.1
 
 const zoom = ref(1)
+const rotation = ref(0)
 const stageRef = ref<HTMLElement>()
 const previewImgRef = ref<HTMLImageElement>()
 const pan = ref({ x: 0, y: 0 })
 const dragging = ref(false)
 let dragStart = { x: 0, y: 0, ox: 0, oy: 0 }
+/** 双指手势：指针表 + 起始距离 / 起始缩放 / 起始中点 */
+const pointers = new Map<number, { x: number, y: number }>()
+let pinchStartDistance = 0
+let pinchStartZoom = 1
+let pinchStartCenter = { x: 0, y: 0 }
+/** 指针已按下但尚未越过拖动阈值：此时不捕获指针，保证纯点击仍以图片为目标 */
+let pendingDrag = false
 /** 拖动结束后紧随的 click 不应被当作「点击空白区关闭」 */
 let draggedDistance = 0
 
@@ -90,8 +100,10 @@ function handlePreviewLoad(): void {
 }
 
 const zoomPercent = computed(() => `${Math.round(zoom.value * 100)}%`)
+/** 读屏播报：缩放百分比 + 当前旋转角度（0° 时只播百分比） */
+const viewStatus = computed(() => (rotation.value === 0 ? zoomPercent.value : `${zoomPercent.value} / ${rotation.value}°`))
 const zoomStyle = computed(() => ({
-    transform: `translate3d(${pan.value.x}px, ${pan.value.y}px, 0) scale(${zoom.value})`,
+    transform: `translate3d(${pan.value.x}px, ${pan.value.y}px, 0) rotate(${rotation.value}deg) scale(${zoom.value})`,
 }))
 
 /** 把平移量夹取到「缩放后的图片仍覆盖舞台」的范围；未放大时居中（0）。 */
@@ -101,17 +113,32 @@ function clampPan(next = pan.value): { x: number, y: number } {
     if (!stage || !img) {
         return next
     }
-    const overflowX = Math.max(0, (img.offsetWidth * zoom.value - stage.clientWidth) / 2)
-    const overflowY = Math.max(0, (img.offsetHeight * zoom.value - stage.clientHeight) / 2)
+    // 旋转 90 / 270 时宽高互换，夹取范围随之交换
+    const swapped = rotation.value % 180 !== 0
+    const renderedWidth = (swapped ? img.offsetHeight : img.offsetWidth) * zoom.value
+    const renderedHeight = (swapped ? img.offsetWidth : img.offsetHeight) * zoom.value
+    const overflowX = Math.max(0, (renderedWidth - stage.clientWidth) / 2)
+    const overflowY = Math.max(0, (renderedHeight - stage.clientHeight) / 2)
     return {
         x: Math.min(overflowX, Math.max(-overflowX, next.x)),
         y: Math.min(overflowY, Math.max(-overflowY, next.y)),
     }
 }
 
-function resetZoom(): void {
+function resetView(): void {
     zoom.value = 1
+    rotation.value = 0
     pan.value = { x: 0, y: 0 }
+    pointers.clear()
+    dragging.value = false
+    pendingDrag = false
+    pinchStartDistance = 0
+}
+
+/** 90° 步进旋转；复位平移并按新尺寸重新夹取。 */
+function rotateBy(degrees: number): void {
+    rotation.value = (rotation.value + degrees + 360) % 360
+    pan.value = clampPan()
 }
 
 function applyZoom(next: number): void {
@@ -128,17 +155,71 @@ function handleWheel(event: WheelEvent): void {
     zoomBy(event.deltaY < 0 ? WHEEL_STEP : -WHEEL_STEP)
 }
 
-function handlePointerDown(event: PointerEvent): void {
-    if (zoom.value <= 1) {
+/** 捕获指针（合成事件 / 非活动指针可能抛 NotFoundError，忽略即可）。 */
+function capturePointer(pointerId: number): void {
+    const target = stageRef.value
+    if (!target) {
         return
     }
-    dragging.value = true
+    try {
+        target.setPointerCapture(pointerId)
+    } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'NotFoundError')) {
+            throw error
+        }
+    }
+}
+
+function handlePointerDown(event: PointerEvent): void {
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (pointers.size === 2) {
+        // 双指始终捕获，避免手指移出舞台后丢失移动事件；并抑制随后的 click 关闭
+        for (const pointerId of pointers.keys()) {
+            capturePointer(pointerId)
+        }
+        const [first, second] = [...pointers.values()]
+        pinchStartDistance = Math.hypot(second.x - first.x, second.y - first.y)
+        pinchStartZoom = zoom.value
+        pinchStartCenter = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }
+        dragging.value = false
+        pendingDrag = false
+        draggedDistance = 99
+        return
+    }
+    if (zoom.value <= 1 && rotation.value % 360 === 0) {
+        return
+    }
+    // 越过拖动阈值后再捕获：纯点击不重定向 click，点击放大图不会关闭预览
+    pendingDrag = true
     dragStart = { x: event.clientX, y: event.clientY, ox: pan.value.x, oy: pan.value.y }
-    const target = event.currentTarget as HTMLElement
-    target.setPointerCapture(event.pointerId)
 }
 
 function handlePointerMove(event: PointerEvent): void {
+    if (pointers.has(event.pointerId)) {
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    }
+    if (pointers.size === 2) {
+        const [first, second] = [...pointers.values()]
+        const distance = Math.hypot(second.x - first.x, second.y - first.y)
+        if (pinchStartDistance > 0) {
+            zoom.value = Math.min(maxZoom.value, Math.max(MIN_ZOOM, Number((pinchStartZoom * distance / pinchStartDistance).toFixed(2))))
+        }
+        const center = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }
+        pan.value = clampPan({
+            x: pan.value.x + center.x - pinchStartCenter.x,
+            y: pan.value.y + center.y - pinchStartCenter.y,
+        })
+        pinchStartCenter = center
+        return
+    }
+    if (!dragging.value && pendingDrag) {
+        const moved = Math.abs(event.clientX - dragStart.x) + Math.abs(event.clientY - dragStart.y)
+        if (moved <= 4) {
+            return
+        }
+        capturePointer(event.pointerId)
+        dragging.value = true
+    }
     if (!dragging.value) {
         return
     }
@@ -149,8 +230,15 @@ function handlePointerMove(event: PointerEvent): void {
     })
 }
 
-function endDrag(): void {
+function endDrag(event?: PointerEvent): void {
+    if (event) {
+        pointers.delete(event.pointerId)
+    }
+    if (pointers.size < 2) {
+        pinchStartDistance = 0
+    }
     dragging.value = false
+    pendingDrag = false
     // 延迟复位：click 在 pointerup 之后触发
     window.setTimeout(() => {
         draggedDistance = 0
@@ -189,7 +277,11 @@ function handleKeydown(event: KeyboardEvent): void {
     }
     if (event.key === '0') {
         event.preventDefault()
-        resetZoom()
+        resetView()
+    }
+    if (event.key === 'r' || event.key === 'R') {
+        event.preventDefault()
+        rotateBy(event.shiftKey ? -90 : 90)
     }
 }
 
@@ -197,17 +289,20 @@ function handleKeydown(event: KeyboardEvent): void {
 const previewOpen = ref(false)
 
 watch(previewOpen, (value) => {
-    resetZoom()
+    resetView()
     if (value) {
         void nextTick(startObservingStage)
         emit('show')
     } else {
         teardownResizeObserver()
+        pointers.clear()
+        dragging.value = false
+        pinchStartDistance = 0
         emit('hide')
     }
 })
 
-watch(() => props.src, resetZoom)
+watch(() => props.src, resetView)
 
 // `preview` 关闭时收回已打开的遮罩（含外部受控关闭属性）
 watch(() => props.preview, (enabled) => {
@@ -390,7 +485,7 @@ function handleError(event: Event): void {
                         <img
                             ref="previewImgRef"
                             class="caomei-image__preview-img"
-                            :class="{'caomei-image__preview-img--zoomed': zoom > 1}"
+                            :class="{'caomei-image__preview-img--zoomed': zoom > 1 || rotation !== 0}"
                             :style="zoomStyle"
                             :src="src"
                             :alt="alt"
@@ -416,14 +511,10 @@ function handleError(event: Event): void {
                             type="button"
                             class="caomei-image__preview-zoom-button caomei-image__preview-zoom-reset"
                             :aria-label="resetZoomLabel"
-                            @click="resetZoom"
+                            @click="resetView"
                         >
                             {{ zoomPercent }}
                         </button>
-                        <span
-                            class="caomei-image__preview-zoom-status"
-                            aria-live="polite"
-                        >{{ zoomPercent }}</span>
                         <button
                             type="button"
                             class="caomei-image__preview-zoom-button"
@@ -433,6 +524,26 @@ function handleError(event: Event): void {
                         >
                             <CaomeiIcon :icon="icons.zoomIn" />
                         </button>
+                        <button
+                            type="button"
+                            class="caomei-image__preview-zoom-button"
+                            :aria-label="rotateLeftLabel"
+                            @click="rotateBy(-90)"
+                        >
+                            <CaomeiIcon :icon="icons.rotateCcw" />
+                        </button>
+                        <button
+                            type="button"
+                            class="caomei-image__preview-zoom-button"
+                            :aria-label="rotateRightLabel"
+                            @click="rotateBy(90)"
+                        >
+                            <CaomeiIcon :icon="icons.rotateCw" />
+                        </button>
+                        <span
+                            class="caomei-image__preview-zoom-status"
+                            aria-live="polite"
+                        >{{ viewStatus }}</span>
                     </div>
                 </DialogContent>
             </DialogPortal>

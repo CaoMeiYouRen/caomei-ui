@@ -286,7 +286,7 @@ describe('CaomeiImage preview', () => {
         expect(document.getElementById(labelledby as string)?.textContent).toBe('Image preview')
     })
 
-    it('预览渲染缩放工具条，含三枚按钮与百分比读数', async () => {
+    it('预览渲染缩放工具条，含五枚按钮与百分比读数', async () => {
         const wrapper = mountImage({ preview: true })
 
         await openPreview(wrapper)
@@ -295,7 +295,7 @@ describe('CaomeiImage preview', () => {
         expect(toolbar?.getAttribute('role')).toBe('group')
         expect(toolbar?.getAttribute('aria-label')).toBe('缩放工具条')
         const buttons = document.querySelectorAll('.caomei-image__preview-zoom-button')
-        expect(buttons).toHaveLength(3)
+        expect(buttons).toHaveLength(5)
         expect(buttons[0].getAttribute('aria-label')).toBe('缩小')
         expect(buttons[2].getAttribute('aria-label')).toBe('放大')
         expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('100%')
@@ -409,6 +409,85 @@ describe('CaomeiImage preview', () => {
         content.dispatchEvent(new KeyboardEvent('keydown', { key: '0', bubbles: true }))
         await nextTick()
         expect(percent()).toBe('100%')
+    })
+
+    it('工具条包含旋转按钮，按 90° 步进改变 transform', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const buttons = [...document.querySelectorAll<HTMLButtonElement>('.caomei-image__preview-zoom-button')]
+        expect(buttons).toHaveLength(5)
+        expect(buttons[3].getAttribute('aria-label')).toBe('向左旋转')
+        expect(buttons[4].getAttribute('aria-label')).toBe('向右旋转')
+
+        const img = document.querySelector<HTMLElement>('.caomei-image__preview-img') as HTMLElement
+        buttons[4].click()
+        await nextTick()
+        expect(img.style.transform).toContain('rotate(90deg)')
+
+        buttons[4].click()
+        await nextTick()
+        expect(img.style.transform).toContain('rotate(180deg)')
+
+        buttons[3].click()
+        await nextTick()
+        expect(img.style.transform).toContain('rotate(90deg)')
+    })
+
+    it('还原按钮同时复位缩放与旋转', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const buttons = [...document.querySelectorAll<HTMLButtonElement>('.caomei-image__preview-zoom-button')]
+        const img = document.querySelector<HTMLElement>('.caomei-image__preview-img') as HTMLElement
+
+        buttons[2].click()
+        buttons[4].click()
+        await nextTick()
+        expect(img.style.transform).toContain('scale(1.25)')
+        expect(img.style.transform).toContain('rotate(90deg)')
+
+        buttons[1].click()
+        await nextTick()
+        expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('100%')
+        expect(img.style.transform).toContain('scale(1)')
+        expect(img.style.transform).not.toContain('rotate(90deg)')
+    })
+
+    it('键盘 R / Shift+R 旋转', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const content = document.querySelector<HTMLElement>('.caomei-image__preview-content') as HTMLElement
+        const img = document.querySelector<HTMLElement>('.caomei-image__preview-img') as HTMLElement
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true }))
+        await nextTick()
+        expect(img.style.transform).toContain('rotate(90deg)')
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: 'R', shiftKey: true, bubbles: true }))
+        await nextTick()
+        expect(img.style.transform).toContain('rotate(0deg)')
+    })
+
+    it('双指捏合改变缩放比例', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const stage = document.querySelector<HTMLElement>('.caomei-image__preview-stage') as HTMLElement
+        const fire = (type: string, id: number, x: number, y: number) => {
+            const event = new Event(type, { bubbles: true, cancelable: true }) as Event & Record<string, unknown>
+            Object.assign(event, { pointerId: id, clientX: x, clientY: y })
+            stage.dispatchEvent(event)
+        }
+
+        fire('pointerdown', 1, 100, 100)
+        fire('pointerdown', 2, 200, 100)
+        fire('pointermove', 1, 50, 100)
+        fire('pointermove', 2, 250, 100)
+        await nextTick()
+
+        expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('200%')
     })
 
     it('点击关闭按钮关闭遮罩并抛出 hide', async () => {

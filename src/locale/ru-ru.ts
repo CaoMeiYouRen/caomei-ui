@@ -90,8 +90,10 @@ const ruRU: CaomeiLocaleMessages = {
         close: 'Закрыть',
         zoomIn: 'Увеличить',
         zoomOut: 'Уменьшить',
-        resetZoom: 'Сбросить масштаб',
+        resetZoom: 'Сбросить вид',
         zoomToolbar: 'Панель масштабирования',
+        rotateLeft: 'Повернуть влево',
+        rotateRight: 'Повернуть вправо',
     },
     input: {
         clear: 'Очистить',

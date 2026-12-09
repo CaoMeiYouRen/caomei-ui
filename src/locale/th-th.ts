@@ -90,8 +90,10 @@ const thTH: CaomeiLocaleMessages = {
         close: 'ปิด',
         zoomIn: 'ขยาย',
         zoomOut: 'ย่อ',
-        resetZoom: 'รีเซ็ตการซูม',
+        resetZoom: 'รีเซ็ตมุมมอง',
         zoomToolbar: 'แถบเครื่องมือซูม',
+        rotateLeft: 'หมุนซ้าย',
+        rotateRight: 'หมุนขวา',
     },
     input: {
         clear: 'ล้าง',

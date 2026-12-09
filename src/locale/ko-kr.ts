@@ -90,8 +90,10 @@ const koKR: CaomeiLocaleMessages = {
         close: '닫기',
         zoomIn: '확대',
         zoomOut: '축소',
-        resetZoom: '확대/축소 초기화',
+        resetZoom: '보기 초기화',
         zoomToolbar: '확대/축소 도구 모음',
+        rotateLeft: '왼쪽으로 회전',
+        rotateRight: '오른쪽으로 회전',
     },
     input: {
         clear: '지우기',

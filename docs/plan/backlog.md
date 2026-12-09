@@ -17,7 +17,6 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 非目标 | `CaomeiRating` 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外的评分形态（如十分制、心形图标集）。**表单集成已登记 Phase 37 M4** | 2 | 1 | 延后 |
-| `1.7.0` 发布与下游复验 | 第四十二轮评估 C2 / 用户 2026-12-07 补充裁定 | **已决策待窗口**：不在当前阶段内，最近窗口 **2026-12-12**，由用户触发；发布前门禁已具备（`check:audit-gate` / 安全 / 周回归），需版本句、CHANGELOG、三仓复验与 registry 冒烟。窗口前新增的条目随该窗口一起发布 | 5 | 4 | 首排（待窗口） |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -56,7 +55,6 @@
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；触发条件：下游无障碍审计提出 | 2 | 1 | 延后 |
 | 软键盘遮挡的输入 / 选择器 / 日期面板取证 | Phase 59 M3-2 交付面 | 最小验收已覆盖底部 Drawer 提交按钮；输入框、Select / DatePicker 面板在模拟视口下的遮挡现状未单独取证，真机仍未执行。**触发条件 = 真机反馈或页面级证据**；依据 = Phase 59 M3-2 Review Gate R1 最小验收与 plan-sync RG-PS12 | 2 | 2 | 延后 |
 | 真机验收（iOS `dvh` 真实收缩 / 触摸滚动惯性 / OTP 自动填充） | Phase 42 M2 仅完成浏览器设备视口模拟（非真机），三项行为无真机执行 | **等待外部条件**：需设备或真机反馈后执行；本仓不设自研自动化 | 3 | 2 | 延后 |
-| 移动端组件多尺寸适配专项排查 | 2026-12-07 用户反馈 | 「移动端组件」收敛为 9 个**移动优先**成员后，逐项在 320 / 360 / 375 / 390 / 414 / 768 与代表分辨率下核对溢出、裁切、命中区与安全区，并核对桌面端确实只做可用性与样式适配；当前 9 个成员均无**宽度断点** `@media`（窄屏规则集中在 `Cell` / `CellGroup` / `Transfer` / `Descriptions` 等桌面优先组件），`NavBar` 标题上限 60% + 尾部操作、`Tabbar` 多条目均分、`NoticeBar` 长文本 + 操作区需要实测取证。产出 = 逐组件实测记录、缺口清单与修复批次建议 | 4 | 3 | 排期 |
 
 ### 1.6 基建与治理候选
 
@@ -66,9 +64,7 @@
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 来源：Phase 23 M5-1 follow-up（第八轮 N2）；现行守卫为**整文件 fail-closed**（`docs/**/examples/**` 出现 `http(s)://` 即判 `external-image-source` 失败），无法区分「图片源」与「合法非图片外链」。**触发条件 = 出现合法非图片外链用例**（如示例中引用外部 API / 文档链接）时需重新划面；**复算 = `pnpm docs:check:demo-external-images`**（受检面 363 个示例文件 / 下界 `MIN_SCANNED_EXAMPLES = 300`，含中英两侧示例目录覆盖断言）；取证与判定见[第八轮范围评估](../design/governance/2026-10-13-next-stage-scope-evaluation-8.md) §3.9 | 2 | 1 | 延后 |
-| 阶段登记文件面默认注记（RG-PS13） | Phase 59 归档批次 | 阶段登记 §2 的文件面未统一包含 E2E / `src/_shared/**` / 审计脚本 / 治理记录；后续登记可按模块给出默认注记，避免逐条补列。**触发条件 = 下次阶段登记或收口** | 1 | 1 | 延后 |
-| capture 采样锚点与交付记录（RG-PS14） | Phase 59 M4-1 审计 | `menu.item.checked-indicator` 以 `svg` 为锚把图标实现写进契约；`PANEL_ITEM_STATE_SAMPLES` 注释与循环描述待同步；扩面交付记录未随附。**触发条件 = 下次采样面调整** | 2 | 1 | 延后 |
-| `semantic-release` 26 的 beta 插件转正跟踪 | Phase 59 M5-1 升级 | 实际生效 `commit-analyzer` 14-beta 与 `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。当前输出经固定提交集冒烟；**触发条件 = 两插件发布 stable，或发布窗口要求去 beta**；复算 = `semantic-release --dry-run`（固定提交集，核对 analyzer 判定与 notes 输出），转正后更新发布指南 | 2 | 2 | 延后 |
+| `semantic-release` 26 的 beta 插件转正跟踪 | Phase 59 M5-1 升级；Phase 60 M3-2 补复算命令 | 实际生效 `commit-analyzer` 14-beta 与 `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。当前输出经固定提交集冒烟；**触发条件 = 两插件发布 stable，或发布窗口要求去 beta**；复算 = `semantic-release --dry-run`（固定提交集，核对 analyzer 判定与 notes 输出），转正后更新发布指南 | 2 | 2 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | Phase 24 M2-1 归档后承接的**待触发检测义务**：`ubuntu-latest` 自 2026-10-19 起分批迁移 Ubuntu 26.04；检测点 = 周级 `e2e` 作业 `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后按重冻结 5 步执行视觉基线并留痕。**触发条件 = 该检测点命中** | 3 | 2 | 延后 |
 | `typescript` 7 升级（阻塞：工具链 API） | 来源：同上评估（2026-11-13）；当前 **6.0.3**，目标 **7.0.2**。实测 npm 包根导出仅 `version` / `unstable/*`，`createProgram`、`sys` 缺失；`vue-tsc` 3.3.14 入口依赖 `ts.run` / `ts.sys`。**2026-12-04 复核**：[TS 7.0 发布说明](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)明确「Vue / MDX / Astro / Svelte 等内嵌语言工作流暂不能使用 TS 7」（7.0 不带程序化 API，计划随 7.1 提供）；`typescript-eslint` 8.74.0 peer 仍为 `>=4.8.4 <6.1.0`，其「Support TypeScript 7.0」请求（[#13196](https://github.com/typescript-eslint/typescript-eslint/issues/13196)）于 2026-11-14 以 NOT_PLANNED 关闭，TS 7.1 仅经 `projectService.EXPERIMENTAL_backend='tsgo'` 实验后端支持（要求 `@typescript/native` ≥7.1.0-dev）；`vue-tsc` 官方兼容路径仍是第三方 `typescript-native-bridge`（TS 6.0.3 fork + cgo 桥，个人维护；TS 7 安装 20 个平台二进制包）。许可证仍 Apache-2.0。**触发条件 = `typescript-eslint` 解除 `<6.1.0` 上限且 `vue-tsc` 原生支持 TS 7 程序化 API**（或本仓裁定采用 bridge 方案并完成全量验证）；不设时间点，不做试运行分支（side-by-side `tsc` 不覆盖 `.vue`，双编译器维护成本高于收益） | 3 | 2 | 延后 |
 | dev 形态 hydration 守护 | 来源：Phase 32 M2-2（[M2-2 记录](../design/governance/2026-11-13-phase32-m2-2-home-hydration.md) §5 第 3 条）——生产构建的 Vue 静默修补使告警恒为 0，dev 真机对照为一次性流程。候选 = 把 dev 形态对照固化为命令（或常驻用例）。**触发条件 = 首页结构 / 主题层新增客户端状态，或再次出现 hydration 可疑反馈** | 3 | 2 | 延后 |
@@ -106,10 +102,9 @@
 
 | 候选 | 来源 | 说明（重要 / 紧急的依据） | 重要 | 紧急 | 建议 |
 | :--- | :--- | :--- | :-: | :-: | :--- |
-| `FileUpload` 单行上传字段变体 | M1-1 §3.1 | `momei/components/app-uploader.vue` 为 `InputGroup` + `Input` + `Button` + 原生 `input[type=file]` + 拖放态；现有 `FileUpload` 是拖拽区 + 文件列表形态（`multiple` 默认 `false`），能否以变体承接**待评估**。重要 3 = 单仓证据且形态未决；紧急 2 = 无等待方 | 3 | 2 | 延后 |
 | `CommandMenu` 命令面板（⌘K） | M1-1 §3.2 | 纯库间对齐（PrimeVue 有 `CommandMenu`），三仓零页面级引用，库内无等价交互。按[规划规范 §3.1](../standards/planning.md) 锚点取**重要 1（可选增强）、紧急 1（无时间压力）**；不套用本组 2026-11-26 的「库间对齐 = 4」——那次口径针对的是已排期组件，本项无任何用量或方向授权 | 1 | 1 | 延后 |
 
-> 排序建议（待用户确认后按登记规范另立批次）：单行上传变体（先出形态评估）→ `CommandMenu`。
+> 排序建议：单行上传变体已登记 Phase 60 M3-1 做形态评估；`CommandMenu`（1/1）维持延后，待用户确认后按登记规范另立批次。
 
 > 其余缺口见 M1-1 记录 §3.2：布局原语 / 字段附加件 / 提及 / 字段集均无下游证据，维持不在册；**滚动容器按 §3 的「`ScrollPanel` 型滚动面板」结论维持不纳入**（触发条件见该行），不得当未开候选重开；`TreeTable` / `Knob` / `OrgChart` 等长尾维持 [组件设计 §6](../design/components.md) 的不自研结论。
 

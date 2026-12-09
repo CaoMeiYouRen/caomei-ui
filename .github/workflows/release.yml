@@ -60,6 +60,8 @@ jobs:
           node-version: "lts/*"
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
+      # npm CLI ≥ 11 才能使用 Trusted Publisher（OIDC）发布
+      - run: npm install -g npm@11
       - run: pnpm i --frozen-lockfile
       - name: Weekly regression gate
         env:

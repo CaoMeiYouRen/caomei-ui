@@ -88,7 +88,7 @@
 | :--- | :--- | :--- | :-: | :-: | :--- |
 | `CommandMenu` 命令面板（⌘K） | [Phase 58 M1-1](../design/governance/2026-12-07-phase58-m1-1-component-gap-inventory.md) §3.2 | 纯库间对齐，三仓零引用，库内无等价交互；无用量或方向授权 | 1 | 1 | 延后 |
 
-> 其余缺口（布局原语 / 字段附加件 / 提及 / 字段集）无下游证据；`ScrollPanel` 维持 §3 的不自研结论；`TreeTable` / `Knob` / `OrgChart` 维持[组件设计 §6](../design/components.md) 的不自研结论。`FileUpload` 单行变体已登记 Phase 60 M3-1 做形态评估。
+> 其余缺口（布局原语 / 字段附加件 / 提及 / 字段集）无下游证据；`ScrollPanel` 维持 §3 的不自研结论；`TreeTable` / `Knob` / `OrgChart` 维持[组件设计 §6](../design/components.md) 的不自研结论。`FileUpload` 单行变体评估结论 = **留下游**（见 §3）。
 
 ## 2. 维护约定
 
@@ -110,3 +110,4 @@
 | `ScrollPanel` 型滚动面板 | dependfix 迁移反馈 2026-09-22 | **不纳入自研**：下游两处为固定高度日志区，原生滚动容器 + CSS 可覆盖。**触发条件 = 出现视口检测 / 滚动条定制 / 虚拟滚动等原生无法覆盖的用例** |
 | 通用对话框服务 `useDialog` | 用户需求（历史候选） | **暂不实现**：**触发条件 = 出现非组件上下文的命令式弹窗用例** |
 | webpack 消费方兼容与补测 | 用户 2026-12-01 裁定 | **不再考虑**：esbuild-only 与 Vite 两链已证；将来若有 webpack 下游强制需求，作为新条目重新评估 |
+| `FileUpload` 单行上传变体 | [Phase 60 M3-1](../design/governance/2026-12-09-phase60-m3-1-file-upload-single-line.md) | **留下游**：单行上传的 `v-model` 是 URL 字符串、带上传三态与直传编排，与 `FileUpload` 的 `File[]` 值语义和状态机不同；做成变体会让模型类型随 `mode` 分叉，抽成组件则把业务上传契约带入库。结构（`InputGroup` + `Input` + 图标 `Button` + 隐藏原生 file + `#extra`）已在结论记录中登记。**重新评估条件 = 第二个下游需要同一字段且上传编排高度一致**（届时作为独立组件评估，不是 `FileUpload` 变体） |

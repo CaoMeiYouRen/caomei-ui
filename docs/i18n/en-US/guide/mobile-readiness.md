@@ -9,6 +9,7 @@
 - Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
 - Counts: **66 rows** carry a §3 pattern (Source gives the number) and **39 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
 - Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 105 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort). The two sets differ; see the note at the end.
+- Beyond the three matrix widths there is a **360 / 375 / 414 representative-resolution + desktop 1024** supplementary section (see “Supplementary readings” below) covering the 9 mobile members and 5 desktop-first pages; method and deviation log live in the [M2-1 record](/design/governance/2026-12-09-phase60-m2-1-mobile-multi-width).
 
 ## Matrix
 
@@ -41,7 +42,7 @@
 | `confirm-dialog` | Dialog narrows (100vw − 2×space-4) | same | min(90vw, 400px) | Width follows the viewport; footer wraps | — | §3 #1 |
 | `context-menu` | Panel min-width 10rem, height capped by the available height and scrollable; no width cap | same | same | Only the height converges (`max-height` + `overflow: auto`); width is content-driven | Wide panels can overflow horizontally at 320 | No dedicated rule |
 | `countdown` | Inline block, content does not wrap (`white-space: nowrap`) | same | same | Inline fixed-width content: overflows when the container is narrower, no font shrinking | not measured separately | No dedicated rule |
-| `data-table` | Container scrolls horizontally; header stays on one line | same | column widths | Horizontal scroll | Card layout is the consumer’s job | §3 #9 / #16 |
+| `data-table` | Container scrolls horizontally; header stays on one line | same | column widths | Horizontal scroll | Body scrolls horizontally at 360 / 375 / 414 (326/270, 326/285, 326/324) and not at 1024; row-group / row-expander button box `scrollWidth/clientWidth` 19/14; card layout is the consumer’s job | §3 #9 / #16 |
 | `data-view` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Layout measured at three widths; feel / real device not measured | No dedicated rule |
 | `date-picker` | Panel stays in the viewport, scroll fallback | same | content-sized | Available width / height + scroll | Inline calendar overflows under 198px container | §3 #6 |
 | `descriptions` | Forced single column ≤640 | Forced single column ≤640 | Multiple columns | Media query switches to one column | — | §3 #26 |
@@ -68,11 +69,11 @@
 | `menubar` | Root is a single-line flex with no wrapping; dropdown panels use min-width min(9rem, available width), max-width within the available width and scroll within the available height | same | same | Root overflows horizontally when the container is narrower (consumer scroll container); panels stay within the available width and only scroll in height | not measured separately | §3 #3 (wording; ellipsis not implemented) |
 | `message` | Adapts to the container | same | same | Follows the container | — | §3 #15 / #16 |
 | `multi-select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
-| `nav-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Layout measured at three widths; feel / real device not measured | No dedicated rule |
-| `notice-bar` | Follows the container; long text wraps | same | same | No dedicated narrow rule: the action area and close button never shrink | No page overflow at 320 / 390 / 768 (measured); the close button's 24px hit area comes from a pseudo-element | No dedicated rule |
+| `nav-bar` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | No overflow at 360 / 375 / 414 / 1024; at 360 / 375 / 414 the title / bar width ratio is 54.7% ~ 56.6% (≤60% cap), ellipsis applies, trailing actions stay inside | No dedicated rule |
+| `notice-bar` | Follows the container; long text wraps | same | same | No dedicated narrow rule: the action area and close button never shrink | No page overflow at 320 / 390 / 768 and 360 / 375 / 414 / 1024 (measured); with an action area the body wraps to 2 lines at 360 / 375 and 1 line at 414 / 1024, the action area stays 54px; the close button's 24px hit area comes from a pseudo-element | No dedicated rule |
 | `navigation-menu` | Root is a single-line flex with no wrapping; the viewport takes its content width and height with `overflow: hidden` | Root does not wrap; narrow containers rely on the consumer scroll container | same | Width and height are content-driven; overflow is clipped by the viewport | not measured separately | No dedicated rule |
-| `notification-panel` | Panel width min(320px, available width); the list scrolls vertically | same | same | Viewport-relative width plus inner scrolling | — | No dedicated rule |
-| `page-header` | Title and description wrap; actions move below the title | same | Title and actions on one row (when width allows) | Converges to the container (flex wrap) | — | No dedicated rule |
+| `notification-panel` | Panel width min(320px, available width); the list scrolls vertically | same | same | Viewport-relative width plus inner scrolling | No overflow at 360 / 375 / 414 / 1024; trigger 39/36 is the unread badge overflow, the sr-only label is not clipping | No dedicated rule |
+| `page-header` | Title and description wrap; actions move below the title | same | Title and actions on one row (when width allows) | Converges to the container (flex wrap) | No overflow at 360 / 375 / 414 / 1024; actions wrap at narrow widths | No dedicated rule |
 | `paginator` | Wraps automatically | same | single line | Wraps | — | §3 #11 |
 | `password` | Field width 100%, follows the container | same | same | Follows the container; no viewport max-width token | — | §3 #14（口径 · §3 未逐条登记） |
 | `picker` | Fixed 6rem column width × column count (≈216px for 2) | ≈330px for 3 columns, fits | same | No dedicated narrow-screen rule; fixed column width, so reduce columns or constrain the container | 3 columns overflow at 320 | No dedicated rule |
@@ -100,7 +101,7 @@
 | `sticky` | Width follows the container; `position: sticky` is bounded by its containing block | same | same | No dedicated narrow-screen rule; the offset comes from `--caomei-sticky-offset` and width is unchanged | Layout measured at three widths; feel / real device not measured | No dedicated rule |
 | `swipe-action` | Content follows the horizontal gesture; action width comes from the content | same | same | Vertical scrolling wins: an axis rejection hands control back to the page; keyboard focus opens the side | Layout measured at three widths; feel / real device not measured | No dedicated rule (gesture layer) |
 | `switch` | Fixed 40×22 visual box with a ≥24×24 hit area | same | same | Follows the container | — | §3 #14 / #16（口径 · §3 未逐条登记） |
-| `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | No page overflow at 320 / 390 / 768 (measured); the badge overflows the icon corner without widening the item | §3 #19 |
+| `tabbar` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | No page overflow at 320 / 390 / 768 and 360 / 375 / 414 / 1024 (measured); 4 tabs share width evenly (360: 62.5 / 270 to 1024: 115 / 480); the badge overflows the icon corner without widening the item | §3 #19 |
 | `tabs` | List scrolls horizontally | same | single line | Horizontal scroll | — | §3 #12 |
 | `tag` | Content-sized (inline) | same | same | No wrapping or scrolling; truncates on one line with a hover tooltip when the parent constrains the width | — | §3 #15 / #16 |
 | `tag-group` | Chips wrap and each chip ellipsizes; `max-width: 100%` | same | same | Chips wrap + per-chip truncation; delete targets ≥24×24 | — | §3 #14 (scope · not itemised in §3) / #16 |
@@ -119,6 +120,27 @@
 | `tree-virtualizer` | Fixed root height (20rem by default) + inner scrolling; row height from `itemHeight` | same | same | Fixed-height virtual scrolling; per-level indent + label ellipsis | Height must be given explicitly; defaults to 20rem | §3 #13 |
 | `virtual-list` | Root height from `height` (20rem by default) with inner scrolling; row height from `item-height` / `estimate-size` | same | same | Fixed-height virtual scrolling; hover scrollbar takes no width | Layout measured at three widths; feel / real device not measured | No dedicated rule |
 | `watermark` | Width follows the container; the overlay covers via `inset: 0` | same | same | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Layout measured at three widths; feel / real device not measured | No dedicated rule |
+
+## Supplementary readings (360 / 375 / 414 / desktop)
+
+> Supplements the three-width matrix (320 / 390 / 768) with the 360 / 375 / 414 representative resolutions and desktop 1024. Measured: page-level horizontal overflow, element clipping and hit-target box readings; it does not replace the main matrix rows. Re-run: `pnpm exec vitepress dev docs --port 5206` then `node scripts/audit/mobile-matrix.mjs http://localhost:5206 --widths=360,375,414,1024 --components=<comma separated pages>`.
+
+| Component | 360 | 375 | 414 | 1024 | Readings |
+| --- | :-: | :-: | :-: | :-: | :--- |
+| `action-sheet` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `drag-sort` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `nav-bar` | ok | ok | ok | ok | With a long injected title the title / bar width ratio is 54.7% / 55.6% / 56.6% (≤60% cap), ellipsis applies, trailing actions stay inside |
+| `notice-bar` | ok | ok | ok | ok | With an action area the body wraps to 2 lines at 360 / 375 and 1 line at 414 / 1024; the action area stays 54px; close button box `scrollWidth/clientWidth` 19/13 (24px hit area from a pseudo-element) |
+| `pinch-zoom` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `pull-refresh` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `search-bar` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `swipe-action` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `tabbar` | ok | ok | ok | ok | 4 items split evenly: 62.5 / 270, 66.3 / 285, 76 / 324, 115 / 480; the badge overflows without widening items (30/22) |
+| `page-header` | ok | ok | ok | ok | Title and description wrap; actions move below the title at narrow widths |
+| `notification-panel` | ok | ok | ok | ok | Trigger 39/36 (unread badge overflows); sr-only label not counted as clipping |
+| `language-switcher` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
+| `toolbar` | ok | ok | ok | ok | Wraps or scrolls within groups; members never clip |
+| `data-table` | ok | ok | ok | ok | Body scrolls horizontally at 360 / 375 / 414 (326/270, 326/285, 326/324) and stops at 1024; row-group / row-expander button box `scrollWidth/clientWidth` 19/14 |
 
 ## Known gaps and usage advice
 

@@ -335,15 +335,19 @@ function onAnimationEnd(id: string, event: AnimationEvent): void {
     gap: var(--caomei-space-1);
     min-width: 0;
     font-size: var(--caomei-font-size-md);
+    line-height: 1.5;
 }
 
 .caomei-toast__title {
+    font-size: inherit;
     font-weight: 600;
+    line-height: inherit;
 }
 
 .caomei-toast__description {
     color: var(--caomei-color-text-muted);
-    font-size: var(--caomei-font-size-md);
+    font-size: inherit;
+    line-height: inherit;
 }
 
 .caomei-toast__action,

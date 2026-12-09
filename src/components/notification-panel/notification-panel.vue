@@ -357,6 +357,7 @@ function markAll(): void {
     margin: 0;
     padding: var(--caomei-space-4) var(--caomei-space-2);
     color: var(--caomei-color-text-muted);
+    line-height: 1.5;
     text-align: center;
 }
 

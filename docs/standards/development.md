@@ -178,6 +178,7 @@ const attrs = computed(() => {
 - 动效 token 契约由 `check:motion-contract` 守卫（`governance:check` 链内，预算 0）：默认 / `data-motion="expressive"` / `prefers-reduced-motion` 三组声明须齐全；`src/**` 的 `transition` / `animation` / `*-duration` / `*-delay` 不得含裸时长（加载类循环动画按白名单逐项放行）；禁止 `transition: all`；被消费的 `--caomei-motion-*` 必须已登记；4 个必选 reduce 来源须含兜底；受检面下界防收窄。新增一次性动效须消费 motion token，加载类需在守卫白名单登记。
 - Stylelint `selector-not-notation: complex` 要求 `:not(a, b)` 而非 `:not(a):not(b)`。
 - 组件内列表项需显式重置 `margin`：宿主列表样式（如 VitePress `.vp-doc li + li`）会渗透抬高组件 `li`。
+- 组件内部的语义文本节点（`p` / `h1`–`h6`）须显式声明 `line-height`（标题另需复位 `padding` / `border` / `letter-spacing`）：宿主正文排版（VitePress `.vp-doc p` / `.vp-doc h2`、Tailwind Typography）会**直接命中**这些节点，靠组件根节点继承挡不住——曾导致提示条图标浮到标题上方、`Result` / `PageHeader` 标题多出分隔线与 24px 留白。合成宿主规则由 `test/e2e/host-prose-typography.e2e.ts` 守卫，文档站构建产物由 `test/e2e/docs-prose-typography.e2e.ts` 守卫（`pnpm test:e2e:gallery` 链内）。
 - 表格单元格内放 inline-flex 组件（如复选框）会因基线对齐产生约 1px 行高抖动，选中态指示器出现时更明显；用 `display: flex` 包裹容器承载可消除，单元格高度取 max 后与文本列一致。
 - 组件 scoped 规则不得为**单点封顶 / 裁剪**声明几何属性（`overflow-y` / `max-height` 等）：这会抬高特异性、挡住消费方覆盖，使使用层叠加的封顶 / 裁剪配方失效；能依赖原生默认行为时不在组件内声明。**例外：作为组件契约的滚动容器轴对声明**（如 TabList 的 `overflow-x: auto` + `overflow-y: hidden`）——两轴必须成对声明，否则未声明那一轴的 `visible` 会被 CSS overflow 计算规则改成 `auto`，把本不该滚动的越界内容变成滚动条；该例外须写入源码注释并由契约测试守护。
 - CSS 变量被 `border` 等**简写**消费时，语义非法值会触发 invalid at computed-value time，令**整条声明被丢弃**（如圆环 `border` 消失、元素不可见），而非回退默认。接受这类 prop 的组件必须做**白名单**校验（合法长度 / 关键字）而非注入字符黑名单；负向取证除宽度外还须断言 `border-style`。

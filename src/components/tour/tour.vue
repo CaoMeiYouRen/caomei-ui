@@ -629,6 +629,9 @@ onBeforeUnmount(() => {
 
 .caomei-tour__title {
     margin: 0;
+    padding: 0;
+    border: 0;
+    letter-spacing: normal;
     color: var(--caomei-color-text);
     font-size: var(--caomei-font-size-lg);
     font-weight: 600;

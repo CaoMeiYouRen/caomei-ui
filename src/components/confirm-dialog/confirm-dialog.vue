@@ -222,12 +222,14 @@ onUnmounted(() => {
     margin: 0;
     font-size: var(--caomei-font-size-lg);
     font-weight: 600;
+    line-height: 1.5;
 }
 
 .caomei-confirm-dialog__description {
     margin: 0;
     color: var(--caomei-color-text-muted);
     font-size: var(--caomei-font-size-md);
+    line-height: 1.5;
 }
 
 .caomei-confirm-dialog__footer {

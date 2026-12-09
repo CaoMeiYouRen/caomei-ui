@@ -236,12 +236,14 @@ function onCancel(): void {
     color: var(--caomei-color-text);
     font-weight: var(--caomei-font-weight-medium, 600);
     font-size: var(--caomei-font-size-md);
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 .caomei-popconfirm__description {
     color: var(--caomei-color-text-muted);
     font-size: var(--caomei-font-size-sm);
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 

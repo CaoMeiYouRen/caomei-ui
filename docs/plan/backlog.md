@@ -11,6 +11,9 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
+| DataTable 视觉外观 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V5 | 表头底色、行分隔、斑马纹、密度与分页对齐的视觉一致性；`dependfix` 覆盖 13 处、`caomei-auth` 表头 / 边框覆盖各 7 处。**触发条件 = 视觉层阶段有余量或下游再次提出**；Phase 61 已按用户「12-12 前收口」顺延（分数保持 4 / 2，锚点 = 用户点名视觉层 + 下游覆盖证据） | 4 | 2 | 排期 |
+| Form / FormItem 视觉节奏 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V6 | 标签 / 帮助 / 错误行的间距与行高节奏统一；`caomei-auth` 有 7 处 FormItem 覆盖。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
+| 浮层视觉 token 化 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V7 | 统一 `--caomei-shadow-*` 与圆角使用，消除逐组件硬编码。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -58,7 +61,6 @@
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
 | 文档表格列数一致性机检 | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：空单元格 / 丢列对 `lint-md`、链接与治理检查全透明（GFM 静默丢弃超出表头的单元格）；候选 = 在 `scripts/docs/` 增加「表头列数 ↔ 数据行列数」检查并接入 `docs:check`，附失败路径用例与负向验证。**触发条件 = 下一次治理批次** | 2 | 2 | 延后 |
 | `1.7.0` 发布收口（Phase 60 M1 搁置 5 项） | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：2026-12-09 用户指令：`1.7.0` 不早于 2026-12-12 发布，M1-1 发版前审计复核 / M1-2 门禁与版本面预检 / M1-3 发布执行 / M1-4 发布后校验 / M1-5 下游三仓只读复验整体搁置。**触发条件 = 窗口到期（≥ 2026-12-12）且用户裁定发布**；执行时按原登记验收口径（审计 Pass → 门禁全绿 → `workflow_dispatch` 发布 → registry 冒烟与文档版本句 → 三仓只读复验） | 5 | 4 | 延后 |
-| 焦点环语义 token 统一 | [Phase 60 M4-1](../design/governance/2026-12-09-phase60-m4-1-library-detail-comparison.md) / [M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D1；[第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V3：各组件逐条 `outline: 2px solid var(--caomei-color-primary)`，覆盖点分散；候选 = `--caomei-focus-ring-width / style / color / offset` 语义 token，组件统一消费（对齐 PrimeVue `focusRing` / shadcn-vue `--ring`）。**不改变公共 API 语义，只收敛样式入口。2026-12-10 重评分 3 / 2 → 4 / 2**：用户明确指定视觉层打磨方向，按 §3.1 重要度 4 锚点 | 4 | 2 | 排期 |
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 

@@ -255,6 +255,51 @@ export function checkGovernanceIndex(root = projectRoot) {
 }
 
 /**
+ * 索引摘要的候选编号区间（`候选 C1 ~ C<N>`）与对应评估记录 §2 表的最大编号对账。
+ *
+ * 这条摘要区间是「候选面」的活载体：记录补了候选而摘要未同步，会让读者只读索引就漏掉新增项。
+ *
+ * @param {string} root 仓库根目录
+ * @returns {Array<{ type: string, file: string, line: number | null, message: string, hint: string }>} 问题列表
+ */
+export function collectCandidateRangeIssues(root = projectRoot) {
+    const issues = []
+    const indexFile = join(root, INDEX_FILE)
+    if (!existsSync(indexFile)) {
+        return issues
+    }
+    const baseDir = join(root, GOVERNANCE_DIR)
+    for (const line of readFileSync(indexFile, 'utf8').split('\n')) {
+        const link = line.match(/\[[^\]]+\]\(\.\/([^)]+\.md)\)/)
+        if (!link) {
+            continue
+        }
+        const target = join(baseDir, link[1])
+        if (!existsSync(target)) {
+            continue
+        }
+        const record = readFileSync(target, 'utf8')
+        const ids = [...record.matchAll(/^\|\s*C(\d+)\s*\|/gm)].map((match) => Number(match[1]))
+        if (ids.length === 0) {
+            continue
+        }
+        const actual = Math.max(...ids)
+        for (const claimed of line.matchAll(/候选\s*C1\s*[~～]\s*C(\d+)/g)) {
+            if (Number(claimed[1]) !== actual) {
+                issues.push({
+                    type: 'candidate-range-mismatch',
+                    file: INDEX_FILE,
+                    line: null,
+                    message: `索引声明「候选 C1 ~ C${claimed[1]}」，记录实为「C1 ~ C${actual}」（${link[1]}）`,
+                    hint: '同步索引摘要的候选区间与记录 §2 表的最大编号',
+                })
+            }
+        }
+    }
+    return issues
+}
+
+/**
  * 历史规划指针失效：链接文字含规划标识、但目标规划载体中已无该标识。
  *
  * @param {string} root 仓库根目录
@@ -515,6 +560,7 @@ export function runGovernanceRecordsCheck(root = projectRoot, options = {}) {
         indexIssues: checkGovernanceIndex(root),
         pointerIssues: collectPlanningPointerIssues(root, files),
         rgPointerIssues: reviewGate.issues,
+        candidateRangeIssues: collectCandidateRangeIssues(root),
         rgPointers: reviewGate.pointers,
         rgPointerAdjacent: reviewGate.adjacent,
         rgPointerEntries: reviewGate.entries,
@@ -562,15 +608,15 @@ if (isDirectExecution(import.meta.url)) {
         if (!isDefaultRoot) {
             process.stderr.write(`[check-governance-records] 注意：${targetRoot} 非仓库自身，RG 指针受检面下界未生效\n`)
         }
-        const { indexIssues, pointerIssues, rgPointerIssues, rgPointers, rgPointerAdjacent, recordFiles, markdownFiles } = runGovernanceRecordsCheck(targetRoot, isDefaultRoot ? {} : { rgPointerLowerBound: 0, rgPointerAdjacentLowerBound: 0 })
-        const issues = [...indexIssues, ...pointerIssues, ...rgPointerIssues]
+        const { indexIssues, pointerIssues, rgPointerIssues, candidateRangeIssues, rgPointers, rgPointerAdjacent, recordFiles, markdownFiles } = runGovernanceRecordsCheck(targetRoot, isDefaultRoot ? {} : { rgPointerLowerBound: 0, rgPointerAdjacentLowerBound: 0 })
+        const issues = [...indexIssues, ...pointerIssues, ...rgPointerIssues, ...candidateRangeIssues]
         if (issues.length > 0) {
             for (const issue of issues) {
                 const location = issue.line === null ? issue.file : `${issue.file}:${issue.line}`
                 process.stderr.write(`${location}:${issue.type}: ${issue.message}\n`)
                 process.stderr.write(`  修复方向：${issue.hint}\n`)
             }
-            process.stderr.write(`[check-governance-records] ${issues.length} 处问题（索引 ${indexIssues.length} / 规划指针 ${pointerIssues.length} / RG 指针 ${rgPointerIssues.length}）\n`)
+            process.stderr.write(`[check-governance-records] ${issues.length} 处问题（索引 ${indexIssues.length} / 规划指针 ${pointerIssues.length} / RG 指针 ${rgPointerIssues.length} / 候选区间 ${candidateRangeIssues.length}）\n`)
             process.exitCode = 1
         } else {
             process.stdout.write(`[check-governance-records] OK：${recordFiles} 个治理记录与索引一致，${markdownFiles} 个 md 的历史规划指针无失效，${rgPointers} 条索引结论指针（其中 RG 邻近 ${rgPointerAdjacent} 条）章节号一致\n`)

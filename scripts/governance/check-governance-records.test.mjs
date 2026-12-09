@@ -8,6 +8,7 @@ import {
     REVIEW_GATE_ADJACENT_LOWER_BOUND,
     REVIEW_GATE_POINTER_LOWER_BOUND,
     checkGovernanceIndex,
+    collectCandidateRangeIssues,
     collectIndexEntries,
     collectMarkdownFiles,
     collectPlanningPointerIssues,
@@ -490,5 +491,30 @@ describe('仓库不变量', () => {
         expect(rgPointerIssues).toEqual([])
         expect(rgPointers).toBeGreaterThanOrEqual(REVIEW_GATE_POINTER_LOWER_BOUND)
         expect(rgPointerAdjacent).toBeGreaterThanOrEqual(REVIEW_GATE_ADJACENT_LOWER_BOUND)
+    })
+})
+
+describe('collectCandidateRangeIssues', () => {
+    it('索引候选区间与记录 C 表最大编号不一致时报错', () => {
+        const root = mkdtempSync(join(tmpdir(), 'governance-records-'))
+        mkdirSync(join(root, 'docs/design/governance'), { recursive: true })
+        writeFileSync(join(root, 'docs/design/governance/index.md'), '- [2026-01-01-x.md](./2026-01-01-x.md)：候选 C1 ~ C2\n')
+        writeFileSync(join(root, 'docs/design/governance/2026-01-01-x.md'), '## 2. 候选\n\n| C1 | a | 1 | 1 | 延后 |\n| C2 | b | 1 | 1 | 延后 |\n| C3 | c | 1 | 1 | 延后 |\n')
+        const issues = collectCandidateRangeIssues(root)
+        rmSync(root, { recursive: true, force: true })
+        expect(issues).toHaveLength(1)
+        expect(issues[0].type).toBe('candidate-range-mismatch')
+        expect(issues[0].message).toContain('C1 ~ C2')
+        expect(issues[0].message).toContain('C1 ~ C3')
+    })
+
+    it('区间一致时无问题', () => {
+        const root = mkdtempSync(join(tmpdir(), 'governance-records-'))
+        mkdirSync(join(root, 'docs/design/governance'), { recursive: true })
+        writeFileSync(join(root, 'docs/design/governance/index.md'), '- [2026-01-01-x.md](./2026-01-01-x.md)：候选 C1 ~ C3\n')
+        writeFileSync(join(root, 'docs/design/governance/2026-01-01-x.md'), '| C1 | a | 1 | 1 | 延后 |\n| C3 | c | 1 | 1 | 延后 |\n')
+        const issues = collectCandidateRangeIssues(root)
+        rmSync(root, { recursive: true, force: true })
+        expect(issues).toEqual([])
     })
 })

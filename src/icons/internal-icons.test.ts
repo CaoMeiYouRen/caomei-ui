@@ -34,6 +34,8 @@ const EXPECTED_KEYS = [
     'success',
     'upload',
     'warning',
+    'zoomIn',
+    'zoomOut',
 ] as const
 
 describe('内置图标映射表', () => {

@@ -286,6 +286,131 @@ describe('CaomeiImage preview', () => {
         expect(document.getElementById(labelledby as string)?.textContent).toBe('Image preview')
     })
 
+    it('预览渲染缩放工具条，含三枚按钮与百分比读数', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+
+        const toolbar = document.querySelector('.caomei-image__preview-toolbar')
+        expect(toolbar?.getAttribute('role')).toBe('group')
+        expect(toolbar?.getAttribute('aria-label')).toBe('缩放工具条')
+        const buttons = document.querySelectorAll('.caomei-image__preview-zoom-button')
+        expect(buttons).toHaveLength(3)
+        expect(buttons[0].getAttribute('aria-label')).toBe('缩小')
+        expect(buttons[2].getAttribute('aria-label')).toBe('放大')
+        expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('100%')
+    })
+
+    it('放大 / 缩小按步长改变比例并夹取到上下限', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const buttons = document.querySelectorAll<HTMLButtonElement>('.caomei-image__preview-zoom-button')
+        const zoomOut = buttons[0]
+        const zoomIn = buttons[2]
+        const percent = () => document.querySelector('.caomei-image__preview-zoom-reset')?.textContent
+
+        for (let index = 0; index < 3; index += 1) {
+            zoomIn.click()
+            await nextTick()
+        }
+        expect(percent()).toBe('175%')
+
+        for (let index = 0; index < 20; index += 1) {
+            zoomOut.click()
+            await nextTick()
+        }
+        // 下限 0.5
+        expect(percent()).toBe('50%')
+        expect(zoomOut.disabled).toBe(true)
+    })
+
+    it('还原按钮回到 100% 并复位 transform', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const zoomIn = document.querySelectorAll<HTMLButtonElement>('.caomei-image__preview-zoom-button')[2]
+        const reset = document.querySelector<HTMLButtonElement>('.caomei-image__preview-zoom-reset') as HTMLButtonElement
+        const img = document.querySelector<HTMLElement>('.caomei-image__preview-img') as HTMLElement
+
+        zoomIn.click()
+        await nextTick()
+        expect(img.style.transform).toContain('scale(1.25)')
+
+        reset.click()
+        await nextTick()
+        expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('100%')
+        expect(img.style.transform).toContain('scale(1)')
+    })
+
+    it('滚轮在舞台上缩放预览图', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const stage = document.querySelector<HTMLElement>('.caomei-image__preview-stage') as HTMLElement
+        stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }))
+        await nextTick()
+
+        expect(document.querySelector('.caomei-image__preview-zoom-reset')?.textContent).toBe('110%')
+    })
+
+    it('缩放工具条使用注入 locale 的可访问名', async () => {
+        const wrapper = mountImage({ preview: true }, {
+            global: {
+                provide: { [caomeiLocaleKey]: computed(() => caomeiLocales['en-US']) },
+            },
+        })
+
+        await openPreview(wrapper)
+
+        expect(document.querySelector('.caomei-image__preview-toolbar')?.getAttribute('aria-label')).toBe('Zoom controls')
+        const buttons = document.querySelectorAll('.caomei-image__preview-zoom-button')
+        expect(buttons[0].getAttribute('aria-label')).toBe('Zoom out')
+        expect(buttons[2].getAttribute('aria-label')).toBe('Zoom in')
+    })
+
+    it('点击图片外的空白区关闭预览（点击放大图本身不关闭）', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const stage = document.querySelector<HTMLElement>('.caomei-image__preview-stage') as HTMLElement
+        const img = document.querySelector<HTMLElement>('.caomei-image__preview-img') as HTMLElement
+
+        img.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await settle()
+        expect(getPreviewDialog()).not.toBeNull()
+
+        stage.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await settle()
+        expect(getPreviewDialog()).toBeNull()
+        expect(wrapper.emitted('hide')).toEqual([[]])
+    })
+
+    it('键盘 + / - / 0 调整与还原缩放', async () => {
+        const wrapper = mountImage({ preview: true })
+
+        await openPreview(wrapper)
+        const content = document.querySelector<HTMLElement>('.caomei-image__preview-content') as HTMLElement
+        const percent = () => document.querySelector('.caomei-image__preview-zoom-reset')?.textContent
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }))
+        await nextTick()
+        expect(percent()).toBe('125%')
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: '-', bubbles: true }))
+        await nextTick()
+        expect(percent()).toBe('100%')
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: '7', bubbles: true }))
+        await nextTick()
+        expect(percent()).toBe('100%')
+
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }))
+        content.dispatchEvent(new KeyboardEvent('keydown', { key: '0', bubbles: true }))
+        await nextTick()
+        expect(percent()).toBe('100%')
+    })
+
     it('点击关闭按钮关闭遮罩并抛出 hide', async () => {
         const wrapper = mountImage({ preview: true })
 

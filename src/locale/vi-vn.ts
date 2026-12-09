@@ -88,6 +88,10 @@ const viVN: CaomeiLocaleMessages = {
         label: 'Xem trước ảnh',
         preview: 'Xem trước ảnh',
         close: 'Đóng',
+        zoomIn: 'Phóng to',
+        zoomOut: 'Thu nhỏ',
+        resetZoom: 'Đặt lại thu phóng',
+        zoomToolbar: 'Thanh công cụ thu phóng',
     },
     input: {
         clear: 'Xóa',

@@ -115,6 +115,10 @@ export interface CaomeiLocaleMessages {
         label: string
         preview: string
         close: string
+        zoomIn: string
+        zoomOut: string
+        resetZoom: string
+        zoomToolbar: string
     }
     input: {
         clear: string

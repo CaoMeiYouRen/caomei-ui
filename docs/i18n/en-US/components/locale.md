@@ -66,7 +66,7 @@ import {
 | `drawer` | `label` `close` | Drawer |
 | `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
-| `image` | `label` `preview` `close` | Image |
+| `image` | `label` `preview` `close` `zoomIn` `zoomOut` `resetZoom` `zoomToolbar` | Image |
 | `input` | `clear` | Input |
 | `inputNumber` | `increase` `decrease` | InputNumber |
 | `inputOtp` | `cellLabel` | InputOtp |
@@ -130,23 +130,23 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | Locale | Native name | Distribution | Key coverage | Review status |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Pre-registered | 140 / 140 | Source |
-| `en-US` | English | Pre-registered | 140 / 140 | Not separately reviewed |
-| `zh-TW` | 繁體中文 | Subpath | 140 / 140 | Reviewed |
-| `ja-JP` | 日本語 | Subpath | 140 / 140 | Reviewed |
-| `ko-KR` | 한국어 | Subpath | 140 / 140 | Reviewed |
-| `es-ES` | Español | Subpath | 140 / 140 | Not reviewed |
-| `fr-FR` | Français | Subpath | 140 / 140 | Not reviewed |
-| `de-DE` | Deutsch | Subpath | 140 / 140 | Not reviewed |
-| `ru-RU` | Русский | Subpath | 140 / 140 | Not reviewed |
-| `pt-BR` | Português (Brasil) | Subpath | 140 / 140 | Not reviewed |
-| `it-IT` | Italiano | Subpath | 140 / 140 | Not reviewed |
-| `nl-NL` | Nederlands | Subpath | 140 / 140 | Not reviewed |
-| `pl-PL` | Polski | Subpath | 140 / 140 | Not reviewed |
-| `tr-TR` | Türkçe | Subpath | 140 / 140 | Not reviewed |
-| `vi-VN` | Tiếng Việt | Subpath | 140 / 140 | Not reviewed |
-| `th-TH` | ไทย | Subpath | 140 / 140 | Not reviewed |
-| `id-ID` | Bahasa Indonesia | Subpath | 140 / 140 | Not reviewed |
+| `zh-CN` | 简体中文 | Pre-registered | 144 / 144 | Source |
+| `en-US` | English | Pre-registered | 144 / 144 | Not separately reviewed |
+| `zh-TW` | 繁體中文 | Subpath | 144 / 144 | Reviewed |
+| `ja-JP` | 日本語 | Subpath | 144 / 144 | Reviewed |
+| `ko-KR` | 한국어 | Subpath | 144 / 144 | Reviewed |
+| `es-ES` | Español | Subpath | 144 / 144 | Not reviewed |
+| `fr-FR` | Français | Subpath | 144 / 144 | Not reviewed |
+| `de-DE` | Deutsch | Subpath | 144 / 144 | Not reviewed |
+| `ru-RU` | Русский | Subpath | 144 / 144 | Not reviewed |
+| `pt-BR` | Português (Brasil) | Subpath | 144 / 144 | Not reviewed |
+| `it-IT` | Italiano | Subpath | 144 / 144 | Not reviewed |
+| `nl-NL` | Nederlands | Subpath | 144 / 144 | Not reviewed |
+| `pl-PL` | Polski | Subpath | 144 / 144 | Not reviewed |
+| `tr-TR` | Türkçe | Subpath | 144 / 144 | Not reviewed |
+| `vi-VN` | Tiếng Việt | Subpath | 144 / 144 | Not reviewed |
+| `th-TH` | ไทย | Subpath | 144 / 144 | Not reviewed |
+| `id-ID` | Bahasa Indonesia | Subpath | 144 / 144 | Not reviewed |
 
 > Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off.
 

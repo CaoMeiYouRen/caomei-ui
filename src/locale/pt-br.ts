@@ -88,6 +88,10 @@ const ptBR: CaomeiLocaleMessages = {
         label: 'Pré-visualização da imagem',
         preview: 'Pré-visualizar imagem',
         close: 'Fechar',
+        zoomIn: 'Ampliar',
+        zoomOut: 'Reduzir',
+        resetZoom: 'Redefinir zoom',
+        zoomToolbar: 'Controles de zoom',
     },
     input: {
         clear: 'Limpar',

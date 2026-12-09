@@ -30,7 +30,7 @@ const CHROMIUM_ARGS = [
 
 export default defineConfig({
     testDir: './test/e2e',
-    testMatch: ['**/gallery.e2e.ts', '**/docs-theme-isolation.e2e.ts', '**/docs-prose-typography.e2e.ts'],
+    testMatch: ['**/gallery.e2e.ts', '**/docs-theme-isolation.e2e.ts', '**/docs-prose-typography.e2e.ts', '**/docs-image-preview-zoom.e2e.ts'],
     fullyParallel: false,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,

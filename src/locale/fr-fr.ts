@@ -88,6 +88,10 @@ const frFR: CaomeiLocaleMessages = {
         label: 'Aperçu de l’image',
         preview: 'Prévisualiser l’image',
         close: 'Fermer',
+        zoomIn: 'Zoom avant',
+        zoomOut: 'Zoom arrière',
+        resetZoom: 'Réinitialiser le zoom',
+        zoomToolbar: 'Commandes de zoom',
     },
     input: {
         clear: 'Effacer',

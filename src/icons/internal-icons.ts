@@ -24,6 +24,8 @@ import {
     Star,
     TriangleAlert,
     X,
+    ZoomIn,
+    ZoomOut,
 } from '@lucide/vue'
 import { computed, inject, provide, toValue, type Component, type ComputedRef, type InjectionKey, type MaybeRefOrGetter } from 'vue'
 
@@ -62,6 +64,8 @@ export const internalIcons = Object.freeze({
     star: Star,
     warning: TriangleAlert,
     dismiss: X,
+    zoomIn: ZoomIn,
+    zoomOut: ZoomOut,
 })
 
 /** 内置图标的语义名。 */

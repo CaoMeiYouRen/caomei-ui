@@ -88,6 +88,10 @@ const zhTW: CaomeiLocaleMessages = {
         label: '圖片預覽',
         preview: '預覽圖片',
         close: '關閉',
+        zoomIn: '放大',
+        zoomOut: '縮小',
+        resetZoom: '還原縮放',
+        zoomToolbar: '縮放工具列',
     },
     input: {
         clear: '清除',

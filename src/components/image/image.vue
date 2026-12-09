@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from 'reka-ui'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
@@ -50,17 +50,164 @@ const locale = useLocale()
 const previewLabel = computed(() => locale.value.image.preview)
 const previewTitle = computed(() => locale.value.image.label)
 const closeLabel = computed(() => locale.value.image.close)
+const zoomInLabel = computed(() => locale.value.image.zoomIn)
+const zoomOutLabel = computed(() => locale.value.image.zoomOut)
+const resetZoomLabel = computed(() => locale.value.image.resetZoom)
+const zoomToolbarLabel = computed(() => locale.value.image.zoomToolbar)
+
+/** 缩放上下限与步长：1 = 适应窗口；上限至少 4 倍，且不低于「1:1 原始像素」所需倍数 */
+const MIN_ZOOM = 0.5
+const MAX_ZOOM = 4
+const MAX_ZOOM_CAP = 10
+const ZOOM_STEP = 0.25
+const WHEEL_STEP = 0.1
+
+const zoom = ref(1)
+const stageRef = ref<HTMLElement>()
+const previewImgRef = ref<HTMLImageElement>()
+const pan = ref({ x: 0, y: 0 })
+const dragging = ref(false)
+let dragStart = { x: 0, y: 0, ox: 0, oy: 0 }
+/** 拖动结束后紧随的 click 不应被当作「点击空白区关闭」 */
+let draggedDistance = 0
+
+/**
+ * 动态上限：大图被「适应窗口」缩小后，仍须能放大到原始像素（1:1）以上，
+ * 否则会出现「放大后比原图还小」。预览图加载完成后由 `handlePreviewLoad()` 重算。
+ */
+const maxZoom = ref(MAX_ZOOM)
+
+function updateMaxZoom(): void {
+    const img = previewImgRef.value
+    const natural = img?.naturalWidth ?? 0
+    const rendered = img?.offsetWidth ?? 0
+    const ratio = natural > 0 && rendered > 0 ? natural / rendered : 0
+    maxZoom.value = Math.min(MAX_ZOOM_CAP, Math.max(MAX_ZOOM, ratio))
+}
+
+function handlePreviewLoad(): void {
+    updateMaxZoom()
+}
+
+const zoomPercent = computed(() => `${Math.round(zoom.value * 100)}%`)
+const zoomStyle = computed(() => ({
+    transform: `translate3d(${pan.value.x}px, ${pan.value.y}px, 0) scale(${zoom.value})`,
+}))
+
+/** 把平移量夹取到「缩放后的图片仍覆盖舞台」的范围；未放大时居中（0）。 */
+function clampPan(next = pan.value): { x: number, y: number } {
+    const stage = stageRef.value
+    const img = previewImgRef.value
+    if (!stage || !img) {
+        return next
+    }
+    const overflowX = Math.max(0, (img.offsetWidth * zoom.value - stage.clientWidth) / 2)
+    const overflowY = Math.max(0, (img.offsetHeight * zoom.value - stage.clientHeight) / 2)
+    return {
+        x: Math.min(overflowX, Math.max(-overflowX, next.x)),
+        y: Math.min(overflowY, Math.max(-overflowY, next.y)),
+    }
+}
+
+function resetZoom(): void {
+    zoom.value = 1
+    pan.value = { x: 0, y: 0 }
+}
+
+function applyZoom(next: number): void {
+    zoom.value = Math.min(maxZoom.value, Math.max(MIN_ZOOM, Number(next.toFixed(2))))
+    pan.value = clampPan()
+}
+
+function zoomBy(delta: number): void {
+    applyZoom(zoom.value + delta)
+}
+
+function handleWheel(event: WheelEvent): void {
+    // 滚轮缩放：向上放大、向下缩小；不做光标锚定（与工具条缩放保持同一中心语义）
+    zoomBy(event.deltaY < 0 ? WHEEL_STEP : -WHEEL_STEP)
+}
+
+function handlePointerDown(event: PointerEvent): void {
+    if (zoom.value <= 1) {
+        return
+    }
+    dragging.value = true
+    dragStart = { x: event.clientX, y: event.clientY, ox: pan.value.x, oy: pan.value.y }
+    const target = event.currentTarget as HTMLElement
+    target.setPointerCapture(event.pointerId)
+}
+
+function handlePointerMove(event: PointerEvent): void {
+    if (!dragging.value) {
+        return
+    }
+    draggedDistance = Math.max(draggedDistance, Math.abs(event.clientX - dragStart.x) + Math.abs(event.clientY - dragStart.y))
+    pan.value = clampPan({
+        x: dragStart.ox + (event.clientX - dragStart.x),
+        y: dragStart.oy + (event.clientY - dragStart.y),
+    })
+}
+
+function endDrag(): void {
+    dragging.value = false
+    // 延迟复位：click 在 pointerup 之后触发
+    window.setTimeout(() => {
+        draggedDistance = 0
+    }, 0)
+}
+
+/**
+ * 点击图片外的空白区关闭：内容层铺满视口后，空白区可能落在内容层内边距或舞台上，
+ * 两者都按「点击遮罩」处理；点击放大图 / 工具条 / 关闭按钮不关闭。
+ */
+function handleBackdropClick(event: MouseEvent): void {
+    if (draggedDistance > 4) {
+        return
+    }
+    const target = event.target as HTMLElement | null
+    const isBackdrop = target === event.currentTarget || target?.classList.contains('caomei-image__preview-stage') === true
+    if (isBackdrop) {
+        previewOpen.value = false
+    }
+}
+
+function handleKeydown(event: KeyboardEvent): void {
+    // 不拦截浏览器缩放 / 系统快捷键
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+        return
+    }
+    if (event.key === '+' || event.key === '=') {
+        event.preventDefault()
+        zoomBy(ZOOM_STEP)
+        return
+    }
+    if (event.key === '-') {
+        event.preventDefault()
+        zoomBy(-ZOOM_STEP)
+        return
+    }
+    if (event.key === '0') {
+        event.preventDefault()
+        resetZoom()
+    }
+}
 
 // 预览为组件内部状态（对齐 PrimeVue：无受控 prop），开合经 `show` / `hide` 事件对外表达
 const previewOpen = ref(false)
 
 watch(previewOpen, (value) => {
+    resetZoom()
     if (value) {
+        void nextTick(startObservingStage)
         emit('show')
     } else {
+        teardownResizeObserver()
         emit('hide')
     }
 })
+
+watch(() => props.src, resetZoom)
 
 // `preview` 关闭时收回已打开的遮罩（含外部受控关闭属性）
 watch(() => props.preview, (enabled) => {
@@ -98,6 +245,33 @@ function startObserving(): void {
     observer.observe(rootRef.value)
 }
 
+let stageResizeObserver: ResizeObserver | undefined
+
+function teardownResizeObserver(): void {
+    stageResizeObserver?.disconnect()
+    stageResizeObserver = undefined
+}
+
+/** 舞台尺寸变化（窗口缩放 / 横竖屏）后重算 1:1 上限，并按新上限夹取当前缩放。 */
+function syncZoomOnResize(): void {
+    updateMaxZoom()
+    if (zoom.value > maxZoom.value) {
+        zoom.value = maxZoom.value
+    }
+    pan.value = clampPan()
+}
+
+function startObservingStage(): void {
+    if (typeof ResizeObserver === 'undefined' || !stageRef.value) {
+        return
+    }
+    teardownResizeObserver()
+    stageResizeObserver = new ResizeObserver(() => {
+        syncZoomOnResize()
+    })
+    stageResizeObserver.observe(stageRef.value)
+}
+
 onMounted(() => {
     // SSR / 水合兜底：服务端直出的 img 可能在水合前已完成加载，此时不会再触发 load。
     // 该分支不补发 load / error 事件，仅同步内部状态。
@@ -108,7 +282,10 @@ onMounted(() => {
     startObserving()
 })
 
-onBeforeUnmount(teardownObserver)
+onBeforeUnmount(() => {
+    teardownObserver()
+    teardownResizeObserver()
+})
 
 watch(() => props.src, () => {
     status.value = 'loading'
@@ -182,6 +359,8 @@ function handleError(event: Event): void {
                 <DialogContent
                     class="caomei-image__preview-content"
                     aria-modal="true"
+                    @click="handleBackdropClick"
+                    @keydown="handleKeydown"
                 >
                     <DialogTitle class="caomei-image__preview-title">
                         {{ previewTitle }}
@@ -197,11 +376,64 @@ function handleError(event: Event): void {
                             <CaomeiIcon :icon="icons.dismiss" />
                         </DialogClose>
                     </CaomeiIconTooltip>
-                    <img
-                        class="caomei-image__preview-img"
-                        :src="src"
-                        :alt="alt"
+                    <div
+                        ref="stageRef"
+                        class="caomei-image__preview-stage"
+                        :class="{'caomei-image__preview-stage--dragging': dragging}"
+                        @wheel.prevent="handleWheel"
+                        @click="handleBackdropClick"
+                        @pointerdown="handlePointerDown"
+                        @pointermove="handlePointerMove"
+                        @pointerup="endDrag"
+                        @pointercancel="endDrag"
                     >
+                        <img
+                            ref="previewImgRef"
+                            class="caomei-image__preview-img"
+                            :class="{'caomei-image__preview-img--zoomed': zoom > 1}"
+                            :style="zoomStyle"
+                            :src="src"
+                            :alt="alt"
+                            draggable="false"
+                            @load="handlePreviewLoad"
+                        >
+                    </div>
+                    <div
+                        class="caomei-image__preview-toolbar"
+                        role="group"
+                        :aria-label="zoomToolbarLabel"
+                    >
+                        <button
+                            type="button"
+                            class="caomei-image__preview-zoom-button"
+                            :aria-label="zoomOutLabel"
+                            :disabled="zoom <= MIN_ZOOM"
+                            @click="zoomBy(-ZOOM_STEP)"
+                        >
+                            <CaomeiIcon :icon="icons.zoomOut" />
+                        </button>
+                        <button
+                            type="button"
+                            class="caomei-image__preview-zoom-button caomei-image__preview-zoom-reset"
+                            :aria-label="resetZoomLabel"
+                            @click="resetZoom"
+                        >
+                            {{ zoomPercent }}
+                        </button>
+                        <span
+                            class="caomei-image__preview-zoom-status"
+                            aria-live="polite"
+                        >{{ zoomPercent }}</span>
+                        <button
+                            type="button"
+                            class="caomei-image__preview-zoom-button"
+                            :aria-label="zoomInLabel"
+                            :disabled="zoom >= maxZoom"
+                            @click="zoomBy(ZOOM_STEP)"
+                        >
+                            <CaomeiIcon :icon="icons.zoomIn" />
+                        </button>
+                    </div>
                 </DialogContent>
             </DialogPortal>
         </DialogRoot>
@@ -318,25 +550,113 @@ function handleError(event: Event): void {
     background: var(--caomei-color-mask);
 }
 
+/*
+  预览内容占满视口（内边距让开安全区），而不是按内容收缩：
+  宿主常见的 `img { max-width: 100% }`（VitePress 基础样式、Tailwind Preflight 等）会让
+  「最大宽度 = 父级百分比」在收缩到 0 的容器里循环依赖，最终把预览图压成 0×0。
+  给舞台一个确定的尺寸后，百分比才有着力点，同时天然获得「适应窗口」的默认比例。
+*/
 .caomei-image__preview-content {
     position: fixed;
-    top: 50%;
-    left: 50%;
     z-index: calc(var(--caomei-image-preview-z-index, var(--caomei-z-toast)) + 1);
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-inline: calc(var(--caomei-space-4) + var(--caomei-safe-area-left, 0px)) calc(var(--caomei-space-4) + var(--caomei-safe-area-right, 0px));
+    padding-block: calc(var(--caomei-space-4) + var(--caomei-safe-area-top, 0px)) calc(var(--caomei-space-4) + var(--caomei-safe-area-bottom, 0px));
+}
+
+.caomei-image__preview-stage {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    /* 四周让开安全区 */
-    max-width: calc(90vw - var(--caomei-safe-area-left, 0px) - var(--caomei-safe-area-right, 0px));
-    max-height: calc(90vh - var(--caomei-safe-area-top, 0px) - var(--caomei-safe-area-bottom, 0px));
-    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    /* 放大后由组件接管指针手势（拖动平移）；否则移动端会被判为页面滚动而中途 pointercancel */
+    overflow: hidden;
+    touch-action: none;
 }
 
-/* 支持动态视口单位时高度改用 `dvh` 跟随地址栏收起 / 展开；不支持的环境沿用上面的 `vh` 值 */
-@supports (height: 100dvh) {
-    .caomei-image__preview-content {
-        max-height: calc(90dvh - var(--caomei-safe-area-top, 0px) - var(--caomei-safe-area-bottom, 0px));
+/* 放大后进入平移模式：光标提示可拖动；拖动中切换为抓取态 */
+.caomei-image__preview-img--zoomed {
+    cursor: grab;
+}
+
+.caomei-image__preview-stage--dragging .caomei-image__preview-img {
+    cursor: grabbing;
+}
+
+/* 缩放读数：屏幕阅读器播报区（视觉上由工具条中间的百分比呈现） */
+.caomei-image__preview-zoom-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    margin: -1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.caomei-image__preview-toolbar {
+    position: absolute;
+    bottom: calc(var(--caomei-space-4) + var(--caomei-safe-area-bottom, 0px));
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--caomei-space-1);
+    padding: var(--caomei-space-1);
+    border-radius: var(--caomei-radius-full);
+    background: var(--caomei-image-preview-toolbar-bg, var(--caomei-color-bg-elevated));
+    box-shadow: var(--caomei-shadow-md);
+    color: var(--caomei-color-text);
+    transform: translateX(-50%);
+}
+
+.caomei-image__preview-zoom-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--caomei-control-height-sm);
+    height: var(--caomei-control-height-sm);
+    padding: 0 var(--caomei-space-1);
+    border: 0;
+    border-radius: var(--caomei-radius-full);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--caomei-font-size-sm);
+    cursor: pointer;
+}
+
+.caomei-image__preview-zoom-button:hover:not(:disabled) {
+    background: var(--caomei-color-bg-hover);
+}
+
+.caomei-image__preview-zoom-button:focus-visible {
+    outline: 2px solid var(--caomei-color-primary);
+    outline-offset: 2px;
+}
+
+.caomei-image__preview-zoom-button:disabled {
+    cursor: not-allowed;
+    opacity: var(--caomei-disabled-opacity);
+}
+
+/* 百分比读数使用等宽数字，缩放时宽度不跳动 */
+.caomei-image__preview-zoom-reset {
+    min-width: 4.5em;
+    padding-inline: var(--caomei-space-2);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+    .caomei-image__preview-zoom-button {
+        min-width: var(--caomei-control-height-lg);
+        height: var(--caomei-control-height-lg);
     }
 }
 
@@ -355,16 +675,12 @@ function handleError(event: Event): void {
 
 .caomei-image__preview-img {
     display: block;
-    max-width: calc(90vw - var(--caomei-safe-area-left, 0px) - var(--caomei-safe-area-right, 0px));
-    max-height: calc(90vh - var(--caomei-safe-area-top, 0px) - var(--caomei-safe-area-bottom, 0px));
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
     border-radius: var(--caomei-radius-md);
     object-fit: contain;
-}
-
-@supports (height: 100dvh) {
-    .caomei-image__preview-img {
-        max-height: calc(90dvh - var(--caomei-safe-area-top, 0px) - var(--caomei-safe-area-bottom, 0px));
-    }
 }
 
 /*
@@ -373,8 +689,8 @@ function handleError(event: Event): void {
 */
 .caomei-image__preview-close {
     position: absolute;
-    top: var(--caomei-space-2);
-    right: var(--caomei-space-2);
+    top: calc(var(--caomei-space-2) + var(--caomei-safe-area-top, 0px));
+    right: calc(var(--caomei-space-2) + var(--caomei-safe-area-right, 0px));
     display: inline-flex;
     align-items: center;
     justify-content: center;

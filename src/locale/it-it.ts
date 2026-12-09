@@ -88,6 +88,10 @@ const itIT: CaomeiLocaleMessages = {
         label: 'Anteprima immagine',
         preview: 'Anteprima immagine',
         close: 'Chiudi',
+        zoomIn: 'Ingrandisci',
+        zoomOut: 'Riduci',
+        resetZoom: 'Reimposta zoom',
+        zoomToolbar: 'Controlli zoom',
     },
     input: {
         clear: 'Cancella',

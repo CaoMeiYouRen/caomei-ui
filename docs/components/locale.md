@@ -66,7 +66,7 @@ import {
 | `drawer` | `label` `close` | Drawer |
 | `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
-| `image` | `label` `preview` `close` | Image |
+| `image` | `label` `preview` `close` `zoomIn` `zoomOut` `resetZoom` `zoomToolbar` | Image |
 | `input` | `clear` | Input |
 | `inputNumber` | `increase` `decrease` | InputNumber |
 | `inputOtp` | `cellLabel` | InputOtp |
@@ -130,25 +130,25 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | 语言标识 | 本地名称 | 分发形态 | 键覆盖 | 复核状态 |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | 预注册 | 140 / 140 | 基准 |
-| `en-US` | English | 预注册 | 140 / 140 | 未单独复核 |
-| `zh-TW` | 繁體中文 | 子路径 | 140 / 140 | 已复核 |
-| `ja-JP` | 日本語 | 子路径 | 140 / 140 | 已复核 |
-| `ko-KR` | 한국어 | 子路径 | 140 / 140 | 已复核 |
-| `es-ES` | Español | 子路径 | 140 / 140 | 未复核 |
-| `fr-FR` | Français | 子路径 | 140 / 140 | 未复核 |
-| `de-DE` | Deutsch | 子路径 | 140 / 140 | 未复核 |
-| `ru-RU` | Русский | 子路径 | 140 / 140 | 未复核 |
-| `pt-BR` | Português (Brasil) | 子路径 | 140 / 140 | 未复核 |
-| `it-IT` | Italiano | 子路径 | 140 / 140 | 未复核 |
-| `nl-NL` | Nederlands | 子路径 | 140 / 140 | 未复核 |
-| `pl-PL` | Polski | 子路径 | 140 / 140 | 未复核 |
-| `tr-TR` | Türkçe | 子路径 | 140 / 140 | 未复核 |
-| `vi-VN` | Tiếng Việt | 子路径 | 140 / 140 | 未复核 |
-| `th-TH` | ไทย | 子路径 | 140 / 140 | 未复核 |
-| `id-ID` | Bahasa Indonesia | 子路径 | 140 / 140 | 未复核 |
+| `zh-CN` | 简体中文 | 预注册 | 144 / 144 | 基准 |
+| `en-US` | English | 预注册 | 144 / 144 | 未单独复核 |
+| `zh-TW` | 繁體中文 | 子路径 | 144 / 144 | 已复核 |
+| `ja-JP` | 日本語 | 子路径 | 144 / 144 | 已复核 |
+| `ko-KR` | 한국어 | 子路径 | 144 / 144 | 已复核 |
+| `es-ES` | Español | 子路径 | 144 / 144 | 未复核 |
+| `fr-FR` | Français | 子路径 | 144 / 144 | 未复核 |
+| `de-DE` | Deutsch | 子路径 | 144 / 144 | 未复核 |
+| `ru-RU` | Русский | 子路径 | 144 / 144 | 未复核 |
+| `pt-BR` | Português (Brasil) | 子路径 | 144 / 144 | 未复核 |
+| `it-IT` | Italiano | 子路径 | 144 / 144 | 未复核 |
+| `nl-NL` | Nederlands | 子路径 | 144 / 144 | 未复核 |
+| `pl-PL` | Polski | 子路径 | 144 / 144 | 未复核 |
+| `tr-TR` | Türkçe | 子路径 | 144 / 144 | 未复核 |
+| `vi-VN` | Tiếng Việt | 子路径 | 144 / 144 | 未复核 |
+| `th-TH` | ไทย | 子路径 | 144 / 144 | 未复核 |
+| `id-ID` | Bahasa Indonesia | 子路径 | 144 / 144 | 未复核 |
 
-> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 7 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。
+> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 7 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。2026-12-09 新增 `image` 的 `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar` 四键：`zh-CN` / `en-US` 为本次源文案，`zh-TW` / `ja-JP` / `ko-KR` 的这四键按既有译文风格补写，尚待母语复核。
 
 ## 按需引入语言
 

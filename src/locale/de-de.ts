@@ -88,6 +88,10 @@ const deDE: CaomeiLocaleMessages = {
         label: 'Bildvorschau',
         preview: 'Bildvorschau',
         close: 'Schließen',
+        zoomIn: 'Vergrößern',
+        zoomOut: 'Verkleinern',
+        resetZoom: 'Zoom zurücksetzen',
+        zoomToolbar: 'Zoom-Steuerung',
     },
     input: {
         clear: 'Löschen',

@@ -88,6 +88,10 @@ const idID: CaomeiLocaleMessages = {
         label: 'Pratinjau gambar',
         preview: 'Pratinjau gambar',
         close: 'Tutup',
+        zoomIn: 'Perbesar',
+        zoomOut: 'Perkecil',
+        resetZoom: 'Atur ulang zoom',
+        zoomToolbar: 'Kontrol zoom',
     },
     input: {
         clear: 'Bersihkan',

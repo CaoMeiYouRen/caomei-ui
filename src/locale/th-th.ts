@@ -88,6 +88,10 @@ const thTH: CaomeiLocaleMessages = {
         label: 'ตัวอย่างรูปภาพ',
         preview: 'ดูตัวอย่างรูปภาพ',
         close: 'ปิด',
+        zoomIn: 'ขยาย',
+        zoomOut: 'ย่อ',
+        resetZoom: 'รีเซ็ตการซูม',
+        zoomToolbar: 'แถบเครื่องมือซูม',
     },
     input: {
         clear: 'ล้าง',

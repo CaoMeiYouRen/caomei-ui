@@ -88,6 +88,10 @@ const koKR: CaomeiLocaleMessages = {
         label: '이미지 미리보기',
         preview: '이미지 미리보기',
         close: '닫기',
+        zoomIn: '확대',
+        zoomOut: '축소',
+        resetZoom: '확대/축소 초기화',
+        zoomToolbar: '확대/축소 도구 모음',
     },
     input: {
         clear: '지우기',

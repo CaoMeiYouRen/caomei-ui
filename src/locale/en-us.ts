@@ -88,6 +88,10 @@ const enUS: CaomeiLocaleMessages = {
         label: 'Image preview',
         preview: 'Preview image',
         close: 'Close',
+        zoomIn: 'Zoom in',
+        zoomOut: 'Zoom out',
+        resetZoom: 'Reset zoom',
+        zoomToolbar: 'Zoom controls',
     },
     input: {
         clear: 'Clear',

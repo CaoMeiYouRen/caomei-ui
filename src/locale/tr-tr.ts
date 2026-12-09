@@ -88,6 +88,10 @@ const trTR: CaomeiLocaleMessages = {
         label: 'Görsel önizleme',
         preview: 'Görseli önizle',
         close: 'Kapat',
+        zoomIn: 'Yakınlaştır',
+        zoomOut: 'Uzaklaştır',
+        resetZoom: 'Yakınlaştırmayı sıfırla',
+        zoomToolbar: 'Yakınlaştırma araçları',
     },
     input: {
         clear: 'Temizle',

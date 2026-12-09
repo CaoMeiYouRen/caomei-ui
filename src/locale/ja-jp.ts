@@ -88,6 +88,10 @@ const jaJP: CaomeiLocaleMessages = {
         label: '画像プレビュー',
         preview: '画像をプレビュー',
         close: '閉じる',
+        zoomIn: '拡大',
+        zoomOut: '縮小',
+        resetZoom: 'ズームをリセット',
+        zoomToolbar: 'ズームツールバー',
     },
     input: {
         clear: 'クリア',

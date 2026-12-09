@@ -88,6 +88,10 @@ const ruRU: CaomeiLocaleMessages = {
         label: 'Предпросмотр изображения',
         preview: 'Предпросмотр изображения',
         close: 'Закрыть',
+        zoomIn: 'Увеличить',
+        zoomOut: 'Уменьшить',
+        resetZoom: 'Сбросить масштаб',
+        zoomToolbar: 'Панель масштабирования',
     },
     input: {
         clear: 'Очистить',

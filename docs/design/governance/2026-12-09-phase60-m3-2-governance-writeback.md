@@ -45,3 +45,8 @@
 ## 4. 非目标
 
 - 不实现传输 / 组件行为变更；不删除 `test/capture` 既有采样键；不改发布配置与工作流；不予 `1.7.0` 发布面引入新门禁。
+
+## Review Gate
+
+- R1（audit-depth `standard`）：**Reject**。blocker 2（记录 §1 链接层级错误致 `docs:check:links` 失败；扩面交付记录漏 `auto-complete` 两键与 `panel:auto-complete` 夹具）；warning 2（键预算 398 → 408、全称断言过宽）。
+- R2（delta 复审，`quick`）：**Pass**。链接改 `../../standards/planning.md`，扩面改 10 键逐项枚举，键预算与断言措辞修正。

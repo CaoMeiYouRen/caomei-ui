@@ -29,3 +29,8 @@
 
 - 非目标：不实现变体 / 新组件、不改 `FileUpload` 现有 props / 插槽 / 事件、不改下游仓库。
 - 后续：本条结论只影响 Backlog 文案；`1.7.0` 发布面不受影响。
+
+## Review Gate
+
+- R1（audit-depth `quick`）：**Reject**。blocker 1（重新评估条件在记录与 Backlog 两处「或 / 且」不一致）；suggest 2（`#extra` 绝对化、模型类型 `File[]` 应为 `File[] | null`）。
+- R2（delta 复审，`quick`）：**Pass**。两处条件统一为「且」，suggest 已采纳。

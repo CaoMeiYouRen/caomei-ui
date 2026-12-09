@@ -72,4 +72,8 @@ node scripts/audit/mobile-matrix.mjs http://localhost:5206 \
 
 - R1（audit-depth `standard`，时间盒 ≤10 分钟）：**Pass**。blocker 0；warning 1（空列表 / 非法宽度静默 0 检查仍 OK，假绿）、suggest 2（sr-only 判定偏宽、解析与判定无自动化覆盖）。
 - R2（修复复审，仅看解析与 sr-only 判定两处及其断言，audit-depth `quick`）：**Pass**。R1 三项全部关闭；新增 suggest 3 条（零元素命中仍报 ok、sr-only 命名契约未枚举、方法段措辞不一致）。
-- R3（同一范围复审，`quick`）：前两条已修——零元素命中改 `NO_MATCH` 并按失败计、命名契约写入 JSDoc；方法段改为指向 §装置改进 口径。复跑：`--components=definitely-not-a-page` → `NO_MATCH` / exit 1；默认 9 成员 → 全 ok / exit 0；静态页判别力（真实裁切 exit 1、BEM sr-only exit 0）保持。
+- R3（同一范围复审，`quick`）：**Pass**。前两条已修——零元素命中改 `NO_MATCH` 并按失败计、命名契约写入 JSDoc；方法段改为指向 §装置改进 口径。复跑：`--components=definitely-not-a-page` → `NO_MATCH` / exit 1；默认 9 成员 → 全 ok / exit 0；静态页判别力（真实裁切 exit 1、BEM sr-only exit 0）保持。
+
+## M2-2 矩阵回填的 Review Gate
+
+- M2-2（同阶段条目，交付为 `docs/guide/mobile-readiness.md` 与英文页）无独立治理记录：R1 **Reject**（英文主矩阵 `nav-bar` / `notice-bar` 未回填，与同页补测节矛盾）→ R2 **Pass**（两行回填、元素盒读数与命中区口径分开表述）。结论与证据见 `artifacts/review-gate/2026-12-09-phase60-m2-2-mobile-matrix-readings.md`（本地工件）与本记录同批归档块。

@@ -67,3 +67,10 @@ for p in element-plus ant-design-vue primevue naive-ui shadcn-vue; do npm view "
   - shadcn-vue：焦点环 / 暗色 → 文档中的 `--ring` 及 `:root` / `.dark` HSL 变量（侧栏等子集示例见 `components/sidebar.md` 的 `--sidebar-ring`）；禁用与表单 → `skills/shadcn-vue/rules/forms.md`（`data-invalid` / `aria-invalid` 双通道）；动效 → `utilities/shimmer.md`（`prefers-reduced-motion` 自动禁用）。
 - **版本边界**：Element Plus 索引为 2.14.7（2.14.9 未索引）；PrimeVue 索引为当前文档线（非 5.0.6 快照）。两者均在表中钉定实际安装版本，取证按最近可索引版本。shadcn-vue 的版本为 CLI / registry 版本，组件本体是复制进项目的源码，**没有运行时版本**；与其余四库的「安装版本」不同义。
 - 本矩阵只覆盖**细节处理**，不覆盖组件数量、API 兼容、性能与包体；选型使用时应与各库的功能矩阵并读。选型摘要只引用上文已取证格。
+
+## Review Gate
+
+- R1（`quick`）：**Reject**。未取证清单与矩阵标记不对账，未取证结论进入选型摘要；caomei 加载态列与源码不符。
+- R2（delta，`quick`）：**Reject**。未取证面仍未闭合（多格无来源也无标记）；要求补约束载体。
+- R3（`standard`）：**Reject**。§3 表单校验漏 PrimeVue；M4-2 侧引用未取证格；矩阵本体已逐格对账。
+- R4（§3.5 改进协议后定向复查，`quick`）：**Pass**。逐格标注、35 / 50 计数、逐库枚举与来源清单一致；`planning.md §9` 约束载体落地。

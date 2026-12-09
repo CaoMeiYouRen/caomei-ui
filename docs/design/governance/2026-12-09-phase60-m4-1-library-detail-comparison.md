@@ -31,7 +31,7 @@ for p in element-plus ant-design-vue primevue naive-ui shadcn-vue; do npm view "
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 焦点环 | 组件内 `outline: 2px solid var(--caomei-color-primary)`，`outline-offset` 逐组件取值；无统一焦点环 token | — | — | semantic token `focusRing`（width / style / color / offset），经 preset 覆盖 | — | `--ring` CSS 变量 + `focus-visible:ring-*` 工具类 |
 | 禁用态 | 统一 `opacity: var(--caomei-disabled-opacity)`（0.6），整元素透明度 | — | — | — | — | `disabled:opacity-50` + `data-disabled`/`aria-disabled` 双通道 |
-| 加载态 | `aria-busy` 见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读，非穷尽）；Chart / Image 用占位层 | — | Button 级 `loading`（`type → shape → size → loading → disabled` 推荐顺序） | — | — | — |
+| 加载态 | `aria-busy` 见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合，非穷尽）；Chart / Image 用占位层 | — | Button 级 `loading`（`type → shape → size → loading → disabled` 推荐顺序） | — | — | — |
 | 空态 | `Empty` 组件 + 17 语 locale 文案；表格空行 | — | `Empty` 组件，`description` / `image` 可插槽化 | — | — | — |
 | 表单校验 | `FormItem` 接收函数式 `validate`（同步 / 异步），`Form.validate` 汇总 | `rules` + `trigger` + `validate(trigger, callback)` | — | — | — | `data-invalid` + `aria-invalid` 双通道，错误文本紧跟控件 |
 | 键盘与 a11y | axe-core 常驻（排除例外清单）+ 焦点可见 / 命中区 / 引用型 ARIA 守卫 + 浮层 E2E | — | — | — | — | — |

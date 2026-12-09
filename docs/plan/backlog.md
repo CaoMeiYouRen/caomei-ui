@@ -56,6 +56,9 @@
 | dev 形态 hydration 守护 | 生产构建静默修补使告警恒 0；候选 = 固化为命令 / 常驻用例。**触发条件 = 首页结构或主题层新增客户端状态，或再次出现可疑反馈** | 3 | 2 | 延后 |
 | `conventional-changelog` `!` 补丁撤回 | **触发条件 = preset parser 原生识别 `type(scope)!:`**；动作 = 删除 `headerPattern` 覆盖并复跑定向测试与 CHANGELOG diff | 2 | 1 | 延后 |
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
+| 焦点环语义 token 统一 | [Phase 60 M4-1](../design/governance/2026-12-09-phase60-m4-1-library-detail-comparison.md) / [M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D1：各组件逐条 `outline: 2px solid var(--caomei-color-primary)`，覆盖点分散；候选 = `--caomei-focus-ring-width / style / color / offset` 语义 token，组件统一消费（对齐 PrimeVue `focusRing` / shadcn-vue `--ring`）。**不改变公共 API 语义，只收敛样式入口** | 3 | 2 | 延后 |
+| 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
+| 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）
 
@@ -111,3 +114,7 @@
 | 通用对话框服务 `useDialog` | 用户需求（历史候选） | **暂不实现**：**触发条件 = 出现非组件上下文的命令式弹窗用例** |
 | webpack 消费方兼容与补测 | 用户 2026-12-01 裁定 | **不再考虑**：esbuild-only 与 Vite 两链已证；将来若有 webpack 下游强制需求，作为新条目重新评估 |
 | `FileUpload` 单行上传变体 | [Phase 60 M3-1](../design/governance/2026-12-09-phase60-m3-1-file-upload-single-line.md) | **留下游**：单行上传的 `v-model` 是 URL 字符串、带上传三态与直传编排，与 `FileUpload` 的 `File[]` 值语义和状态机不同；做成变体会让模型类型随 `mode` 分叉，抽成组件则把业务上传契约带入库。结构（`InputGroup` + `Input` + 图标 `Button` + 隐藏原生 file + `#extra`）已在结论记录中登记。**重新评估条件 = 第二个下游需要同一字段且上传编排高度一致**（届时作为独立组件评估，不是 `FileUpload` 变体） |
+| 禁用态改颜色派生（token 化禁用前景 / 背景 / 边框） | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D4 | **不采纳**：现用 `--caomei-disabled-opacity` 整元素透明度，语义直观且逐组件零接线；颜色派生需维护三套 token，收益低于维护成本。**复查条件 = 出现「禁用态需保留对比度」的具体反馈** |
+| `rules` schema 校验层（对齐 Element Plus 的 rules 式校验） | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D5 | **不采纳**：本仓为函数式 `validate`，与 VeeValidate / Zod 直接组合；再提供 rules 会形成两套校验来源（对齐对象仅 Element Plus / shadcn-vue 已取证，其余库该维度未逐条取证，不参与对比）。**复查条件 = 出现要求以 rules schema 直接迁移的下游** |
+| 算法派生暗色主题（对齐 AntD `darkAlgorithm`） | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D6 | **不采纳**：组件库需同时承载 caomei / momei / minimal 预设，算法派生会把预设压平为单一种子；变量层更适配合集。**复查条件 = 预设收敛为单一 seed 体系** |
+| 工具类密度 / 间距体系 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D7 | **不采纳**：项目明确不引入 Tailwind / UnoCSS，间距与尺寸由 token 承载；§1.6 的 `Tailwind preset（可选）` 候选仅提供对外 token 映射，与本行的「库内工具类密度体系」不冲突。**复查条件 = 项目裁定引入工具类（当前明确不引入）** |

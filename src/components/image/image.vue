@@ -574,6 +574,7 @@ function handleError(event: Event): void {
     height: 100%;
     min-width: 0;
     min-height: 0;
+
     /* 放大后由组件接管指针手势（拖动平移）；否则移动端会被判为页面滚动而中途 pointercancel */
     overflow: hidden;
     touch-action: none;

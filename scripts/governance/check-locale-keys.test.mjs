@@ -165,7 +165,7 @@ describe('check-locale-keys 仓库不变量', () => {
         expect(result.ok).toBe(true)
     })
 
-    // 新增 / 删除文案键须同步本基数（47 命名空间 / 140 键）
+    // 新增 / 删除文案键须同步本基数（47 命名空间 / 144 键）
     it('基准语为 zh-CN，且全部内建语种均与基准结构一致', () => {
         const result = checkLocaleKeys()
         expect(BASELINE_FILE).toBe('zh-cn.ts')
@@ -173,7 +173,7 @@ describe('check-locale-keys 仓库不变量', () => {
             file: 'src/locale/zh-cn.ts',
             id: 'zh-CN',
             namespaces: 47,
-            keys: 140,
+            keys: 144,
         })
 
         const ids = result.details.locales.map((locale) => locale.id)
@@ -184,7 +184,7 @@ describe('check-locale-keys 仓库不变量', () => {
         for (const locale of result.details.locales) {
             expect({ namespaces: locale.namespaces, keys: locale.keys }).toEqual({
                 namespaces: 47,
-                keys: 140,
+                keys: 144,
             })
         }
     })

@@ -50,7 +50,7 @@
 | Tailwind preset（可选） | 为 Tailwind 用户提供 token 映射 | 2 | 1 | 延后 |
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 现行守卫整文件 fail-closed，无法区分图片源与合法外链。**触发条件 = 出现合法非图片外链用例**；复算 `pnpm docs:check:demo-external-images` | 2 | 1 | 延后 |
-| `semantic-release` 26 beta 插件转正跟踪 | 实际生效 `commit-analyzer` 14-beta / `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。**触发条件 = 两插件 stable 或发布窗口要求去 beta**；复算 `semantic-release --dry-run`（固定提交集） | 2 | 2 | 延后 |
+| `semantic-release` 26 beta 插件转正跟踪 | 实际生效 `commit-analyzer` 14-beta / `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。**触发条件 = 两插件 stable 或发布窗口要求去 beta**；复算主判据 `npm view @semantic-release/commit-analyzer dist-tags --json` 与 `npm view @semantic-release/release-notes-generator dist-tags --json`（辅证 `semantic-release --dry-run`）。**2026-12-09 复核**：`commit-analyzer` beta `14.0.0-beta.5` / `latest` 13.0.1，`release-notes-generator` beta `15.0.0-beta.4` / `latest` 14.1.1，仍无 stable → 维持延后（[M3-2 记录](../design/governance/2026-12-09-phase60-m3-2-governance-writeback.md) §3） | 2 | 2 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | 检测点 = 周级 e2e `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后重冻结视觉基线并留痕 | 3 | 2 | 延后 |
 | `typescript` 7 升级 | 当前 6.0.3；TS 7 无程序化 API，`vue-tsc` / `typescript-eslint` 未支持。**触发条件 = 两者解除限制或裁定 bridge 方案并全量验证** | 3 | 2 | 延后 |
 | dev 形态 hydration 守护 | 生产构建静默修补使告警恒 0；候选 = 固化为命令 / 常驻用例。**触发条件 = 首页结构或主题层新增客户端状态，或再次出现可疑反馈** | 3 | 2 | 延后 |

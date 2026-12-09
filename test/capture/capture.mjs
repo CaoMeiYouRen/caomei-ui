@@ -770,7 +770,7 @@ async function collect(page, cdp, rootNodeId) {
         await page.waitForSelector(sample.panel, { state: 'detached' })
     }
 
-    // ── 菜单项状态：展开一次菜单，先测高亮态再测选中态 ────────────────
+    // ── 菜单 / 列表项状态：逐样本各展开一次面板（每样本独立开合），先按需悬停再读样式 ──
     for (const sample of PANEL_ITEM_STATE_SAMPLES) {
         await page.locator(sample.trigger).first().click()
         await page.waitForSelector(sample.panel, { state: 'visible' })

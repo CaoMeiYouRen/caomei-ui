@@ -1,5 +1,5 @@
 {
-    "capturedAt": "2026-12-08T18:07:12.930Z",
+    "capturedAt": "2026-12-09T10:24:21.488Z",
     "chromiumVersion": "159.0.8154.6",
     "viewport": "1280x800",
     "entries": {
@@ -2511,7 +2511,7 @@
         },
         "menu.item.checked-indicator": {
             "width": "14px",
-            "height": "14px",
+            "height": "19.5938px",
             "color": "rgb(29, 78, 216)"
         },
         "select.item.highlighted": {

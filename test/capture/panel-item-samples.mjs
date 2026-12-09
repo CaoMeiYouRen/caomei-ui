@@ -1,10 +1,7 @@
 /**
  * 菜单 / 列表项的高亮与选中态采样（从 capture.mjs 拆出，避免单文件超过 max-lines）。
- * 选择器对应夹具 `[data-cap="panel:*"]`；`hover` 为可选的指针预置项。
- */
-/**
- * 菜单项状态采样：展开菜单后高亮首个条目、并读取选中项，覆盖 `[data-highlighted]` 与 `[aria-checked]`。
- * 选择器对应夹具 `[data-cap="panel:dropdown-states"]`。
+ * 逐样本各展开一次面板，先按需预置悬停（`hover`）再读取样式，覆盖 `[data-highlighted]`
+ * 与 `[aria-checked]` / `[data-state="checked"]`；选择器对应夹具 `[data-cap="panel:*"]`。
  */
 export const PANEL_ITEM_STATE_SAMPLES = [
     {
@@ -15,12 +12,16 @@ export const PANEL_ITEM_STATE_SAMPLES = [
         hover: '.caomei-dropdown-menu__item',
         props: ['background-color', 'color'],
     },
-    // 选中态的唯一视觉线索是单选指示器图标：直接采图标，缺失即 __missing
+    // 选中态的唯一视觉线索是单选指示器里的图标节点：锚到 Reka 的指示器节点
+    // （`[data-state="checked"]`）而非 `svg`，换 svg 图标或换图标组件不改变读数
+    // （换字体字形会改变 `width`）。指示器未渲染（选中态接线断开）时选择器不命中，
+    // `capture.mjs` 记 `__missing`，受检面不变量随之失败。
+    // `height` 是指示器节点的行盒高度，不反映图标纵向尺寸；图标尺寸由 `width` 守护。
     {
         key: 'menu.item.checked-indicator',
         trigger: '[data-cap="panel:dropdown-states"] .caomei-dropdown-menu__trigger',
         panel: '.caomei-dropdown-menu__content',
-        item: '.caomei-dropdown-menu__item[aria-checked="true"] .caomei-dropdown-menu__indicator svg',
+        item: '.caomei-dropdown-menu__item[aria-checked="true"] .caomei-dropdown-menu__indicator > [data-state="checked"]',
         props: ['width', 'height', 'color'],
     },
     {

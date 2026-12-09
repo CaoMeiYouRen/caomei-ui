@@ -10,7 +10,7 @@
 | 面 | 读数 | 取证 |
 |:---|:---|:---|
 | 当前阶段 | **无进行中阶段** | [`todo.md`](../../plan/todo.md) 当前状态句 |
-| 最近交付 | Phase 46（依赖治理与新组件第三批，归档口径 6 条主线 / 18 条原子条目）已完成并归档；M1 可选 peer 2 条按用户裁定移出至 Backlog | [`todo-archive.md`](../../plan/todo-archive.md) Phase 46 块 / [归档批次](./2026-11-29-phase46-archive.md) |
+| 最近交付 | Phase 46（依赖治理与新组件第三批，归档口径 6 条主线 / 18 条原子条目）已完成并归档；M1 可选 peer 2 条按用户裁定移出至 Backlog | [`todo-archive.md`](../../plan/archive/todo-archive-phases-46.md) Phase 46 块 / [归档批次](./2026-11-29-phase46-archive.md) |
 | 发布态 | `latest` = **`1.5.0`**（`release.yml` run `46224427115` success；GitHub Release `v1.5.0` 为 Latest；`qrcode` 已为直接依赖） | [归档批次 §6](./2026-11-29-phase46-archive.md) / `npm view caomei-ui version` |
 | 外部输入 | issues **0** / PR **0** / Dependabot 告警 **0** / Code Scanning 告警 **0** | `gh issue list` / `gh pr list` / `gh api …/dependabot/alerts?state=open` / `gh api …/code-scanning/alerts?state=open`（2026-11-29） |
 | 下游版本 | `caomei-auth` **1.4.0** / `momei` **^1.4.0** / `dependfix` **1.4.0** —— 三仓均未升 `1.5.0` | 各仓 `package.json`（`gh api`，2026-11-29） |

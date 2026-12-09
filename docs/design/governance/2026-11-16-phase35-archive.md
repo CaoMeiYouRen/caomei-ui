@@ -1,7 +1,7 @@
 # Phase 35 归档批次
 
 > 创建时间：2026-11-16
-> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 35 登记批次](./2026-11-15-phase35-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/todo-archive.md) 的 Phase 35 块。
+> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 35 登记批次](./2026-11-15-phase35-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/archive/todo-archive-phases-35.md) 的 Phase 35 块。
 
 ## 1. 改动面（8 文件）
 

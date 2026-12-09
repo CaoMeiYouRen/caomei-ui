@@ -11,7 +11,7 @@
 
 - **用户本地执行**：`package.json` bump（提交 `701d4c0 chore(package): 更新版本号至 0.4.0`）、`pnpm changelog`（提交 `c8a6eca chore(changelog): 更新 CHANGELOG.md 以记录版本 0.4.0 的新功能和修复`）、`npm publish`。
 - **本批承担**：发布后校验、发布后文档同步（README 中英 / roadmap / todo）、annotated tag 补齐与治理留痕。
-- **执行期暴露的守卫缺陷**：`npm version`（版本号提交）与 semantic-release 形态的 `CHANGELOG.md` 提交先后被 `pre-commit` 的 Review Gate 落盘守卫误拦截；以**非阶段条目**修复（`e128aa6` / `d07fd8c`），详见[阶段归档](../../plan/todo-archive.md) Phase 16「附带交付」。
+- **执行期暴露的守卫缺陷**：`npm version`（版本号提交）与 semantic-release 形态的 `CHANGELOG.md` 提交先后被 `pre-commit` 的 Review Gate 落盘守卫误拦截；以**非阶段条目**修复（`e128aa6` / `d07fd8c`），详见[阶段归档](../../plan/archive/todo-archive-phases-13-17.md) Phase 16「附带交付」。
 
 ## 2. 发布执行结果
 

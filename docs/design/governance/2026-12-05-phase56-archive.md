@@ -60,5 +60,5 @@
 
 ## 6. 归档动作
 
-- Phase 56 完整块迁入 [`todo-archive.md`](../../plan/todo-archive.md) 近线窗口；Phase 51 迁入 [`archive/todo-archive-phases-51.md`](../../plan/archive/todo-archive-phases-51.md)。
+- Phase 56 完整块迁入 [`todo-archive.md`](../../plan/todo-archive.md) 近线窗口（点时口径）；Phase 51 迁入 [`archive/todo-archive-phases-51.md`](../../plan/archive/todo-archive-phases-51.md)。
 - 阶段交付权威记录仍为本目录各治理记录；深度归档只保存迁出的原始正文。

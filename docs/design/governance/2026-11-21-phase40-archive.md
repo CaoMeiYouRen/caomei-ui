@@ -18,7 +18,7 @@
 
 - **4 条主线 / 15 条原子条目全部交付**：国际化收口 4 / P1 组件广度 6 / 发布收口 3 / 规划载体收口 2。
 - **`1.4.0` 已发布**：Weekly Regression `44909361461` success；Release `44913800718` success；npm `latest` = `1.4.0`；tag `v1.4.0`；GitHub Release 已建；Downstream Compat `44914670234` 三仓 success。
-- 完整逐条对账见 [待办归档](../../plan/todo-archive.md) Phase 40 块与 [发布与下游复验记录](./2026-11-21-phase40-m3-2-m3-3-release-and-downstream.md)。
+- 完整逐条对账见 [待办归档](../../plan/archive/todo-archive-phases-40.md) Phase 40 块与 [发布与下游复验记录](./2026-11-21-phase40-m3-2-m3-3-release-and-downstream.md)。
 
 ## 3. 质量门与长期任务
 

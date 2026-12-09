@@ -67,7 +67,7 @@ CHANGELOG 的破坏性变更原文（摘）：移除 `caomei-ui/styles.css` 子�
 | [快速上手](../../guide/getting-started.md) / [Getting Started](/en-US/guide/getting-started) | 版本号与样式入口口径同步（中英） |
 | [发布指南 §4 / §9](../../guide/release.md) / [Release guide](/en-US/guide/release) | §4 补失败路径（403 版本已存在）；§9 补 0.2.0 破坏性变更、下游修复指引与消费前提（英文侧新增等价小节） |
 | [路线图 §1](../../plan/roadmap.md) | 现状句：0.1.0 与 0.2.0 的发布事实与 `latest` 口径 |
-| [待办归档](../../plan/todo-archive.md) | M1 交付与 Review Gate 结论（原 M1 状态行在阶段归档时移除，见 §7） |
+| [待办归档](../../plan/archive/todo-archive-phases-07-12.md) | M1 交付与 Review Gate 结论（原 M1 状态行在阶段归档时移除，见 §7） |
 
 ## 6. 未覆盖边界
 

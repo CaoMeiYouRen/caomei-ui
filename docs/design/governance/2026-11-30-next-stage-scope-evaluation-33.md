@@ -10,7 +10,7 @@
 | 面 | 读数 | 取证 |
 |:---|:---|:---|
 | 当前阶段 | **无进行中阶段** | [`todo.md`](../../plan/todo.md) 当前状态句 |
-| 最近交付 | Phase 47（门禁收口、可选 peer 内核注入与两个新功能，6 条主线 / 13 条原子条目）已完成并归档 | [`todo-archive.md`](../../plan/todo-archive.md) Phase 47 块 / [归档批次](./2026-11-30-phase47-archive.md) |
+| 最近交付 | Phase 47（门禁收口、可选 peer 内核注入与两个新功能，6 条主线 / 13 条原子条目）已完成并归档 | [`todo-archive.md`](../../plan/archive/todo-archive-phases-47.md) Phase 47 块 / [归档批次](./2026-11-30-phase47-archive.md) |
 | 发布态 | `latest` = **`1.5.0`**（2026-11-29 发布；CI run `46224427115` success） | [Phase 46 归档批次](./2026-11-29-phase46-archive.md) §6 / `npm view caomei-ui version` |
 | 发布窗口 | 周更 + 最小间隔 5 天：最早 **2026-12-04**；一般只在周末（2026-12-05/06）决策；任何发包执行前须最终授权 | [发布指南 §1](../../guide/release.md) / [Phase 47 归档批次](./2026-11-30-phase47-archive.md) §5 |
 | 外部输入 | issues **0** / PR **0** / Dependabot 告警 **0** / Code Scanning 告警 **0** | `gh issue list` / `gh pr list` / `gh api …/dependabot/alerts?state=open` / `gh api …/code-scanning/alerts?state=open`（2026-11-30） |

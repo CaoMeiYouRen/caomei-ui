@@ -1,7 +1,7 @@
 # Phase 34 归档批次
 
 > 创建时间：2026-11-15
-> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 34 登记批次](./2026-11-14-phase34-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/todo-archive.md) 的 Phase 34 块。
+> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 34 登记批次](./2026-11-14-phase34-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/archive/todo-archive-phases-34.md) 的 Phase 34 块。
 
 ## 1. 改动面（7 文件）
 

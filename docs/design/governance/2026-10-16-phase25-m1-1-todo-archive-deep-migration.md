@@ -2,7 +2,7 @@
 
 > 阶段 / 条目：Phase 25 M1-1（归档与规划载体收口——归档载体深度归档与行数口径收口）。
 > 验收口径依据：[Phase 25 登记批次记录](./2026-10-16-phase25-registration.md) §2；压缩次序依据 [规划规范 §7](../../standards/planning.md)（机械迁出 → `diff` 核对 → 修机检指针 → 枚举人工面 + 声明未处理面 → 回填口径句 / 索引 / `roadmap §5`）。
-> 关联：[todo-archive.md 主窗口口径](../../plan/todo-archive.md)、[深度归档索引](../../plan/archive/index.md)、新深度归档文件 [phase-18.md](../../plan/archive/todo-archive-phases-18.md)。
+> 关联：[载体口径](../../plan/todo-archive.md)、[深度归档索引](../../plan/archive/index.md)、新深度归档文件 [phase-18.md](../../plan/archive/todo-archive-phases-18.md)。
 
 ## 1. 背景与触发
 
@@ -45,7 +45,7 @@
 
 ## 5. 载体同步
 
-- [`docs/plan/todo-archive.md`](../../plan/todo-archive.md)：文首**主窗口口径句**更新（近线窗口 = Phase 19 ~ Phase 23 共 5 块 = 最近 5 个已完成阶段；深度归档收录范围 + Phase 18；行数轨迹补本批）、「归档索引」标题改 **Phase 0 ~ Phase 18**、索引表 +1 行；Phase 18 块整体迁出。
+- [`docs/plan/todo-archive.md`](../../plan/archive/index.md)：文首**主窗口口径句**更新（近线窗口 = Phase 19 ~ Phase 23 共 5 块 = 最近 5 个已完成阶段；深度归档收录范围 + Phase 18；行数轨迹补本批）、「归档索引」标题改 **Phase 0 ~ Phase 18**、索引表 +1 行；Phase 18 块整体迁出。
 - [`docs/plan/archive/index.md`](../../plan/archive/index.md)：文件表 +1 行（`phase-18.md`）、「迁出时点」+1 条（2026-10-16）。
 - [`docs/plan/roadmap.md`](../../plan/roadmap.md) §5：深度归档范围由「Phase 0 ~ Phase 17」改为「**Phase 0 ~ Phase 18**」、主窗口保留起点由「Phase 18 起」改为「**Phase 19 起**」、压缩次数补三次。
 - **Backlog 处置**：候选行「归档载体行数再评估」已在 Phase 25 登记批次随本条目迁出（[登记批次记录](./2026-10-16-phase25-registration.md) §4）；本条目**不再回填候选行**——压缩触发规则已写入主窗口口径句（活载体），属归档载体的**标准动作**而非待决策候选（同 Phase 23 M4-1 的处置口径）。

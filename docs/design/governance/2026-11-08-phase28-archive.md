@@ -2,7 +2,7 @@
 
 > 创建时间：2026-11-08
 > 触发：用户指令「开始归档」（Phase 28 已完成 8/8 并发布 `1.2.0`）。
-> 依据：[规划规范 §7](../../standards/planning.md)（归档清理、历史指针回扫、wisdom 蒸馏）；[待办归档](../../plan/todo-archive.md) 主窗口口径；[Session Wisdom 蒸馏机制](../../standards/session-wisdom-distillation.md)。
+> 依据：[规划规范 §7](../../standards/planning.md)（归档清理、历史指针回扫、wisdom 蒸馏）；[待办归档](../../plan/archive/todo-archive-phases-28.md) 主窗口口径；[Session Wisdom 蒸馏机制](../../standards/session-wisdom-distillation.md)。
 > 边界：规划载体与归档载体为主；零 `src/**` / `test/**` / 依赖改动；已发布 tag / GitHub Release 不回改。
 
 ## 1. 归档结果
@@ -21,7 +21,7 @@
 - **发布**：`1.2.0` 经 CI 发布，`latest = 1.2.0`；`v1.2.0` / GitHub Release / 回推 `0ced91e` 到位；下游 compat run `42441345211` success。
 - **质量门**：`pnpm verify` exit 0（152 文件 / 2983 例）；a11y 68；E2E 484 passed / 4 skipped；视觉 40；`capture:styles` 386 项 0 差异。
 - **长期任务**：第 31 轮门槛复核（2026-11-08）已执行并留痕；待执行批次 0，条件触发 1 项维持。
-- **归档块**：见 [todo-archive.md](../../plan/todo-archive.md) 的 Phase 28 块；发布运行时验收见 [M5-1 记录](./2026-11-08-phase28-m5-1-1.2.0-release.md)。
+- **归档块**：见 [todo-archive.md](../../plan/archive/todo-archive-phases-28.md) 的 Phase 28 块；发布运行时验收见 [M5-1 记录](./2026-11-08-phase28-m5-1-1.2.0-release.md)。
 
 ## 3. wisdom 蒸馏
 

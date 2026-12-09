@@ -8,7 +8,7 @@
 
 - **3 条主线 / 4 条原子条目**全部交付：依赖适配与例外收口 1 / 文档站质量收口 2 / 文档站 demo 过渡 1（构成对账 1 + 2 + 1 = 4）。
 - **本阶段不发布**：`latest` 维持 `1.2.0`，未执行 `pnpm release`、未触发 Release workflow；提交已推送 `master`（`git ls-remote` 与本地 HEAD 一致）。
-- 归档落点：[待办归档](../../plan/todo-archive.md) Phase 32 块；主窗口由 `Phase 27 ~ Phase 32` 6 块 + 归档索引构成（Phase 32 入窗后 **408 行**、越过 warn 400（前态 367 + 增量 41）；Phase 26 迁出 77 行后 **331 行**，均为 `docs:check:line-count` 口径（408 − 77 = 331）），Phase 26 迁深度归档 [phase-26.md](../../plan/archive/todo-archive-phases-26.md)。
+- 归档落点：[待办归档](../../plan/archive/todo-archive-phases-32.md) Phase 32 块；主窗口由 `Phase 27 ~ Phase 32` 6 块 + 归档索引构成（Phase 32 入窗后 **408 行**、越过 warn 400（前态 367 + 增量 41）；Phase 26 迁出 77 行后 **331 行**，均为 `docs:check:line-count` 口径（408 − 77 = 331）），Phase 26 迁深度归档 [phase-26.md](../../plan/archive/todo-archive-phases-26.md)。
 
 ## 2. 提交对账
 

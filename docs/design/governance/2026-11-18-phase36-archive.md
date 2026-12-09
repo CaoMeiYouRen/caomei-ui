@@ -1,7 +1,7 @@
 # Phase 36 归档批次
 
 > 创建时间：2026-11-18
-> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 36 登记批次](./2026-11-17-phase36-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/todo-archive.md) 的 Phase 36 块。
+> 触发：用户指令「开始归档」。阶段范围与验收口径见 [Phase 36 登记批次](./2026-11-17-phase36-registration.md) §1 / §2；条目级交付见 [待办归档](../../plan/archive/todo-archive-phases-36-37.md) 的 Phase 36 块。
 
 ## 1. 改动面
 
@@ -56,4 +56,4 @@
 ## 6. 复查基线
 
 - `master` 在 `ae61ba2`；本批提交后以 `git log --oneline --no-merges 4f57ce6^..ae61ba2` 复算提交对账（归档批提交本身不计入阶段交付）。
-- 三段式回扫口径见 [待办归档](../../plan/todo-archive.md) 的 Phase 36 块。
+- 三段式回扫口径见 [待办归档](../../plan/archive/todo-archive-phases-36-37.md) 的 Phase 36 块。

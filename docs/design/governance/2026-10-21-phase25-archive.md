@@ -2,7 +2,7 @@
 
 - 触发：2026-10-21 用户指令「更新 M4-1 状态，然后开始归档」。
 - 范围：Phase 25（归档载体收口、移动端与响应式优化、国际化深化一期、发布收口）阶段归档 + M4-1 发布收口 + 长期任务第 27 轮门槛复核。
-- 关联：[Phase 25 登记批次记录](./2026-10-16-phase25-registration.md)、[M4-1 发布执行记录](./2026-10-21-phase25-m4-1-release-execution.md)、[待办归档](../../plan/todo-archive.md) Phase 25 块。
+- 关联：[Phase 25 登记批次记录](./2026-10-16-phase25-registration.md)、[M4-1 发布执行记录](./2026-10-21-phase25-m4-1-release-execution.md)、[待办归档](../../plan/archive/todo-archive-phases-25.md) Phase 25 块。
 
 ## 1. 交付对账
 

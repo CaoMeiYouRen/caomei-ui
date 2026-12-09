@@ -10,7 +10,7 @@
 | 面 | 读数 | 取证 |
 |:---|:---|:---|
 | 当前阶段 | **无进行中阶段** | [`todo.md`](../../plan/todo.md) 当前状态句 |
-| 最近交付 | Phase 45（Carousel / Watermark / Menubar / NavigationMenu / HoverCard，15 条）已完成并归档 | [`todo-archive.md`](../../plan/todo-archive.md) Phase 45 块 |
+| 最近交付 | Phase 45（Carousel / Watermark / Menubar / NavigationMenu / HoverCard，15 条）已完成并归档 | [`todo-archive.md`](../../plan/archive/todo-archive-phases-45.md) Phase 45 块 |
 | 外部输入 | issues **0** / PR **0** / Dependabot 告警 **0** / Code Scanning 告警 **0** | `gh issue list` / `gh pr list` / `gh api …/dependabot/alerts?state=open` / `gh api …/code-scanning/alerts?state=open`（2026-11-27） |
 | 发布态 | `latest` = `1.4.0`；`1.5.0` 收口在 Backlog「已决策待窗口」，**2026-11-29 之前不列入规划**（用户 2026-11-25 裁定） | [`backlog.md`](../../plan/backlog.md) §1.6 |
 | 周期任务 | 代码复用治理 / 样式重复收敛：无待执行批次；**第 49 轮（Phase 45 收口门槛复核）于 2026-11-27 执行**，并修复 1 处 Carousel 绕过共享 label 契约的回归 | [`recurring.md`](../../plan/recurring.md) §1 / §2.1 / §3 |

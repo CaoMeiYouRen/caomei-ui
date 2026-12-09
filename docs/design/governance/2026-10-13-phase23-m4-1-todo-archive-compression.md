@@ -2,7 +2,7 @@
 
 > 阶段 / 条目：Phase 23 M4-1（归档载体压缩）。
 > 裁定依据：[下一阶段范围评估（第七轮）](./2026-10-12-next-stage-scope-evaluation-7.md) §8.1 **D6**——归档载体**压缩近线窗口（更早阶段迁深度归档）**。
-> 关联：[todo-archive.md 主窗口口径](../../plan/todo-archive.md)、[深度归档索引](../../plan/archive/index.md)。
+> 关联：[载体口径](../../plan/todo-archive.md)、[深度归档索引](../../plan/archive/index.md)。
 
 ## 1. 背景与触发
 
@@ -38,7 +38,7 @@
 
 ## 5. 载体同步
 
-- [`docs/plan/todo-archive.md`](../../plan/todo-archive.md)：文首**主窗口口径句**更新（近线窗口 = Phase 18 ~ Phase 22 / 最近 5 个已完成阶段 / 迁出触发规则），「归档索引」节更名为 **Phase 0 ~ Phase 17** 并 +5 行。
+- [`docs/plan/todo-archive.md`](../../plan/archive/index.md)：文首**主窗口口径句**更新（近线窗口 = Phase 18 ~ Phase 22 / 最近 5 个已完成阶段 / 迁出触发规则），「归档索引」节更名为 **Phase 0 ~ Phase 17** 并 +5 行。
 - [`docs/plan/archive/index.md`](../../plan/archive/index.md)：文件表 +1 行（`phase-13-17.md`），「迁出时点」+1 条（2026-10-13）。
 - [`docs/plan/roadmap.md`](../../plan/roadmap.md) §5：深度归档范围由「Phase 0 ~ Phase 12」改为「**Phase 0 ~ Phase 17**」，主窗口保留起点由「Phase 13」改为「**Phase 18**」。
 - **Backlog 处置**：候选行「归档载体行数超阈压缩」（B22）已在 Phase 23 登记批次随本条目迁出；本条目**不再回填候选行**——压缩触发规则已写入主窗口口径句（活载体），属归档批次的**标准动作**而非待决策候选。

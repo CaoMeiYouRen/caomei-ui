@@ -70,7 +70,7 @@ const forwardedAttrs = useLabelAttrs(() => props.label)
 .caomei-radio-button:focus-visible {
     border-radius: var(--caomei-radius-sm);
     outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-radio-focus, var(--caomei-focus-ring-color));
-    outline-offset: 2px;
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-radio-button[data-disabled] {

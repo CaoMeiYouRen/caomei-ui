@@ -278,7 +278,7 @@ function onClick(event: MouseEvent): void {
 
 .caomei-button:focus-visible {
     outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-button-focus, var(--caomei-focus-ring-color));
-    outline-offset: 2px;
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-button--block {

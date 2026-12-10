@@ -6,7 +6,7 @@
 
 ## 1. 目标与原则
 
-- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。焦点环的**声明层**已落到 §2.5 的 `--caomei-focus-ring-*` 语义 token，组件消费随逐组件迁移推进（迁移前仍为按组件书写的 `outline` 组合）；`color-mix()` 的就地组合仅保留在 `field-shell` 的外发光焦点表达里。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
+- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。描边型焦点环已收敛到 §2.5 的 `--caomei-focus-ring-*` 语义 token（`Message` 关闭按钮的 `currentcolor` 与 `Image` 预览关闭按钮的深底白环属登记例外）；外发光型焦点（`field-shell` 的 `--caomei-field-focus-*`，以及 `DatePicker` / `InputOtp` 自绘的 `color-mix()` 环）不走描边 token，属另一套表达。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
 - **100% 可覆盖**：所有视觉由 token 决定，消费者可整体覆盖。
 - **多套预设**：`minimal`（极简，缺省）、`caomei`（源 caomei-auth）、`momei`（源 momei）与设计向的 `sakura` / `forest` / `ink`，均含亮 / 暗两态。
 - **不引入 Tailwind / UnoCSS**。
@@ -145,7 +145,7 @@
 
 #### 焦点环 token（已实现）
 
-**声明层已落地**：交互组件的 `:focus-visible` 以这三个 token 表达描边（组件逐个迁移，迁移完成前仍为按组件书写的 `outline` 组合）。`check:design` 的 token 引用存在性、以及 `test/contracts/focus-ring-tokens.test.ts` 的声明契约共同守卫。
+描边型焦点环统一以这三个 token 表达（`Message` / `Image` 两处深底 / 反色例外保留自身颜色钩子）；外发光型焦点见下条。消费面由 `test/contracts/focus-ring-consumption.test.ts` 锁定。`check:design` 的 token 引用存在性、以及 `test/contracts/focus-ring-tokens.test.ts` 的声明契约共同守卫。
 
 | token | 默认 | 说明 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@
 覆盖方式：
 
 ```css
-/* 全局统一：在声明主色的同一层级改（通常是根节点）；迁移完成后全组件跟随，当前为声明层 */
+/* 全局统一：在声明主色的同一层级改（通常是根节点），描边型焦点环组件跟随；外发光型（field-shell / DatePicker / InputOtp）另行覆盖 */
 :root {
     --caomei-focus-ring-color: #2563eb;
     --caomei-focus-ring-width: 3px;
@@ -229,7 +229,7 @@
     - **非文本对比度（WCAG 1.4.11）**：新增 `--caomei-color-control-border`，字段族 / Checkbox / Radio / Switch / Slider 轨道 / SelectButton / 触发器 / 上传区 / 分页与步骤指示器的边界改用它；**6 预设 × 明暗**对 `bg` 与 `bg-elevated` 均 ≥ 3:1。`--caomei-color-border` 仅保留装饰性分隔线用途。边界加深属 1.0 的**可见外观变化**（字段 / 开关 / 分页等边界比此前明显），下游可用对应覆盖钩子回退；该变化在 1.0 发布说明中披露。
     - **仍维持的例外**：`caomei` 预设 `primary-solid` 配 `on-solid` 白字 4.17:1（品牌源保真，见上）；momei `primary-solid` 的跨主题派生例外（9.58 / 6.18）。
     - `.caomei-calendar__weekday` 亮色 **4.83:1**（on `bg`）/ 4.52:1（on `bg-elevated`）库内达标，历史值 4.48:1 系站点 `--vp-c-bg-soft` 口径（见 [M2 一致性收口记录](./governance/2026-09-26-m2-style-token-consistency.md) §3 #6）。
-- 焦点态必须可见，不得仅用颜色细微变化表示状态：交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达焦点描边（目标态；迁移中仍按组件书写 `outline` 组合）；输入类控件走 `field-shell` 的外发光焦点（`--caomei-field-focus-*`）。
+- 焦点态必须可见，不得仅用颜色细微变化表示状态：交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达焦点描边；输入类控件走 `field-shell` 的外发光焦点（`--caomei-field-focus-*`）。
 - **在册盘点须覆盖全集而非被点名项**：数值 / 对比度类盘点若只覆盖被点名的条目，修复共享公式时会遗漏同根因缺口。修复共享公式前须对全 tone / 全预设复算；超出授权范围的残余缺口转载体行登记，不静默扩面（实例见 [M2 对比度与配色口径收口记录](./governance/2026-09-28-m2-contrast-and-pairing.md)）。
 
 ## 4. 主题与暗色

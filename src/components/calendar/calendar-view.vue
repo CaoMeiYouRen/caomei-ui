@@ -177,8 +177,8 @@ const parts = computed(() => (props.range
 }
 
 .caomei-calendar__nav:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-calendar__nav:disabled {
@@ -222,8 +222,8 @@ const parts = computed(() => (props.range
 }
 
 .caomei-calendar__day:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-calendar__day[data-today]:not([data-selected]) {

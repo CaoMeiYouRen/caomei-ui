@@ -175,8 +175,8 @@ const rootClass = computed(() => [
 }
 
 .caomei-checkbox__control:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 /* 校验失败时保留选中态填充色，仅以危险色描边提示错误 */

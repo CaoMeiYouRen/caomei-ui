@@ -723,8 +723,8 @@ watch(normalizedOptions, () => {
 
 .caomei-auto-complete__tag-remove:focus-visible {
     border-radius: var(--caomei-radius-sm);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-auto-complete__tag-remove:disabled {
@@ -776,8 +776,8 @@ watch(normalizedOptions, () => {
 .caomei-auto-complete__clear:focus-visible,
 .caomei-auto-complete__trigger:focus-visible {
     border-radius: var(--caomei-radius-sm);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-auto-complete__trigger:disabled {

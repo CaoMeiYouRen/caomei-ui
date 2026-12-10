@@ -129,8 +129,8 @@ const separator = computed(() => context?.separator.value ?? '/')
 }
 
 .caomei-breadcrumb__link:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-breadcrumb__item [aria-current='page'] {

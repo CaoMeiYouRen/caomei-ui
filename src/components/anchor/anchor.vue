@@ -344,8 +344,8 @@ defineSlots<{
 }
 
 .caomei-anchor__link:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-anchor__link--active {

@@ -53,8 +53,8 @@ done
 选择器归属（判断一行 `!important` 到底打向谁）用「向上取最近 4 层 `{` 收尾行」读码法，例如：
 
 ```bash
-f=styles/_dark-mode.scss; l=155
-git show 2f08a9cc:$f | awk -v n=$l 'NR<n && /[^{]*\{$/ {c[length(c)++] = $0} NR==n {for(i=0;i<length(c);i++) print c[i]}'
+# 例：styles/_dark-mode.scss 第 155 行所属的选择器链（取该行之前最近 4 个以 { 收尾的行）
+git show 2f08a9cc:styles/_dark-mode.scss | sed -n '1,155p' | grep -n '[^{]*{$' | tail -4
 ```
 
 ## 2. 判定口径

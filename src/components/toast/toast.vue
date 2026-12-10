@@ -378,8 +378,8 @@ function onAnimationEnd(id: string, event: AnimationEvent): void {
 
 .caomei-toast__action:focus-visible,
 .caomei-toast__close:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 @keyframes caomei-toast-in {

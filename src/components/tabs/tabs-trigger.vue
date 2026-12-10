@@ -49,8 +49,8 @@ withDefaults(defineProps<TabTriggerProps>(), {
 
 .caomei-tabs__trigger:focus-visible {
     border-radius: var(--caomei-radius-sm);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: -2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, -2px);
 }
 
 .caomei-tabs__trigger[data-state='active'] {

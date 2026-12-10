@@ -238,8 +238,8 @@ function restoreInputFocus(): void {
 
 /* 键盘方向键选中的标签（Reka 以 data-state 表达选中态） */
 .caomei-tags-input__tag[data-state='active'] {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-tags-input__tag-label {
@@ -303,8 +303,8 @@ function restoreInputFocus(): void {
 
 .caomei-tags-input__clear:focus-visible {
     border-radius: var(--caomei-radius-sm);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 /* 减弱动效：字段边框 / 聚焦阴影过渡关闭（此前缺该兜底） */

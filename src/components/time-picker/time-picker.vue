@@ -548,8 +548,8 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 .caomei-time-picker__segment:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-time-picker__segment[data-empty] {
@@ -625,8 +625,8 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 .caomei-time-picker__trigger:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-time-picker__wheel-icon {

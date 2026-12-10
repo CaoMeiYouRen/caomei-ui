@@ -31,8 +31,8 @@ withDefaults(defineProps<TabContentProps>(), {
 
 .caomei-tabs__content:focus-visible {
     border-radius: var(--caomei-radius-sm);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 :where(.caomei-tabs--vertical) .caomei-tabs__content {

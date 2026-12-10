@@ -14,6 +14,7 @@
 | DataTable 视觉外观 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V5 | 表头底色、行分隔、斑马纹、密度与分页对齐的视觉一致性；`dependfix` 覆盖 13 处、`caomei-auth` 表头 / 边框覆盖各 7 处。**触发条件 = 视觉层阶段有余量或下游再次提出**；Phase 61 已按用户「12-12 前收口」顺延（分数保持 4 / 2，锚点 = 用户点名视觉层 + 下游覆盖证据） | 4 | 2 | 排期 |
 | Form / FormItem 视觉节奏 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V6 | 标签 / 帮助 / 错误行的间距与行高节奏统一；`caomei-auth` 有 7 处 FormItem 覆盖。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
 | 浮层视觉 token 化 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V7 | 统一 `--caomei-shadow-*` 与圆角使用，消除逐组件硬编码。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
+| 组件表面一致性（Button / Select / Input） | [Phase 61 归档批次](../design/governance/2026-12-10-phase61-archive.md) | hover / active / disabled 表面、圆角、高度、内边距与图标间距按同一套 token 收敛；汇总下游高频覆盖点的「可覆盖钩子」清单。**顺延自 Phase 61 M2-3**（登记预授权口径），验收口径沿用 [Phase 61 登记批次](../design/governance/2026-12-10-phase61-registration.md) §2 M2-3；改后需重冻结视觉基线并复跑对比度装置 | 4 | 3 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -63,6 +64,10 @@
 | `1.7.0` 发布收口（Phase 60 M1 搁置 5 项） | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：2026-12-09 用户指令：`1.7.0` 不早于 2026-12-12 发布，M1-1 发版前审计复核 / M1-2 门禁与版本面预检 / M1-3 发布执行 / M1-4 发布后校验 / M1-5 下游三仓只读复验整体搁置。**触发条件 = 窗口到期（≥ 2026-12-12）且用户裁定发布**；执行时按原登记验收口径（审计 Pass → 门禁全绿 → `workflow_dispatch` 发布 → registry 冒烟与文档版本句 → 三仓只读复验） | 5 | 4 | 延后 |
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
+| 焦点采样面扩面（`capture:styles`） | [Phase 61 M3-1](../design/governance/2026-12-10-phase61-m3-1-visual-baseline.md) §4：焦点采样只覆盖 Button 54 项与输入族的非描边反馈；其余 57 个组件目录的 `:focus-visible` 与 `outline-offset` 未纳入。动作 = fixture 新增 `data-cap` 与采样定义，按批次抽样；**触发条件 = 下一次视觉回归批次** | 2 | 2 | 延后 |
+| `Image` 预览视觉基线条目 | [Phase 61 M3-1](../design/governance/2026-12-10-phase61-m3-1-visual-baseline.md) §1：`test:visual` 无 Image 基线（仅 `test:e2e:gallery` 行为覆盖）。**触发条件 = 下一次视觉回归批次** | 2 | 2 | 延后 |
+| 已披露变量的集中声明整理 | [Phase 61 M1-1](../design/governance/2026-12-10-phase61-m1-1-downstream-visual-feedback.md) §5.1：12 个变量（44 行下游覆盖）已在组件页「样式定制」表披露、组件内以 `var()` 回退消费，但未在 `theme.css` 集中声明。动作 = 只补声明与文档，不改默认取值。**触发条件 = 用户裁定** | 2 | 1 | 延后 |
+| Paginator 根样式层级 / 特异性契约 | [Phase 61 M1-1](../design/governance/2026-12-10-phase61-m1-1-downstream-visual-feedback.md) §5.4：下游在组件根上挂宿主类需 `!important` 才压过库样式。可选方向 = 降特异性或提供登记钩子；**触发条件 = 用户裁定** | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）
 

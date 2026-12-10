@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest'
  * 4. `--caomei-focus-ring-color` 须在暗色块与「跟随系统」块内随主色重算，
  *    否则嵌套暗色子树会取到根上的亮色主色。
  *
- * 预设文件不得重复声明焦点环 token；消费面由 `focus-ring-consumption.test.ts`（M2-2 交付）锁定。
+ * 预设文件不得重复声明焦点环 token；消费面由 `focus-ring-consumption.test.ts`（随逐组件迁移交付）锁定。
  */
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')

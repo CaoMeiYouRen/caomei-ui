@@ -59,6 +59,19 @@
     --caomei-shadow-md: 0 8px 24px rgb(0 0 0 / 0.12);
     --caomei-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.18);
     --caomei-disabled-opacity: 0.6;
+
+    /*
+     * 焦点环语义：交互组件的 `:focus-visible` 目标写法为消费这三个 token
+     * （当前仅声明层，组件随逐组件迁移接入，迁移前仍为按组件书写的 `outline` 组合）。
+     * - `color` 以主色表达，在声明主色的同一层级改 `--caomei-color-primary` 即跟随；
+     *   子树内局部改主色时需同层一并重设 `--caomei-focus-ring-color`。
+     * - `offset` 有意不在 `:root` 预设：组件以 `var(--caomei-focus-ring-offset, <本组件默认>)` 消费，
+     *   根上一旦存在同名变量，fallback 恒不可达，会把内嵌组件（tree / cell / select-button 等）
+     *   的负偏移一并压平并造成描边被父级裁切。下游需要统一覆盖时在根节点设一次即可。
+     */
+    --caomei-focus-ring-width: 2px;
+    --caomei-focus-ring-style: solid;
+    --caomei-focus-ring-color: var(--caomei-color-primary);
     --caomei-font-sans: system-ui, -apple-system, sans-serif;
     --caomei-space-1: 4px;
     --caomei-space-2: 8px;
@@ -197,6 +210,9 @@
     --caomei-color-bg-elevated: #17171a;
     --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
     --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
+
+    /* 派生 token 须在本块重算：嵌套暗色子树里主色已换，根上求值会取到亮色主色。 */
+    --caomei-focus-ring-color: var(--caomei-color-primary);
     --caomei-color-text: #f5f5f5;
     --caomei-color-text-muted: #a1a1aa;
     --caomei-color-border: #2a2a2e;
@@ -219,6 +235,7 @@
         --caomei-color-bg-elevated: #17171a;
         --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
         --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
+        --caomei-focus-ring-color: var(--caomei-color-primary);
         --caomei-color-text: #f5f5f5;
         --caomei-color-text-muted: #a1a1aa;
         --caomei-color-border: #2a2a2e;

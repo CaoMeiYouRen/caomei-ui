@@ -6,7 +6,7 @@
 
 ## 1. 目标与原则
 
-- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。尚未收敛的一类：AutoComplete / DatePicker 面板的自适应阴影，以及各输入类控件的焦点环（`color-mix()` 就地组合，后者随 §2.5 规划的 `--caomei-color-focus-ring` 落地）。
+- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。焦点环的**声明层**已落到 §2.5 的 `--caomei-focus-ring-*` 语义 token，组件消费随逐组件迁移推进（迁移前仍为按组件书写的 `outline` 组合）；`color-mix()` 的就地组合仅保留在 `field-shell` 的外发光焦点表达里。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
 - **100% 可覆盖**：所有视觉由 token 决定，消费者可整体覆盖。
 - **多套预设**：`minimal`（极简，缺省）、`caomei`（源 caomei-auth）、`momei`（源 momei）与设计向的 `sakura` / `forest` / `ink`，均含亮 / 暗两态。
 - **不引入 Tailwind / UnoCSS**。
@@ -143,13 +143,48 @@
 
 > 档位取固定 px 阶梯 16 / 20 / 24（不随 `data-density` 变化）；容器内图标仍由容器 `font-size` 驱动 `1em`，不叠加档位。
 
+#### 焦点环 token（已实现）
+
+**声明层已落地**：交互组件的 `:focus-visible` 以这三个 token 表达描边（组件逐个迁移，迁移完成前仍为按组件书写的 `outline` 组合）。`check:design` 的 token 引用存在性、以及 `test/contracts/focus-ring-tokens.test.ts` 的声明契约共同守卫。
+
+| token | 默认 | 说明 |
+| --- | --- | --- |
+| `--caomei-focus-ring-width` | `2px` | 描边宽度 |
+| `--caomei-focus-ring-style` | `solid` | 描边样式 |
+| `--caomei-focus-ring-color` | `var(--caomei-color-primary)` | 描边颜色；同层改主色即跟随（子树局部改主色需同层重设） |
+| `--caomei-focus-ring-offset` | —（不在根上预设） | 只覆盖、不预设的统一入口；组件以 `var(--caomei-focus-ring-offset, <本组件默认>)` 消费。根上一旦存在同名变量，fallback 恒不可达，内嵌组件的负偏移会被压平并造成描边被父级裁切 |
+
+覆盖方式：
+
+```css
+/* 全局统一：在声明主色的同一层级改（通常是根节点）；迁移完成后全组件跟随，当前为声明层 */
+:root {
+    --caomei-focus-ring-color: #2563eb;
+    --caomei-focus-ring-width: 3px;
+}
+
+/* 只调整某一组内嵌控件：把 offset 设在该容器上，不要设到根 */
+.my-embedded-list {
+    --caomei-focus-ring-offset: -2px;
+}
+
+/* 单组件：仍可用组件自身的焦点钩子覆盖，优先级高于全局 token */
+.my-form .caomei-button {
+    --caomei-button-focus: #db2777;
+}
+```
+
+- **描边型与外发光型并存**：输入类控件（`field-shell`）的焦点是 `--caomei-field-focus-border-color` + `--caomei-field-focus-shadow`（外发光），不是 `outline`；两组 token 各自独立，需要同时统一时分别覆盖。
+- **`offset` 语义不统一是有意的**：内嵌在容器内的组件用负偏移（避免描边被父级裁切），独立控件用正偏移；统一覆盖时需确认目标场景，不要让全量覆盖破坏内嵌组件的描边可见性。
+- **颜色的跟随范围**：只有「在声明主色的同一层级」改 `--caomei-color-primary` 才会跟随；子树内局部改主色（如 `ConfirmDialog` 把主色覆盖为 danger）需同层一并重设 `--caomei-focus-ring-color`，否则该子树仍取上层主色。
+- **保留自身颜色的两类组件**：`Message` 关闭按钮用 `currentcolor`、`Image` 预览关闭按钮用 `--caomei-color-on-solid`（深底白环）。这两类不套 `--caomei-focus-ring-color`，各自保留 `--caomei-<comp>-focus` 形态的颜色钩子，避免深底上失去对比。
+
 #### 规划新增 token（待实现）
 
-为落实「焦点环」等细节，规划新增以下 token（实现归入后续组件增强）：
+为落实字体 / 行高等细节，规划新增以下 token（实现归入后续组件增强）：
 
 | 类别 | 规划 token | 说明 |
 | --- | --- | --- |
-| 交互 | `--caomei-color-focus-ring` | 焦点环（`--caomei-color-mask` 见 §2.6） |
 | 字体 | `--caomei-font-mono` | 代码 / 密钥等场景 |
 | 排版 | `--caomei-line-height-tight` / `-normal` / `-relaxed` | 标题与正文行高 |
 
@@ -194,7 +229,7 @@
     - **非文本对比度（WCAG 1.4.11）**：新增 `--caomei-color-control-border`，字段族 / Checkbox / Radio / Switch / Slider 轨道 / SelectButton / 触发器 / 上传区 / 分页与步骤指示器的边界改用它；**6 预设 × 明暗**对 `bg` 与 `bg-elevated` 均 ≥ 3:1。`--caomei-color-border` 仅保留装饰性分隔线用途。边界加深属 1.0 的**可见外观变化**（字段 / 开关 / 分页等边界比此前明显），下游可用对应覆盖钩子回退；该变化在 1.0 发布说明中披露。
     - **仍维持的例外**：`caomei` 预设 `primary-solid` 配 `on-solid` 白字 4.17:1（品牌源保真，见上）；momei `primary-solid` 的跨主题派生例外（9.58 / 6.18）。
     - `.caomei-calendar__weekday` 亮色 **4.83:1**（on `bg`）/ 4.52:1（on `bg-elevated`）库内达标，历史值 4.48:1 系站点 `--vp-c-bg-soft` 口径（见 [M2 一致性收口记录](./governance/2026-09-26-m2-style-token-consistency.md) §3 #6）。
-- 焦点态必须可见（`--caomei-color-focus-ring` 为规划项），不得仅用颜色细微变化表示状态。
+- 焦点态必须可见，不得仅用颜色细微变化表示状态：交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达焦点描边（目标态；迁移中仍按组件书写 `outline` 组合）；输入类控件走 `field-shell` 的外发光焦点（`--caomei-field-focus-*`）。
 - **在册盘点须覆盖全集而非被点名项**：数值 / 对比度类盘点若只覆盖被点名的条目，修复共享公式时会遗漏同根因缺口。修复共享公式前须对全 tone / 全预设复算；超出授权范围的残余缺口转载体行登记，不静默扩面（实例见 [M2 对比度与配色口径收口记录](./governance/2026-09-28-m2-contrast-and-pairing.md)）。
 
 ## 4. 主题与暗色

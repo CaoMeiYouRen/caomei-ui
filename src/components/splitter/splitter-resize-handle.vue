@@ -90,8 +90,8 @@ const orientation = computed(() => {
 }
 
 .caomei-splitter__handle:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: -1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, -1px);
 }
 
 /* 命中区放大到 13px（3px 视觉线 + 两侧 5px），视觉仍为 3px 分隔线 */

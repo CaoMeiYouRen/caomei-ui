@@ -195,8 +195,8 @@ function handleUpdate(value: unknown): void {
 }
 
 .caomei-select-button__item:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: -2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, -2px);
 }
 
 .caomei-select-button__item[data-state='on'] {

@@ -220,8 +220,8 @@ function markAll(): void {
 }
 
 .caomei-notification-panel__trigger:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-notification-panel__count {
@@ -278,8 +278,8 @@ function markAll(): void {
 }
 
 .caomei-notification-panel__mark-all:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-notification-panel__list {
@@ -307,8 +307,8 @@ function markAll(): void {
 }
 
 .caomei-notification-panel__item:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: -2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, -2px);
 }
 
 .caomei-notification-panel__dot {

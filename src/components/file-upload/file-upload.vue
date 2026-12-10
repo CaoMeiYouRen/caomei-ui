@@ -450,8 +450,8 @@ defineExpose({ upload, clear })
 }
 
 .caomei-file-upload__dropzone:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-file-upload__dropzone--dragging {
@@ -485,8 +485,8 @@ defineExpose({ upload, clear })
 }
 
 .caomei-file-upload__button:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-file-upload__button:disabled {
@@ -571,8 +571,8 @@ defineExpose({ upload, clear })
 }
 
 .caomei-file-upload__remove:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
     border-radius: var(--caomei-radius-sm);
 }
 

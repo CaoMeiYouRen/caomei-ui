@@ -638,8 +638,8 @@ function handleError(event: Event): void {
 }
 
 .caomei-image__preview-trigger:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: -2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, -2px);
 }
 
 .caomei-image__preview-icon {
@@ -749,8 +749,8 @@ function handleError(event: Event): void {
 }
 
 .caomei-image__preview-zoom-button:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-image__preview-zoom-button:disabled {

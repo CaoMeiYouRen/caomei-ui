@@ -19,6 +19,7 @@ import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
 import { warnDev } from '../../_shared/dev-warn'
 import { EMPTY_OPTION_TOKEN, fromPanelValue, isEmptyOptionValue, isReservedEmptyToken, narrowOptionValue, resolveOptionDisabled, resolveOptionField, warnEmptyOptionValue, type OptionValue } from '../_shared/option'
+import { useAttrForwarding } from '../_shared/use-attr-forwarding'
 import { labelAttrs } from '../_shared/use-label-attrs'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { SelectOptionGroup, SelectProps } from './types'
@@ -26,6 +27,13 @@ import type { SelectOptionGroup, SelectProps } from './types'
 defineOptions({ name: 'CaomeiSelect', inheritAttrs: false })
 
 const icons = useInternalIcons()
+
+/*
+ * `class` / `style` 落字段外层（限宽元素），其余原生属性落触发器：
+ * 与 Input / Textarea / MultiSelect / AutoComplete 的 attrs 分流一致，
+ * 避免「组件上写宽度类静默无效」。
+ */
+const { rootAttrs, controlAttrs } = useAttrForwarding()
 
 const props = withDefaults(defineProps<SelectProps<T>>(), {
     options: () => [],
@@ -284,11 +292,12 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
             :disabled="disabled || undefined"
         >
         <div
+            v-bind="rootAttrs"
             class="caomei-select__field"
             :class="[`caomei-select__field--${size}`, rootClass]"
         >
             <SelectTrigger
-                v-bind="{...$attrs, ...labelAttrs(label)}"
+                v-bind="{...controlAttrs, ...labelAttrs(label)}"
                 :id="id"
                 ref="triggerRef"
                 class="caomei-field caomei-select"
@@ -467,6 +476,7 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
   字段外层仅承担「宽度上限 + 定位上下文 + 尺寸变量分发」：
   触发器保留 `.caomei-select` 类与全部交互属性，清除按钮是其兄弟节点（避免嵌套 <button>）。
   宽度上限因此只在此处声明一次；覆盖 `--caomei-select-max-width` 需作用于本元素或其祖先。
+  组件 `class` / `style` 也落在本元素（见 `useAttrForwarding`），宽度类与内联变量可直接命中。
   可覆盖 token（如 `--caomei-select-clear-width`）不在本规则内预声明默认值，改由消费处 fallback 提供。
 */
 .caomei-select__field {

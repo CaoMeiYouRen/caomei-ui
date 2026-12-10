@@ -103,9 +103,9 @@
 
 > 受控行为：当 `modelValue` 不在 `options` 中时，触发器回退显示 `placeholder`，但模型值仍保持受控、不会被自动清空；如需同步清理，请在使用方监听 `options` 变化后重置。
 
-> 宽度：默认 `width: 100%`，并由 `--caomei-select-max-width` 设可覆盖的 `max-width`（详见[主题与样式设计 §4.1](../design/theming.md)）；撑满所在列可在字段外层 `.caomei-select__field` 或其祖先上把该变量覆盖为 `none`（写在触发器 `.caomei-select` 上不生效）。清除按钮宽度由 `--caomei-select-clear-width`（默认 `1.25rem`，同样覆盖在字段外层或其祖先）控制。
+> 宽度：默认 `width: 100%`，并由 `--caomei-select-max-width` 设可覆盖的 `max-width`（详见[主题与样式设计 §4.1](../design/theming.md)）；撑满所在列可在字段外层 `.caomei-select__field` 或其祖先上把该变量覆盖为 `none`（直接写在内层触发器 `.caomei-select` 上不生效）。清除按钮宽度由 `--caomei-select-clear-width`（默认 `1.25rem`，同样覆盖在字段外层或其祖先）控制。
 >
-> `class` 与 `style` 落点：组件 `inheritAttrs: false`，`$attrs`（含 `class` / `style`）整体绑定在**触发器** `.caomei-field.caomei-select` 上，**不落**字段外层 `.caomei-select__field`——自定义类名与内联样式因此作用于触发器；需要作用于字段外层（如宽度上限）时，请在 `.caomei-select__field` 或其祖先上设置对应 CSS 变量（CSS 变量只向下继承，写在触发器上不会影响其祖先字段外层）。
+> `class` 与 `style` 落点：组件 `inheritAttrs: false`，`class` / `style` 落在**字段外层** `.caomei-select__field`（限宽元素），`id` prop 与其余 `data-*` / `aria-*` 透传属性落在触发器 `.caomei-field.caomei-select`。因此自定义类可直接命中字段外层；但覆盖 `max-width` 请用 token（`style="--caomei-select-max-width: none"` 或祖先变量），单类选择器会因 scoped 规则的特异性不足而失效。此前 `class` / `style` 落在触发器，本版改到字段外层；若下游曾用组件类定制触发器外观（边框 / 背景 / padding），请改用祖先 `:deep(.caomei-select)` 或组件 token。
 >
 > 滚动：展开时默认不锁定页面滚动（`bodyLock` 默认 `false`），避免滚动条消失引起布局跳动；移动端因此可能出现背景可滚动，如需锁定可传入 `body-lock`。
 
@@ -126,7 +126,7 @@
 | `option-label` / `option-value` | `optionLabel` / `optionValue`（字段名或取值函数，支持 `a.b` 点号路径；解析结果非 `string` / `number` 的选项不渲染） |
 | `optionDisabled` | 选项对象的 `disabled` 字段 |
 | `showClear` | `showClear`（清除后模型置 `null`、焦点交回触发器） |
-| `fluid` | 删除：默认带 `20rem` 上限，需要真正全宽时覆盖 `--caomei-select-max-width` 为 `none` |
+| `fluid` | 删除：默认带 `20rem` 上限；需要真正全宽时把 `--caomei-select-max-width` 覆盖为 `none`（可用组件的内联 `style`，落字段外层） |
 | `inputId` | `id`；`aria-label` → `label` |
 | `size`（`small` / `large`） | `size`（`sm` / `lg`） |
 | 无 | `#option` 插槽（收原始选项对象与选中态）为本库新增 |

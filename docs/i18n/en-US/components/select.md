@@ -103,9 +103,9 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 
 > Controlled behavior: when `modelValue` is not in `options`, the trigger falls back to showing `placeholder`, but the model value stays controlled and is not cleared automatically; if you need it cleared, reset it in the consumer after watching `options` change.
 
-> Width: `width: 100%` by default, with an overridable `max-width` set by `--caomei-select-max-width` (see [Theming and styles §4.1](/design/theming), Chinese). To fill its column, set the variable to `none` on the field wrapper `.caomei-select__field` or any ancestor (setting it on the trigger `.caomei-select` has no effect). The clear button width is controlled by `--caomei-select-clear-width` (default `1.25rem`, also set on the field wrapper or an ancestor).
+> Width: `width: 100%` by default, with an overridable `max-width` set by `--caomei-select-max-width` (see [Theming and styles §4.1](/design/theming), Chinese). To fill its column, set the variable to `none` on the field wrapper `.caomei-select__field` or any ancestor (setting it on the inner trigger `.caomei-select` has no effect). The clear button width is controlled by `--caomei-select-clear-width` (default `1.25rem`, also set on the field wrapper or an ancestor).
 >
-> Where `class` and `style` land: the component uses `inheritAttrs: false` and binds `$attrs` (including `class` / `style`) to the **trigger** `.caomei-field.caomei-select`, **not** to the field wrapper `.caomei-select__field` — custom classes and inline styles therefore apply to the trigger. To affect the field wrapper (e.g. the width cap), set the relevant CSS variable on `.caomei-select__field` or any ancestor (CSS variables only inherit downwards, so setting one on the trigger never reaches its ancestor wrapper).
+> Where `class` and `style` land: the component uses `inheritAttrs: false`; `class` / `style` land on the **field wrapper** `.caomei-select__field` (the width-limiting element), while the `id` prop and the other `data-*` / `aria-*` fall-through attributes land on the trigger `.caomei-field.caomei-select`. Custom classes therefore reach the field wrapper; to override `max-width`, use a token (`style="--caomei-select-max-width: none"` or an ancestor variable), because a single class loses to the component's scoped rule on specificity. Previously `class` / `style` landed on the trigger and this version moves them to the field wrapper; if a consumer used component classes to style the trigger (border / background / padding), switch to an ancestor `:deep(.caomei-select)` or the existing tokens.
 >
 > Scroll: the page scroll is not locked when expanded by default (`bodyLock` defaults to `false`) to avoid layout jumps from the disappearing scrollbar; on mobile the background may therefore scroll — pass `body-lock` to lock it.
 
@@ -126,7 +126,7 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 | `option-label` / `option-value` | `optionLabel` / `optionValue` (field name or accessor function; `a.b` dotted paths supported; options whose resolved value is not a `string` / `number` are not rendered) |
 | `optionDisabled` | The `disabled` field on the option object |
 | `showClear` | `showClear` (clears the model to `null` and returns focus to the trigger) |
-| `fluid` | Drop it: a `20rem` cap applies by default; set `--caomei-select-max-width` to `none` for true full width |
+| `fluid` | Drop it: a `20rem` cap applies by default; set `--caomei-select-max-width` to `none` for true full width (the component's inline `style` lands on the field wrapper) |
 | `inputId` | `id`; `aria-label` → `label` |
 | `size` (`small` / `large`) | `size` (`sm` / `lg`) |
 | — | The `#option` slot (receiving the raw option object and its selected state) is new here |

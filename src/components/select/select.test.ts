@@ -91,13 +91,46 @@ describe('CaomeiSelect', () => {
         expect(trigger.attributes('data-test')).toBe('select')
     })
 
-    it('合并透传的 class', () => {
+    it('class 落在字段外层，不落触发器', () => {
         const wrapper = mount(CaomeiSelect, {
             props: { options },
             attrs: { class: 'custom-select' },
         })
 
-        expect(wrapper.get('.caomei-select').classes()).toContain('custom-select')
+        expect(wrapper.get('.caomei-select__field').classes()).toContain('custom-select')
+        expect(wrapper.get('.caomei-select').classes()).not.toContain('custom-select')
+    })
+
+    it('内联变量落在限宽元素（字段外层）', () => {
+        const wrapper = mount(CaomeiSelect, {
+            props: { options },
+            attrs: { style: '--caomei-select-max-width: 100%' },
+        })
+
+        expect(wrapper.get('.caomei-select__field').attributes('style')).toContain(
+            '--caomei-select-max-width: 100%',
+        )
+        expect(wrapper.get('.caomei-select').attributes('style')).toBeUndefined()
+    })
+
+    it('class / style 与 data-* / id 分流互不吞并', () => {
+        const wrapper = mount(CaomeiSelect, {
+            props: { options, id: 'fruit-select' },
+            attrs: {
+                class: 'custom-select',
+                style: '--caomei-select-max-width: none',
+                'data-test': 'select',
+            },
+        })
+
+        const field = wrapper.get('.caomei-select__field')
+        const trigger = wrapper.get('.caomei-select')
+        expect(field.classes()).toContain('custom-select')
+        expect(field.attributes('style')).toContain('--caomei-select-max-width: none')
+        expect(trigger.attributes('id')).toBe('fruit-select')
+        expect(trigger.attributes('data-test')).toBe('select')
+        expect(trigger.classes()).not.toContain('custom-select')
+        expect(trigger.attributes('style')).toBeUndefined()
     })
 
     it('options 为空时不渲染任何选项且不报错', () => {

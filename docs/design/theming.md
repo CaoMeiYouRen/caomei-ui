@@ -137,7 +137,7 @@
 - `DatePicker`：日期 `12rem`、含时间 `15rem`、区间 `18rem`、月 / 年粒度 `13rem`（`--caomei-date-picker-max-width` 覆盖）；
 - `TimePicker`：含秒 `11.5rem`、只到分钟 `8.5rem`、12 小时制再加 `3.75rem`（`--caomei-time-picker-max-width` 覆盖）。
 
-需要与其它表单控件对齐或撑满所在列时，把对应 token 覆盖为 `100%` / `none`：`Select` 的上限由字段外层 `.caomei-select__field` 承载，需覆盖在该元素或其祖先上；`MultiSelect` / `AutoComplete` / `DatePicker` / `TimePicker` 直接读取组件内字段的 token，覆盖在组件元素或其祖先上即可。
+需要与其它表单控件对齐或撑满所在列时，把对应 token 覆盖为 `100%` / `none`：`Select` 的上限由字段外层 `.caomei-select__field` 承载，`class` / `style` 也落在该元素；覆盖上限请用 token（内联变量或祖先），不要用单类选择器。`MultiSelect` / `AutoComplete` / `DatePicker` / `TimePicker` 直接读取组件内字段的 token，覆盖在组件元素或其祖先上即可。
 
 ```css
 .caomei-select__field {
@@ -149,7 +149,7 @@
 }
 ```
 
-> `Select` 的宽度上限由字段外层 `.caomei-select__field` 承载（其内为触发器与清除按钮两个兄弟节点），直接写在 `.caomei-select`（触发器）上不会生效。上述 scoped 规则都以「组件类 + scope 属性」声明 `max-width`，故用单类选择器覆盖 `max-width` 属性会因特异性不足而失效，请改用 token。
+> `Select` 的宽度上限由字段外层 `.caomei-select__field` 承载（其内为触发器与清除按钮两个兄弟节点），`class` / `style` 也落在该元素，因此内联 `--caomei-select-max-width` 可直接写在组件上；直接写在内层触发器 `.caomei-select` 上不会生效。上述 scoped 规则都以「组件类 + scope 属性」声明 `max-width`，故用单类选择器覆盖 `max-width` 属性会因特异性不足而失效，请改用 token。
 
 文本类控件（`Input` / `Textarea`）默认不设上限，如需限制宽度，在使用层通过容器或 `max-width` 控制即可。
 

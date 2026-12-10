@@ -329,8 +329,8 @@ function onUpdate(value: unknown): void {
 }
 
 .caomei-color-picker__input:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-color-picker__swatches {
@@ -352,13 +352,13 @@ function onUpdate(value: unknown): void {
 .caomei-color-picker__swatch[aria-checked='true'] {
     border-color: var(--caomei-color-primary);
     box-shadow: inset 0 0 0 1px var(--caomei-color-bg);
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-color-picker__swatch:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 1px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 
 .caomei-color-picker__swatch:disabled {

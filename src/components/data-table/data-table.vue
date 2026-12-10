@@ -1619,8 +1619,8 @@ function setPageSize(rows: number): void {
   焦点环只在键盘聚焦时出现，静态视觉与鼠标交互不受影响。
 */
 .caomei-data-table:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-data-table__table {
@@ -1687,8 +1687,8 @@ function setPageSize(rows: number): void {
 }
 
 .caomei-data-table__sort:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-data-table__sort-icon {
@@ -1795,8 +1795,8 @@ function setPageSize(rows: number): void {
 }
 
 .caomei-data-table__row-group-toggle:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 /* 行展开列的切换按钮：与分组切换按钮同形 */
@@ -1813,8 +1813,8 @@ function setPageSize(rows: number): void {
 }
 
 .caomei-data-table__row-expander:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 /* 展开区：横跨全部数据列（含展开列与选择列），不参与冻结列吸边 */

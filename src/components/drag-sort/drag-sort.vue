@@ -303,8 +303,8 @@ const items = computed(() => values.value)
 }
 
 .caomei-drag-sort__item:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 /* 内核在拖拽中写入的默认类（可通过组件覆盖 token 调整观感） */

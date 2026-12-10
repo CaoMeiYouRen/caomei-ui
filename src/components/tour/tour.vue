@@ -623,8 +623,8 @@ onBeforeUnmount(() => {
 }
 
 .caomei-tour__card:focus-visible {
-    outline: 2px solid var(--caomei-color-primary);
-    outline-offset: 2px;
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-tour__title {

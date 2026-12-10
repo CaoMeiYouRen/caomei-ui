@@ -193,7 +193,7 @@ function handleCommit(values: number[]): void {
 }
 
 .caomei-slider__thumb:focus-visible {
-    outline: 2px solid var(--caomei-slider-focus, var(--caomei-color-primary));
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-slider-focus, var(--caomei-focus-ring-color));
     outline-offset: 2px;
 }
 

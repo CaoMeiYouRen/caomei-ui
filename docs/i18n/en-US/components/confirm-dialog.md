@@ -111,12 +111,15 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-confirm-dialog-width` | `400px` | Dialog maximum width (`100vw - 2 * space-4` on narrow screens) |
+| `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | Content / overlay level; written by the request-level `zIndex` (or the provider's `zIndex`) and falls back to the fixed tiers when omitted |
 
 ```css
 .caomei-confirm-dialog__content {
     --caomei-confirm-dialog-width: 480px;
 }
 ```
+
+When a confirmation opens inside another dialog, lift it with the request-level `zIndex` (integer; the provider's `zIndex` acts as the default): the content takes that value and the overlay takes `zIndex - 1`, e.g. keep the parent at the default 1001 and pass `1300` to the confirmation. When omitted the fixed tiers apply and the consumer manages nesting explicitly.
 
 ## Migration from PrimeVue
 

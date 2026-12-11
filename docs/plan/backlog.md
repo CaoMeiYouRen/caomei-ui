@@ -15,6 +15,7 @@
 | Form / FormItem 视觉节奏 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V6 | 标签 / 帮助 / 错误行的间距与行高节奏统一；`caomei-auth` 有 7 处 FormItem 覆盖。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
 | 浮层视觉 token 化 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V7 | 统一 `--caomei-shadow-*` 与圆角使用，消除逐组件硬编码。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
 | 组件表面一致性（Button / Select / Input） | [Phase 61 归档批次](../design/governance/2026-12-10-phase61-archive.md) | hover / active / disabled 表面、圆角、高度、内边距与图标间距按同一套 token 收敛；汇总下游高频覆盖点的「可覆盖钩子」清单。**顺延自 Phase 61 M2-3**（登记预授权口径），验收口径沿用 [Phase 61 登记批次](../design/governance/2026-12-10-phase61-registration.md) §2 M2-3；改后需重冻结视觉基线并复跑对比度装置 | 4 | 3 | 延后 |
+| 模态层级栈（实例基数 + 浮层派生） | [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)；2026-12-12 momei 并列弹窗错序反馈 | 默认固定档位（overlay 1000 / modal 1001）下，并列弹窗的层叠退化为 Portal 挂载顺序，后打开者可能落到先打开者下方；实例级 `zIndex`（方案 B，2026-12-12 已交付）提供显式抬升，但需使用方自管顺序且遮罩不会自动压暗父层。完整方案 B2 = 模态基数 + 8 个锚定浮层派生 + Toast / Image 口径，估 24–26 文件。**触发条件 = 方案 B 无法覆盖（嵌套深度 ≥2、需自动压暗父层，或下游不愿自管顺序）** | 4 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 

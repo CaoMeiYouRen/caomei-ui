@@ -53,6 +53,8 @@
 - 模态抽屉由 primitives 负责焦点陷阱与滚动锁。
 
 > **已知取舍（嵌套浮层）**：抽屉内再打开一层 Dialog / Drawer / ConfirmDialog 时，子层遮罩（1000）在父层内容（1001）之下，父层内容不会被压暗，但已被拦截、**不可交互**；父层已打开的浮层面板（1050）会高于子层内容（1001）且保持可见，但它随 `body` 的 modal 锁一并 `pointer-events: none`——**可见但不可点**，点击该区域会先关闭子层、再落到随后暴露的面板选项。关闭顺序、焦点隔离与滚动锁仍按「只关最上层」工作。评估与若实现的方案见 [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)。
+>
+> 需要让后打开的浮层**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配。两层也可分别经 `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` 覆盖。
 
 ## 移动端适配
 
@@ -74,7 +76,7 @@
 | `modal` | `modal`（本库 `modal="true"` 同时锁定页面滚动，比 PrimeVue 更严格） |
 | 经 `style` 传宽度 | `size`（本库新增 `sm` / `md` / `lg` ＝ 320 / 420 / 560px，按视口收敛） |
 
-**未实现 / 未暴露**：`position="full"`；`show` / `before-hide` / `hide` / `after-show` / `after-hide` 事件；`#closebutton` / `#closeicon` / `#container` 插槽；`base-z-index` / `auto-z-index` / `close-button-props` / `close-icon`；层级固定为遮罩 1000 / 面板 1001、关闭按钮形态固定；`position="full"` 与生命周期事件 / 容器插槽均**零下游用量**（完整口径见[设计规范 §7](../design/design-spec.md)）。
+**未实现 / 未暴露**：`position="full"`；`show` / `before-hide` / `hide` / `after-show` / `after-hide` 事件；`#closebutton` / `#closeicon` / `#container` 插槽；`base-z-index` / `auto-z-index` / `close-button-props` / `close-icon`；默认层级为遮罩 1000 / 面板 1001（可用实例级 `zIndex` 显式抬升）、关闭按钮形态固定；`position="full"` 与生命周期事件 / 容器插槽均**零下游用量**（完整口径见[设计规范 §7](../design/design-spec.md)）。
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 

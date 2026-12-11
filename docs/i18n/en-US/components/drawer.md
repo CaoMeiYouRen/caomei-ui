@@ -53,6 +53,8 @@ The `#header` slot replaces the content of the title area while the close button
 - Modal drawers get focus trapping and scroll locking from the primitives.
 
 > **Known trade-off (nested overlays)**: opening another Dialog / Drawer / ConfirmDialog inside a drawer puts the child overlay (1000) below the parent content (1001), so the parent content is not dimmed although it is blocked and cannot be interacted with; a floating panel already open in the parent (1050) sits above the child content (1001) and stays visible, but inherits the modal lock's `pointer-events: none` — **visible but not clickable**; clicking that area first closes the child as an outside click and then falls through to the revealed option. Closing order, focus isolation and scroll locking still follow "close only the topmost layer". See [nested overlay layering evaluation](/design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering) for the evaluation and the implementation sketch.
+>
+> To place a layer opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order. The two layers can also be overridden separately via `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index`.
 
 ## Mobile
 
@@ -74,7 +76,7 @@ The `#header` slot replaces the content of the title area while the close button
 | `modal` | `modal` (here `modal="true"` also locks page scroll — stricter than PrimeVue) |
 | width via `style` | `size` (new here: `sm` / `md` / `lg` = 320 / 420 / 560px, converging on narrow viewports) |
 
-**Not implemented / not exposed**: `position="full"`; the `show` / `before-hide` / `hide` / `after-show` / `after-hide` events; the `#closebutton` / `#closeicon` / `#container` slots; `base-z-index` / `auto-z-index` / `close-button-props` / `close-icon`; the overlay/panel layering is fixed at 1000 / 1001 and the close button form is fixed; `position="full"`, the lifecycle events and the container slots all have **no downstream usage** (see [Design spec §7](/design/design-spec) for the full list).
+**Not implemented / not exposed**: `position="full"`; the `show` / `before-hide` / `hide` / `after-show` / `after-hide` events; the `#closebutton` / `#closeicon` / `#container` slots; `base-z-index` / `auto-z-index` / `close-button-props` / `close-icon`; the default layering is overlay 1000 / panel 1001 (lift it explicitly with the instance-level `zIndex`) and the close button form is fixed; `position="full"`, the lifecycle events and the container slots all have **no downstream usage** (see [Design spec §7](/design/design-spec) for the full list).
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 

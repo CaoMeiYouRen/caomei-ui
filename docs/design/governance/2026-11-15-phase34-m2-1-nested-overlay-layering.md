@@ -93,3 +93,9 @@
 ## 8. 复查基线
 
 本记录 §1 ~ §6；[遮罩类组件协作问题调研](./2026-11-14-overlay-collaboration-research.md) §4.1；`src/styles/theme.css` 的 `--caomei-z-*`；`scripts/governance/check-overlay-z-index.mjs` 的 T1 ~ T10；`test/e2e/overlay-stacking.e2e.ts` / `overlay-collaboration.e2e.ts`；`test/visual/components.visual.ts` 的浮层轴面。
+
+## 9. 后续（2026-12-12）
+
+- **触发条件 2 命中**：momei `components/admin/posts/post-distribution-button.vue` 的「预览」弹窗声明在「第三方分发管理」之前，从后者打开时同档位（1001）+ Portal 顺序使其落到父层下方（用户反馈截图 + `.temp` 探针复现：DOM 顺序恒为 `[预览, 分发]`，与打开顺序无关）。
+- **用户授权落地方案 B**：Dialog / Drawer / ConfirmDialog 新增实例级 `zIndex`（整数；内容取该值、遮罩取 `zIndex - 1`，经 `--caomei-<comp>-z-index` / `--caomei-<comp>-overlay-z-index` 内联写入），默认行为不变；`overlay-collaboration` 的 Drawer → Dialog 用例锁定 `1003 / 1002`。
+- **方案 C（B2 完整层级栈）** 进入 [Backlog §1.1](../../plan/backlog.md)，等待后续研判；触发条件补「方案 B 无法覆盖」。

@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-11-weekly-audit.md](./2026-12-11-weekly-audit.md)：**周审计（UI standard + 安全专项）**。覆盖焦点环 token 迁移、`PageHeader` / `NotificationPanel` / `LanguageSwitcher`、`Image` 预览、`Drawer` / `Toolbar` / `Paginator` / `NoticeBar` 定向面；结论 Pass（standard 范围），安全告警 0 与依赖审计未见已知漏洞；`deep` 全矩阵、全量视觉基线、真机与下游回归列为未覆盖边界，2 条供应链 / 脚本建议转 follow-up。
 - [2026-12-05-global-skill-dedup.md](./2026-12-05-global-skill-dedup.md)：**全局技能去重（#114 采纳）**。删除本地 `security-guardian` / `ui-validator`，改用用户级全局技能；项目差异迁入 `.ai/overrides/skills/`，并同步 agent 引用、AI 资产治理、外部技能登记与 `check:global-skills` / `setup:ai` / CI 非阻断检查。
 - [2026-12-05-audit-policy-adoption.md](./2026-12-05-audit-policy-adoption.md)：**审计策略落地（#113 部分采纳）**。接受 `important` + `public-web`、安全每周、UI 每周 + 发版；周 / 月调度走 OpenChamber 定时任务，GitHub Actions 只跑确定性脚本；新增 `pnpm check:audit-gate` 接入 CI 与手动发布，存在未 `verified` 的发布阻断项或发版前 UI 审计非 `Pass` 时阻断 release。
 - [2026-12-05-phase54-archive.md](./2026-12-05-phase54-archive.md)：**Phase 54 归档批次（宽屏与文档体验、对比度方案、跨内核与移动取复证）**。8 条主线 / 18 条原子条目全部交付、本阶段不发布；master `0ee5a9b3` 的 Test（含 Cross-browser）/ Deploy / Security / TODO / CodeQL 全 success；Phase 54 入窗、Phase 49 迁入深度归档，主窗口 Phase 50 ~ 54（421 行）；长期任务第 58 轮门槛复核（待执行 0 项）。

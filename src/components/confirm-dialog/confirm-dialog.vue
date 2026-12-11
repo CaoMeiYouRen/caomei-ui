@@ -10,6 +10,7 @@ import {
     AlertDialogTitle,
 } from 'reka-ui'
 import { computed, nextTick, onUnmounted, type Component } from 'vue'
+import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
 import {
     createConfirmStore,
     provideConfirmStore,
@@ -54,6 +55,13 @@ const iconClass = computed(() =>
 const icon = computed<Component>(() =>
     request.value?.icon ?? (request.value?.tone === 'danger' ? icons.value.warning : icons.value.info),
 )
+
+// 实例级层级：单次请求优先，其次 Provider 默认；未设置时两层都不写内联属性，回退固定档位
+const zIndex = computed(() => request.value?.zIndex ?? props.zIndex)
+const zIndexStyles = computed(() => resolveModalZIndexStyles(zIndex.value, {
+    content: '--caomei-confirm-dialog-z-index',
+    overlay: '--caomei-confirm-dialog-overlay-z-index',
+}))
 
 /*
   AlertDialogAction / AlertDialogCancel 的内建关闭会先于按钮自身 click 监听触发。
@@ -110,10 +118,14 @@ onUnmounted(() => {
     <slot />
     <AlertDialogRoot :open="open" @update:open="onOpenChange">
         <AlertDialogPortal>
-            <AlertDialogOverlay class="caomei-confirm-dialog__overlay" />
+            <AlertDialogOverlay
+                class="caomei-confirm-dialog__overlay"
+                :style="zIndexStyles.overlay"
+            />
             <AlertDialogContent
                 v-bind="$attrs"
                 class="caomei-confirm-dialog__content"
+                :style="zIndexStyles.content"
                 aria-modal="true"
             >
                 <div class="caomei-confirm-dialog__header">
@@ -152,11 +164,12 @@ onUnmounted(() => {
 
 <style scoped>
 /*
-  `--caomei-confirm-dialog-width` 只作为覆盖钩子（消费处带默认回退值），基类不预声明默认值。
+  `--caomei-confirm-dialog-width` / `--caomei-confirm-dialog-z-index` /
+  `--caomei-confirm-dialog-overlay-z-index` 只作为覆盖钩子（消费处带默认回退值），基类不预声明默认值。
 */
 .caomei-confirm-dialog__overlay {
     position: fixed;
-    z-index: var(--caomei-z-overlay);
+    z-index: var(--caomei-confirm-dialog-overlay-z-index, var(--caomei-z-overlay));
     inset: 0;
     background: var(--caomei-color-mask);
 }
@@ -165,7 +178,7 @@ onUnmounted(() => {
     position: fixed;
     top: 50%;
     left: 50%;
-    z-index: var(--caomei-z-modal);
+    z-index: var(--caomei-confirm-dialog-z-index, var(--caomei-z-modal));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

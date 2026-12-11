@@ -10,6 +10,7 @@ import {
     DialogTrigger,
 } from 'reka-ui'
 import { computed, onMounted } from 'vue'
+import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
@@ -54,6 +55,12 @@ const panelClass = computed(() => [
     `caomei-drawer__content--${props.size}`,
 ])
 
+// 实例级层级：内容取 `zIndex`、遮罩取 `zIndex - 1`；未设置时两层都不写内联属性，回退固定档位
+const zIndexStyles = computed(() => resolveModalZIndexStyles(props.zIndex, {
+    content: '--caomei-drawer-z-index',
+    overlay: '--caomei-drawer-overlay-z-index',
+}))
+
 function onPointerDownOutside(event: Event): void {
     if (!props.closeOnOverlay) {
         event.preventDefault()
@@ -73,11 +80,16 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
             <slot name="trigger" />
         </DialogTrigger>
         <DialogPortal>
-            <DialogOverlay v-if="modal" class="caomei-drawer__overlay" />
+            <DialogOverlay
+                v-if="modal"
+                class="caomei-drawer__overlay"
+                :style="zIndexStyles.overlay"
+            />
             <DialogContent
                 v-bind="$attrs"
                 class="caomei-drawer__content"
                 :class="panelClass"
+                :style="zIndexStyles.content"
                 :data-position="position"
                 :aria-modal="modal ? 'true' : undefined"
                 @escape-key-down="onEscapeKeyDown"
@@ -125,18 +137,19 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
 <style scoped>
 /*
   `--caomei-drawer-*` 只作为覆盖钩子（消费处带默认回退值），基类不预声明默认值；
-  档位选择器用 :where() 归零特异性，只声明 CSS 变量。
+  `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` 由实例级 `zIndex` 写入，
+  未设置时回退固定档位；档位选择器用 :where() 归零特异性，只声明 CSS 变量。
 */
 .caomei-drawer__overlay {
     position: fixed;
-    z-index: var(--caomei-z-overlay);
+    z-index: var(--caomei-drawer-overlay-z-index, var(--caomei-z-overlay));
     inset: 0;
     background: var(--caomei-color-mask);
 }
 
 .caomei-drawer__content {
     position: fixed;
-    z-index: var(--caomei-z-modal);
+    z-index: var(--caomei-drawer-z-index, var(--caomei-z-modal));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

@@ -414,4 +414,46 @@ describe('CaomeiDrawer 关闭按钮内建提示', () => {
 
         expect(await openTooltip(document.querySelector('.caomei-drawer__close') as HTMLElement)).toBe('关闭抽屉')
     })
+
+    it('传 zIndex 时写入内容与遮罩的内联层级变量（遮罩取 zIndex - 1）', async () => {
+        mountTracked(CaomeiDrawer, {
+            props: { open: true, zIndex: 1200 },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-drawer__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-drawer__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-drawer-z-index')).toBe('1200')
+        expect(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index')).toBe('1199')
+    })
+
+    it('未传 zIndex 时不写内联层级变量，回退固定档位', async () => {
+        mountTracked(CaomeiDrawer, {
+            props: { open: true },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-drawer__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-drawer__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-drawer-z-index')).toBe('')
+        expect(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index')).toBe('')
+    })
+
+    it('zIndex 变化时同步更新两层变量', async () => {
+        const wrapper = mountTracked(CaomeiDrawer, {
+            props: { open: true, zIndex: 1200 },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        await wrapper.setProps({ zIndex: 1300 })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-drawer__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-drawer__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-drawer-z-index')).toBe('1300')
+        expect(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index')).toBe('1299')
+    })
 })

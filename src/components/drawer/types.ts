@@ -53,4 +53,14 @@ export interface DrawerProps {
      * @en Whether the drawer is modal (modal locks page scroll and blocks background interaction); defaults to true
      */
     modal?: boolean
+    /**
+     * 实例级层级（内容层，须为整数）：设置后内容取该值、遮罩取 `zIndex - 1`。用于在抽屉 / 弹窗内再开一层时
+     * 把上层显式抬到父层之上（父层 1001 → 上层 1003）；未设置时沿用固定档位（遮罩 1000 / 内容 1001），
+     * 同层顺序由 Portal 的 DOM 顺序决定，不保证与打开顺序一致。
+     * @en Instance stacking level (content layer, integer): the content takes this value and the overlay takes
+     * `zIndex - 1`. Use it to lift a layer opened from within a drawer / dialog above its parent (parent 1001 → child 1003);
+     * when omitted the fixed tiers apply (overlay 1000 / content 1001) and same-level order follows the portal's
+     * DOM order, which does not guarantee open order.
+     */
+    zIndex?: number
 }

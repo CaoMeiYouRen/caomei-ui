@@ -9,7 +9,8 @@ import { CaomeiButton, CaomeiDialog, CaomeiDrawer, useConfirm } from '@/index'
  * ① 详情 Dialog → 二次确认（AlertDialog）；
  * ② 抽屉 → 对话框。
  * 断言口径以嵌套遮罩层级评估的记录结论为准（`docs/design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md`）：
- * **固定档位**（overlay 1000 / content 1001 / 面板 1050 / 提示 1060），断言不得假定 z-index 逐层递增。
+ * **默认固定档位**（overlay 1000 / content 1001 / 面板 1050 / 提示 1060），断言不得假定 z-index 逐层递增；
+ * 抽屉内对话框显式传 `zIndex`，用于验证实例级层级的内联换算（内容 `1003` / 遮罩 `1002`）。
  */
 const confirm = useConfirm()
 const detailOpen = ref(false)
@@ -76,6 +77,7 @@ async function askConfirm(): Promise<void> {
                 v-model:open="drawerDialogOpen"
                 title="抽屉内对话框"
                 description="抽屉之上的第二层。"
+                :z-index="1003"
             >
                 <p>抽屉内对话框内容</p>
             </CaomeiDialog>

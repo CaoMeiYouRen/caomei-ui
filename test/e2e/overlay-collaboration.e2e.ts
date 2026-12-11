@@ -647,6 +647,21 @@ test.describe('嵌套（C6）', () => {
         await expect(inner, '抽屉内对话框应叠加在抽屉之上').toBeVisible()
         expect(await hitTestInside(page, DIALOG_CONTENT), '抽屉内对话框中心必须命中自身').toBe(true)
 
+        // 实例级 zIndex：内容取 1003、遮罩取 1002（高于父层抽屉内容 1001，父层因此被压暗），
+        // 未传 zIndex 的父层沿用固定档位 1001（证明不是把默认档位整体抬高）。
+        expect(
+            await inner.evaluate((element) => getComputedStyle(element).zIndex),
+            'zIndex 应落到内容层',
+        ).toBe('1003')
+        expect(
+            await page.locator('.caomei-dialog__overlay').evaluate((element) => getComputedStyle(element).zIndex),
+            '遮罩应取 zIndex - 1 并高于父层内容',
+        ).toBe('1002')
+        expect(
+            await drawer.evaluate((element) => getComputedStyle(element).zIndex),
+            '未传 zIndex 的父层沿用固定档位',
+        ).toBe('1001')
+
         await page.keyboard.press('Escape')
         await expect(inner, 'Esc 应只关闭上层对话框').toHaveCount(0)
         await expect(drawer, 'Esc 不得关闭下层抽屉').toBeVisible()

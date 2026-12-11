@@ -355,4 +355,33 @@ describe('CaomeiConfirmDialog', () => {
 
         await expect(second).resolves.toBe(true)
     })
+
+    it('请求级 zIndex 写入内容与遮罩的内联层级变量（遮罩取 zIndex - 1）', async () => {
+        await mountHost()
+
+        void api?.open({ title: '嵌套确认', zIndex: 1300 })
+        await flushPromises()
+
+        const content = document.querySelector('.caomei-confirm-dialog__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-confirm-dialog__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-confirm-dialog-z-index')).toBe('1300')
+        expect(overlay.style.getPropertyValue('--caomei-confirm-dialog-overlay-z-index')).toBe('1299')
+    })
+
+    it('Provider 的 zIndex 作为默认值，请求级优先覆盖', async () => {
+        await mountHost({ zIndex: 1200 })
+
+        void api?.open({ title: '默认层级' })
+        await flushPromises()
+        const providerContent = document.querySelector('.caomei-confirm-dialog__content') as HTMLElement
+        expect(providerContent.style.getPropertyValue('--caomei-confirm-dialog-z-index')).toBe('1200')
+
+        api?.cancel()
+        await flushPromises()
+
+        void api?.open({ title: '覆盖层级', zIndex: 1400 })
+        await flushPromises()
+        const requestContent = document.querySelector('.caomei-confirm-dialog__content') as HTMLElement
+        expect(requestContent.style.getPropertyValue('--caomei-confirm-dialog-z-index')).toBe('1400')
+    })
 })

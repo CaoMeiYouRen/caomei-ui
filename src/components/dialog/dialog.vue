@@ -10,6 +10,7 @@ import {
     DialogTrigger,
 } from 'reka-ui'
 import { computed, watch } from 'vue'
+import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
@@ -60,6 +61,12 @@ const accessibleTitle = computed(() => props.title || locale.value.dialog.label)
 
 const contentClass = computed(() => `caomei-dialog__content--${props.size}`)
 
+// 实例级层级：内容取 `zIndex`、遮罩取 `zIndex - 1`；未设置时两层都不写内联属性，回退固定档位
+const zIndexStyles = computed(() => resolveModalZIndexStyles(props.zIndex, {
+    content: '--caomei-dialog-z-index',
+    overlay: '--caomei-dialog-overlay-z-index',
+}))
+
 // 断点以媒体查询承载（非 JS 视口分支）；实例选择器把规则限定在本对话框面板上。
 // 该规则与 scoped 基线特异性同为 (0,2,0)，依赖「面板内样式晚于 head 内 scoped 样式」的源序取胜，
 // 故不使用 `!important` 也仍能让使用方以更高特异性覆盖；改动 Portal 目标或样式位置时须复核。
@@ -94,10 +101,15 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
             <slot name="trigger" />
         </DialogTrigger>
         <DialogPortal>
-            <DialogOverlay v-if="modal" class="caomei-dialog__overlay" />
+            <DialogOverlay
+                v-if="modal"
+                class="caomei-dialog__overlay"
+                :style="zIndexStyles.overlay"
+            />
             <DialogContent
                 v-bind="$attrs"
                 class="caomei-dialog__content"
+                :style="zIndexStyles.content"
                 :class="contentClass"
                 :data-caomei-dialog-breakpoint="breakpointEntries.length ? breakpointId : undefined"
                 :aria-modal="modal ? 'true' : undefined"
@@ -160,12 +172,13 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
 
 <style scoped>
 /*
-  `--caomei-dialog-width` 只作为覆盖钩子（消费处带默认回退值），基类不预声明默认值；
+  `--caomei-dialog-width` / `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index`
+  只作为覆盖钩子（消费处带默认回退值），基类不预声明默认值；
   档位选择器用 :where() 归零特异性，只声明 CSS 变量。
 */
 .caomei-dialog__overlay {
     position: fixed;
-    z-index: var(--caomei-z-overlay);
+    z-index: var(--caomei-dialog-overlay-z-index, var(--caomei-z-overlay));
     inset: 0;
     background: var(--caomei-color-mask);
 }
@@ -174,7 +187,7 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
     position: fixed;
     top: 50%;
     left: 50%;
-    z-index: var(--caomei-z-modal);
+    z-index: var(--caomei-dialog-z-index, var(--caomei-z-modal));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

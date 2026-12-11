@@ -439,4 +439,49 @@ describe('CaomeiDialog 关闭按钮内建提示', () => {
 
         expect(await openTooltip(document.querySelector('.caomei-dialog__close') as HTMLElement)).toBe('关闭对话框')
     })
+
+    it('传 zIndex 时写入内容与遮罩的内联层级变量（遮罩取 zIndex - 1）', async () => {
+        mountTracked(CaomeiDialog, {
+            props: { open: true, zIndex: 1200 },
+            attrs: { style: { width: '600px' } },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-dialog__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-dialog__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-dialog-z-index')).toBe('1200')
+        expect(overlay.style.getPropertyValue('--caomei-dialog-overlay-z-index')).toBe('1199')
+        // 消费方的 style 不得被层级内联样式覆盖（attrs 与组件 style 合并而非替换）
+        expect(content.style.width).toBe('600px')
+    })
+
+    it('未传 zIndex 时不写内联层级变量，回退固定档位', async () => {
+        mountTracked(CaomeiDialog, {
+            props: { open: true },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-dialog__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-dialog__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-dialog-z-index')).toBe('')
+        expect(overlay.style.getPropertyValue('--caomei-dialog-overlay-z-index')).toBe('')
+    })
+
+    it('zIndex 变化时同步更新两层变量', async () => {
+        const wrapper = mountTracked(CaomeiDialog, {
+            props: { open: true, zIndex: 1200 },
+            slots: { default: '正文' },
+        })
+        await nextTick()
+
+        await wrapper.setProps({ zIndex: 1300 })
+        await nextTick()
+
+        const content = document.querySelector('.caomei-dialog__content') as HTMLElement
+        const overlay = document.querySelector('.caomei-dialog__overlay') as HTMLElement
+        expect(content.style.getPropertyValue('--caomei-dialog-z-index')).toBe('1300')
+        expect(overlay.style.getPropertyValue('--caomei-dialog-overlay-z-index')).toBe('1299')
+    })
 })

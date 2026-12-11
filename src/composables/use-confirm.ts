@@ -27,6 +27,11 @@ export interface ConfirmOptions {
     cancelLabel?: string
     /** 语气，决定确认按钮的强调色，默认 neutral */
     tone?: ConfirmTone
+    /**
+     * 本次请求的实例级层级（内容层，须为整数）：内容取该值、遮罩取 `zIndex - 1`，优先于 Provider 的 `zIndex`。
+     * 用于在弹窗内再开一层确认框时把上层显式抬到父层之上；未设置时沿用固定档位（遮罩 1000 / 内容 1001）。
+     */
+    zIndex?: number
 }
 
 /** 已入队的确认请求（单次仅一个，携带自增 id 以隔离过期回调） */

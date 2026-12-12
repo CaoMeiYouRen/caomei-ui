@@ -24,7 +24,7 @@
 | :--- | :--- | :--- |
 | YAML 解析 | jobs = regression / security / e2e / e2e-visual | PyYAML |
 | 分片覆盖 | mobile 568 / tablet 522 / desktop 545 = **1635** | `playwright test <group> --list` |
-| mobile 组 responsive 实跑 | **86 passed / 6 skipped / 3.5m**（2 workers） | 本地 Playwright |
+| mobile 组 responsive 实跑 | `PLAYWRIGHT_WORKERS=2 pnpm exec playwright test test/e2e/responsive.e2e.ts --project=mobile --project=mobile-320 --project=mobile-360 --project=mobile-414` → **86 passed / 6 skipped / 3.5m** | 本地 Playwright |
 | 串行基线 | E2E job 66m18s / `Run E2E tests` 59m52s | 2026-12-11 run `48779932363` |
 | 2 workers 基线 | E2E job 43m01s / `Run E2E tests` 36m54s | 2026-12-12 run `48933199915` |
 | 新分片 run | `48938895590` success；总 **19m16s**；mobile 13m18s / tablet 11m13s / desktop 18m45s；visual 5m14s | Actions |

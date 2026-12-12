@@ -14,19 +14,19 @@
 | M1-4 发布后校验与版本句 | `release:manual verify` 通过（dist-tag / shasum / exports）；README / roadmap / CHANGELOG 同步 | [M1 记录](./2026-12-12-phase62-m1-release.md) |
 | M1-5 下游三仓只读复验 | `caomei-auth` / `dependfix` success；`momei` typecheck / build / 关键流 success，视觉 4 张基线待下游重采 | run `48938208262` |
 | M2-1 下游反馈核实与回写 | Backlog §1.8 补记 Select / Avatar / 1.7.0 视觉结果；N1 / N2 已登记 §1.1，N3 留 §1.5 配方 | `a1661908` |
-| M3-1 Button 表面一致性 | 状态覆盖钩子 + 默认派生值不变；E2E 7 passed、单测 69、capture 0 差异 | `747e8c4b` |
-| M3-2 Select 表面一致性 | 触发器表面钩子 + hover / active 默认轻混合；E2E 20 passed、单测 78、capture 0 差异 | `cc370bed` |
-| M3-3 Input 表面一致性 | 字段表面钩子 + hover / active；E2E 3 passed、单测 96、capture 0 差异 | `edd3a27e` |
-| M3-4 视觉基线复核 | capture 408 项 0 差异、test:visual 61 passed；无需重冻结 | [M3 记录](./2026-12-12-phase62-m3-visual-baseline.md) |
-| M4-1 / M4-2 DataTable 视觉外观 | 表头 / 行分隔 / 斑马纹 / 密度 / 分页对齐 token 覆盖面锁定；定向 E2E 1 passed、capture 0 差异 | `30fba884` |
-| M5-1 / M5-2 浮层视觉 token | 6 个浮层组件级 shadow / radius hook + 契约测试；capture 408 项 0 差异、test:visual 61 passed | `131219fb` / `7a748db6` |
+| M3-1 Button 表面一致性 | 状态覆盖钩子 + 默认派生值不变；`pnpm exec playwright test test/e2e/button-states.e2e.ts` 7 passed；`pnpm exec vitest run src/components/button` 69 passed；`pnpm capture:styles` 0 差异 | `747e8c4b` |
+| M3-2 Select 表面一致性 | 触发器表面钩子 + hover / active 默认轻混合；`pnpm exec playwright test test/e2e/select-open-inert.e2e.ts` 20 passed；`pnpm exec vitest run src/components/select` 78 passed；`pnpm capture:styles` 0 差异 | `cc370bed` |
+| M3-3 Input 表面一致性 | 字段表面钩子 + hover / active；`pnpm exec playwright test test/e2e/field-overflow.e2e.ts -g "Input 表面覆盖钩子"` 3 passed；`pnpm exec vitest run src/components/input` 96 passed；`pnpm capture:styles` 0 差异 | `edd3a27e` |
+| M3-4 视觉基线复核 | `pnpm capture:styles` 408 项 0 差异；`pnpm test:visual` 61 passed；无需重冻结 | [M3 记录](./2026-12-12-phase62-m3-visual-baseline.md) |
+| M4-1 / M4-2 DataTable 视觉外观 | 表头 / 行分隔 / 斑马纹 / 密度 / 分页对齐 token 覆盖面锁定；`pnpm exec playwright test test/e2e/data-table-scroll.e2e.ts -g "表头 / 行分隔"` 1 passed；`pnpm capture:styles` 0 差异 | `30fba884` |
+| M5-1 / M5-2 浮层视觉 token | 6 个浮层组件级 shadow / radius hook + `vitest run test/contracts/overlay-surface-tokens.test.ts` 6 passed；`pnpm capture:styles` 408 项 0 差异；`pnpm test:visual` 61 passed | `131219fb` / `7a748db6` |
 | M6-1 阶段收口与归档 | todo / roadmap / 归档载体 / 治理索引 / `.session` 同步；本归档批次 | 本批次 |
 
 ## 2. 质量门
 
 - `pnpm lint:check` / `pnpm lint:css:check` / `pnpm lint:md:check` / `pnpm typecheck`：通过（各条目定向执行；PR CI 全量见 `2c36d75a` 的 Test run）。
-- 单测：Button 69 / Select 78 / Input 96 / 浮层相关 164；契约测试 6。
-- 浏览器：Button 7、Select 20、Input 3、DataTable 1；`capture:styles` 408 项 0 差异；`test:visual` 61 passed。
+- 单测：`vitest run src/components/button` 69 / `vitest run src/components/select` 78 / `vitest run src/components/input` 96 / 浮层相关 `vitest run src/components/{dialog,drawer,confirm-dialog,popover,dropdown-menu}` 164；`vitest run test/contracts/overlay-surface-tokens.test.ts` 6。
+- 浏览器：`playwright test button-states` 7、`select-open-inert` 20、`field-overflow` 3、`data-table-scroll` 1；`capture:styles` 408 项 0 差异；`test:visual` 61 passed。
 - 发布链：Release run `48937282181` success；`release:manual verify` 通过；下游 compat run `48938208262`（caomei-auth / dependfix success，momei 视觉基线差异已登记）。
 - 周回归：`48933199915` success（43m01s，2 workers）；分片验证 `48938895590` success（19m16s）。
 

@@ -87,6 +87,14 @@
 }
 ```
 
+### 根节点样式钩子
+
+根节点是 `<nav class="caomei-paginator">`，宿主传入的 `class` / `style` / `id` / `data-*` 与其余属性全部落在该节点。根基类只声明 `display` / `flex-wrap` / `align-items` / `gap` 四个结构属性，因此对背景、边框、内边距等根未声明的属性，宿主类直接生效，**不需要 `!important`**。
+
+- 间距用 `--caomei-paginator-gap` 覆盖；其余可覆盖项见上表。
+- 需要改变根 `display` / 换行 / 对齐时，由外层容器承担，不把选择器特异性堆到根上。
+- 从 PrimeVue 迁移时沿用的 `background` / `border` / `padding` 上的 `!important` 可以去掉。
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | caomei-ui |

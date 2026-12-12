@@ -87,6 +87,14 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 }
 ```
 
+### Root style hook
+
+The root is `<nav class="caomei-paginator">`; host-provided `class` / `style` / `id` / `data-*` and all other attributes land on that node. The base class declares only four structural properties — `display` / `flex-wrap` / `align-items` / `gap` — so host classes take effect directly for properties the root does not declare (background, border, padding and so on), **without `!important`**.
+
+- Override spacing with `--caomei-paginator-gap`; the other hooks are listed in the table above.
+- To change the root `display` / wrapping / alignment, use an outer container instead of raising selector specificity on the root.
+- `!important` left over from a PrimeVue migration on `background` / `border` / `padding` can be removed.
+
 ## Migration from PrimeVue
 
 | PrimeVue | caomei-ui |

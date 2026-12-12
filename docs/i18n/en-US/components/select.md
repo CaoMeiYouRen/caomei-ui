@@ -113,6 +113,12 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 
 | Variable | Default | Description |
 |------|------|------|
+| `--caomei-select-bg` / `--caomei-select-bg-hover` / `--caomei-select-bg-active` | field background / 4% text mix / 8% text mix | trigger default / hover / active background |
+| `--caomei-select-border` / `--caomei-select-border-hover` / `--caomei-select-border-active` | control border / 16% text mix / 24% text mix | trigger default / hover / active border |
+| `--caomei-select-radius` | `--caomei-radius-md` | trigger radius |
+| `--caomei-select-gap` | `--caomei-space-1` | trigger icon / text gap |
+| `--caomei-select-padding-end` | field shell horizontal padding | trigger end padding (icon / clear button reservation) |
+| `--caomei-select-disabled-bg` | `--caomei-color-bg-elevated` | disabled background |
 | `--caomei-select-item-highlighted-bg` | 8% text mix | Option hover / keyboard highlight |
 | `--caomei-select-item-selected-bg` | 10% `primary` mix | Selected option background |
 | `--caomei-select-item-selected-color` | `--caomei-color-primary-text` | Selected option text color |

@@ -437,15 +437,35 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
   差异点：触发器为原生 <button>，聚焦态走 `:focus-visible` 而非 `:focus-within`，需在此覆盖。
 */
 .caomei-select {
+    /* 表面覆盖钩子：与 Button 的 --caomei-button-* 同型；默认回退到字段外壳既有变量。 */
+    --caomei-field-bg: var(--caomei-select-bg, var(--caomei-color-bg));
+    --caomei-field-border-color: var(--caomei-select-border, var(--caomei-color-control-border));
+    --caomei-field-border-radius: var(--caomei-select-radius, var(--caomei-radius-md));
+    --caomei-field-disabled-bg: var(--caomei-select-disabled-bg, var(--caomei-color-bg-elevated));
+
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--caomei-space-1);
+    gap: var(--caomei-select-gap, var(--caomei-space-1));
     width: 100%;
 
     /* height/padding/font-size 由 .caomei-field 基类变量控制 */
-    padding-inline-end: var(--caomei-field-padding-end);
+    padding-inline-end: var(--caomei-select-padding-end, var(--caomei-field-padding-end));
     cursor: pointer;
+}
+
+/*
+  触发器表面反馈：默认值在既有字段外壳之上叠加极轻的文本色混合；
+  `:not(:focus-visible)` 避免覆盖字段的聚焦描边，`:not(.caomei-field--disabled)` 保留禁用态。
+*/
+.caomei-field.caomei-select:hover:not(:focus-visible, .caomei-field--disabled, .caomei-field--readonly) {
+    background: var(--caomei-select-bg-hover, color-mix(in srgb, var(--caomei-color-text) 4%, var(--caomei-select-bg, var(--caomei-color-bg))));
+    border-color: var(--caomei-select-border-hover, color-mix(in srgb, var(--caomei-color-text) 16%, var(--caomei-select-border, var(--caomei-color-control-border))));
+}
+
+.caomei-field.caomei-select:active:not(:focus-visible, .caomei-field--disabled, .caomei-field--readonly) {
+    background: var(--caomei-select-bg-active, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-select-bg, var(--caomei-color-bg))));
+    border-color: var(--caomei-select-border-active, color-mix(in srgb, var(--caomei-color-text) 24%, var(--caomei-select-border, var(--caomei-color-control-border))));
 }
 
 /* 清除按钮绝对定位：覆盖在字段右侧 [图标 + 间隙] 之前 */

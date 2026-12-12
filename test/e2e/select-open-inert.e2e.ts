@@ -286,3 +286,41 @@ test('模态内 Popover 展开时隔离背景且焦点不入背景', async ({ pa
         expect(inBackground, `第 ${index + 1} 次 Tab 落进了被隔离的背景`).toBe(false)
     }
 })
+
+test('表面覆盖钩子直接生效', async ({ page }) => {
+    await page.goto('/')
+
+    const target = '#select-surface-hook'
+    const trigger = page.locator(target)
+    await expect(trigger).toBeVisible()
+
+    const read = (): Promise<{ background: string, border: string, radius: string, paddingRight: string, gap: string }> =>
+        trigger.evaluate((element) => {
+            const style = getComputedStyle(element)
+            return {
+                background: style.backgroundColor,
+                border: style.borderTopColor,
+                radius: style.borderTopLeftRadius,
+                paddingRight: style.paddingRight,
+                gap: style.columnGap,
+            }
+        })
+
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('DOM.enable')
+    await cdp.send('CSS.enable')
+    const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: target })
+    expect(nodeId, 'Select 表面钩子触发器未命中').toBeTruthy()
+
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] })
+    await page.waitForTimeout(300)
+    expect(await read()).toEqual({
+        background: 'rgb(1, 2, 3)',
+        border: 'rgb(4, 5, 6)',
+        radius: '12px',
+        paddingRight: '20px',
+        gap: '0px',
+    })
+    await cdp.detach()
+})

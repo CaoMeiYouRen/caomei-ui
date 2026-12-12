@@ -113,6 +113,12 @@
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
+| `--caomei-select-bg` / `--caomei-select-bg-hover` / `--caomei-select-bg-active` | 字段背景 / 文本色 4% 混合 / 文本色 8% 混合 | 触发器默认 / hover / active 背景 |
+| `--caomei-select-border` / `--caomei-select-border-hover` / `--caomei-select-border-active` | 控件边界色 / 文本色 16% 混合 / 文本色 24% 混合 | 触发器默认 / hover / active 边框 |
+| `--caomei-select-radius` | `--caomei-radius-md` | 触发器圆角 |
+| `--caomei-select-gap` | `--caomei-space-1` | 触发器内图标与文本间距 |
+| `--caomei-select-padding-end` | 字段外壳横向内边距 | 触发器右侧内边距（为图标 / 清除按钮预留） |
+| `--caomei-select-disabled-bg` | `--caomei-color-bg-elevated` | 禁用态背景 |
 | `--caomei-select-item-highlighted-bg` | 文本色 8% 混合 | 选项悬停 / 键盘高亮背景 |
 | `--caomei-select-item-selected-bg` | `primary` 10% 混合 | 已选项背景 |
 | `--caomei-select-item-selected-color` | `--caomei-color-primary-text` | 已选项文字色 |

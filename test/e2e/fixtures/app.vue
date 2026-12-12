@@ -4897,6 +4897,23 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 Hook
             </CaomeiButton>
         </section>
+        <!--
+          Select 表面状态覆盖钩子（见 `test/e2e/select-open-inert.e2e.ts`）：
+          内联 hook 覆盖 hover 背景 / 边框、圆角、gap 与右侧内边距。
+        -->
+        <section id="select-surface-hooks" class="fixture__case">
+            <CaomeiSelect
+                id="select-surface-hook"
+                :options="fieldOptions"
+                :style="{
+                    '--caomei-select-bg-hover': 'rgb(1, 2, 3)',
+                    '--caomei-select-border-hover': 'rgb(4, 5, 6)',
+                    '--caomei-select-radius': '12px',
+                    '--caomei-select-gap': '0px',
+                    '--caomei-select-padding-end': '20px'
+                }"
+            />
+        </section>
     </main>
 </template>
 

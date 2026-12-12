@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase63-m5-3-grouped-e2e-perf.md](./2026-12-12-phase63-m5-3-grouped-e2e-perf.md)：**Phase 63 M5-3 分组虚拟列表 E2E / 性能回归**。1000 条 / 10 组实测可视 DOM 20 行、总高 32360；粘性头在 1 / 2 / 10 组间正确切换；键盘、390 档、滚动到底 <2s 通过；平面 10k 行 E2E 5 passed；新增顶部 / 粘性亮暗基线（1232×289），`MIN_FORM_AXIS` 10 → 12；期间修复 `items` 运行期 undefined 崩溃（改为可选默认 `[]`）。
 - [2026-12-12-phase63-m5-2-grouped-virtual-list-impl.md](./2026-12-12-phase63-m5-2-grouped-virtual-list-impl.md)：**Phase 63 M5-2 分组虚拟列表实现**。`VirtualList` 新增 `groups` / `groupHeaderHeight` / `stickyGroupHeaders`，扁平行窗口化 + 组内局部下标；粘性头为顶部 `aria-hidden` 浮层；`groups` 优先并告警、横向忽略分组；平面模式零回归；补 6 例单测、中英文档与 1000 条示例。
 - [2026-12-12-phase63-m5-1-grouped-virtual-list-design.md](./2026-12-12-phase63-m5-1-grouped-virtual-list-design.md)：**Phase 63 M5-1 分组虚拟列表设计与契约**。结论 **go（扩展 `VirtualList`）**：新增 `groups` / `groupHeaderHeight` / `stickyGroupHeaders`，按扁平行下标窗口化、组内局部下标进默认插槽；粘性头用顶部 `aria-hidden` 浮层实现（不依赖行内 sticky）；定义 `InfiniteScroll` / `DragSort` / `TreeVirtualizer` / 横向 / 动态行高边界与 1000 条性能预算。
 - [2026-12-12-phase63-m4-3-actionsheet-mobile-visual.md](./2026-12-12-phase63-m4-3-actionsheet-mobile-visual.md)：**Phase 63 M4-3 ActionSheet 移动端 / E2E / 视觉回归**。四档视口（1280 / 768 / 390 / 320）实测 `min(90dvh, 档位值)` 全部命中；默认 md 420px 零回归（类名 + 高度 + 基线）；新增 `action-sheet-md` / `-lg` 亮暗基线（420 / 560px），`MIN_FORM_AXIS` 8 → 10；负向对照 4 张均失败；登记真机与异常 `calc()` 未纳入面。

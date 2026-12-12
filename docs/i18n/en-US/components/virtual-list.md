@@ -74,7 +74,7 @@ Providing `groups` switches to grouped mode: rows are windowed as flattened "gro
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `readonly T[]` | — | Row data (required); windowed by index only |
+| `items` | `readonly T[]` | `[]` | Row data; windowed by index only; optional in grouped mode |
 | `itemHeight` | `number` | `28` | Fixed row height in px; overridden by `estimateSize`; column width when horizontal |
 | `estimateSize` | `number \| ((index: number) => number)` | — | Row-height estimate; wins over `itemHeight`; column width when horizontal |
 | `overscan` | `number` | `12` | Extra rows rendered outside the visible window |

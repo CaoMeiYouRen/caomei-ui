@@ -899,6 +899,14 @@ const htP2Multi = ref(['选项一'])
 const htP2Auto = ref('')
 const htP2Combobox = ref<string | null>('选项一')
 const virtualListItems = Array.from({ length: 10_000 }, (_, index) => `row-${index}`)
+/** 分组模式基准：10 组 × 100 条 = 1000 条（见 test/e2e/virtual-list-grouped.e2e.ts） */
+const virtualGroupedGroups = Array.from({ length: 10 }, (_, groupIndex) => ({
+    key: `group-${groupIndex}`,
+    label: `分组 ${groupIndex + 1}`,
+    items: Array.from({ length: 100 }, (_, itemIndex) => `row-${groupIndex * 100 + itemIndex}`),
+}))
+const virtualGroupedRowHeight = 32
+const virtualGroupedHeaderHeight = 36
 /** 视觉基线用的小列表：行数固定、内容确定，避免基线与 e2e 大列表耦合 */
 const visualListItems = Array.from({ length: 40 }, (_, index) => `item-${index}`)
 const virtualListDense = ref(false)
@@ -4875,6 +4883,36 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 切换高度
             </CaomeiButton>
         </section>
+        <!-- 分组虚拟列表夹具（见 test/e2e/virtual-list-grouped.e2e.ts 与视觉基线）：10 组 × 100 条 -->
+        <section
+            id="virtual-list-grouped"
+            class="fixture__case"
+        >
+            <CaomeiVirtualList
+                :groups="virtualGroupedGroups"
+                :item-height="virtualGroupedRowHeight"
+                :group-header-height="virtualGroupedHeaderHeight"
+                :height="288"
+                aria-label="分组虚拟列表夹具"
+            >
+                <template #default="{item, index}">
+                    <div
+                        class="virtual-grouped-row"
+                        :style="{height: `${virtualGroupedRowHeight}px`}"
+                    >
+                        {{ index }} {{ item }}
+                    </div>
+                </template>
+                <template #group-header="{group}">
+                    <div
+                        class="virtual-grouped-header"
+                        :style="{height: `${virtualGroupedHeaderHeight}px`}"
+                    >
+                        {{ group.label }}
+                    </div>
+                </template>
+            </CaomeiVirtualList>
+        </section>
         <section id="ds-virtual-list" class="fixture__case">
             <CaomeiVirtualList
                 :items="visualListItems"
@@ -5506,5 +5544,27 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     border-bottom: 1px solid var(--caomei-color-border);
     font-size: var(--caomei-font-size-sm);
     line-height: 28px;
+}
+
+.virtual-grouped-row {
+    box-sizing: border-box;
+    height: 32px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--caomei-color-border);
+    font-size: var(--caomei-font-size-sm);
+    line-height: 32px;
+}
+
+.virtual-grouped-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--caomei-color-border);
+    background: var(--caomei-color-bg-elevated);
+    color: var(--caomei-color-text-muted);
+    font-size: var(--caomei-font-size-sm);
+    font-weight: 600;
 }
 </style>

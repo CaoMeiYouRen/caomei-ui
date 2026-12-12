@@ -74,7 +74,7 @@
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `items` | `readonly T[]` | — | 条目数据（必填）；只按下标窗口化 |
+| `items` | `readonly T[]` | `[]` | 条目数据；只按下标窗口化；分组模式可省略 |
 | `itemHeight` | `number` | `28` | 固定行高（px）；被 `estimateSize` 覆盖；横向时为列宽 |
 | `estimateSize` | `number \| ((index: number) => number)` | — | 行高估算；优先于 `itemHeight`；横向时为列宽 |
 | `overscan` | `number` | `12` | 可视区外额外渲染的行数 |

@@ -11,10 +11,12 @@
  */
 export interface VirtualListProps<T> {
     /**
-     * 条目数据；只按下标窗口化，不改写数据
-     * @en Row data; windowed by index without rewriting the data
+     * 条目数据；只按下标窗口化，不改写数据。分组模式可省略（提供 `groups` 时忽略）
+     * @default []
+     * @en Row data; windowed by index without rewriting the data. Optional in grouped mode
+     * (ignored when `groups` is provided)
      */
-    items: readonly T[]
+    items?: readonly T[]
     /**
      * 固定行高（px）；被 `estimateSize` 覆盖。横向虚拟化时表示列宽估算
      * @default 28

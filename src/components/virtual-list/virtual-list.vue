@@ -20,6 +20,7 @@ import type {
 defineOptions({ name: 'CaomeiVirtualList' })
 
 const props = withDefaults(defineProps<VirtualListProps<T>>(), {
+    items: () => [],
     itemHeight: 28,
     overscan: 12,
     height: '20rem',

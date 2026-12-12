@@ -86,6 +86,7 @@ const NEGATIVE_CONTROL_CSS = [
     '#form { padding: 24px !important; }',
     '.caomei-date-picker__content { padding: 0 !important; }',
     '.caomei-time-picker__content { padding: 0 !important; }',
+    '.caomei-image__preview-toolbar { padding: 24px !important; }',
     '#ds-back-top-button { padding: 24px !important; }',
     '#ds-time-picker { padding: 24px !important; }',
     '#ds-rating { padding: 24px !important; }',
@@ -116,10 +117,11 @@ const FORM_AXIS_CASES = [
     { key: 'hit-target-390', label: 'P0 命中区@390 视口', target: '#hit-target', setup: 'hit-target' },
     { key: 'date-range-picker', label: 'date-picker 区间面板', target: '.caomei-date-picker__content', setup: 'range-picker' },
     { key: 'time-wheel-open', label: 'time-picker 滚轮面板', target: '.caomei-time-picker__content', setup: 'time-wheel' },
+    { key: 'image-preview', label: 'Image 预览', target: '.caomei-image__preview-content', setup: 'image-preview' },
 ] as const
 
 /** 形态轴面下界守卫：轴面被静默移除即失败。 */
-const MIN_FORM_AXIS = 7
+const MIN_FORM_AXIS = 8
 
 /**
  * 宽屏视口基线：独立夹具段，不复用 `SAMPLE_SECTIONS` 的 1280 循环，
@@ -222,6 +224,19 @@ async function prepareFormAxis(page: Page, setup: string, theme: string): Promis
     if (setup === 'time-wheel') {
         await page.click('#time-picker-wheel .caomei-time-picker__trigger--fill')
         await page.waitForSelector('.caomei-time-picker__content')
+    }
+    if (setup === 'image-preview') {
+        // 图片初始 `src` 为空：先经夹具开关注入 data URI，等预览入口出现再打开
+        await page.click('#basic-layout-image-toggle')
+        const trigger = page.locator('#basic-layout-image .caomei-image__preview-trigger')
+        await expect(trigger).toBeVisible()
+        await trigger.click()
+        await page.waitForSelector('.caomei-image__preview-content')
+        // 判别力前置：预览图必须有实际尺寸（0×0 时基线只剩工具条，覆盖不到图）
+        await page.waitForFunction(() => {
+            const img = document.querySelector('.caomei-image__preview-img')
+            return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0
+        })
     }
     if (theme === 'dark') {
         await page.evaluate(() => {
@@ -329,7 +344,7 @@ test.describe('视觉回归基线（代表组件 × 亮暗）', () => {
     }
 })
 
-test.describe('形态轴扩面（视口 / 预设 / 日期 / 浮层 / P0 命中区 / 区间面板）', () => {
+test.describe('形态轴扩面（视口 / 预设 / 日期 / 浮层 / P0 命中区 / 区间面板 / Image 预览）', () => {
     for (const theme of THEMES) {
         for (const { key, label, target, setup } of FORM_AXIS_CASES) {
             test(`${label}（${theme}）`, async ({ page }) => {

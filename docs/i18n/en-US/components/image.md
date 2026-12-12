@@ -35,6 +35,8 @@ With `preview`, the image becomes clickable once it has loaded: clicking opens a
 
 The preview opens at "fit to viewport": the image scales to fit the available screen (minus safe areas) with letterboxing; small images are not enlarged. A bottom toolbar offers **zoom out / reset (percentage) / zoom in / rotate left / rotate right**, with a range of `50%` up to `min(1000%, max(400%, 1:1 natural pixels))` — large images shrunk to fit can usually be zoomed past their natural pixel size (huge images are capped at 1000%); rotation steps by 90° and combines with zoom and pan. When zoomed or rotated, drag to pan; the wheel zooms; **two-finger pinch zooms** on touch screens; keyboards `+` / `-` adjust, `0` resets and `R` / `Shift + R` rotate right / left.
 
+> The open preview (light / dark) is locked by the `test:visual` baselines (`image-preview-light` / `-dark`); regressions in the toolbar, close button and image sizing are carried by those baselines.
+
 <demo
     vue="../examples/image/preview.vue"
     ssg="true"

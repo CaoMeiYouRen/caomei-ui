@@ -6,6 +6,7 @@
 
 ## 版本
 
+- [1.7.0](./1.7.0)：管理端骨架三件（`PageHeader` / `NotificationPanel` / `LanguageSwitcher`）、`DataTable` 服务端排序与表级插槽 / 选择列宽度 / 列最小宽、`Avatar` `xlarge` 与图片 attrs、模态实例级 `zIndex`、`Select` `class` / `style` 落点变更、`Paginator` 区间文案、`Toolbar` 换行、`Drawer` 软键盘、`Image` 预览旋转 / 缩放、焦点环 token 与 `Form` 标签聚焦（[升级指南](./1.7.0-upgrade)）。
 - [1.6.0](./1.6.0)：11 个新组件（`Collapsible` / `Combobox` / 移动端手势四件 / `PinchZoom` / `SearchBar` / `List` / `NoticeBar` / `VirtualList`）、可选 peer 内核注入、`DatePicker` 月 / 年粒度、17 语、8 处默认边框对比度、`Password` / `Combobox` 命中区与间距、`Button` 行高与文档站 landmark（[升级指南](./1.6.0-upgrade)）。
 - [1.5.0](./1.5.0)：20 个新组件（含 Editable / TagGroup / TreeVirtualizer / Picker / Sticky）、`qrcode` 改为直接依赖（未使用即被摇树）+ `check:qrcode-treeshake` 门禁、非模态浮层首击穿透、`Cascader` 面板几何修复、`DataTable` 行高与表单提交语义等升级注意。
 - [1.4.0](./1.4.0)：`CaomeiButton` 根节点形态、按钮内容单行截断、`DataTable` 文本包装与行高、浮层展开态 `inert` 隔离，附三家下游的实测证据与适配写法。

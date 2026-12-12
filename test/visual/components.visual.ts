@@ -244,6 +244,12 @@ async function prepareFormAxis(page: Page, setup: string, theme: string): Promis
             const img = document.querySelector('.caomei-image__preview-img')
             return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0
         })
+        /*
+         * 预览内容为 fixed 满视口且本身透明，元素截图会叠上背后的页面；
+         * 页面滚动位置随夹具高度 / 环境漂移会让基线跨环境失稳（CI 实测 2% 像素差异）。
+         * 视觉夹具给内容层加不透明主题底色，只锁定预览内容本身；遮罩颜色由 Dialog / Drawer 基线覆盖。
+         */
+        await page.addStyleTag({ content: '.caomei-image__preview-content { background: var(--caomei-color-bg); }' })
     }
     if (setup === 'action-sheet-md') {
         await page.click('#action-sheet-open')

@@ -92,3 +92,9 @@
 - **Review Gate**：逐条 Pass（M1-1 ~ M5-3、M6-1）；主要 warning 为下游覆盖指引、派生 token 子树重设、视觉抽样面与全量计数未单次复跑。
 - **长期任务**：第 68 轮已执行，待执行批次 0，条件触发 1 维持。
 - **阶段编号**：Phase 63 归档；下一阶段编号待用户裁定，`1.8.0` 不在本阶段预分配。
+
+## 8. CI 修复（2026-12-12）
+
+- 首次推送 `4658fed2` 后 Test workflow 的 **Visual** job 仅在 Image 预览两条基线上失败（各约 2% 像素差异，69 passed）；Quality / Test & Build / 3 个交互 E2E / Cross-browser / Security Alerts / CodeQL / Deploy Pages / TODO 均 success。
+- 根因：预览内容为 `fixed` 满视口且透明，元素截图叠加背后页面；页面滚动位置随夹具高度 / 环境漂移。
+- 修复：视觉夹具为预览内容加不透明主题底色（仅测试作用域）并重冻结两张基线；遮罩颜色由 Dialog / Drawer 基线覆盖，详情见 [M3-2 记录](./2026-12-12-phase63-m3-2-image-preview-baseline.md) §6。

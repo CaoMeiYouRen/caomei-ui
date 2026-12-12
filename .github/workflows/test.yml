@@ -92,6 +92,9 @@ jobs:
     name: Interactive E2E (overlay)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      # 2026-12-12：主 E2E 配置支持 PLAYWRIGHT_WORKERS；PR 交互族使用 2 workers 缩短反馈。
+      PLAYWRIGHT_WORKERS: 2
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -136,6 +139,8 @@ jobs:
     name: Interactive E2E (form)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      PLAYWRIGHT_WORKERS: 2
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -171,6 +176,8 @@ jobs:
     name: Interactive E2E (data-display)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      PLAYWRIGHT_WORKERS: 2
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -231,6 +238,9 @@ jobs:
         run: pnpm test:visual
       - name: Component geometry gate
         run: pnpm test:e2e:geometry
+        env:
+          # 主 E2E 配置的并发覆盖；test:visual 的 workers 固定为 1，不受影响。
+          PLAYWRIGHT_WORKERS: 2
       - name: Upload visual diff
         if: failure()
         uses: actions/upload-artifact@v7

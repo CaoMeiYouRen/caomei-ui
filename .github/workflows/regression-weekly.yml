@@ -122,18 +122,28 @@ jobs:
   # ═════════════════════════════════════════════════════════════════════════════
 #  E2E Test — Playwright end-to-end tests
 # ═════════════════════════════════════════════════════════════════════════════
+  # ═════════════════════════════════════════════════════════════════════════════
+#  E2E Test — Playwright end-to-end tests（按 project 分片，3 个并行 job）
+# ═════════════════════════════════════════════════════════════════════════════
   e2e:
-    name: E2E Test
+    name: E2E Test (${{ matrix.name }})
     runs-on: ubuntu-latest
-    # 全量 E2E + 画廊 + capture:styles + 视觉基线串行执行；2026-11-21 实测 30 分钟会被超时取消，放宽到 60。
-    # 2026-12-07：mobile-perf.e2e.ts 校验 dist 产物，前置 `pnpm build`（冷缓存约 1–2 分钟），整体抬到 70。
-    # 2026-12-12：全量套件实测 66m18s（2026-12-11 success）→ 70m19s 被 job 超时取消；抬到 90 留出重试与
-    # 文档站 / capture / visual 串行余量。个体 E2E 失败仍为 `continue-on-error` 非阻断。
-    timeout-minutes: 90
+    # 2026-12-12：单 job 全量串行 66m18s → 2 workers 36m54s；按 project 分片后
+    # 三个 job 并行、每片 2 workers，进一步压缩墙钟。分片覆盖全部 9 个 project。
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mobile
+            projects: --project=mobile --project=mobile-320 --project=mobile-360 --project=mobile-414
+          - name: tablet
+            projects: --project=tablet --project=gap-900
+          - name: desktop
+            projects: --project=desktop --project=wide-1536 --project=desktop-1920
     env:
       # 与缓存 key、两条 install 命令共用，扩展浏览器集合时只改这一处。
       PLAYWRIGHT_BROWSERS: chromium
-      # 2026-12-12：全量 E2E 串行约 66m；周回归显式 2 workers 并发，PR 门禁仍保持 1。
       PLAYWRIGHT_WORKERS: 2
     steps:
       - uses: actions/checkout@v7
@@ -176,77 +186,131 @@ jobs:
         run: pnpm exec playwright install-deps ${{ env.PLAYWRIGHT_BROWSERS }}
 
       # mobile-perf.e2e.ts 硬依赖 dist（existsSync 守卫 + 包体 gzip 统计），缺产物时三个 project 直接失败；
-      # 必须先生成库产物。三个 project（mobile / tablet / desktop）各跑一例。
+      # 分片后每个 job 只跑自己的 project，仍须先生成库产物。
       - name: Build library for mobile-perf
         run: pnpm run build
 
-      - name: Run E2E tests
+      - name: Run E2E tests (${{ matrix.name }})
         id: e2e
-        run: pnpm run test:e2e
-        continue-on-error: true
-
-      # 文档站产物的浏览器回归（组件画廊 + 主题 CSS 隔离）：`docs:build` 后 preview 断言，
-      # 使 VitePress 升级 / 主题改动导致的浮层样式泄漏与画廊回归可被感知（沿用同一 Chromium）。
-      - name: Run docs site browser regression
-        id: gallery
-        run: pnpm run test:e2e:gallery
+        run: pnpm exec playwright test ${{ matrix.projects }}
         continue-on-error: true
 
       # 周回归 NON-BLOCKING 语义（Phase 47 M1-2 明示）：
-      # - 交互族（浮层 / 表单 / 数据展示）的 desktop 档已进入 PR 门禁 `test.yml`，失败会阻断合并；
-      # - 本作业保留三档矩阵与布局 / 视觉族的深度覆盖，失败**不阻断**周回归（`continue-on-error`），
-      #   但必须显式可见——写入 step summary 与 warning annotation，避免「绿灯但实际失败」；
-      # - 转阻断条件：PR 交互门禁连续 4 周全绿后，删除 `continue-on-error` 把本步骤转为阻断；
-      #   出现「PR 门禁绿、周回归同类失败」时优先排查档位差异，不得直接放宽断言。
+      # - 交互族 desktop 档已在 PR 门禁拦截；分片后的周回归失败仍不阻断。
+      # - 失败必须显式可见——写入 step summary 与 warning annotation。
       - name: Report E2E outcome (non-blocking)
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           e2e='${{ steps.e2e.outcome }}'
-          gallery='${{ steps.gallery.outcome }}'
-          if [ "$e2e" != 'success' ] || [ "$gallery" != 'success' ]; then
-            echo "::warning::周回归 E2E 失败（非阻断）：e2e=$e2e gallery=$gallery"
+          if [ "$e2e" != 'success' ]; then
+            echo "::warning::周回归 E2E（${{ matrix.name }}）失败（非阻断）：e2e=$e2e"
             {
-              echo "## ⚠️ 周回归 E2E 失败（非阻断）"
+              echo "## ⚠️ 周回归 E2E（${{ matrix.name }}）失败（非阻断）"
               echo ""
               echo "| 步骤 | 结果 |"
               echo "|------|------|"
-              echo "| test:e2e | $e2e |"
-              echo "| test:e2e:gallery | $gallery |"
+              echo "| test:e2e (${{ matrix.name }}) | $e2e |"
               echo ""
-              echo "交互族 desktop 档已在 PR 门禁拦截；本作业失败请查看上方步骤日志与 playwright-report 工件。"
+              echo "交互族 desktop 档已在 PR 门禁拦截；本分片失败请查看上方步骤日志与 playwright-report 工件。"
             } >> "$GITHUB_STEP_SUMMARY"
           else
             {
-              echo "## ✅ 周回归 E2E 通过（三档全量 + 画廊）"
+              echo "## ✅ 周回归 E2E（${{ matrix.name }}）通过"
               echo ""
               echo "| 步骤 | 结果 |"
               echo "|------|------|"
-              echo "| test:e2e | $e2e |"
-              echo "| test:e2e:gallery | $gallery |"
+              echo "| test:e2e (${{ matrix.name }}) | $e2e |"
             } >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      # 计算样式等价回归：与仓库内冻结基线逐属性比对，检出样式治理改动的非预期漂移
-      # （单测跑在 happy-dom 上，看不到 scoped CSS 与层叠结果）。沿用本 job 已装好的 Chromium。
-      - name: Check computed styles against frozen baseline
-        run: pnpm run capture:styles
-
-      # 视觉回归基线：真实渲染整体像素与仓库内冻结基线比对（装置见
-      # docs/design/governance/2026-10-10-phase21-m3-1-visual-baseline-device.md）。
-      # **已转阻断**（2026-10-12，Phase 22 M1-2）：首个 ubuntu-latest run 全绿，且跨环境渲染一致性经
-      # 取证达「逐字节相同」（限本次采样面 / 当次运行器镜像 / 该 Playwright 版本；三次探针 + 字体包逐包一致，见
-      # docs/design/governance/2026-10-12-phase22-m1-2-visual-baseline-first-ci-run.md）。
-      # 再评估触发：本作业 `Set up job` 的 `Image:` 出现 ubuntu-26.04（2026-10-19 起迁移）即须重冻结基线（Backlog §1.6）。
-      # 沿用本 job 已装好的 Chromium。
-      - name: Run visual regression baseline
-        run: pnpm run test:visual
 
       - name: Upload E2E report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ github.run_id }}
+          name: playwright-report-${{ matrix.name }}-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: warn
+
+  # ═════════════════════════════════════════════════════════════════════════════
+#  E2E Visual & Gallery — 与 E2E 分片并行，复用独立端口
+# ═════════════════════════════════════════════════════════════════════════════
+  e2e-visual:
+    name: E2E Visual & Gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_BROWSERS: chromium
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js@lts environment
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: "pnpm"
+      - run: pnpm i --frozen-lockfile
+
+      - name: Resolve Playwright version
+        id: playwright-version
+        run: |
+          set -euo pipefail
+          version="$(pnpm exec playwright --version | awk '{print $2}')"
+          if [ -z "${version}" ]; then
+            echo "::error::未能解析 Playwright 版本，拒绝以空版本生成缓存 key"
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-pwcache-v1-playwright-${{ steps.playwright-version.outputs.version }}-${{ env.PLAYWRIGHT_BROWSERS }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps ${{ env.PLAYWRIGHT_BROWSERS }}
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps ${{ env.PLAYWRIGHT_BROWSERS }}
+
+      - name: Run docs site browser regression
+        id: gallery
+        run: pnpm run test:e2e:gallery
+        continue-on-error: true
+
+      - name: Report gallery outcome (non-blocking)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          gallery='${{ steps.gallery.outcome }}'
+          if [ "$gallery" != 'success' ]; then
+            echo "::warning::周回归 gallery 失败（非阻断）：$gallery"
+            {
+              echo "## ⚠️ 周回归 gallery 失败（非阻断）"
+              echo ""
+              echo "| 步骤 | 结果 |"
+              echo "|------|------|"
+              echo "| test:e2e:gallery | $gallery |"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Check computed styles against frozen baseline
+        run: pnpm run capture:styles
+
+      - name: Run visual regression baseline
+        run: pnpm run test:visual
+
+      - name: Upload visual report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report-${{ github.run_id }}
           path: test-results/
           if-no-files-found: warn

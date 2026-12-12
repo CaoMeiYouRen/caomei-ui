@@ -1,5 +1,100 @@
 # caomei-ui
 
+## 1.7.0 主要改动
+
+- 新增管理端骨架组件：`PageHeader`、`NotificationPanel`、`LanguageSwitcher`。
+- `DataTable`：新增 `manualSorting`（服务端排序）、表级 `#header` / `#footer`、`selectionColumnWidth` 与列 `minWidth`；受控排序第三次点击回到未排序。
+- `Avatar`：新增 `xlarge`（64px / 20px）档位，`loading` / `decoding` / `crossorigin` / `referrerpolicy` 透传到内部 `<img>`。
+- 模态浮层：`Dialog` / `Drawer` / `ConfirmDialog` 支持实例级 `zIndex`（内容取该值、遮罩取 `zIndex - 1`，未传时沿用固定档位）。
+- `Select`：`class` / `style` 落点由触发器移到**字段外层**（限宽元素），与 `Input` / `Textarea` / `MultiSelect` / `AutoComplete` 的 attrs 分流一致。
+- `Paginator`：内建「x 到 y 共 n 条」区间文案；`Toolbar` 在 769–1023px 区间按容器宽度换行；底部 `Drawer` 跟随软键盘上移。
+- `Image` 预览：新增缩小 / 还原 / 放大 / 左旋 / 右旋工具条、滚轮与双指捏合缩放、拖动平移与键盘快捷键。
+- 焦点环：新增 `--caomei-focus-ring-width` / `style` / `color` 语义 token，交互组件统一消费；`Form` 标签点击聚焦内部控件，`FormItem` 插槽暴露 `required` / `aria-required`。
+- 细节修复：`NoticeBar` 图标与标题对齐、列表 / 菜单悬停与选中高亮、`NotificationPanel` 徽标对比度、受控排序清除等。
+
+> 本版不含新的运行时依赖；`semantic-release` 26 等发布链变化仅影响维护者。
+
+## 升级指南
+
+从 `1.6.0` 升级前请阅读 [1.7.0 升级指南](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/release-notes/1.7.0-upgrade.md)，重点关注：
+
+- `Select` `class` / `style` 落点变更：若曾用组件类定制触发器外观，需改用 `:deep(.caomei-select)` 或 token。
+- `DataTable` 服务端排序需显式传 `manualSorting`；`lazy` 仍只接管分页。
+- `Avatar` `xlarge` 映射与图片 attrs 接线；`class` / 其余 attrs 仍透传到根元素，图片 attrs 只作用于内部 `<img>`。
+- 模态实例级 `zIndex` 的整数约束、遮罩换算与并列挂载顺序边界。
+- `Paginator` 区间文案、`Toolbar` 换行档与 `Drawer` 软键盘行为。
+
+## 已知限制
+
+- 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 拖拽 / 捏合）仍无设备证据。
+- `1.6.0` 新增语言的母语审校仍未全部完成；部分编辑器 / 图表语言包为缺包回落。
+- `VirtualList` 不提供 `DataTable` / `DataView` 虚拟版；分组虚拟列表、`ActionSheet` 多档高度仍为 Backlog 候选。
+- 模态实例级 `zIndex` 不自动按打开顺序分配；并列弹窗的同层顺序仍取决于 Portal 挂载顺序。
+
+# [1.7.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.6.0...v1.7.0) (2026-12-12)
+
+
+### ⚡ 性能优化
+
+* **ci:** PR 交互 E2E 使用 2 workers ([2c36d75](https://github.com/CaoMeiYouRen/caomei-ui/commit/2c36d75))
+* **ci:** 周回归 E2E 使用 2 workers 并发 ([a43e9c4](https://github.com/CaoMeiYouRen/caomei-ui/commit/a43e9c4))
+
+
+### ✨ 新功能
+
+* **audit:** 移动端矩阵脚本支持多视口补测与用法校验 ([b77545a](https://github.com/CaoMeiYouRen/caomei-ui/commit/b77545a))
+* **avatar:** 图片加载属性透传内部 img ([7b2b333](https://github.com/CaoMeiYouRen/caomei-ui/commit/7b2b333))
+* **avatar:** 新增 xlarge 尺寸档位 ([3ed9c03](https://github.com/CaoMeiYouRen/caomei-ui/commit/3ed9c03))
+* **components:** 新增模态组件实例级 zIndex ([d762c37](https://github.com/CaoMeiYouRen/caomei-ui/commit/d762c37))
+* **data-table:** 支持列最小宽度 ([9fbba54](https://github.com/CaoMeiYouRen/caomei-ui/commit/9fbba54))
+* **data-table:** 新增 manualSorting 手动排序开关 ([3e947ff](https://github.com/CaoMeiYouRen/caomei-ui/commit/3e947ff))
+* **data-table:** 新增表级 header 与 footer 插槽 ([800613f](https://github.com/CaoMeiYouRen/caomei-ui/commit/800613f))
+* **data-table:** 新增选择列宽度 prop ([2b5a30d](https://github.com/CaoMeiYouRen/caomei-ui/commit/2b5a30d))
+* **drawer:** 底部抽屉跟随软键盘上移 ([8f15c7b](https://github.com/CaoMeiYouRen/caomei-ui/commit/8f15c7b))
+* **form:** FormItem 插槽暴露 required 与 aria-required ([6386d31](https://github.com/CaoMeiYouRen/caomei-ui/commit/6386d31))
+* **form:** 标签点击聚焦内部控件 ([323d0f8](https://github.com/CaoMeiYouRen/caomei-ui/commit/323d0f8))
+* **governance:** 增加审计策略与发布证据门禁 ([5bb884e](https://github.com/CaoMeiYouRen/caomei-ui/commit/5bb884e)), closes [#113](https://github.com/CaoMeiYouRen/caomei-ui/issues/113) [#114](https://github.com/CaoMeiYouRen/caomei-ui/issues/114)
+* **image:** 预览支持旋转与移动端双指缩放 ([6c6c625](https://github.com/CaoMeiYouRen/caomei-ui/commit/6c6c625))
+* **image:** 预览支持缩放工具条并修复文档站预览图尺寸 ([cdaf668](https://github.com/CaoMeiYouRen/caomei-ui/commit/cdaf668))
+* **language-switcher:** 新增语言切换器组件 ([7599ddf](https://github.com/CaoMeiYouRen/caomei-ui/commit/7599ddf))
+* **notification-panel:** 新增通知中心面板组件 ([3090ff2](https://github.com/CaoMeiYouRen/caomei-ui/commit/3090ff2))
+* **page-header:** 新增管理端页面头组件 ([a210a07](https://github.com/CaoMeiYouRen/caomei-ui/commit/a210a07))
+* **paginator:** 内建「x 到 y 共 n 条」区间文案 ([b42a80c](https://github.com/CaoMeiYouRen/caomei-ui/commit/b42a80c))
+* **paginator:** 新增分页区间文案 locale 键 ([1a49e2c](https://github.com/CaoMeiYouRen/caomei-ui/commit/1a49e2c))
+* **release:** 手动发布说明组合自定义段 ([e0d4068](https://github.com/CaoMeiYouRen/caomei-ui/commit/e0d4068))
+* **release:** 自定义发布说明前置并保持 CHANGELOG 版本标题 ([fa4361a](https://github.com/CaoMeiYouRen/caomei-ui/commit/fa4361a))
+* **styles:** 声明焦点环语义 token 契约 ([7e682e3](https://github.com/CaoMeiYouRen/caomei-ui/commit/7e682e3))
+
+
+### 🐛 Bug 修复
+
+* **ci:** 修复图片预览批次的 locale 基数与 stylelint 回归 ([f616ba6](https://github.com/CaoMeiYouRen/caomei-ui/commit/f616ba6))
+* **ci:** 周回归 E2E job 超时放宽到 90 分钟 ([327bf05](https://github.com/CaoMeiYouRen/caomei-ui/commit/327bf05))
+* **components:** 修复提示条图标与标题错行及标题多余留白 ([64b994c](https://github.com/CaoMeiYouRen/caomei-ui/commit/64b994c))
+* **data-table:** 受控排序第三次点击回到未排序 ([2541de2](https://github.com/CaoMeiYouRen/caomei-ui/commit/2541de2))
+* **docs:** 修复设备预览示例查找与按钮遮挡 ([ec270fb](https://github.com/CaoMeiYouRen/caomei-ui/commit/ec270fb))
+* **form:** 避免 required 插槽属性泄漏到原生控件 ([e42d9a1](https://github.com/CaoMeiYouRen/caomei-ui/commit/e42d9a1))
+* **notification-panel:** 提升徽标对比度并调整初始焦点 ([5c15fa0](https://github.com/CaoMeiYouRen/caomei-ui/commit/5c15fa0))
+* **paginator:** 新增 clampPage 开关并让 DataTable 保留父级回收 ([f846c67](https://github.com/CaoMeiYouRen/caomei-ui/commit/f846c67))
+* **security:** 补齐 .env 忽略并重锁 ws ([220c426](https://github.com/CaoMeiYouRen/caomei-ui/commit/220c426))
+* **select:** class/style 改落字段外层 ([bd9da8c](https://github.com/CaoMeiYouRen/caomei-ui/commit/bd9da8c))
+* **toolbar:** 769–1023px 区间按容器宽度换行 ([962f903](https://github.com/CaoMeiYouRen/caomei-ui/commit/962f903))
+* **ui:** 补全列表与菜单的悬停和选中高亮 ([497cf0a](https://github.com/CaoMeiYouRen/caomei-ui/commit/497cf0a))
+
+
+### 📦 代码重构
+
+* **ai-assets:** 去重全局技能并迁移项目覆盖 ([d00efda](https://github.com/CaoMeiYouRen/caomei-ui/commit/d00efda))
+* **components:** 加固浮层文本排版并补文档站渗透回归 ([0d88ef6](https://github.com/CaoMeiYouRen/caomei-ui/commit/0d88ef6))
+* **styles:** 列表项混色收敛为语义 token ([baf7e70](https://github.com/CaoMeiYouRen/caomei-ui/commit/baf7e70))
+* **styles:** 焦点环迁移第 1 批 10 个组件 ([ad27f6c](https://github.com/CaoMeiYouRen/caomei-ui/commit/ad27f6c))
+* **styles:** 焦点环迁移第 2 批 10 个组件 ([9f7a17a](https://github.com/CaoMeiYouRen/caomei-ui/commit/9f7a17a))
+* **styles:** 焦点环迁移第 3 批 10 个组件 ([4e95d42](https://github.com/CaoMeiYouRen/caomei-ui/commit/4e95d42))
+* **styles:** 焦点环迁移第 4 批 10 个组件 ([afee948](https://github.com/CaoMeiYouRen/caomei-ui/commit/afee948))
+* **styles:** 焦点环迁移第 5 批 10 个组件 ([b5c3054](https://github.com/CaoMeiYouRen/caomei-ui/commit/b5c3054))
+* **styles:** 焦点环迁移第 6 批 10 个组件 ([670b8f9](https://github.com/CaoMeiYouRen/caomei-ui/commit/670b8f9))
+* **styles:** 焦点环迁移第 7 批并收敛组件焦点钩子 ([9e0ef9a](https://github.com/CaoMeiYouRen/caomei-ui/commit/9e0ef9a))
+
 # [1.6.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.5.0...v1.6.0) (2026-12-05)
 
 

@@ -1,5 +1,5 @@
 {
-    "capturedAt": "2026-12-12T09:48:45.790Z",
+    "capturedAt": "2026-12-12T10:11:30.867Z",
     "chromiumVersion": "159.0.8154.6",
     "viewport": "1280x800",
     "entries": {
@@ -2230,6 +2230,54 @@
             "outline-color": "rgb(185, 28, 28)",
             "outline-style": "solid",
             "outline-width": "2px"
+        },
+        "focus-ring.paginator": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "2px"
+        },
+        "focus-ring.tabs": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "-2px"
+        },
+        "focus-ring.checkbox": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "2px"
+        },
+        "focus-ring.switch": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "2px"
+        },
+        "focus-ring.slider": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "2px"
+        },
+        "focus-ring.tag": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "1px"
+        },
+        "focus-ring.toolbar": {
+            "outline-color": "rgb(37, 99, 235)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "-2px"
+        },
+        "focus-ring.message": {
+            "outline-color": "rgb(75, 85, 99)",
+            "outline-style": "solid",
+            "outline-width": "2px",
+            "outline-offset": "2px"
         },
         "button-hover.primary.none": {
             "background-color": "color(srgb 0.166275 0.380235 0.853804)",

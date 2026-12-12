@@ -7,7 +7,7 @@ import { diffEntries, formatDiffs } from './diff.mjs'
  * 采样键预算：只增不减的受检面下界。新增采样必须同步上调（数字即「受检面扩面」的留痕）；
  * 下调需在治理记录中说明收窄依据。
  */
-const DECLARED_KEY_BUDGET = 412
+const DECLARED_KEY_BUDGET = 420
 
 describe('采样面声明', () => {
     it('样本键唯一且与预算一致', () => {
@@ -35,7 +35,7 @@ describe('采样面声明', () => {
 
     it('覆盖各采样段的前缀', () => {
         const keys = declaredKeys()
-        for (const prefix of ['size.', 'tier.', 'state.', 'trigger.', 'variant.', 'button.', 'button-focus.', 'button-hover.', 'button-active.', 'button-icon-only.', 'button-icon-only-icon.', 'z.', 'drawer.', 'dialog.', 'radio-group-invalid.', 'switch.', 'toast.', 'panel.', 'confirm-dialog.', 'card.', 'password.', 'data-table.', 'calendar.', 'color-picker.', 'split-button.', 'checkbox.', 'checkbox-group.', 'tabs.', 'grid.', 'hit-target.', 'hit-form.', 'form.', 'menu.', 'select.', 'multi-select.', 'auto-complete.', 'combobox.']) {
+        for (const prefix of ['size.', 'tier.', 'state.', 'trigger.', 'variant.', 'button.', 'button-focus.', 'focus-ring.', 'button-hover.', 'button-active.', 'button-icon-only.', 'button-icon-only-icon.', 'z.', 'drawer.', 'dialog.', 'radio-group-invalid.', 'switch.', 'toast.', 'panel.', 'confirm-dialog.', 'card.', 'password.', 'data-table.', 'calendar.', 'color-picker.', 'split-button.', 'checkbox.', 'checkbox-group.', 'tabs.', 'grid.', 'hit-target.', 'hit-form.', 'form.', 'menu.', 'select.', 'multi-select.', 'auto-complete.', 'combobox.']) {
             expect(keys.some((key) => key.startsWith(prefix))).toBe(true)
         }
     })

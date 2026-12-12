@@ -429,6 +429,25 @@ export const BUTTON_FOCUS_SAMPLES = BUTTON_VARIANTS.flatMap((variant) =>
     ),
 )
 
+/**
+ * 焦点环批次采样：其余组件目录的 `:focus-visible` / `outline-offset`。
+ *
+ * 批次口径 = 「静态可渲染、焦点环落在组件自身的可聚焦元素上」的 8 个形态；
+ * 需交互开合（浮层 / 菜单 / 模态）、深底反色例外（Message 关闭按钮与 Image 预览关闭按钮保留组件自身颜色）
+ * 与 `box-shadow` 焦点环形态不在本批，登记见治理记录。
+ */
+export const FOCUS_RING_PROPS = ['outline-color', 'outline-style', 'outline-width', 'outline-offset']
+export const FOCUS_RING_SAMPLES = [
+    { key: 'focus-ring.paginator', selector: '[data-cap="focus-ring:paginator"] .caomei-paginator__control' },
+    { key: 'focus-ring.tabs', selector: '[data-cap="focus-ring:tabs"] .caomei-tabs__trigger' },
+    { key: 'focus-ring.checkbox', selector: '[data-cap="focus-ring:checkbox"] .caomei-checkbox__control' },
+    { key: 'focus-ring.switch', selector: '[data-cap="focus-ring:switch"] .caomei-switch' },
+    { key: 'focus-ring.slider', selector: '[data-cap="focus-ring:slider"] .caomei-slider__thumb' },
+    { key: 'focus-ring.tag', selector: '[data-cap="focus-ring:tag"] .caomei-tag__close' },
+    { key: 'focus-ring.toolbar', selector: '[data-cap="focus-ring:toolbar"] .caomei-toolbar__button' },
+    { key: 'focus-ring.message', selector: '[data-cap="focus-ring:message"] .caomei-message__close' },
+].map((sample) => ({ ...sample, props: FOCUS_RING_PROPS }))
+
 /** 状态采样：先聚焦（可选强制 `:focus-visible`）再读，覆盖 `:focus-within` / `[aria-invalid]` 分支。 */
 export const STATE_SAMPLES = [
     { cap: 'state:input:focus', root: '.caomei-input', inner: 'input' },
@@ -571,6 +590,7 @@ export function declaredKeys() {
     return [
         ...STATIC_SAMPLES.map((item) => item.key),
         ...BUTTON_FOCUS_SAMPLES.map((item) => item.key),
+        ...FOCUS_RING_SAMPLES.map((item) => item.key),
         ...BUTTON_STATE_SAMPLES.map((item) => item.key),
         ...STATE_SAMPLES.map((item) => item.key),
         ...FOCUS_WITHIN_SAMPLES.map((item) => item.key),
@@ -725,6 +745,13 @@ async function collect(page, cdp, rootNodeId) {
 
     // ── 按钮聚焦态：强制 `:focus-visible` 后读描边 ───────────────────
     for (const sample of BUTTON_FOCUS_SAMPLES) {
+        await forceSiblingPseudo(sample.selector, ['focus-visible'])
+        await readStyle(sample.key, sample.selector, sample.props)
+        await forceSiblingPseudo(sample.selector, [])
+    }
+
+    // ── 焦点环批次：其余组件目录的描边与偏移（强制 `:focus-visible`）──
+    for (const sample of FOCUS_RING_SAMPLES) {
         await forceSiblingPseudo(sample.selector, ['focus-visible'])
         await readStyle(sample.key, sample.selector, sample.props)
         await forceSiblingPseudo(sample.selector, [])

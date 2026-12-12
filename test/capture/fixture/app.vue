@@ -32,6 +32,7 @@ import {
     CaomeiInputNumber,
     CaomeiMessage,
     CaomeiMultiSelect,
+    CaomeiPaginator,
     CaomeiPassword,
     CaomeiPopover,
     CaomeiPopoverContent,
@@ -52,6 +53,8 @@ import {
     CaomeiTagsInput,
     CaomeiTextarea,
     CaomeiToastProvider,
+    CaomeiToolbar,
+    CaomeiToolbarButton,
 } from '@/index'
 import { ConfirmDriver, ToastDriver } from './drivers'
 import { ui } from './ui'
@@ -1032,6 +1035,92 @@ ui.setDialog = (size, open) => {
                 <CaomeiColorPicker
                     v-model="hitFormColor"
                     inline
+                />
+            </div>
+        </section>
+
+        <!--
+          25. 焦点环批次采样：其余组件目录的 `:focus-visible` / `outline-offset`。
+          选择器与 `FOCUS_RING_SAMPLES` 一一对应；需交互开合 / 深底反色的形态不在本批（边界见治理记录）。
+        -->
+        <section>
+            <div
+                class="case"
+                data-cap="focus-ring:paginator"
+            >
+                <CaomeiPaginator
+                    :total="20"
+                    label="焦点采样分页"
+                />
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:tabs"
+            >
+                <CaomeiTabs model-value="a">
+                    <CaomeiTabList aria-label="焦点采样分区">
+                        <CaomeiTabTrigger value="a">
+                            一
+                        </CaomeiTabTrigger>
+                        <CaomeiTabTrigger value="b">
+                            二
+                        </CaomeiTabTrigger>
+                    </CaomeiTabList>
+                    <CaomeiTabContent value="a">
+                        面板
+                    </CaomeiTabContent>
+                </CaomeiTabs>
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:checkbox"
+            >
+                <CaomeiCheckbox
+                    v-model="checkboxMd"
+                    label="焦点采样复选框"
+                />
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:switch"
+            >
+                <CaomeiSwitch
+                    v-model="switchOff"
+                    label="焦点采样开关"
+                />
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:slider"
+            >
+                <CaomeiSlider
+                    v-model="hitFormSlider"
+                    label="焦点采样滑块"
+                />
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:tag"
+            >
+                <CaomeiTag closable>
+                    焦点采样标签
+                </CaomeiTag>
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:toolbar"
+            >
+                <CaomeiToolbar label="焦点采样工具">
+                    <CaomeiToolbarButton>按钮</CaomeiToolbarButton>
+                </CaomeiToolbar>
+            </div>
+            <div
+                class="case"
+                data-cap="focus-ring:message"
+            >
+                <CaomeiMessage
+                    title="焦点采样提示"
+                    closable
                 />
             </div>
         </section>

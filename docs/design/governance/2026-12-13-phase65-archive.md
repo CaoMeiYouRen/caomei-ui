@@ -45,7 +45,7 @@
 | `pnpm docs:check` | 通过 |
 | `pnpm capture:styles` | **420 项 0 差异**（M2 默认值未变） |
 | `playwright test test/e2e/card-surface.e2e.ts` | **2 passed** |
-| 契约测试 | `release-verify-dedup` **3 passed**；`check-e2e-ci-coverage` **7 passed** |
+| 契约测试 | `release-verify-dedup` **3 passed**；`check-e2e-ci-coverage` **7 passed**；`disclosed-variable-declarations` **5 passed**（CI 首跑发现 Card 回退链旧断言，已同步） |
 | `pnpm verify:build` | 通过（M3-2 期间执行，覆盖 Card CSS 后的构建） |
 | 全量 `verify` / E2E / 视觉 | 按 2026-12-13 用户口径移交 CI；本阶段未在本地重复执行 |
 

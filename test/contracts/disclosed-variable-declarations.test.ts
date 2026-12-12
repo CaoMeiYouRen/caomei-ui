@@ -91,7 +91,8 @@ describe('已披露组件钩子的集中声明', () => {
         expect(declarationOf(rootBody, VARIANT_DEPENDENT), `${VARIANT_DEPENDENT} 不得在根上声明`).toBeUndefined()
         const card = readFileSync(join(REPO_ROOT, 'src', 'components', 'card', 'card.vue'), 'utf8')
         const fallbacks = [...card.matchAll(/background: var\(--caomei-card-bg, (var\([^)]*\))\);/g)].map((match) => match[1])
-        expect([...new Set(fallbacks)]).toEqual(['var(--caomei-color-bg)', 'var(--caomei-color-bg-elevated)'])
+        expect([...new Set(fallbacks)]).toEqual(['var(--caomei-color-bg)'])
+        expect(card, 'filled 专属钩子须回退旧钩子，再回退变体默认').toContain('background: var(--caomei-card-filled-bg, var(--caomei-card-bg, var(--caomei-color-bg-elevated)));')
     })
 
     it('DatePicker 上限保持尺寸档位声明（登记例外）', () => {

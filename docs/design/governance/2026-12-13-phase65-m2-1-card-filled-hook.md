@@ -24,6 +24,7 @@
 | :--- | :--- |
 | `playwright test test/e2e/card-surface.e2e.ts --project=desktop` | **2 passed**（旧钩子兼容 / 新钩子优先 / outlined 不受影响） |
 | `pnpm capture:styles` | **420 项 0 差异**（默认值未变） |
+| `vitest run test/contracts/disclosed-variable-declarations.test.ts` | **5 passed**（filled 回退链断言同步；CI 首跑发现旧断言仍按两条 fallback 计数） |
 | `eslint` / `lint:css:check` / `lint:md:check` | 通过 |
 | 文档 | `card.md` / `card.md`（en-US）样式定制表 + `theming.md` §4.1 口径同步 |
 

@@ -511,6 +511,10 @@
       {
         "key": "examples/dialog/behaviors.vue",
         "source": "docs/components/dialog.md"
+      },
+      {
+        "key": "examples/dialog/nested-layers.vue",
+        "source": "docs/components/dialog.md"
       }
     ],
     "/components/divider": [
@@ -548,6 +552,10 @@
       },
       {
         "key": "examples/drawer/behaviors.vue",
+        "source": "docs/components/drawer.md"
+      },
+      {
+        "key": "examples/drawer/nested-dialog.vue",
         "source": "docs/components/drawer.md"
       }
     ],
@@ -2001,6 +2009,10 @@
       {
         "key": "i18n/en-US/examples/dialog/behaviors.vue",
         "source": "docs/i18n/en-US/components/dialog.md"
+      },
+      {
+        "key": "i18n/en-US/examples/dialog/nested-layers.vue",
+        "source": "docs/i18n/en-US/components/dialog.md"
       }
     ],
     "/en-US/components/divider": [
@@ -2038,6 +2050,10 @@
       },
       {
         "key": "i18n/en-US/examples/drawer/behaviors.vue",
+        "source": "docs/i18n/en-US/components/drawer.md"
+      },
+      {
+        "key": "i18n/en-US/examples/drawer/nested-dialog.vue",
         "source": "docs/i18n/en-US/components/drawer.md"
       }
     ],

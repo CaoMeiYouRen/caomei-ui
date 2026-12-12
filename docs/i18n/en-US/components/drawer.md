@@ -56,6 +56,15 @@ The `#header` slot replaces the content of the title area while the close button
 >
 > To place a layer opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order. The two layers can also be overridden separately via `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index`.
 
+## Nested layers and stacking
+
+A dialog opened from a drawer layers itself above the drawer and dims it automatically; anchored overlays inside the drawer follow the same rule. An explicit `zIndex` still overrides the automatic layer.
+
+<demo
+    vue="../examples/drawer/nested-dialog.vue"
+    ssg="true"
+/>
+
 ## Style customization
 
 | Variable | Default | Description |

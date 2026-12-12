@@ -72,6 +72,15 @@ Besides the controlled `open`, you can pass a trigger element via the `trigger` 
 >
 > To place a dialog opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order, so sibling dialogs still follow the portal's mount order and the consumer manages nesting explicitly. The two layers can also be overridden separately via `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index`.
 
+## Nested layers and stacking
+
+Without an explicit `zIndex`, a dialog layers itself automatically: a dialog opened from another dialog gets a higher content and overlay layer, and its mask dims the parent. Anchored overlays inside the outer dialog (Select / DropdownMenu / Tooltip and so on) follow their owning dialog instead of relying on fixed z-index values. Pass `zIndex` when you need full control (content uses that value, the overlay uses `zIndex - 1`).
+
+<demo
+    vue="../examples/dialog/nested-layers.vue"
+    ssg="true"
+/>
+
 ## Style customization
 
 | Variable | Default | Description |

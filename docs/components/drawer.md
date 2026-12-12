@@ -56,6 +56,15 @@
 >
 > 需要让后打开的浮层**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配。两层也可分别经 `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` 覆盖。
 
+## 嵌套与层级
+
+在抽屉内打开对话框时，对话框会自动高于抽屉并压暗抽屉；抽屉内的 Select / DropdownMenu 等锚定浮层同样跟随。显式 `zIndex` 仍可覆盖自动分层。
+
+<demo
+    vue="../examples/drawer/nested-dialog.vue"
+    ssg="true"
+/>
+
 ## 样式定制
 
 | 变量 | 默认 | 说明 |

@@ -11,6 +11,7 @@ import {
 import { computed, useAttrs, watch, type Component } from 'vue'
 import { createToastStore, provideToastStore, type ToastItem, type ToastTone } from '../../composables/use-toast'
 import { useLocale } from '../../composables/use-locale'
+import { useTopOverlayZ } from '../../_shared/overlay-layer'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import { resolveLabelName } from '../_shared/use-label-attrs'
 import type { ToastProviderProps } from './types'
@@ -63,6 +64,8 @@ const toneIcons = computed<Record<ToastTone, Component>>(() => ({
 }))
 
 const viewportClass = computed(() => `caomei-toast-viewport--${props.position}`)
+const toastViewportZ = useTopOverlayZ(1100)
+const viewportZStyle = computed<Record<string, string>>(() => ({ '--caomei-toast-z-index': String(toastViewportZ.value) }))
 
 function toneClass(item: ToastItem): string {
     return `caomei-toast--${item.tone ?? 'neutral'}`
@@ -160,6 +163,7 @@ function onAnimationEnd(id: string, event: AnimationEvent): void {
             v-bind="viewportAttrs"
             class="caomei-toast-viewport"
             :class="viewportClass"
+            :style="viewportZStyle"
             :hotkey="hotkey"
             :label="viewportLabel"
         />

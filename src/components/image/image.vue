@@ -10,6 +10,7 @@ import {
     DialogTrigger,
 } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useTopOverlayZ } from '../../_shared/overlay-layer'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
@@ -287,6 +288,8 @@ function handleKeydown(event: KeyboardEvent): void {
 
 // 预览为组件内部状态（对齐 PrimeVue：无受控 prop），开合经 `show` / `hide` 事件对外表达
 const previewOpen = ref(false)
+const previewZ = useTopOverlayZ(1100)
+const previewZStyle = computed<Record<string, string>>(() => ({ '--caomei-image-preview-z-index': String(previewZ.value) }))
 
 watch(previewOpen, (value) => {
     resetView()
@@ -450,9 +453,13 @@ function handleError(event: Event): void {
                 </button>
             </DialogTrigger>
             <DialogPortal>
-                <DialogOverlay class="caomei-image__preview-overlay" />
+                <DialogOverlay
+                    class="caomei-image__preview-overlay"
+                    :style="previewZStyle"
+                />
                 <DialogContent
                     class="caomei-image__preview-content"
+                    :style="previewZStyle"
                     aria-modal="true"
                     @click="handleBackdropClick"
                     @keydown="handleKeydown"

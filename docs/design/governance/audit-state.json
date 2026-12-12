@@ -9,25 +9,25 @@
   "confirmedAt": "2026-12-05",
   "evidencePath": "docs/design/governance/",
   "lastSecurityAudit": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-11-weekly-audit.md",
-    "revision": "bd9da8ca"
+    "record": "docs/design/governance/2026-12-12-release-security-audit.md",
+    "revision": "4df3dc6d"
   },
   "lastUiAudit": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-11-weekly-audit.md",
-    "revision": "bd9da8ca"
+    "record": "docs/design/governance/2026-12-12-release-ui-audit.md",
+    "revision": "4df3dc6d"
   },
   "lastReleaseUiAudit": {
-    "date": "2026-12-06",
+    "date": "2026-12-12",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-06-phase57-m4-1-ui-reverification.md",
-    "revision": "36b7c802"
+    "record": "docs/design/governance/2026-12-12-release-ui-audit.md",
+    "revision": "4df3dc6d"
   },
   "lastDeepAudit": "2026-12-05",
   "nextAudit": "2026-12-18",

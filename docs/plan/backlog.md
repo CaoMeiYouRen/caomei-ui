@@ -11,10 +11,9 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
-| DataTable 视觉外观 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V5 | 表头底色、行分隔、斑马纹、密度与分页对齐的视觉一致性；`dependfix` 覆盖 13 处、`caomei-auth` 表头 / 边框覆盖各 7 处。**触发条件 = 视觉层阶段有余量或下游再次提出**；Phase 61 已按用户「12-12 前收口」顺延（分数保持 4 / 2，锚点 = 用户点名视觉层 + 下游覆盖证据） | 4 | 2 | 排期 |
+| ActionSheet 多档高度 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5；2026-12-12 扫描 | 现固定 `min(90dvh, 420px)`；下游需要多档时用 `Drawer` 自定义，不 fork。**触发条件 = 第二个下游或页面级需求** | 3 | 2 | 延后 |
+| 分组虚拟列表（分组头 / 粘性） | 同上 | `VirtualList` 只做平面窗口化；下游一期用 `InfiniteScroll` + 分页。**触发条件 = 1000 条基准后或第二个下游** | 3 | 2 | 延后 |
 | Form / FormItem 视觉节奏 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V6 | 标签 / 帮助 / 错误行的间距与行高节奏统一；`caomei-auth` 有 7 处 FormItem 覆盖。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
-| 浮层视觉 token 化 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V7 | 统一 `--caomei-shadow-*` 与圆角使用，消除逐组件硬编码。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
-| 组件表面一致性（Button / Select / Input） | [Phase 61 归档批次](../design/governance/2026-12-10-phase61-archive.md) | hover / active / disabled 表面、圆角、高度、内边距与图标间距按同一套 token 收敛；汇总下游高频覆盖点的「可覆盖钩子」清单。**顺延自 Phase 61 M2-3**（登记预授权口径），验收口径沿用 [Phase 61 登记批次](../design/governance/2026-12-10-phase61-registration.md) §2 M2-3；改后需重冻结视觉基线并复跑对比度装置 | 4 | 3 | 延后 |
 | 模态层级栈（实例基数 + 浮层派生） | [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)；2026-12-12 momei 并列弹窗错序反馈 | 默认固定档位（overlay 1000 / modal 1001）下，并列弹窗的层叠退化为 Portal 挂载顺序，后打开者可能落到先打开者下方；实例级 `zIndex`（方案 B，2026-12-12 已交付）提供显式抬升，但需使用方自管顺序且遮罩不会自动压暗父层。完整方案 B2 = 模态基数 + 8 个锚定浮层派生 + Toast / Image 口径，估 24–26 文件。**触发条件 = 方案 B 无法覆盖（嵌套深度 ≥2、需自动压暗父层，或下游不愿自管顺序）** | 4 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
@@ -46,6 +45,7 @@
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；**触发条件 = 下游无障碍审计提出** | 2 | 1 | 延后 |
 | 软键盘遮挡的输入 / 选择器 / 日期面板取证 | Phase 59 M3-2 交付面 | 最小验收已覆盖底部 Drawer；输入 / Select / DatePicker 面板未单独取证，真机未执行。**触发条件 = 真机反馈或页面级证据**；依据见 Phase 59 M3-2 R1 与 RG-PS12 | 2 | 2 | 延后 |
 | 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 触摸拖拽） | Phase 42 M2 仅模拟 | **等待外部条件**：需设备或真机反馈；本仓不设自研自动化 | 3 | 2 | 延后 |
+| 全屏 Dialog 配方 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5 / backlog B10；2026-12-12 扫描 | 下游用页面 / `Drawer`；组件不自动全屏。**判定 = 文档配方，不单独立项**；触发条件 = 出现必须全屏 Dialog 的页面级需求 | 2 | 1 | 延后 |
 
 ### 1.6 基建与治理候选
 
@@ -62,7 +62,6 @@
 | `conventional-changelog` `!` 补丁撤回 | **触发条件 = preset parser 原生识别 `type(scope)!:`**；动作 = 删除 `headerPattern` 覆盖并复跑定向测试与 CHANGELOG diff | 2 | 1 | 延后 |
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
 | 文档表格列数一致性机检 | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：空单元格 / 丢列对 `lint-md`、链接与治理检查全透明（GFM 静默丢弃超出表头的单元格）；候选 = 在 `scripts/docs/` 增加「表头列数 ↔ 数据行列数」检查并接入 `docs:check`，附失败路径用例与负向验证。**触发条件 = 下一次治理批次** | 2 | 2 | 延后 |
-| `1.7.0` 发布收口（Phase 60 M1 搁置 5 项） | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：2026-12-09 用户指令：`1.7.0` 不早于 2026-12-12 发布，M1-1 发版前审计复核 / M1-2 门禁与版本面预检 / M1-3 发布执行 / M1-4 发布后校验 / M1-5 下游三仓只读复验整体搁置。**触发条件 = 窗口到期（≥ 2026-12-12）且用户裁定发布**；执行时按原登记验收口径（审计 Pass → 门禁全绿 → `workflow_dispatch` 发布 → registry 冒烟与文档版本句 → 三仓只读复验） | 5 | 4 | 延后 |
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 | 焦点采样面扩面（`capture:styles`） | [Phase 61 M3-1](../design/governance/2026-12-10-phase61-m3-1-visual-baseline.md) §4：焦点采样只覆盖 Button 54 项与输入族的非描边反馈；其余 57 个组件目录的 `:focus-visible` 与 `outline-offset` 未纳入。动作 = fixture 新增 `data-cap` 与采样定义，按批次抽样；**触发条件 = 下一次视觉回归批次** | 2 | 2 | 延后 |
@@ -78,8 +77,9 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。Phase 60 M1-5 只做只读复验 | 3 | 2 | 延后 |
-| `caomei-todo` 文档口径 | 文档仍写「手势上游非目标」，待下游更新；本仓不代改 | 2 | 1 | 延后 |
+| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。Phase 62 M1-5 只做只读复验 | 3 | 2 | 延后 |
+| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；`manualSorting` 在 1.7.0 后可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
+| `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 §1.1，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
 
 ### 1.9 图标体系候选
 

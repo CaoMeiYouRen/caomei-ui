@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase63-m4-1-actionsheet-height-design.md](./2026-12-12-phase63-m4-1-actionsheet-height-design.md)：**Phase 63 M4-1 `ActionSheet` 多档高度设计与契约**。复算现固定 `min(90dvh,420px)`；结论 **go（最小 API）**：新增 `size`（sm / md / lg → 320 / 420 / 560px，默认 md）与 `height`（数字 px / CSS 长度，覆盖 `size`），复用 Drawer 的 90dvh 收敛、安全区与内部滚动；默认形态不变，不新增组件 / 依赖。
 - [2026-12-12-phase63-m3-2-image-preview-baseline.md](./2026-12-12-phase63-m3-2-image-preview-baseline.md)：**Phase 63 M3-2 Image 预览视觉基线条目**。形态轴新增 `image-preview`（亮 / 暗 1280×800），先注入 data URI 并断言预览图 `naturalWidth > 0` 再截图；`VISUAL_NEGATIVE_CONTROL=1` 两轴均失败，正常复跑 16 passed；`MIN_FORM_AXIS` 7 → 8；登记缩放 / 移动端 / 宽屏等未纳入面。
 - [2026-12-12-phase63-m3-1-focus-ring-sampling.md](./2026-12-12-phase63-m3-1-focus-ring-sampling.md)：**Phase 63 M3-1 焦点采样面扩面**。`capture:styles` 新增 8 条 `:focus-visible` / `outline-offset` 批次采样（paginator / tabs / checkbox / switch / slider / tag / toolbar / message），预算 412 → 420；变异副本回注 1px 偏移得 1 处差异，判别力成立；登记浮层 / 反色 / `box-shadow` / 小屏等未纳入面。
 - [2026-12-12-phase63-m2-2-centralized-variable-declarations.md](./2026-12-12-phase63-m2-2-centralized-variable-declarations.md)：**Phase 63 M2-2 已披露变量集中声明整理**。12 个下游点名钩子中 10 个在 `theme.css` 集中声明（取值与组件回退等价）；`--caomei-card-bg`（变体相关，实测会把 filled 改白）与 `--caomei-date-picker-max-width`（尺寸档位）登记例外；MultiSelect 上限随触摸密度同层重算；`capture:styles` 412 项 0 差异，契约测试锁定声明面与例外。

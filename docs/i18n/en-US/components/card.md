@@ -58,6 +58,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-card-bg` | by variant | Background color: `outlined` / `elevated` use `--caomei-color-bg`; `filled` uses `--caomei-color-bg-elevated` |
+| `--caomei-card-filled-bg` | unset (falls back to `--caomei-card-bg`) | `filled`-only background; when unset, `--caomei-card-bg` still applies, preserving existing overrides |
 | `--caomei-card-border` | `--caomei-color-border` | Border color |
 | `--caomei-card-radius` | `--caomei-radius-lg` | Border radius |
 | `--caomei-card-padding` | from the `padding` step | Padding of each section |

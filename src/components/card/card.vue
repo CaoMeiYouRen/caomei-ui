@@ -92,7 +92,7 @@ const rootClass = computed(() => [
 }
 
 .caomei-card--filled {
-    background: var(--caomei-card-bg, var(--caomei-color-bg-elevated));
+    background: var(--caomei-card-filled-bg, var(--caomei-card-bg, var(--caomei-color-bg-elevated)));
 }
 
 :where(.caomei-card--padding-none) {

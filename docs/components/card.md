@@ -58,6 +58,7 @@
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-card-bg` | 按变体 | 背景色：`outlined` / `elevated` 取 `--caomei-color-bg`，`filled` 取 `--caomei-color-bg-elevated` |
+| `--caomei-card-filled-bg` | 未设置（回退 `--caomei-card-bg`） | `filled` 专属背景；未设置时沿用 `--caomei-card-bg`，既有覆盖语义不变 |
 | `--caomei-card-border` | `--caomei-color-border` | 描边颜色 |
 | `--caomei-card-radius` | `--caomei-radius-lg` | 圆角 |
 | `--caomei-card-padding` | 由 `padding` 档位决定 | 各区块内边距 |

@@ -195,6 +195,7 @@ jobs:
       - name: Run Interactive E2E (data-display)
         run: >-
           pnpm exec playwright test
+          test/e2e/card-surface.e2e.ts
           test/e2e/carousel.e2e.ts
           test/e2e/chart-theme.e2e.ts
           test/e2e/chart.e2e.ts

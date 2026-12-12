@@ -5140,6 +5140,35 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 }"
             />
         </section>
+        <section id="card-surface" class="fixture__case">
+            <CaomeiCard id="card-filled-default" variant="filled">
+                默认填充
+            </CaomeiCard>
+            <CaomeiCard
+                id="card-filled-bg"
+                variant="filled"
+                :style="{'--caomei-card-bg': 'rgb(1, 2, 3)'}"
+            >
+                旧钩子
+            </CaomeiCard>
+            <CaomeiCard
+                id="card-filled-hook"
+                variant="filled"
+                :style="{'--caomei-card-bg': 'rgb(1, 2, 3)', '--caomei-card-filled-bg': 'rgb(4, 5, 6)'}"
+            >
+                新钩子
+            </CaomeiCard>
+            <CaomeiCard id="card-outlined-default" variant="outlined">
+                默认描边
+            </CaomeiCard>
+            <CaomeiCard
+                id="card-outlined-hook"
+                variant="outlined"
+                :style="{'--caomei-card-filled-bg': 'rgb(7, 8, 9)'}"
+            >
+                描边加填充钩子
+            </CaomeiCard>
+        </section>
     </main>
 </template>
 

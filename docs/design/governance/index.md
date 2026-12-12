@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase64-m3-1-issues.md](./2026-12-12-phase64-m3-1-issues.md)：**Phase 64 M3-1 阶段内问题处置**。登记 10 项执行期问题（文档插值 TypeError、自动 import 位置、lint 省略号 / 返回类型、夹具重复 ref、E2E 选择器、capture z 变化、无障碍标题变体、MIN_TARGETS、英文设计链接），均在当批修复或按预期重冻结；无未解决 blocker / warning 遗留。
 - [2026-12-12-phase64-m2-6-overlay-gates.md](./2026-12-12-phase64-m2-6-overlay-gates.md)：**Phase 64 M2-6 层级回归门禁**。契约测试 3 passed（负向 fixture）、嵌套 E2E 4 passed、既有 overlay E2E 18 passed、嵌套视觉基线 2 passed / 负向 2 failed；`capture:styles` 6 处 z 变化后重冻结 420 项 0 差异；`MIN_FORM_AXIS` 13。
 - [2026-12-12-phase64-m2-5-special-layers.md](./2026-12-12-phase64-m2-5-special-layers.md)：**Phase 64 M2-5 特殊层与文档演示**。Toast / Image 预览接入 `useTopOverlayZ`，多层模态时自动高于最高层；新增 Dialog 嵌套（Select / Dropdown / Tooltip / 确认框 / 内层 Dialog）与 Drawer 内 Dialog 中英示例及「嵌套与层级」说明；真实浏览器外层 1001/1000、内层 1101/1100，自动压暗。
 - [2026-12-12-phase64-m2-4-navigation-overlays.md](./2026-12-12-phase64-m2-4-navigation-overlays.md)：**Phase 64 M2-4 导航 / 菜单 / 提示浮层接入**。Tooltip（+59）、Popover / DropdownMenu（含两级子菜单）/ ContextMenu / Menubar / HoverCard / NavigationMenu / NotificationPanel（+49）、Tour（+69）接入 `useOverlayStyle`；Cascader / TreeSelect 经 Popover 覆盖；组件测试 140 passed、typecheck 通过。

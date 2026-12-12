@@ -77,8 +77,8 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。Phase 62 M1-5 只做只读复验 | 3 | 2 | 延后 |
-| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；`manualSorting` 在 1.7.0 后可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
+| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 下游复验：`typecheck` / `build` / 关键流 success；视觉回归 4 张基线差异（`admin-posts-list` / `admin-theme-settings` 明暗），待 momei 重采基线。本仓只读 | 3 | 2 | 延后 |
+| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；1.7.0 下游复验 success，`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
 | `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 §1.1，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
 
 ### 1.9 图标体系候选

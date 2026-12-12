@@ -87,6 +87,7 @@ const NEGATIVE_CONTROL_CSS = [
     '.caomei-date-picker__content { padding: 0 !important; }',
     '.caomei-time-picker__content { padding: 0 !important; }',
     '.caomei-image__preview-toolbar { padding: 24px !important; }',
+    '.caomei-action-sheet__item { padding-left: 24px !important; }',
     '#ds-back-top-button { padding: 24px !important; }',
     '#ds-time-picker { padding: 24px !important; }',
     '#ds-rating { padding: 24px !important; }',
@@ -118,10 +119,12 @@ const FORM_AXIS_CASES = [
     { key: 'date-range-picker', label: 'date-picker 区间面板', target: '.caomei-date-picker__content', setup: 'range-picker' },
     { key: 'time-wheel-open', label: 'time-picker 滚轮面板', target: '.caomei-time-picker__content', setup: 'time-wheel' },
     { key: 'image-preview', label: 'Image 预览', target: '.caomei-image__preview-content', setup: 'image-preview' },
+    { key: 'action-sheet-md', label: 'ActionSheet@默认档', target: '.caomei-action-sheet', setup: 'action-sheet-md' },
+    { key: 'action-sheet-lg', label: 'ActionSheet@lg 档', target: '.caomei-action-sheet', setup: 'action-sheet-lg' },
 ] as const
 
 /** 形态轴面下界守卫：轴面被静默移除即失败。 */
-const MIN_FORM_AXIS = 8
+const MIN_FORM_AXIS = 10
 
 /**
  * 宽屏视口基线：独立夹具段，不复用 `SAMPLE_SECTIONS` 的 1280 循环，
@@ -238,6 +241,14 @@ async function prepareFormAxis(page: Page, setup: string, theme: string): Promis
             return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0
         })
     }
+    if (setup === 'action-sheet-md') {
+        await page.click('#action-sheet-open')
+        await page.waitForSelector('.caomei-action-sheet')
+    }
+    if (setup === 'action-sheet-lg') {
+        await page.click('#action-sheet-tier-lg')
+        await page.waitForSelector('.caomei-action-sheet')
+    }
     if (theme === 'dark') {
         await page.evaluate(() => {
             document.documentElement.setAttribute('data-theme', 'dark')
@@ -344,7 +355,7 @@ test.describe('视觉回归基线（代表组件 × 亮暗）', () => {
     }
 })
 
-test.describe('形态轴扩面（视口 / 预设 / 日期 / 浮层 / P0 命中区 / 区间面板 / Image 预览）', () => {
+test.describe('形态轴扩面（视口 / 预设 / 日期 / 浮层 / P0 命中区 / 区间面板 / Image 预览 / ActionSheet）', () => {
     for (const theme of THEMES) {
         for (const { key, label, target, setup } of FORM_AXIS_CASES) {
             test(`${label}（${theme}）`, async ({ page }) => {

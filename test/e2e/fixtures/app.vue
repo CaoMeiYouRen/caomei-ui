@@ -1027,6 +1027,18 @@ const ConfirmDriver = defineComponent({
  */
 const tabbarValue = ref<'home' | 'explore' | 'me'>('home')
 const actionSheetOpen = ref(false)
+/** 高度档位夹具：size 三档 + 自定义 60vh（见 test/e2e/action-sheet-heights.e2e.ts）。 */
+const actionSheetTierOpen = ref(false)
+const actionSheetTierSize = ref<'sm' | 'md' | 'lg'>('md')
+const actionSheetTierHeight = ref<string | number | undefined>(undefined)
+const actionSheetTierLabel = ref('md')
+
+function openActionSheetTier(size: 'sm' | 'md' | 'lg', height?: string | number): void {
+    actionSheetTierSize.value = size
+    actionSheetTierHeight.value = height
+    actionSheetTierLabel.value = height === undefined ? size : `${size} + ${height}`
+    actionSheetTierOpen.value = true
+}
 const actionSheetLog = ref('')
 
 /**
@@ -3625,6 +3637,46 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 @select="onActionSheetSelect"
             />
             <span id="action-sheet-log">{{ actionSheetLog }}</span>
+        </section>
+
+        <!-- 高度档位夹具（见 test/e2e/action-sheet-heights.e2e.ts）：四档入口共用同一条目表 -->
+        <section id="action-sheet-tier" class="fixture__case">
+            <CaomeiButton
+                id="action-sheet-tier-sm"
+                variant="secondary"
+                @click="openActionSheetTier('sm')"
+            >
+                sm 档
+            </CaomeiButton>
+            <CaomeiButton
+                id="action-sheet-tier-md"
+                variant="secondary"
+                @click="openActionSheetTier('md')"
+            >
+                md 档
+            </CaomeiButton>
+            <CaomeiButton
+                id="action-sheet-tier-lg"
+                variant="secondary"
+                @click="openActionSheetTier('lg')"
+            >
+                lg 档
+            </CaomeiButton>
+            <CaomeiButton
+                id="action-sheet-tier-custom"
+                variant="secondary"
+                @click="openActionSheetTier('md', '60vh')"
+            >
+                自定义 60vh
+            </CaomeiButton>
+            <CaomeiActionSheet
+                v-model:open="actionSheetTierOpen"
+                title="高度档位"
+                :description="actionSheetTierLabel"
+                :size="actionSheetTierSize"
+                :height="actionSheetTierHeight"
+                :groups="actionSheetGroups"
+            />
         </section>
 
         <section id="descriptions" class="fixture__case">

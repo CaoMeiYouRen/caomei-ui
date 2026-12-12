@@ -67,7 +67,7 @@
   1. **验证 CI 修复**：走分支 + PR，推送后等待该次运行结果再决定后续；同一时刻最多有一个在途。
   2. **条目完整交付**：Review Gate `Pass` + 本地验证通过后，风险与规模均未触发本节「新开分支条件」时可直接推 `master`；触发则该改动走分支 + PR，CI 通过后合并。非默认动作，建议累积若干条目后成批推送。
 - 在途判定与登记：修复 PR 打 `ci-fix-inflight` 标签，存在该标签的 open PR 即表示有在途修复，须先处理完再开新的；合并或关闭时移除标签。
-- 推送前本地最低验证集：`pnpm lint:check`、`pnpm typecheck`、定向 `pnpm test`；改样式加 `pnpm lint:css:check`，改文档加 `pnpm lint:md:check`，改文档站配置加 `pnpm typecheck:docs`。长耗时项（`pnpm verify` 全量、E2E 全量）可跳过，但须在提交说明与报告中列出跳过项。
+- 推送前本地最低验证集：`pnpm lint:check`、`pnpm typecheck`、定向 `pnpm test`；改样式加 `pnpm lint:css:check`，改文档加 `pnpm lint:md:check`，改文档站配置加 `pnpm typecheck:docs`。全量项（`pnpm verify` / `test:e2e` / `test:visual`）由 CI 承载，本地不常跑；提交说明与报告写明本地执行范围与移交 CI 的项（见[测试规范 §5.2](./testing.md#_5-2-本地与-ci-的分工)）。
 - 推送后监控 CI；CI 耗时长时可继续下一项改动。
 - 新开分支条件：改动可能影响项目整体运行状态（构建、发布、依赖、公共 API），或规模超 [规划规范](./planning.md) §5 的粒度阈值。此类改动在新分支完成、经 CI 通过后合并回 `master`，合并后清理本地与远程分支。
 - 若 CI 失败的根因在 `.github/workflows/*` 或 release 配置：按情形 1 开 PR，只开到待人工合并，并在报告中列为需人工介入；不得自行合并，不得直接推 `master`。

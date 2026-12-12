@@ -123,6 +123,7 @@ jobs:
           test/e2e/overlay-collaboration.e2e.ts
           test/e2e/overlay-first-click.e2e.ts
           test/e2e/overlay-interaction.e2e.ts
+          test/e2e/overlay-layers.e2e.ts
           test/e2e/overlay-motion.e2e.ts
           test/e2e/overlay-panel-isolation.e2e.ts
           test/e2e/overlay-stacking.e2e.ts

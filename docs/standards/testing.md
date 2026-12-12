@@ -91,6 +91,13 @@
 
 **测量集必须包含 fixed / 视口元素与遮罩**，只测组件自身与 `in-flow` 容器会漏检。
 
+### 5.2 本地与 CI 的分工
+
+- **本地只跑受影响范围**：`pnpm lint:check`（或 ESLint 定向）、`pnpm typecheck`、定向 `pnpm test`、按改动面的定向 E2E（`pnpm exec playwright test <spec>`）；改样式 / 文档再加 `lint:css:check` / `lint:md:check`，改文档站配置加 `typecheck:docs`。
+- **全量套件由 CI 承载，不在本地常跑**：`test` / `test:coverage`（Test 工作流 `Test & Build`）、交互族 E2E（`Interactive E2E (*)`）、视觉基线 + 几何门禁（`Visual`）、跨内核（`Cross-browser`）、周回归全量 `verify` + 三分片 `test:e2e` + gallery。
+- **例外**：CI 不可用、用户明确要求，或需要在本地产出与 CI 同环境的冻结基线（`test:visual:update` / `capture:styles:freeze`）时，才在本地跑全量，并在提交说明 / 治理记录写明范围与原因。
+- **新增 E2E spec 须同批登记到 `.github/workflows/test.yml` 对应族 job**（否则只在周回归跑到，PR 门禁漏检）；`capture:styles` 采样耗时短，保留本地常跑。
+
 ## 6. 命令
 
 - 全量：`pnpm test`

@@ -19,6 +19,10 @@
       {
         "key": "examples/action-sheet/basic.vue",
         "source": "docs/components/action-sheet.md"
+      },
+      {
+        "key": "examples/action-sheet/heights.vue",
+        "source": "docs/components/action-sheet.md"
       }
     ],
     "/components/alert": [
@@ -1500,6 +1504,10 @@
     "/en-US/components/action-sheet": [
       {
         "key": "i18n/en-US/examples/action-sheet/basic.vue",
+        "source": "docs/i18n/en-US/components/action-sheet.md"
+      },
+      {
+        "key": "i18n/en-US/examples/action-sheet/heights.vue",
         "source": "docs/i18n/en-US/components/action-sheet.md"
       }
     ],

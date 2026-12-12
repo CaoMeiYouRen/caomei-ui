@@ -15,6 +15,20 @@ The action sheet slides up from the bottom to present a set of context actions. 
 
 Each group may carry a `label`; items accept `value` / `description` / `danger` / `disabled`. Use `danger` for irreversible actions such as delete: it renders in the danger colour and the description states the consequence.
 
+## Height tiers
+
+`size` selects a fixed height tier: `sm` / `md` / `lg` map to 320 / 420 / 560px, defaulting to `md`; every tier is clamped by `min(90dvh, …)`. For a height outside the tiers use `height` (numbers are px, strings pass through, e.g. `'60vh'`), which overrides `size`:
+
+<demo
+    vue="../examples/action-sheet/heights.vue"
+    ssg="true"
+/>
+
+- Height is a **cap, not content-driven**: a short sheet still occupies the tier height and leaves the spare space in the body.
+- When items overflow, the body scrolls vertically and the cancel item stays visible; bottom padding keeps adding the safe-area token.
+- `height` only changes the cap; it does not bypass `min(90dvh, …)`, safe areas, or the visual-viewport shrink when the keyboard opens.
+- Precedence: `height` > `size` > default `md`.
+
 ## Selection and closing
 
 - Selecting an item emits `select(value, item)`; `closeOnSelect` defaults to `true`, closing after selection.
@@ -24,7 +38,7 @@ Each group may carry a `label`; items accept `value` / `description` / `danger` 
 ## Focus and scrolling
 
 - Focus moves into the panel on open and returns to the previously focused element on close (guaranteed by the underlying dialog semantics).
-- The panel height is capped at `min(90dvh, 420px)`; when items overflow, the body scrolls vertically while the cancel item stays visible.
+- The panel height is capped at `min(90dvh, 420px)` by default (`md`; see "Height tiers" for other tiers and custom heights); when items overflow, the body scrolls vertically while the cancel item stays visible.
 
 ## Accessibility
 

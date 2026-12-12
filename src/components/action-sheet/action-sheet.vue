@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import { warnDev } from '../../_shared/dev-warn'
 import CaomeiDrawer from '../drawer/drawer.vue'
 import type { ActionSheetItem, ActionSheetProps, ActionSheetValue } from './types'
 
@@ -9,6 +10,8 @@ defineOptions({ name: 'CaomeiActionSheet' })
 const props = withDefaults(defineProps<ActionSheetProps>(), {
     title: '',
     description: '',
+    size: 'md',
+    height: undefined,
     cancelLabel: '',
     closeOnSelect: true,
 })
@@ -36,6 +39,31 @@ function groupLabelId(index: number): string {
 
 const cancelText = computed(() => props.cancelLabel || locale.value.actionSheet.cancel)
 
+/**
+ * 显式高度：解析为 Drawer 内容层的 `--caomei-drawer-size` 内联覆盖（优先于 `size` 档位）。
+ *
+ * 数字按 px；字符串原样透传（`vh` / `dvh` / `calc()` 等由浏览器解析）。空串 / 非有限数 / 非正数忽略并告警一次，
+ * 回退 `size` 档位，避免把非法值写到 Portal 内容层。
+ */
+let warnedInvalidHeight = false
+const drawerStyle = computed<Record<string, string> | undefined>(() => {
+    const raw = props.height
+    let value: string | undefined
+    if (typeof raw === 'number') {
+        value = Number.isFinite(raw) && raw > 0 ? `${raw}px` : undefined
+    } else if (typeof raw === 'string') {
+        value = raw.trim() || undefined
+    }
+    if (!value) {
+        if (raw !== undefined && !warnedInvalidHeight) {
+            warnedInvalidHeight = true
+            warnDev('[CaomeiActionSheet] height 需为正数（按 px）或非空 CSS 长度；已忽略该值。')
+        }
+        return undefined
+    }
+    return { '--caomei-drawer-size': value }
+})
+
 function select(item: ActionSheetItem): void {
     if (item.disabled) {
         return
@@ -56,8 +84,9 @@ function cancel(): void {
     <CaomeiDrawer
         v-model:open="open"
         class="caomei-action-sheet"
+        :style="drawerStyle"
         position="bottom"
-        size="md"
+        :size="size"
         :title="title"
         :description="description"
         :label="locale.actionSheet.label"

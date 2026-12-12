@@ -1,5 +1,5 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { CaomeiActionSheet } from './index'
 
@@ -146,5 +146,54 @@ describe('CaomeiActionSheet', () => {
         expect(panel?.classList.contains('caomei-action-sheet--headerless')).toBe(true)
         const labelledby = panel?.getAttribute('aria-labelledby')
         expect(document.getElementById(labelledby as string)?.textContent).toBe('操作面板')
+    })
+
+    it('默认高度档位为 md 且不写内联尺寸', async () => {
+        mountTracked(CaomeiActionSheet, { props: { open: true, groups } })
+        await nextTick()
+
+        const panel = sheet()
+        expect(panel?.classList.contains('caomei-drawer__content--md')).toBe(true)
+        expect(panel?.style.getPropertyValue('--caomei-drawer-size')).toBe('')
+    })
+
+    it('size 透传到 Drawer 内容层档位', async () => {
+        mountTracked(CaomeiActionSheet, { props: { open: true, groups, size: 'lg' } })
+        await nextTick()
+
+        const panel = sheet()
+        expect(panel?.classList.contains('caomei-drawer__content--lg')).toBe(true)
+        expect(panel?.classList.contains('caomei-drawer__content--md')).toBe(false)
+    })
+
+    it('height 字符串以内联变量覆盖档位', async () => {
+        mountTracked(CaomeiActionSheet, { props: { open: true, groups, height: '60vh' } })
+        await nextTick()
+
+        expect(sheet()?.style.getPropertyValue('--caomei-drawer-size')).toBe('60vh')
+    })
+
+    it('height 数字按 px 写入，且优先于 size 档位', async () => {
+        mountTracked(CaomeiActionSheet, { props: { open: true, groups, size: 'lg', height: 320 } })
+        await nextTick()
+
+        const panel = sheet()
+        expect(panel?.classList.contains('caomei-drawer__content--lg')).toBe(true)
+        expect(panel?.style.getPropertyValue('--caomei-drawer-size')).toBe('320px')
+    })
+
+    it('非法 height 忽略并只告警一次', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const wrapper = mountTracked(CaomeiActionSheet, { props: { open: true, groups, height: 0 } })
+        await nextTick()
+
+        expect(sheet()?.style.getPropertyValue('--caomei-drawer-size')).toBe('')
+        expect(warn).toHaveBeenCalledTimes(1)
+
+        await wrapper.setProps({ height: '' })
+        await nextTick()
+        expect(sheet()?.style.getPropertyValue('--caomei-drawer-size')).toBe('')
+        expect(warn).toHaveBeenCalledTimes(1)
+        warn.mockRestore()
     })
 })

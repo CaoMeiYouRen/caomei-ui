@@ -1,3 +1,5 @@
+import type { DrawerSize } from '../drawer/types'
+
 /**
  * 操作面板条目值
  * @en Action sheet item value
@@ -61,6 +63,16 @@ export interface ActionSheetProps {
      * @en Grouped items; no content is rendered when neither this nor the default slot is provided
      */
     groups?: ActionSheetGroup[]
+    /**
+     * 高度档位：`sm` / `md` / `lg` 对应 320 / 420 / 560px（受 `min(90dvh, …)` 收敛）；默认 `md`
+     * @en Height tier: `sm` / `md` / `lg` map to 320 / 420 / 560px (clamped by `min(90dvh, …)`); defaults to `md`
+     */
+    size?: DrawerSize
+    /**
+     * 显式高度上限：数字按 px，字符串原样（如 `'60vh'`、`'calc(100dvh - 8rem)'`）；设置后覆盖 `size`
+     * @en Explicit height cap: numbers are px, strings pass through (e.g. `'60vh'`, `'calc(100dvh - 8rem)'`); overrides `size`
+     */
+    height?: string | number
     /**
      * 取消项文案；缺省取当前语言的「取消」
      * @en Cancel item label; defaults to the current locale's "Cancel"

@@ -59,6 +59,7 @@
 | dev 形态 hydration 守护 | 生产构建静默修补使告警恒 0；候选 = 固化为命令 / 常驻用例。**触发条件 = 首页结构或主题层新增客户端状态，或再次出现可疑反馈** | 3 | 2 | 延后 |
 | `conventional-changelog` `!` 补丁撤回 | **触发条件 = preset parser 原生识别 `type(scope)!:`**；动作 = 删除 `headerPattern` 覆盖并复跑定向测试与 CHANGELOG diff | 2 | 1 | 延后 |
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
+| 文档前门与组件页合同（issue #123） | [第五十轮评估](../design/governance/2026-12-12-next-stage-scope-evaluation-50.md)；上游提案 `cmyr-skills-agents@8a6a363`。P0 README / 首页 / getting-started / 导航；P1 `cell-group` API、Top 20 实际缺口（`alert` / `form` 无障碍节）、组件总览选型表、指南侧栏拆分；P2 门禁与阈值收紧。提案已复核通过，待 D1 ~ D10 裁定 | 4 | 3 | 排期 |
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 | 分组虚拟列表动态测量 + 粘性组合 | [Phase 63 M5-3 记录](../design/governance/2026-12-12-phase63-m5-3-grouped-e2e-perf.md)：粘性判定基于虚拟窗口 `start` / `end`，动态测量大幅偏离估算时切换点会偏移（下次滚动修正）。**触发条件 = 下游使用动态行高分组列表，或出现粘性错位反馈** | 2 | 1 | 延后 |

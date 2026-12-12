@@ -52,11 +52,11 @@
 - 关闭按钮使用内建多语言标签，可通过 `closeLabel` 覆盖；该文案同时作为关闭按钮的内建提示内容。
 - 模态抽屉由 primitives 负责焦点陷阱与滚动锁。
 
-> **已知取舍（嵌套浮层）**：抽屉内再打开一层 Dialog / Drawer / ConfirmDialog 时，子层遮罩（1000）在父层内容（1001）之下，父层内容不会被压暗，但已被拦截、**不可交互**；父层已打开的浮层面板（1050）会高于子层内容（1001）且保持可见，但它随 `body` 的 modal 锁一并 `pointer-events: none`——**可见但不可点**，点击该区域会先关闭子层、再落到随后暴露的面板选项。关闭顺序、焦点隔离与滚动锁仍按「只关最上层」工作。评估与若实现的方案见 [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)。
->
-> 需要让后打开的浮层**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配。两层也可分别经 `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` 覆盖。
-
 ## 嵌套与层级
+
+抽屉内打开 Dialog / Drawer / ConfirmDialog 时，后打开的模态按打开顺序自动高于抽屉并压暗抽屉；抽屉内的 Select / DropdownMenu 等锚定浮层跟随抽屉抬升，但低于新层遮罩。显式 `zIndex` 仅在需要固定层级时使用（内容取该值、遮罩取 `zIndex - 1`）。
+
+
 
 在抽屉内打开对话框时，对话框会自动高于抽屉并压暗抽屉；抽屉内的 Select / DropdownMenu 等锚定浮层同样跟随。显式 `zIndex` 仍可覆盖自动分层。
 
@@ -71,7 +71,7 @@
 | :--- | :--- | :--- |
 | `--caomei-drawer-shadow` | `--caomei-shadow-lg` | 面板阴影 |
 | `--caomei-drawer-size` | 按 `size` 档位（320 / 420 / 560px） | 左右向宽度 / 上下向高度的尺寸上限 |
-| `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由实例级 `zIndex` 写入 |
+| `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由自动分层或实例级 `zIndex` 写入 |
 
 ## 移动端适配
 

@@ -113,7 +113,7 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 | `--caomei-confirm-dialog-width` | `400px` | Dialog maximum width (`100vw - 2 * space-4` on narrow screens) |
 | `--caomei-confirm-dialog-radius` | `--caomei-radius-lg` | panel radius |
 | `--caomei-confirm-dialog-shadow` | `--caomei-shadow-lg` | panel shadow |
-| `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | Content / overlay level; written by the request-level `zIndex` (or the provider's `zIndex`) and falls back to the fixed tiers when omitted |
+| `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | Content / overlay level; written by automatic layering or the request-level `zIndex` (including the provider default) |
 
 ```css
 .caomei-confirm-dialog__content {
@@ -121,7 +121,7 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 }
 ```
 
-When a confirmation opens inside another dialog, lift it with the request-level `zIndex` (integer; the provider's `zIndex` acts as the default): the content takes that value and the overlay takes `zIndex - 1`, e.g. keep the parent at the default 1001 and pass `1300` to the confirmation. When omitted the fixed tiers apply and the consumer manages nesting explicitly.
+When a confirmation opens inside another dialog, it automatically sits above the parent by open order; no manual setting is needed. Use the request-level `zIndex` only to pin a level (integer; the provider's `zIndex` acts as the default): the content takes that value and the overlay takes `zIndex - 1`.
 
 ## Migration from PrimeVue
 

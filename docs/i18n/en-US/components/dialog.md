@@ -68,11 +68,13 @@ Besides the controlled `open`, you can pass a trigger element via the `trigger` 
 - `title` may be omitted: when omitted or with `showHeader="false"` the title (and description) become visually hidden but stay in the DOM, so the accessible name is never empty (it falls back to the built-in "Dialog" text) and no empty attributes are produced.
 - Page scroll is locked while a modal is open; Portal content mounts on the client only, and with `open` closed by default there is no extra SSR output, so `ssg` is safe to use on the docs site.
 
-> **Known trade-off (nested modals)**: when another Dialog / Drawer / ConfirmDialog opens inside a dialog, the child overlay (1000) sits below the parent content (1001), so **the parent content is not dimmed** although it is already blocked and cannot be interacted with; a floating panel already open in the parent (1050) sits above the child content (1001) and stays visible, but inherits the modal lock's `pointer-events: none` — **visible but not clickable**; clicking that area first closes the child modal as an outside click and then falls through to the revealed option. Closing order, focus isolation and scroll locking still follow "close only the topmost layer". See [nested overlay layering evaluation](/design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering) for the evaluation and the implementation sketch.
->
-> To place a dialog opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order, so sibling dialogs still follow the portal's mount order and the consumer manages nesting explicitly. The two layers can also be overridden separately via `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index`.
-
 ## Nested layers and stacking
+
+Without an explicit `zIndex`, layers are assigned by **open order**: a later-opened Dialog / Drawer / ConfirmDialog gets higher content and overlay layers than an earlier one, and its mask dims the parent — regardless of template order. Anchored overlays inside the outer dialog (Select / DropdownMenu / Tooltip and so on) follow their owning dialog, but stay below the new layer's overlay, so they are dimmed and blocked with the parent.
+
+`zIndex` is an advanced override: use an integer only to pin an instance to a specific level (or step outside the automatic order); the content takes that value and the overlay takes `zIndex - 1`. When several modals are open on first render / SSR, layers follow client mount order.
+
+
 
 Without an explicit `zIndex`, a dialog layers itself automatically: a dialog opened from another dialog gets a higher content and overlay layer, and its mask dims the parent. Anchored overlays inside the outer dialog (Select / DropdownMenu / Tooltip and so on) follow their owning dialog instead of relying on fixed z-index values. Pass `zIndex` when you need full control (content uses that value, the overlay uses `zIndex - 1`).
 
@@ -88,7 +90,7 @@ Without an explicit `zIndex`, a dialog layers itself automatically: a dialog ope
 | `--caomei-dialog-radius` | `--caomei-radius-lg` | panel radius |
 | `--caomei-dialog-shadow` | `--caomei-shadow-lg` | panel shadow |
 | `--caomei-dialog-width` | per `size` / `breakpoints` | panel width cap (still shrinks on narrow screens) |
-| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | content / overlay level; written by the instance `zIndex` |
+| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | content / overlay level; written by automatic layering or the instance `zIndex` |
 
 ## Mobile
 

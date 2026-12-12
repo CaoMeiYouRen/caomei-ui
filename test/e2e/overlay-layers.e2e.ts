@@ -7,7 +7,8 @@ import { expect, test, type Page } from '@playwright/test'
  * 1. 嵌套 Dialog：内层内容 / 遮罩高于外层内容，内层遮罩压暗外层；
  * 2. 外层 Dialog 内 Select / DropdownMenu / Tooltip 自动高于外层内容；
  * 3. Dialog 内 ConfirmDialog 自动高于外层；
- * 4. Drawer 内 Dialog 自动高于 Drawer。
+ * 4. Drawer 内 Dialog 自动高于 Drawer；
+ * 5. 并列 Dialog 按打开顺序分层，与模板声明顺序无关。
  *
  * 只断言相对高低，不写死层号（层号随打开历史单调递增）。
  */
@@ -77,6 +78,27 @@ test.describe('浮层自动层级', () => {
         expect(confirmZ, '确认框内容应高于外层内容').toBeGreaterThan(outerZ)
         expect(confirmOverlayZ, '确认框遮罩应高于外层内容').toBeGreaterThan(outerZ)
         expect(confirmOverlayZ).toBe(confirmZ - 1)
+    })
+
+    test('并列 Dialog 按打开顺序分层，与模板声明顺序无关', async ({ page }) => {
+        await page.goto('/')
+        await page.locator('#overlay-siblings').scrollIntoViewIfNeeded()
+
+        await page.click('#overlay-sibling-main-open')
+        await expect(page.locator('.overlay-sibling-main')).toBeVisible()
+        const mainZ = await zIndex(page, '.overlay-sibling-main')
+
+        await page.click('#overlay-sibling-preview-open')
+        await expect(page.locator('.overlay-sibling-preview')).toBeVisible()
+        const previewZ = await zIndex(page, '.overlay-sibling-preview')
+        const previewOverlayZ = await page.locator('.overlay-sibling-preview').evaluate((element) => {
+            const overlay = element.parentElement?.querySelector('.caomei-dialog__overlay')
+            return overlay ? Number(getComputedStyle(overlay).zIndex) : Number.NaN
+        })
+
+        expect(previewZ, '后打开的预览应高于先打开的主弹窗').toBeGreaterThan(mainZ)
+        expect(previewOverlayZ, '预览遮罩应高于主弹窗内容').toBeGreaterThan(mainZ)
+        expect(previewOverlayZ, '遮罩应紧贴内容下方').toBe(previewZ - 1)
     })
 
     test('Drawer 内 Dialog 自动高于 Drawer', async ({ page }) => {

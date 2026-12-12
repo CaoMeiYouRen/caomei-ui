@@ -68,11 +68,13 @@
 - `title` 可省略：省略或 `showHeader="false"` 时标题（与描述）转为视觉隐藏仍留在 DOM 中，保证可访问名非空（回退内建「对话框」文案），不会产生空属性。
 - 模态打开时锁定页面滚动；Portal 内容仅客户端挂载，`open` 默认关闭时 SSR 无额外输出，可在文档站安全使用 `ssg`。
 
-> **已知取舍（嵌套模态）**：在对话框内再打开一层 Dialog / Drawer / ConfirmDialog 时，子层遮罩（1000）在父层内容（1001）之下，父层内容不会被压暗，但已被子层遮罩拦截、不可交互；父层已打开的浮层面板（1050）会高于子层内容（1001）且保持可见，但它随 `body` 的 modal 锁一并 `pointer-events: none`——**可见但不可点**，点击该区域会先按「外部点击」关闭子模态、再落到随后暴露的面板选项。关闭顺序、焦点隔离与滚动锁均按「只关最上层」工作。评估与若实现的方案见 [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)。
->
-> 需要让后打开的弹窗**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配——并列声明多个弹窗时，同层顺序仍取决于 Portal 的挂载顺序，嵌套层级由使用方显式管理。两层也可分别经 `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` 覆盖。
-
 ## 嵌套与层级
+
+对话框未显式设置 `zIndex` 时按**打开顺序**自动分层：后打开的 Dialog / Drawer / ConfirmDialog 内容与遮罩高于先打开的，遮罩压暗父层；与模板中的声明顺序无关。外层里的 Select / DropdownMenu / Tooltip 等锚定浮层会跟随所属对话框抬升，但低于新层遮罩，因此随父层一起被压暗并拦截。
+
+`zIndex` 是高级覆盖：仅在需要把某个实例固定到指定层级（或跨出自动顺序）时传入整数，内容取该值、遮罩取 `zIndex - 1`；首屏 / SSR 同时打开多个模态时，层序按客户端挂载顺序分配。
+
+
 
 对话框未显式设置 `zIndex` 时会自动分层：在已打开对话框内再打开对话框，内层内容与遮罩会自动高于外层，遮罩压暗外层；外层里的 Select / DropdownMenu / Tooltip 等锚定浮层也会跟随所属对话框抬升，不再需要手写 `!important` 或层级变量。需要完全控制时仍可传 `zIndex`（内容取该值、遮罩取 `zIndex - 1`）。
 
@@ -88,7 +90,7 @@
 | `--caomei-dialog-radius` | `--caomei-radius-lg` | 面板圆角 |
 | `--caomei-dialog-shadow` | `--caomei-shadow-lg` | 面板阴影 |
 | `--caomei-dialog-width` | 按 `size` / `breakpoints` 档位 | 面板宽度上限（窄屏仍按视口内收） |
-| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由实例级 `zIndex` 写入 |
+| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由自动分层或实例级 `zIndex` 写入 |
 
 ## 移动端适配
 

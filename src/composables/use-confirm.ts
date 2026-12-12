@@ -29,7 +29,7 @@ export interface ConfirmOptions {
     tone?: ConfirmTone
     /**
      * 本次请求的实例级层级（内容层，须为整数）：内容取该值、遮罩取 `zIndex - 1`，优先于 Provider 的 `zIndex`。
-     * 用于在弹窗内再开一层确认框时把上层显式抬到父层之上；未设置时沿用固定档位（遮罩 1000 / 内容 1001）。
+     * 默认不需要设置：未传时按打开顺序自动分层，后打开的确认框高于先打开的模态。
      */
     zIndex?: number
 }

@@ -113,7 +113,7 @@ confirmDialog.cancel() // 主动取消（解析为 false）
 | `--caomei-confirm-dialog-width` | `400px` | 对话框宽度上限（窄屏下为 `100vw - 2 * space-4`） |
 | `--caomei-confirm-dialog-radius` | `--caomei-radius-lg` | 面板圆角 |
 | `--caomei-confirm-dialog-shadow` | `--caomei-shadow-lg` | 面板阴影 |
-| `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由请求级 `zIndex`（或 Provider 的 `zIndex`）写入，未设置时回退固定档位 |
+| `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由自动分层或请求级 `zIndex`（含 Provider 默认）写入 |
 
 ```css
 .caomei-confirm-dialog__content {
@@ -121,7 +121,7 @@ confirmDialog.cancel() // 主动取消（解析为 false）
 }
 ```
 
-在弹窗内再开一层确认框时，用请求级 `zIndex`（须为整数；Provider 的 `zIndex` 作默认）显式抬升：内容取该值、遮罩取 `zIndex - 1`，例如父层保持默认 1001、确认框传 `1300`。未设置时沿用固定档位，嵌套层级由使用方显式管理。
+在弹窗内再开一层确认框时，默认按打开顺序自动高于父层，无需手动设置。仅在需要固定层级时用请求级 `zIndex`（须为整数；Provider 的 `zIndex` 作默认）：内容取该值、遮罩取 `zIndex - 1`。
 
 ## 从 PrimeVue 迁移
 

@@ -1016,6 +1016,8 @@ const overlayOuterOpen = ref(false)
 const overlayInnerOpen = ref(false)
 const overlayDrawerOpen = ref(false)
 const overlayDrawerDialogOpen = ref(false)
+const overlaySiblingMainOpen = ref(false)
+const overlaySiblingPreviewOpen = ref(false)
 const ConfirmDriver = defineComponent({
     name: 'E2eConfirmDriver',
     props: {
@@ -5168,6 +5170,35 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             >
                 描边加填充钩子
             </CaomeiCard>
+        </section>
+        <section id="overlay-siblings" class="fixture__case">
+            <!-- 预览声明在主弹窗之前：验证默认层级按打开顺序，而非模板顺序 -->
+            <CaomeiDialog
+                v-model:open="overlaySiblingPreviewOpen"
+                class="overlay-sibling-preview"
+                title="预览弹窗"
+                size="sm"
+            >
+                <p>预览内容</p>
+            </CaomeiDialog>
+            <CaomeiDialog
+                v-model:open="overlaySiblingMainOpen"
+                class="overlay-sibling-main"
+                title="主弹窗"
+            >
+                <CaomeiButton
+                    id="overlay-sibling-preview-open"
+                    @click="overlaySiblingPreviewOpen = true"
+                >
+                    打开预览
+                </CaomeiButton>
+            </CaomeiDialog>
+            <CaomeiButton
+                id="overlay-sibling-main-open"
+                @click="overlaySiblingMainOpen = true"
+            >
+                打开主弹窗
+            </CaomeiButton>
         </section>
     </main>
 </template>

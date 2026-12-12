@@ -4,10 +4,10 @@ import { computed, inject, onBeforeUnmount, onMounted, provide, ref, watch, type
  * 浮层层级栈：模态自动分层 + 锚定浮层派生 + 顶层提示。
  *
  * 设计（见 docs/design/governance/2026-12-12-phase64-m2-1-overlay-audit.md）：
- * - 模态层：`layer = 1, 2, …`；遮罩 = `1000 + layer × 20`，内容 = 遮罩 + 1；
- * - 锚定浮层（dropdown / tooltip / tour）从所属模态内容层派生，分别 +4 / +5 / +6；
+ * - 模态层：`layer = 1, 2, …`；遮罩 = `1000 + (layer - 1) × 100`，内容 = 遮罩 + 1；
+ * - 锚定浮层（dropdown / tooltip / tour）从所属模态内容层派生，分别 +49 / +59 / +69；
  * - 下一层模态的遮罩高于上一层模态的全部锚定浮层，从而自动压暗父层；
- * - Toast / Image 预览取 `max(基础 token, 当前最高层 + 20)`，始终在模态之上；
+ * - Toast / Image 预览取 `max(基础 token, 1000 + 当前最高层 × 100)`，始终在模态之上；
  * - 显式 `zIndex` 保留为覆盖：内容取该值、遮罩取 `zIndex - 1`，锚定浮层从该值派生。
  *
  * SSR 安全：服务端不分配层（返回 0 层基础值）；客户端在挂载 / 开合时分配，避免 hydration 不一致。

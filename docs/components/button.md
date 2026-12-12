@@ -69,7 +69,18 @@
 
 ## 状态反馈
 
-`hover` 与 `active` 的底色 / 文字色由既有 `--caomei-*` token 经 `color-mix()` 派生，不新增 token：
+`hover` 与 `active` 的默认底色 / 文字色由既有 `--caomei-*` token 经 `color-mix()` 派生，默认值保持不变；需要统一覆盖状态色时使用下列钩子（同一钩子对所有变体生效，变体内差异化用变体 / tone 选择器叠加）：
+
+| 钩子 | 作用 |
+| :--- | :--- |
+| `--caomei-button-bg-hover` / `--caomei-button-bg-active` | hover / active 背景 |
+| `--caomei-button-border-hover` / `--caomei-button-border-active` | hover / active 边框（`secondary`） |
+| `--caomei-button-text-hover` / `--caomei-button-text-active` | hover / active 文字（`secondary` / `ghost`） |
+| `--caomei-button-radius` | 圆角，默认 `--caomei-radius-md` |
+| `--caomei-button-gap` | 图标与文本间距，默认 `--caomei-space-1` |
+| `--caomei-button-height` / `--caomei-button-padding-x` | 高度 / 横向内边距 |
+
+派生规则：
 
 - 实底变体（`primary`）向中性深色 token（`--caomei-color-neutral-solid`）混合加深，前景色不变；`tone="neutral"` 的实底与该锚点同值，改用 `--caomei-color-text` 作锚点；
 - 文字型变体（`secondary` / `ghost`）把文字向 `--caomei-color-text` 混合（亮色更深、暗色更浅），底色按同一来源低比例着色；未设置 `tone` 时文字色本身就是 `--caomei-color-text`，两态文字色不变（`secondary` 另有边框色变化）；

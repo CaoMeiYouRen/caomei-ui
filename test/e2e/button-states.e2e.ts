@@ -246,4 +246,41 @@ test.describe('Button 状态反馈', () => {
             '减动效只关闭过渡，不得连状态反馈一起关掉',
         ).toBe(true)
     })
+
+    test('表面覆盖钩子直接生效', async ({ page }) => {
+        await page.goto('/')
+        const target = '#button-surface-hook-secondary'
+        const button = page.locator(target)
+        await expect(button).toBeVisible()
+
+        const read = (): Promise<{ background: string, border: string, color: string }> =>
+            button.evaluate((element) => {
+                const style = getComputedStyle(element)
+                return {
+                    background: style.backgroundColor,
+                    border: style.borderTopColor,
+                    color: style.color,
+                }
+            })
+
+        const cdp = await page.context().newCDPSession(page)
+        await cdp.send('DOM.enable')
+        await cdp.send('CSS.enable')
+        const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+        const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: target })
+        expect(nodeId, '表面钩子按钮未命中').toBeTruthy()
+
+        await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] })
+        await page.waitForTimeout(SETTLE_MS)
+        expect(await read()).toEqual({
+            background: 'rgb(1, 2, 3)',
+            border: 'rgb(7, 8, 9)',
+            color: 'rgb(10, 11, 12)',
+        })
+
+        await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover', 'active'] })
+        await page.waitForTimeout(SETTLE_MS)
+        expect((await read()).background, 'active 背景钩子应生效').toBe('rgb(4, 5, 6)')
+        await cdp.detach()
+    })
 })

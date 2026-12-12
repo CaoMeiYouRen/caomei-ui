@@ -249,9 +249,9 @@ function onClick(event: MouseEvent): void {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--caomei-space-1);
+    gap: var(--caomei-button-gap, var(--caomei-space-1));
     border: 1px solid transparent;
-    border-radius: var(--caomei-radius-md);
+    border-radius: var(--caomei-button-radius, var(--caomei-radius-md));
     height: var(--caomei-button-height, var(--caomei-control-height-md));
     padding: 0 var(--caomei-button-padding-x, var(--caomei-space-3));
     font-family: var(--caomei-font-sans);
@@ -329,11 +329,11 @@ function onClick(event: MouseEvent): void {
   - `:focus-visible` 只叠加描边，不改动状态色；`prefers-reduced-motion` 由下方媒体查询关闭过渡。
 */
 .caomei-button--primary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-primary)) 88%, var(--caomei-color-neutral-solid));
+    background: var(--caomei-button-bg-hover, color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-primary)) 88%, var(--caomei-color-neutral-solid)));
 }
 
 .caomei-button--primary:active:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-primary)) 78%, var(--caomei-color-neutral-solid));
+    background: var(--caomei-button-bg-active, color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-primary)) 78%, var(--caomei-color-neutral-solid)));
 }
 
 /*
@@ -342,33 +342,33 @@ function onClick(event: MouseEvent): void {
   选择器用「基类 + 语气类」的复合形态提高特异性，与源码顺序解耦（不依赖规则先后）。
 */
 .caomei-button--primary.caomei-button--tone-neutral:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-neutral-solid)) 92%, var(--caomei-color-text));
+    background: var(--caomei-button-bg-hover, color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-neutral-solid)) 92%, var(--caomei-color-text)));
 }
 
 .caomei-button--primary.caomei-button--tone-neutral:active:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-neutral-solid)) 84%, var(--caomei-color-text));
+    background: var(--caomei-button-bg-active, color-mix(in srgb, var(--caomei-button-bg, var(--caomei-color-neutral-solid)) 84%, var(--caomei-color-text)));
 }
 
 .caomei-button--secondary:hover:not(:disabled) {
-    border-color: color-mix(in srgb, var(--caomei-button-border, var(--caomei-color-control-border)) 80%, var(--caomei-color-text));
-    background: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 8%, var(--caomei-color-bg));
-    color: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 88%, var(--caomei-color-text));
+    border-color: var(--caomei-button-border-hover, color-mix(in srgb, var(--caomei-button-border, var(--caomei-color-control-border)) 80%, var(--caomei-color-text)));
+    background: var(--caomei-button-bg-hover, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 8%, var(--caomei-color-bg)));
+    color: var(--caomei-button-text-hover, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 88%, var(--caomei-color-text)));
 }
 
 .caomei-button--secondary:active:not(:disabled) {
-    border-color: color-mix(in srgb, var(--caomei-button-border, var(--caomei-color-control-border)) 70%, var(--caomei-color-text));
-    background: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 14%, var(--caomei-color-bg));
-    color: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 78%, var(--caomei-color-text));
+    border-color: var(--caomei-button-border-active, color-mix(in srgb, var(--caomei-button-border, var(--caomei-color-control-border)) 70%, var(--caomei-color-text)));
+    background: var(--caomei-button-bg-active, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 14%, var(--caomei-color-bg)));
+    color: var(--caomei-button-text-active, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 78%, var(--caomei-color-text)));
 }
 
 .caomei-button--ghost:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 8%, transparent);
-    color: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 88%, var(--caomei-color-text));
+    background: var(--caomei-button-bg-hover, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 8%, transparent));
+    color: var(--caomei-button-text-hover, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 88%, var(--caomei-color-text)));
 }
 
 .caomei-button--ghost:active:not(:disabled) {
-    background: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 14%, transparent);
-    color: color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 78%, var(--caomei-color-text));
+    background: var(--caomei-button-bg-active, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 14%, transparent));
+    color: var(--caomei-button-text-active, color-mix(in srgb, var(--caomei-button-text, var(--caomei-color-text)) 78%, var(--caomei-color-text)));
 }
 
 :where(.caomei-button--tone-neutral) {

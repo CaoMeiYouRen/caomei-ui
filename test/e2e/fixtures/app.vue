@@ -4879,6 +4879,24 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 宿主正文段落（判别力对照）
             </p>
         </section>
+        <!--
+          Button 表面状态覆盖钩子（见 `test/e2e/button-states.e2e.ts`）：
+          内联 hook 覆盖 hover / active 的背景、边框与文字色，验证下游无需复制内部选择器。
+        -->
+        <section id="button-surface-hooks" class="fixture__case">
+            <CaomeiButton
+                id="button-surface-hook-secondary"
+                variant="secondary"
+                :style="{
+                    '--caomei-button-bg-hover': 'rgb(1, 2, 3)',
+                    '--caomei-button-bg-active': 'rgb(4, 5, 6)',
+                    '--caomei-button-border-hover': 'rgb(7, 8, 9)',
+                    '--caomei-button-text-hover': 'rgb(10, 11, 12)'
+                }"
+            >
+                Hook
+            </CaomeiButton>
+        </section>
     </main>
 </template>
 

@@ -69,7 +69,18 @@ While `loading`, the button is disabled and shows a loading indicator; `block` m
 
 ## State feedback
 
-`hover` and `active` colors are derived from the existing `--caomei-*` tokens with `color-mix()`; no new tokens are introduced:
+`hover` and `active` default colors are derived from the existing `--caomei-*` tokens with `color-mix()`; the defaults stay unchanged. To override state colors consistently, use these hooks (one hook applies to all variants; combine with variant / tone selectors for per-variant differences):
+
+| Hook | Purpose |
+| :--- | :--- |
+| `--caomei-button-bg-hover` / `--caomei-button-bg-active` | hover / active background |
+| `--caomei-button-border-hover` / `--caomei-button-border-active` | hover / active border (`secondary`) |
+| `--caomei-button-text-hover` / `--caomei-button-text-active` | hover / active text (`secondary` / `ghost`) |
+| `--caomei-button-radius` | radius, defaults to `--caomei-radius-md` |
+| `--caomei-button-gap` | icon / text gap, defaults to `--caomei-space-1` |
+| `--caomei-button-height` / `--caomei-button-padding-x` | height / horizontal padding |
+
+Derivation rules:
 
 - solid variants (`primary`) mix toward the neutral solid token (`--caomei-color-neutral-solid`) to darken, leaving the foreground color unchanged; the `tone="neutral"` solid is that same anchor, so it uses `--caomei-color-text` instead;
 - text-style variants (`secondary` / `ghost`) mix their text toward `--caomei-color-text` (darker in light mode, lighter in dark mode) and tint the background from the same source at a low ratio; without `tone` the text already is `--caomei-color-text`, so the text stays the same (the `secondary` border color still changes);

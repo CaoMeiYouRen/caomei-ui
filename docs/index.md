@@ -10,8 +10,11 @@ hero:
       text: 快速上手
       link: /guide/getting-started
     - theme: alt
-      text: 组件设计
-      link: /design/components
+      text: 组件
+      link: /components/
+    - theme: alt
+      text: 主题定制
+      link: /design/theming
 
 features:
   - title: 组件与样式解耦
@@ -24,11 +27,43 @@ features:
     details: 组件、样式、resolver、Nuxt 模块通过子路径导出，安装一个包即可。
 ---
 
-## 快速链接
+<script setup>
+import { CaomeiButton } from '@/components/button'
+import { CaomeiTag } from '@/components/tag'
+</script>
 
-- [快速上手](/guide/getting-started)
-- [开发指南](/guide/development)
-- [发布指南](/guide/release)
-- [架构设计](/design/architecture)
-- [项目规范](/standards/index)
-- [项目路线图](/plan/roadmap)
+## 安装
+
+```sh
+pnpm add caomei-ui
+```
+
+```ts
+import 'caomei-ui/theme.css'
+```
+
+## 组件预览
+
+<div class="home-preview">
+  <CaomeiButton variant="primary">主要按钮</CaomeiButton>
+  <CaomeiButton variant="secondary">次要按钮</CaomeiButton>
+  <CaomeiTag tone="success">标签</CaomeiTag>
+</div>
+
+## 开始使用
+
+- [快速上手](/guide/getting-started)：安装、样式入口与第一个组件。
+- [组件总览](/components/)：按用途浏览 105 个组件。
+- [主题与样式](/design/theming)：token、预设与暗色模式。
+- [GitHub](https://github.com/CaoMeiYouRen/caomei-ui)：源码、issue 与更新日志。
+
+<style scoped>
+.home-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 0;
+}
+</style>

@@ -268,9 +268,23 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                 nav: [
                     { text: 'Guide', link: '/en-US/guide/getting-started' },
                     { text: 'Components', link: '/en-US/components/' },
-                    { text: 'Design', link: '/en-US/design/' },
-                    { text: 'Standards', link: '/en-US/standards/' },
-                    { text: 'Plan', link: '/en-US/plan/' },
+                    {
+                        text: 'Development',
+                        items: [
+                            { text: 'Development', link: '/en-US/guide/development' },
+                            { text: 'Release', link: '/en-US/guide/release' },
+                            { text: 'AI Development', link: '/en-US/guide/ai-development' },
+                        ],
+                    },
+                    {
+                        text: 'Project',
+                        items: [
+                            { text: 'Design', link: '/en-US/design/' },
+                            { text: 'Standards', link: '/en-US/standards/' },
+                            { text: 'Plan', link: '/en-US/plan/' },
+                        ],
+                    },
+                    { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-ui' },
                     { text: `v${packageVersion}`, link: '/en-US/guide/version-policy' },
                 ],
                 sidebar: {
@@ -527,9 +541,23 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
         nav: [
             { text: '指南', link: '/guide/getting-started' },
             { text: '组件', link: '/components/' },
-            { text: '设计', link: '/design/architecture' },
-            { text: '规范', link: '/standards/index' },
-            { text: '规划', link: '/plan/roadmap' },
+            {
+                text: '开发',
+                items: [
+                    { text: '开发指南', link: '/guide/development' },
+                    { text: '发布指南', link: '/guide/release' },
+                    { text: 'AI 协同开发', link: '/guide/ai-development' },
+                ],
+            },
+            {
+                text: '项目',
+                items: [
+                    { text: '设计', link: '/design/architecture' },
+                    { text: '规范', link: '/standards/index' },
+                    { text: '规划', link: '/plan/roadmap' },
+                ],
+            },
+            { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-ui' },
             { text: `v${packageVersion}`, link: '/guide/version-policy' },
         ],
         sidebar: {

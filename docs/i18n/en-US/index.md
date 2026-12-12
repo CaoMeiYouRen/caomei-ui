@@ -12,6 +12,9 @@ hero:
     - theme: alt
       text: Components
       link: /en-US/components/
+    - theme: alt
+      text: Theming
+      link: /design/theming
 
 features:
   - title: Components decoupled from styles
@@ -24,18 +27,43 @@ features:
     details: Components, styles, resolver and Nuxt module are exposed via subpath exports.
 ---
 
-## Translation status
+<script setup>
+import { CaomeiButton } from '@/components/button'
+import { CaomeiTag } from '@/components/tag'
+</script>
 
-Only part of this documentation is available in English so far. Pages without an English version stay in the Chinese docs:
+## Install
 
-- [中文文档](/)
-- [Getting Started](/en-US/guide/getting-started)
-- [Components](/en-US/components/)
+```sh
+pnpm add caomei-ui
+```
 
-## Quick links
+```ts
+import 'caomei-ui/theme.css'
+```
 
-- [Getting Started](/en-US/guide/getting-started)
-- [Components](/en-US/components/)
-- [Design](/en-US/design/)
-- [Standards](/en-US/standards/)
-- [Plan](/en-US/plan/)
+## Component preview
+
+<div class="home-preview">
+  <CaomeiButton variant="primary">Primary</CaomeiButton>
+  <CaomeiButton variant="secondary">Secondary</CaomeiButton>
+  <CaomeiTag tone="success">Tag</CaomeiTag>
+</div>
+
+## Get started
+
+- [Getting started](/en-US/guide/getting-started): install, style entry and the first component.
+- [Components](/en-US/components/): browse 105 components by purpose.
+- [Theming & styles](/design/theming): tokens, presets and dark mode.
+- [GitHub](https://github.com/CaoMeiYouRen/caomei-ui): source, issues and changelog.
+
+<style scoped>
+.home-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 0;
+}
+</style>

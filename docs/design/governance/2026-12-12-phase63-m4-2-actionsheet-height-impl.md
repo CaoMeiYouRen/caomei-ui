@@ -29,7 +29,7 @@
 | `size="lg"` + `height=320` | 档位类仍为 `--lg`，内联变量 `320px`（height 优先） |
 | 非法 `height`（0 / 空串） | 无内联变量，`console.warn` 仅 1 次 |
 
-结果：**14 passed**（含既有 9 例）。
+`pnpm exec vitest run src/components/action-sheet/action-sheet.test.ts`：**14 passed**（含既有 9 例）。
 
 ## 3. 文档与示例
 

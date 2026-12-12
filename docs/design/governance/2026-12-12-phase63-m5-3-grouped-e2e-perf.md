@@ -36,7 +36,7 @@
 
 - **缺陷**：`items` 在类型上是必填 prop，但分组模式不传 `items` 时运行时为 `undefined`，`props.items.length` 抛错导致夹具整页渲染失败（E2E 首次运行 6 failed）。
 - **修复**：`items` 改为可选、默认 `[]`（`VirtualListProps.items?: readonly T[]` + `withDefaults`），与 M5-1 契约「分组模式忽略 items」一致；类型放宽向后兼容。
-- 修复后单测 13 passed、分组 E2E 6 passed、平面 E2E 5 passed。
+- 修复后：`vitest run src/components/virtual-list/virtual-list.test.ts` → **13 passed**；`playwright test test/e2e/virtual-list-grouped.e2e.ts --project=desktop` → **6 passed**；`playwright test test/e2e/virtual-list.e2e.ts --project=desktop` → **5 passed**。
 
 ## 4. 性能预算
 

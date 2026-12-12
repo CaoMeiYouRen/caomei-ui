@@ -12,6 +12,7 @@
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
 | 模态层级栈（实例基数 + 浮层派生） | [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)；2026-12-12 momei 并列弹窗错序反馈；2026-12-12 caomei-auth `dialog-layers.ts`（工作区，未提交） | 默认固定档位（overlay 1000 / modal 1001）下，并列弹窗的层叠退化为 Portal 挂载顺序，后打开者可能落到先打开者下方；实例级 `zIndex`（方案 B，2026-12-12 已交付）提供显式抬升，但需使用方自管顺序且遮罩不会自动压暗父层。完整方案 B2 = 模态基数 + 8 个锚定浮层派生 + Toast / Image 口径，估 24–26 文件。**触发条件 = 方案 B 无法覆盖（嵌套深度 ≥2、需自动压暗父层，或下游不愿自管顺序）**；`caomei-auth` 已用「基础 1001 / 二级 1003 / 确认 1005」显式层级，说明方案 B 当前可覆盖，触发仍未满足 | 4 | 2 | 延后 |
+| Card filled 背景独立钩子 | [Phase 63 M2-2 记录](../design/governance/2026-12-12-phase63-m2-2-centralized-variable-declarations.md) | `--caomei-card-bg` 默认值随变体不同（outlined / elevated 为 `bg`，filled 为 `bg-elevated`），故未集中声明；若要 filled 使用独立钩子，会改变下游既有 `--caomei-card-bg` 覆盖语义。**触发条件 = 下游要求 filled 与其它变体分别覆盖且接受语义变更** | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -60,6 +61,8 @@
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
+| 分组虚拟列表动态测量 + 粘性组合 | [Phase 63 M5-3 记录](../design/governance/2026-12-12-phase63-m5-3-grouped-e2e-perf.md)：粘性判定基于虚拟窗口 `start` / `end`，动态测量大幅偏离估算时切换点会偏移（下次滚动修正）。**触发条件 = 下游使用动态行高分组列表，或出现粘性错位反馈** | 2 | 1 | 延后 |
+| Image 预览交互态视觉基线 | [Phase 63 M3-2 记录](../design/governance/2026-12-12-phase63-m3-2-image-preview-baseline.md)：当前只冻结默认打开态（亮 / 暗），缩放 / 旋转 / 拖动后的像素未冻结，行为由 E2E 承担。**触发条件 = 预览交互出现回归且行为用例未捕获** | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）
 

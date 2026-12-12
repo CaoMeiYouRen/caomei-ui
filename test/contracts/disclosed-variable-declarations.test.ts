@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 /**
  * 已披露组件钩子的集中声明契约（见 `docs/design/theming.md` §4.2）。
  *
- * 12 个变量在下游覆盖中被点名（Phase 61 M1-1 §5.1）。契约：
+ * 12 个变量在下游覆盖中被点名（见 `docs/design/theming.md` §4.2）。契约：
  * 1. 其中 11 个在 `theme.css` 的基线规则中**集中声明**，取值与组件内回退逐项等价；
  * 2. `--caomei-multi-select-max-width` 额外在 `[data-density='touch']` 同层重算，
  *    保证子树密度切换仍能把上限放开（根声明不会跟随子树重设）；

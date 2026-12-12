@@ -10,9 +10,9 @@ import {
     DialogTrigger,
 } from 'reka-ui'
 import { computed, onMounted } from 'vue'
-import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
+import { useModalLayer } from '../../_shared/overlay-layer'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
 import { trackVisualViewportHeight } from '../../_shared/use-visual-viewport-height'
 import type { DrawerProps } from './types'
@@ -55,11 +55,13 @@ const panelClass = computed(() => [
     `caomei-drawer__content--${props.size}`,
 ])
 
-// 实例级层级：内容取 `zIndex`、遮罩取 `zIndex - 1`；未设置时两层都不写内联属性，回退固定档位
-const zIndexStyles = computed(() => resolveModalZIndexStyles(props.zIndex, {
-    content: '--caomei-drawer-z-index',
-    overlay: '--caomei-drawer-overlay-z-index',
-}))
+// 实例级层级：显式 `zIndex` 优先；未设置时自动申请模态层，并与嵌套模态形成父子层级
+const { styles: zIndexStyles } = useModalLayer({
+    open,
+    zIndex: () => props.zIndex,
+    contentHook: '--caomei-drawer-z-index',
+    overlayHook: '--caomei-drawer-overlay-z-index',
+})
 
 function onPointerDownOutside(event: Event): void {
     if (!props.closeOnOverlay) {

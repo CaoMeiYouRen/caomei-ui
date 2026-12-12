@@ -1,12 +1,17 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { DialogContent } from 'reka-ui'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed, defineComponent, h, nextTick } from 'vue'
 import { caomeiLocaleKey } from '../../composables/use-locale'
 import { caomeiLocales } from '../../locale'
 import { CaomeiTooltipProvider } from '../tooltip'
+import { resetOverlayLayerState } from '../../_shared/overlay-layer'
 import type { DrawerProps } from './types'
 import { CaomeiDrawer } from './index'
+
+beforeEach(() => {
+    resetOverlayLayerState()
+})
 
 function getDrawer(): HTMLElement | null {
     return document.querySelector('[role="dialog"]')
@@ -428,7 +433,7 @@ describe('CaomeiDrawer 关闭按钮内建提示', () => {
         expect(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index')).toBe('1199')
     })
 
-    it('未传 zIndex 时不写内联层级变量，回退固定档位', async () => {
+    it('未传 zIndex 时自动分配模态层（内容 = 遮罩 + 1）', async () => {
         mountTracked(CaomeiDrawer, {
             props: { open: true },
             slots: { default: '正文' },
@@ -437,8 +442,10 @@ describe('CaomeiDrawer 关闭按钮内建提示', () => {
 
         const content = document.querySelector('.caomei-drawer__content') as HTMLElement
         const overlay = document.querySelector('.caomei-drawer__overlay') as HTMLElement
-        expect(content.style.getPropertyValue('--caomei-drawer-z-index')).toBe('')
-        expect(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index')).toBe('')
+        const contentZ = Number(content.style.getPropertyValue('--caomei-drawer-z-index'))
+        const overlayZ = Number(overlay.style.getPropertyValue('--caomei-drawer-overlay-z-index'))
+        expect(contentZ).toBeGreaterThan(1000)
+        expect(contentZ - overlayZ).toBe(1)
     })
 
     it('zIndex 变化时同步更新两层变量', async () => {

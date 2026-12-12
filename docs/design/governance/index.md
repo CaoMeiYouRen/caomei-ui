@@ -23,7 +23,8 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
-- [2026-12-12-phase64-m2-1-overlay-audit.md](./2026-12-12-phase64-m2-1-overlay-audit.md)：**Phase 64 M2-1 浮层审计与层级契约**。审计 39 个引用 z token 的文件，区分模态 / 锚定浮层 / 特殊层 / 局部层叠；复算 6 类失效模式；定义 `1000 + layer × 20` 模态栈、锚定 +4 / +5 / +6、Toast / Image 顶层与显式 `zIndex` 覆盖；结论 go，按 M2-2 ~ M2-6 分批。
+- [2026-12-12-phase64-m2-2-overlay-kernel.md](./2026-12-12-phase64-m2-2-overlay-kernel.md)：**Phase 64 M2-2 层级内核与模态族**。新增 `overlay-layer`（1000 + (layer-1)×100、锚定 +49/+59/+69、顶层 Toast / Image）；Dialog / Drawer / ConfirmDialog 接入自动分层，单层仍 1000/1001、第二层 1100/1101；显式 `zIndex` 保留；测试 104 passed、typecheck 通过。
+- [2026-12-12-phase64-m2-1-overlay-audit.md](./2026-12-12-phase64-m2-1-overlay-audit.md)：**Phase 64 M2-1 浮层审计与层级契约**。审计 39 个引用 z token 的文件，区分模态 / 锚定浮层 / 特殊层 / 局部层叠；复算 6 类失效模式；定义 `1000 + (layer-1)×100` 模态栈、锚定 +49/+59/+69、Toast / Image 顶层与显式 `zIndex` 覆盖；结论 go，按 M2-2 ~ M2-6 分批。
 - [2026-12-12-phase64-m1-4-docs-gates.md](./2026-12-12-phase64-m1-4-docs-gates.md)：**Phase 64 M1-4 文档门禁 P2**。新增 `check:front-door` / `check:component-pages` 并接入 `docs:check`；line-count 收紧为 README 140/180、getting-started 100/140、首页 80/120；单元测试 19 passed（含负向 fixture）；`docs:check` 全通过。
 - [2026-12-12-phase64-m1-3-docs-component-contract.md](./2026-12-12-phase64-m1-3-docs-component-contract.md)：**Phase 64 M1-3 组件页合同 P1**。生成器登记 `cell-group` 二级组件并改用 `<ComponentApi>`；`alert` / `form` 补中英无障碍节；组件总览加常用组件 + 按任务选型；新增 `installation` / `theming` 指南页（中英）并把指南侧栏拆为开始 / 使用 / 开发；文档构建与浏览器检查通过。
 - [2026-12-12-phase64-m1-2-docs-front-door.md](./2026-12-12-phase64-m1-2-docs-front-door.md)：**Phase 64 M1-2 文档前门 P0 实现**。README 198 → 123 行（安装 / Button 示例前置，版本长段删除）、首页 34 → 69 行（安装 + 组件预览 + 3 条用户路径）、getting-started 99 → 89 行（移除可选 peer / 裸 Node ESM / 本地联调 / 路线图）、顶部导航 6 → 5 项 + 版本；`typecheck:docs` / `docs:build` / 文档守卫通过，真实浏览器 0 error。

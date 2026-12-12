@@ -10,9 +10,9 @@ import {
     DialogTrigger,
 } from 'reka-ui'
 import { computed, watch } from 'vue'
-import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
+import { useModalLayer } from '../../_shared/overlay-layer'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
 import {
     buildDialogBreakpointCss,
@@ -61,11 +61,13 @@ const accessibleTitle = computed(() => props.title || locale.value.dialog.label)
 
 const contentClass = computed(() => `caomei-dialog__content--${props.size}`)
 
-// 实例级层级：内容取 `zIndex`、遮罩取 `zIndex - 1`；未设置时两层都不写内联属性，回退固定档位
-const zIndexStyles = computed(() => resolveModalZIndexStyles(props.zIndex, {
-    content: '--caomei-dialog-z-index',
-    overlay: '--caomei-dialog-overlay-z-index',
-}))
+// 实例级层级：显式 `zIndex` 优先；未设置时自动申请模态层，并与嵌套模态形成父子层级
+const { styles: zIndexStyles } = useModalLayer({
+    open,
+    zIndex: () => props.zIndex,
+    contentHook: '--caomei-dialog-z-index',
+    overlayHook: '--caomei-dialog-overlay-z-index',
+})
 
 // 断点以媒体查询承载（非 JS 视口分支）；实例选择器把规则限定在本对话框面板上。
 // 该规则与 scoped 基线特异性同为 (0,2,0)，依赖「面板内样式晚于 head 内 scoped 样式」的源序取胜，

@@ -1,12 +1,17 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { DialogContent } from 'reka-ui'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed, defineComponent, h, nextTick } from 'vue'
 import { caomeiLocaleKey } from '../../composables/use-locale'
 import { caomeiLocales } from '../../locale'
 import { CaomeiTooltipProvider } from '../tooltip'
+import { resetOverlayLayerState } from '../../_shared/overlay-layer'
 import type { DialogProps } from './types'
 import { CaomeiDialog } from './index'
+
+beforeEach(() => {
+    resetOverlayLayerState()
+})
 
 function getDialog(): HTMLElement | null {
     return document.querySelector('[role="dialog"]')
@@ -456,7 +461,7 @@ describe('CaomeiDialog 关闭按钮内建提示', () => {
         expect(content.style.width).toBe('600px')
     })
 
-    it('未传 zIndex 时不写内联层级变量，回退固定档位', async () => {
+    it('未传 zIndex 时自动分配模态层（内容 = 遮罩 + 1）', async () => {
         mountTracked(CaomeiDialog, {
             props: { open: true },
             slots: { default: '正文' },
@@ -465,8 +470,32 @@ describe('CaomeiDialog 关闭按钮内建提示', () => {
 
         const content = document.querySelector('.caomei-dialog__content') as HTMLElement
         const overlay = document.querySelector('.caomei-dialog__overlay') as HTMLElement
-        expect(content.style.getPropertyValue('--caomei-dialog-z-index')).toBe('')
-        expect(overlay.style.getPropertyValue('--caomei-dialog-overlay-z-index')).toBe('')
+        const contentZ = Number(content.style.getPropertyValue('--caomei-dialog-z-index'))
+        const overlayZ = Number(overlay.style.getPropertyValue('--caomei-dialog-overlay-z-index'))
+        expect(contentZ).toBeGreaterThan(1000)
+        expect(contentZ - overlayZ).toBe(1)
+    })
+
+    it('多个未显式 zIndex 的对话框按打开顺序自动分层', async () => {
+        mountTracked(CaomeiDialog, {
+            props: { open: true },
+            slots: { default: '第一层' },
+        })
+        await nextTick()
+        mountTracked(CaomeiDialog, {
+            props: { open: true },
+            slots: { default: '第二层' },
+        })
+        await nextTick()
+        await nextTick()
+
+        const contents = [...document.querySelectorAll('.caomei-dialog__content')] as HTMLElement[]
+        const zIndexes = contents.map((element) => Number(element.style.getPropertyValue('--caomei-dialog-z-index')))
+        expect(zIndexes).toHaveLength(2)
+        expect(zIndexes[1]).toBeGreaterThan(zIndexes[0])
+        const overlays = [...document.querySelectorAll('.caomei-dialog__overlay')] as HTMLElement[]
+        const overlayZ = Number(overlays[1].style.getPropertyValue('--caomei-dialog-overlay-z-index'))
+        expect(overlayZ).toBeGreaterThan(zIndexes[0])
     })
 
     it('zIndex 变化时同步更新两层变量', async () => {

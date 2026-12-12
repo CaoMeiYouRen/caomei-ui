@@ -10,7 +10,7 @@ import {
     AlertDialogTitle,
 } from 'reka-ui'
 import { computed, nextTick, onUnmounted, type Component } from 'vue'
-import { resolveModalZIndexStyles } from '../../_shared/modal-z-index'
+import { useModalLayer } from '../../_shared/overlay-layer'
 import {
     createConfirmStore,
     provideConfirmStore,
@@ -56,12 +56,14 @@ const icon = computed<Component>(() =>
     request.value?.icon ?? (request.value?.tone === 'danger' ? icons.value.warning : icons.value.info),
 )
 
-// 实例级层级：单次请求优先，其次 Provider 默认；未设置时两层都不写内联属性，回退固定档位
+// 实例级层级：单次请求优先，其次 Provider 默认；未设置时自动申请模态层
 const zIndex = computed(() => request.value?.zIndex ?? props.zIndex)
-const zIndexStyles = computed(() => resolveModalZIndexStyles(zIndex.value, {
-    content: '--caomei-confirm-dialog-z-index',
-    overlay: '--caomei-confirm-dialog-overlay-z-index',
-}))
+const { styles: zIndexStyles } = useModalLayer({
+    open,
+    zIndex: () => zIndex.value,
+    contentHook: '--caomei-confirm-dialog-z-index',
+    overlayHook: '--caomei-confirm-dialog-overlay-z-index',
+})
 
 /*
   AlertDialogAction / AlertDialogCancel 的内建关闭会先于按钮自身 click 监听触发。

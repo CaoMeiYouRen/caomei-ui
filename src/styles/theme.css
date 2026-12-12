@@ -135,6 +135,24 @@
     --caomei-z-dropdown: 1050;
     --caomei-z-tooltip: 1060;
     --caomei-z-toast: 1100;
+
+    /*
+     * 组件钩子的集中默认值：与组件内 `var(…, 回退)` 逐项等价，只作「默认值一处可查」的声明，不改变取值。
+     * 这些派生值在**声明处**求值（见文件头）：主题 / 密度挂在子树而非本元素时，需在子树同层一并重设。
+     * 两个钩子有意不在此声明（登记例外，见 docs/design/theming.md §4.2）：
+     * - `--caomei-card-bg`：默认值随变体不同（outlined / elevated 为 `bg`，filled 为 `bg-elevated`），单一根值会改掉 filled；
+     * - `--caomei-date-picker-max-width`：默认按尺寸档位在组件内给出（12 / 15 / 18 / 13 / 18rem），根值会压平各档。
+     */
+    --caomei-card-border: var(--caomei-color-border);
+    --caomei-card-radius: var(--caomei-radius-lg);
+    --caomei-card-shadow: var(--caomei-shadow-sm);
+    --caomei-data-table-border: var(--caomei-color-border);
+    --caomei-data-table-head-bg: var(--caomei-color-bg-elevated);
+    --caomei-data-table-pagination-justify: flex-end;
+    --caomei-multi-select-max-width: var(--caomei-select-max-width);
+    --caomei-avatar-bg: var(--caomei-color-bg-elevated);
+    --caomei-avatar-color: var(--caomei-color-text-muted);
+    --caomei-button-wrap-line-height: 1.25;
 }
 
 /**
@@ -154,6 +172,9 @@
     --caomei-font-size-lg: 18px;
     --caomei-input-number-max-width: none;
     --caomei-select-max-width: none;
+
+    /* 派生钩子须随 `--caomei-select-max-width` 在同层重算：根上的声明不会跟随子树密度重设 */
+    --caomei-multi-select-max-width: var(--caomei-select-max-width);
 }
 
 /**

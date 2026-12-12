@@ -155,6 +155,25 @@
 
 > 这些默认 `max-width` 会改变既有页面中数值输入框 / 选择器 / 日期选择器的宽度；如需保持全宽，请将对应 token 覆盖为 `none`。
 
+### 4.2 组件钩子的集中默认值
+
+下游在组件页「样式定制」表中点名覆盖的 12 个钩子中，10 个的默认值已在 `src/styles/theme.css` 的基线规则中**集中声明**；取值与组件内 `var(…, 回退)` 逐项等价，不改变默认渲染。
+
+| 变量 | 集中声明值 |
+| :--- | :--- |
+| `--caomei-card-border` / `-radius` / `-shadow` | `--caomei-color-border` / `--caomei-radius-lg` / `--caomei-shadow-sm` |
+| `--caomei-data-table-border` / `-head-bg` / `-pagination-justify` | `--caomei-color-border` / `--caomei-color-bg-elevated` / `flex-end` |
+| `--caomei-multi-select-max-width` | `--caomei-select-max-width` |
+| `--caomei-avatar-bg` / `-color` | `--caomei-color-bg-elevated` / `--caomei-color-text-muted` |
+| `--caomei-button-wrap-line-height` | `1.25` |
+
+边界：
+
+- 派生值在**声明处**求值。主题 / 密度挂在子树而非声明元素时，需在子树同层一并重设对应派生 token；`[data-density="touch"]` 已对 `--caomei-multi-select-max-width` 做了同层重算，子树密度切换仍会放开上限。
+- `--caomei-card-bg` **有意不集中声明**：默认值随变体不同——`outlined` / `elevated` 回退 `--caomei-color-bg`，`filled` 回退 `--caomei-color-bg-elevated`；根上声明单一值会改掉 `filled` 的背景。
+- `--caomei-date-picker-max-width` **有意不集中声明**：其默认按尺寸档位在组件内给出（日期 12rem / 含时间 15rem / 区间 18rem / 月 · 年 13rem），根上声明会把各档压成同一值；覆盖方式仍为在组件或祖先上设置该变量。
+- 集中声明只解决「默认值一处可查」；组件内回退链保留，二者取值必须一致（契约测试 `test/contracts/disclosed-variable-declarations.test.ts` 锁定声明面与两个例外）。
+
 ## 5. 响应式
 
 - 单包响应式，不拆移动端包；断点由组件内部媒体查询处理。

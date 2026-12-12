@@ -380,6 +380,8 @@
 | `--caomei-data-table-pagination-justify` | `flex-end` | 分页容器主轴对齐（PrimeVue 默认居中，可设为 `center`） |
 | `--caomei-data-table-pagination-sticky-bg` | `--caomei-color-bg` | `scrollable` 下吸底分页器的背景色（避免滚动行从下方透出） |
 
+> 下游覆盖纪律：表头 / 行分隔 / 斑马纹 / 密度 / 分页对齐优先覆盖上述 token，不要写 `th` / `td` / `nth-child` 选择器。`#data-table-visual-tokens` 夹具与 `data-table-scroll.e2e.ts` 已锁定这组钩子的生效性。
+
 ## 移动端适配
 
 - 表格在窄屏**横向滚动**（容器 `overflow-x: auto`），表头不换行；默认不冻结首列，需要时用冻结列配置。

@@ -258,3 +258,21 @@ test('未开启 scrollable 的表格零行为变更', async ({ page }) => {
     ).toBeLessThanOrEqual(state.clientHeight)
     expect(state.headerPosition, '未开启 scrollable 时表头不得吸顶').not.toBe('sticky')
 })
+
+test('表头 / 行分隔 / 斑马纹 / 密度 / 分页对齐 token 覆盖生效', async ({ page }) => {
+    const table = '#data-table-visual-tokens-table'
+    const root = page.locator(table)
+    await expect(root).toBeVisible()
+
+    const read = (selector: string, names: string[]): Promise<Record<string, string>> =>
+        page.locator(selector).first().evaluate((element, properties) => {
+            const style = getComputedStyle(element)
+            return Object.fromEntries(properties.map((name) => [name, style.getPropertyValue(name)]))
+        }, names)
+
+    expect(await read(`${table} thead th`, ['background-color'])).toEqual({ 'background-color': 'rgb(1, 2, 3)' })
+    expect(await read(`${table} tbody td`, ['border-bottom-color'])).toEqual({ 'border-bottom-color': 'rgb(4, 5, 6)' })
+    expect(await read(`${table} tbody tr:nth-child(even)`, ['background-color'])).toEqual({ 'background-color': 'rgb(7, 8, 9)' })
+    expect(await read(`${table} thead th`, ['padding-top', 'padding-left'])).toEqual({ 'padding-top': '4px', 'padding-left': '8px' })
+    expect(await read(`${table} .caomei-data-table__pagination`, ['justify-content'])).toEqual({ 'justify-content': 'center' })
+})

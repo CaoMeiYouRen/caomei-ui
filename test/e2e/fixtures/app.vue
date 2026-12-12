@@ -4930,6 +4930,28 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 }"
             />
         </section>
+        <!--
+          DataTable 视觉 token 覆盖（见 `test/e2e/data-table-scroll.e2e.ts`）：
+          表头 / 行分隔 / 斑马纹 / 密度 / 分页对齐全部经公开 token 覆盖。
+        -->
+        <section id="data-table-visual-tokens" class="fixture__case">
+            <CaomeiDataTable
+                id="data-table-visual-tokens-table"
+                :data="dataTableScrollData.slice(0, 3)"
+                :columns="dataTableScrollColumns"
+                striped
+                paginator
+                :rows="2"
+                :style="{
+                    '--caomei-data-table-head-bg': 'rgb(1, 2, 3)',
+                    '--caomei-data-table-border': 'rgb(4, 5, 6)',
+                    '--caomei-data-table-striped-bg': 'rgb(7, 8, 9)',
+                    '--caomei-data-table-cell-padding-block': '4px',
+                    '--caomei-data-table-cell-padding-inline': '8px',
+                    '--caomei-data-table-pagination-justify': 'center'
+                }"
+            />
+        </section>
     </main>
 </template>
 

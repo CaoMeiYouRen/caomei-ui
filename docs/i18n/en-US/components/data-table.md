@@ -380,6 +380,8 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-data-table-pagination-justify` | `flex-end` | Pagination container main-axis alignment (PrimeVue centers it by default; set to `center` to match) |
 | `--caomei-data-table-pagination-sticky-bg` | `--caomei-color-bg` | Background of the sticky paginator under `scrollable` (keeps scrolling rows from showing through) |
 
+> Downstream override discipline: prefer the tokens above for header / row divider / striped rows / density / pagination alignment; avoid `th` / `td` / `nth-child` selectors. The `#data-table-visual-tokens` fixture and `data-table-scroll.e2e.ts` lock these hooks.
+
 ## Mobile
 
 - The table **scrolls horizontally** on narrow screens (container `overflow-x: auto`) and keeps the header on one line; the first column is not frozen by default (use the frozen-columns option when needed).

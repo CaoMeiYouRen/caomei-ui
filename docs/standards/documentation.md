@@ -43,12 +43,22 @@
 - 命令：`pnpm docs:dev` / `pnpm docs:build`。
 - 构建文档站纳入 CI 质量门。
 
-## 6. 检查命令
+## 6. 前门与组件页合同
+
+- **前门**：`README` ≤140 行，首个代码块为安装命令且含 Button 示例；文档首页 ≤80 行，含安装命令、组件预览与 3 条用户路径，不放架构 / 规范 / 规划 / 开发 / 发布入口；`getting-started` ≤100 行，首个代码块在前 25 行内，不混入可选 peer / 裸 Node ESM / 本地联调 / 路线图。
+- **导航**：顶部导航 5 项 + 版本（指南 / 组件 / 开发 / 项目 / GitHub）；「设计 / 规范 / 规划」不再是顶层项。
+- **组件页**：必须包含 API（`<ComponentApi>` 或 `## API`）、基础用法与至少一个 `<demo>`；Top 20 另需无障碍、移动端适配与迁移节；非 PrimeVue 组件（如 `ActionSheet` / `VirtualList`）迁移节登记例外，不强行造节。
+- **门禁**：`pnpm check:front-door`、`pnpm check:component-pages`、`pnpm docs:check:line-count`（README 140/180、getting-started 100/140、首页 80/120）均接入 `docs:check`。
+- **例外**：门禁的例外清单必须显式维护并逐项给理由；新增二级组件（如 `CellGroup`）须在 `gen-component-meta` 登记后才可用 `<ComponentApi>`。
+
+## 7. 检查命令
 
 - `pnpm lint:md`：检查全部 Markdown。
+- `pnpm check:front-door`：README / 首页 / getting-started / 顶部导航合同。
+- `pnpm check:component-pages`：组件页 API / 基础用法 / demo / Top 20 节。
 - `pnpm docs:build`：确保文档站可构建。
 
-## 7. 反模式
+## 8. 反模式
 
 - 文档描述与实现不一致。
 - 在多个文档重复定义同一规则（应链接引用）。

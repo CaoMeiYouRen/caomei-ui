@@ -25,14 +25,26 @@ export const DEFAULT_MODE = 'error'
  * 受检面下界：目标清单被误删 / 静默收窄时直接失败，避免「没有目标 ⇒ 全部通过」。
  * 新增关键文档时同步抬高本值（清单长度不得低于此值）。
  */
-export const MIN_TARGETS = 9
+export const MIN_TARGETS = 11
 
 export const LINE_COUNT_TARGETS = [
     {
         file: 'README.md',
-        warningLimit: 200,
-        errorLimit: 300,
-        rationale: 'README 应保持门户摘要形态，细节下沉到 docs/。',
+        warningLimit: 140,
+        errorLimit: 180,
+        rationale: 'README 保持门户摘要形态；安装与首个组件示例前置，历史与细节下沉到 docs/。',
+    },
+    {
+        file: 'docs/index.md',
+        warningLimit: 80,
+        errorLimit: 120,
+        rationale: '文档首页只保留安装、组件预览与 3 条用户路径；内部文档入口不放首页。',
+    },
+    {
+        file: 'docs/guide/getting-started.md',
+        warningLimit: 100,
+        errorLimit: 140,
+        rationale: 'getting-started 只保留安装、样式、首个组件、Nuxt / resolver 与主题；其余链接出去。',
     },
     {
         file: 'docs/standards/development.md',

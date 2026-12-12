@@ -43,6 +43,12 @@ describe('CaomeiInputNumber', () => {
     it('controls 为 false 时不渲染增减按钮', () => {
         const wrapper = mount(CaomeiInputNumber, { props: { controls: false } })
         expect(wrapper.findAll('.caomei-input-number__button')).toHaveLength(0)
+        expect(wrapper.get('.caomei-input-number').classes()).not.toContain('caomei-input-number--controls')
+    })
+
+    it('有增减按钮时标记 controls 修饰类（外壳左右内边距让位数值区）', () => {
+        const wrapper = mount(CaomeiInputNumber)
+        expect(wrapper.get('.caomei-input-number').classes()).toContain('caomei-input-number--controls')
     })
 
     it.each(['sm', 'md', 'lg'] as const)('应用尺寸样式 %s', (size) => {

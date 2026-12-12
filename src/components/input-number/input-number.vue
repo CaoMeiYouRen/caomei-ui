@@ -127,6 +127,7 @@ const rootClass = computed(() => [
         'caomei-field--invalid': props.invalid,
         'caomei-field--disabled': props.disabled,
         'caomei-field--readonly': props.readonly,
+        'caomei-input-number--controls': props.controls,
     },
 ])
 
@@ -298,6 +299,14 @@ defineExpose({ focus, blur, inputRef })
     max-width: var(--caomei-input-number-max-width);
 }
 
+/*
+  有步进按钮时取消外壳的左右内边距：按钮自身即为贴边目标，省下的宽度全部让给数值区
+  （默认 12rem 宽下，数值区由 86px 增至 128px）。`controls="false"` 时保留原内边距。
+*/
+.caomei-input-number--controls {
+    --caomei-field-padding-inline: 0;
+}
+
 .caomei-input-number__control {
     flex: 1;
     min-width: 0;
@@ -367,16 +376,18 @@ defineExpose({ focus, blur, inputRef })
     }
 }
 
-/* 尺寸档位仅声明按钮宽度变量（高度/字号由 .caomei-field 基类的变量控制） */
+/* 尺寸档位仅声明按钮宽度变量（高度/字号由 .caomei-field 基类的变量控制）。
+   宽度 = 控件高度 × 75%，下限 24px（WCAG 2.5.8 目标尺寸）、上限 27px（数值区优先）；
+   触摸密度轴放大控件高度时同步放大，到 27px 封顶。 */
 :where(.caomei-field--sm) {
-    --caomei-input-number-button-width: var(--caomei-control-height-sm);
+    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-sm) * 0.75), 27px);
 }
 
 :where(.caomei-field--md) {
-    --caomei-input-number-button-width: var(--caomei-control-height-md);
+    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-md) * 0.75), 27px);
 }
 
 :where(.caomei-field--lg) {
-    --caomei-input-number-button-width: var(--caomei-control-height-lg);
+    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-lg) * 0.75), 27px);
 }
 </style>

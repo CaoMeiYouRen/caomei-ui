@@ -348,6 +348,39 @@ test.describe('组件尺寸门禁', () => {
         }
     })
 
+    test('InputNumber 步进按钮让位数值区：默认上限下 11 位分组数字完整可见', async ({ page }) => {
+        const input = page.locator(`${ROOT} #geometry-input-number`)
+        const field = input.locator('xpath=..')
+        await field.evaluate((element) => {
+            element.style.width = '192px'
+            element.style.maxWidth = '192px'
+        })
+        await input.click()
+        await input.fill('40000000000')
+        await page.keyboard.press('Enter')
+
+        const metrics = await field.evaluate((element) => {
+            const control = element.querySelector('input') as HTMLInputElement
+            const buttons = [...element.querySelectorAll<HTMLElement>('.caomei-input-number__button')]
+            return {
+                value: control.value,
+                textArea: control.clientWidth,
+                textWidth: control.scrollWidth,
+                buttonWidths: buttons.map((button) => button.getBoundingClientRect().width),
+                paddingInline: getComputedStyle(element).paddingLeft,
+            }
+        })
+
+        expect(metrics.value).toBe('40,000,000,000')
+        expect(metrics.paddingInline, '有步进按钮时外壳左右内边距为 0').toBe('0px')
+        expect(metrics.buttonWidths).toHaveLength(2)
+        for (const width of metrics.buttonWidths) {
+            expect(width, '步进按钮宽度下限 24px（WCAG 2.5.8）').toBeGreaterThanOrEqual(24)
+            expect(width, '步进按钮宽度上限 27px').toBeLessThanOrEqual(27)
+        }
+        expect(metrics.textWidth, '默认 12rem 宽下数值应完整可见').toBeLessThanOrEqual(metrics.textArea)
+    })
+
     test('几何快照留档', async ({ page }, testInfo) => {
         const screenshot = await page.locator(ROOT).screenshot()
         await testInfo.attach('component-geometry.png', {

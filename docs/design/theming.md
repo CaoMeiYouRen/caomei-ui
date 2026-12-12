@@ -128,6 +128,7 @@
 表单控件默认 `width: 100%` 以适配表单栅格；其中数值输入框与选择器另设可覆盖的默认 `max-width`，避免在宽容器中过度拉伸：
 
 - `--caomei-input-number-max-width`（默认 `12rem`）
+- `--caomei-input-number-button-width`（步进按钮宽，默认按尺寸取 24–27px；有按钮时外壳左右内边距为 0，数值区优先）
 - `--caomei-select-max-width`（默认 `20rem`）
 
 `MultiSelect` / `AutoComplete` 的上限不各自声明默认值，按回退链取 `--caomei-select-max-width`，可用 `--caomei-multi-select-max-width` / `--caomei-auto-complete-max-width` 单独覆盖。

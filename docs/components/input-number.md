@@ -93,6 +93,6 @@
 ## 移动端适配
 
 - 320 / 390 / 768 三档 `width: 100%`，上限由 `--caomei-input-number-max-width` 或使用方容器决定（见上文宽度说明）；`data-density="touch"` 下该上限放开为 `none`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
-- 数字输入区 `flex: 1` + `min-width: 0` 先压缩，左右步进按钮 `flex-shrink: 0` 保持可点；窄屏不裁切按钮（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 数字输入区 `flex: 1` + `min-width: 0` 先压缩；有步进按钮时外壳左右内边距为 0，按钮宽取控件高度的 75%（24–27px，`--caomei-input-number-button-width` 可覆盖），把宽度让给数值区——默认 `12rem` 上限下 11 位分组数字（如 `40,000,000,000`）可完整显示。窄屏不裁切按钮（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
 
 <ComponentApi name="input-number" />

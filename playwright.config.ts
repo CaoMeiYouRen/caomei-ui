@@ -82,6 +82,14 @@ const PROJECTS: E2EProject[] = [
     { name: 'desktop-1920', device: 'Desktop Chrome', ...MATRIX_VIEWPORTS.desktop1920, only: 'responsive' },
 ]
 
+/**
+ * CI 并发数：默认 1（PR 交互门禁保持串行，避免资源竞争放大既有 flaky）；
+ * 周回归全量套件可用 `PLAYWRIGHT_WORKERS=2`（或更高）显式提升并发。
+ */
+const CI_WORKERS = Number(process.env.PLAYWRIGHT_WORKERS ?? '')
+const DEFAULT_WORKERS = process.env.CI ? 1 : undefined
+const WORKERS = Number.isInteger(CI_WORKERS) && CI_WORKERS > 0 ? CI_WORKERS : DEFAULT_WORKERS
+
 export default defineConfig({
     testDir: './test/e2e',
     testMatch: '**/*.e2e.ts',
@@ -90,7 +98,7 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
-    workers: process.env.CI ? 1 : undefined,
+    workers: WORKERS,
     reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
     /** 报告与 trace 落 gitignored 目录（测试规范 §7）；`outputDir` 只清空自身，不动 `test-results/<批次>/` */
     outputDir: 'test-results/e2e',

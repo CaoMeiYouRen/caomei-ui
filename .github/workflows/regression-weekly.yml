@@ -133,6 +133,8 @@ jobs:
     env:
       # 与缓存 key、两条 install 命令共用，扩展浏览器集合时只改这一处。
       PLAYWRIGHT_BROWSERS: chromium
+      # 2026-12-12：全量 E2E 串行约 66m；周回归显式 2 workers 并发，PR 门禁仍保持 1。
+      PLAYWRIGHT_WORKERS: 2
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm

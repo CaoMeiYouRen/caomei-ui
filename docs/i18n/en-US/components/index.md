@@ -4,11 +4,11 @@ caomei-ui provides desktop- and mobile-friendly components built on [Reka UI](ht
 
 > Responsive breakpoints, the touch density axis and P0 hit areas are **cross-component capabilities** documented in [Mobile & responsive](/en-US/guide/mobile); this page only lists components and does not repeat those rules.
 
-## Common components
+### Common components
 
 Start with the ten most-used: [Button](/en-US/components/button) / [Input](/en-US/components/input) / [Select](/en-US/components/select) / [Dialog](/en-US/components/dialog) / [DataTable](/en-US/components/data-table) / [Toast](/en-US/components/toast) / [Tabs](/en-US/components/tabs) / [Card](/en-US/components/card) / [DatePicker](/en-US/components/date-picker) / [Form](/en-US/components/form).
 
-## Choose by task
+### Choose by task
 
 | I want to build | Start with | Common companions |
 | --- | --- | --- |

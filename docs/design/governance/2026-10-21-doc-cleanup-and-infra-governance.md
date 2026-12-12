@@ -18,7 +18,7 @@
 
 **问题**：`check-coverage` / `check-standards-redundant` / `check-line-count` 等门禁脚本缺少单测与受检面下界；`scripts/shared/cli.mjs` 声明了 `type: 'number'` 但从未生效，`--threshold=abc` 会得到 `NaN` 并使阈值比较恒为 false。
 
-**处置**：`cli.mjs` 落地 number 类型并对空串 / 非数字 / `Infinity` fail-closed；`check-coverage` 增加 0~100 范围校验与错误出口；`check-standards-redundant` 与 `check-line-count` 增加受检面下界（`MIN_STANDARDS_FILES = 9` / `MIN_TARGETS = 9`），行数守卫失败改走友好错误出口。
+**处置**：`cli.mjs` 落地 number 类型并对空串 / 非数字 / `Infinity` fail-closed；`check-coverage` 增加 0~100 范围校验与错误出口；`check-standards-redundant` 与 `check-line-count` 增加受检面下界（当时 `MIN_STANDARDS_FILES = 9` / `MIN_TARGETS = 9`），行数守卫失败改走友好错误出口。
 
 **测试**：新增 4 个测试文件，覆盖阈值边界、全局 / 单项优先级、缺文件与缺 `total`、围栏 / 行内代码豁免、目录收窄、跨平台分隔符、`getCliArgs` 两种入参形态。负向对照均使对应用例变红，恢复后全绿。
 

@@ -4,11 +4,11 @@
 
 > 响应式断点、触摸密度轴与 P0 命中区属**跨组件能力**，统一见[移动端与响应式](../guide/mobile.md)；跨组件的样式入口（主色 / 焦点环 / 输入外壳 / 禁用态 / 层级 / 动效）见[设计规范 §2.5](../design/design-spec.md) 与 [§2.6](../design/design-spec.md)；本页只登记组件能力，不重复其条款。
 
-## 常用组件
+### 常用组件
 
 先看最常用的 10 个：[Button](./button) / [Input](./input) / [Select](./select) / [Dialog](./dialog) / [DataTable](./data-table) / [Toast](./toast) / [Tabs](./tabs) / [Card](./card) / [DatePicker](./date-picker) / [Form](./form)。
 
-## 按任务选型
+### 按任务选型
 
 | 我要做 | 首选 | 常见搭配 |
 | --- | --- | --- |

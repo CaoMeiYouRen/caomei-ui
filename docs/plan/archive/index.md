@@ -54,6 +54,7 @@
 | [phase-59.md](./todo-archive-phases-59.md) | Phase 59（组件批次、移动端专项与 1.7.0 发布移出） |
 | [phase-60.md](./todo-archive-phases-60.md) | Phase 60（`1.7.0` 发布收口搁置、移动端多尺寸补测、单行上传评估与治理回写、组件库横向对比） |
 | [phase-61.md](./todo-archive-phases-61.md) | Phase 61（下游视觉反馈归类、跨库视觉对照、焦点环语义 token 与逐组件迁移、阶段前交付的 Image 预览旋转） |
+| [phase-62.md](./todo-archive-phases-62.md) | Phase 62（`1.7.0` 发布收口、下游只读复验、Button / Select / Input 表面钩子、DataTable 视觉 token、浮层视觉 token、周回归 E2E 并发与分片） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 
@@ -97,3 +98,4 @@
 - 2026-12-09（归档载体压缩，第二次机械迁出）：按用户「主窗口只保留索引」的要求，Phase 55 ~ Phase 59 五块全部迁入本目录（[phase-55](./todo-archive-phases-55.md) ~ [phase-59](./todo-archive-phases-59.md)），迁移为机械操作（链接深度 `../` → `../../`，同目录 `./` → `../`，正文不改写）；主窗口只保留索引与归档格式说明。
 - 2026-12-09（Phase 60 归档批次）：Phase 60 入窗并**当日归档**（5 条主线 / 12 条原子条目；交付 7 / 12，M1 发布收口 5 条按用户指令搁置并转 Backlog）。主窗口在「只保留索引」口径下不恢复正文段，完整块直接写入本目录 [phase-60](./todo-archive-phases-60.md)；迁出为机械操作（链接深度 `../` → `../../`，同目录 `./` → `../`）。**批次口径载体见[治理记录](../../design/governance/2026-12-09-phase60-archive.md)**。
 - 2026-12-10（Phase 61 归档批次）：Phase 61 入窗并**当日归档**（3 条主线 / 8 条原子条目；交付 7 / 8，`M2-3` 表面一致性按预授权口径顺延并转 Backlog）。主窗口维持「只保留索引」口径，完整块写入 [phase-61](./todo-archive-phases-61.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-10-phase61-archive.md)**。
+- 2026-12-12（Phase 62 归档批次）：Phase 62 入窗并**当日归档**（6 条主线 / 15 条原子条目，交付 15 / 15；发布 `1.7.0`）。主窗口维持「只保留索引」口径，完整块写入 [phase-62](./todo-archive-phases-62.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-12-phase62-archive.md)**。

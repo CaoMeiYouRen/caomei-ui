@@ -56,6 +56,20 @@ A flat-list virtualiser that renders only the rows near the visible window, suit
 - Bind the `measureElement` slot function to the row root when content height matters; the virtual layer injects `data-index` onto that root, so the ref must sit there.
 - **Density contract**: toggling `data-density` in CSS does not change the row estimate. When row height follows density, pass a new `item-height` / `estimate-size` or call the exposed `measure()`.
 
+## Grouping and sticky headers
+
+Providing `groups` switches to grouped mode: rows are windowed as flattened "group header + item" rows, and `items` is ignored (when both are provided a one-time warning is logged and `groups` wins).
+
+<demo
+    vue="../examples/virtual-list/grouped.vue"
+    ssg="true"
+/>
+
+- The `#group-header` slot scope is `group` / `groupIndex` / `virtualItem`; it defaults to the group `label`. The row root must be a single element and match `groupHeaderHeight` (the default header gets its height from the component).
+- `stickyGroupHeaders` defaults to `true`: once the current group header scrolls out, a top overlay shows that group's `label` (`aria-hidden`, `pointer-events: none`). The overlay only appears for groups with a `label`; it swaps at group boundaries without a push-off animation.
+- **Index semantics**: the default slot `index` is the index within its group; `scrollToIndex()` and `virtualItem.index` use the flattened row index including header rows.
+- When every group has an empty `items` array the list shows the empty state. `groups` wins over `items` with a one-time warning; grouping is not supported in horizontal mode.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -69,12 +83,16 @@ A flat-list virtualiser that renders only the rows near the visible window, suit
 | `empty` | `boolean` | `false` | Explicit empty state; an empty `items` array also shows it |
 | `emptyText` | `string` | Locale's "No data" | Empty text; the `empty` slot wins |
 | `scrollbar` | `'auto' \| 'always' \| 'hover' \| 'scroll' \| 'glimpse'` | `'hover'` | Scrollbar visibility strategy |
+| `groups` | `readonly VirtualListGroup<T>[]` | — | Grouped data; switches to grouped mode and ignores `items` |
+| `groupHeaderHeight` | `number` | `36` | Group-header row height in px |
+| `stickyGroupHeaders` | `boolean` | `true` | Pin the current group label at the top once its header scrolls out (grouped mode, groups need a `label`) |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
-| `default` | Row content; scope `item` / `index` / `virtualItem` / `measureElement`, root must be a single element |
+| `default` | Row content; scope `item` / `index` (within its group) / `virtualItem` / `measureElement`, root must be a single element |
+| `group-header` | Group-header content (grouped mode only); scope `group` / `groupIndex` / `virtualItem`, root must be a single element |
 | `empty` | Custom empty state, replacing `emptyText` |
 
 ## Exposed methods
@@ -85,7 +103,7 @@ Use `VirtualListInstance` to type a template ref (a generic SFC cannot use `Inst
 | --- | --- |
 | `getVirtualizer()` | Underlying virtualiser; `undefined` before mount |
 | `measure()` | Re-measure all rows; call after row heights change |
-| `scrollToIndex(index, options?)` | Scroll to an index; `options.align` accepts `start` / `center` / `end` / `auto` |
+| `scrollToIndex(index, options?)` | Scroll to an index; in grouped mode this is the **flattened row index** (headers included); `options.align` accepts `start` / `center` / `end` / `auto` |
 | `scrollToOffset(offset, options?)` | Scroll to an offset |
 | `getVirtualItems()` | Current virtual window |
 | `getTotalSize()` | Total height of all rows (total width when horizontal) |

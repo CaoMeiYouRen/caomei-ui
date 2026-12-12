@@ -161,3 +161,102 @@ describe('CaomeiVirtualList 状态', () => {
         expect(html).toContain('data-reka-scroll-area-viewport')
     })
 })
+
+describe('CaomeiVirtualList 分组模式', () => {
+    const groups = [
+        { key: 'a', label: '分组 A', items: ['a1', 'a2'] },
+        { key: 'b', label: '分组 B', items: ['b1'] },
+    ]
+
+    function mountGrouped(options: { groups?: typeof groups, items?: string[], groupHeaderHeight?: number, sticky?: boolean } = {}) {
+        const wrapper = mount(CaomeiVirtualList, {
+            props: {
+                groups: options.groups ?? groups,
+                items: options.items ?? [],
+                itemHeight: ITEM_HEIGHT,
+                groupHeaderHeight: options.groupHeaderHeight ?? 36,
+                stickyGroupHeaders: options.sticky ?? true,
+                height: VIEWPORT_HEIGHT,
+                overscan: OVERSCAN,
+            },
+            slots: {
+                default: ({ item, index }: { item: unknown, index: number }) => h('div', { class: 'virtual-row' }, `${index}:${String(item)}`),
+                'group-header': ({ group }: { group: { label?: string } }) => h('div', { class: 'virtual-group' }, group.label),
+            },
+            attachTo: document.body,
+        })
+        mountedWrappers.push(wrapper)
+        return wrapper
+    }
+
+    it('按扁平行渲染分组头与条目，总高度包含分组头', async () => {
+        const wrapper = mountGrouped()
+        await measureViewport(wrapper)
+
+        expect(wrapper.findAll('.virtual-group').map((node) => node.text())).toEqual(['分组 A', '分组 B'])
+        expect(wrapper.findAll('.virtual-row').map((node) => node.text())).toEqual(['0:a1', '1:a2', '0:b1'])
+
+        const layer = wrapper.find('[data-reka-virtualizer]').element as HTMLElement
+        expect(layer.style.height).toBe(`${2 * 36 + 3 * 28}px`)
+    })
+
+    it('默认插槽 index 为组内局部下标', async () => {
+        const wrapper = mountGrouped()
+        await measureViewport(wrapper)
+        const rows = wrapper.findAll('.virtual-row').map((node) => node.text())
+        expect(rows).toContain('0:a1')
+        expect(rows).toContain('1:a2')
+        expect(rows).toContain('0:b1')
+        expect(rows).not.toContain('3:b1')
+    })
+
+    it('groups 与 items 同时提供时忽略 items 并告警一次', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const wrapper = mountGrouped({ items: ['flat'] })
+        await measureViewport(wrapper)
+
+        expect(wrapper.findAll('.virtual-row')).toHaveLength(3)
+        expect(wrapper.text()).not.toContain('flat')
+        expect(warn).toHaveBeenCalledTimes(1)
+        warn.mockRestore()
+    })
+
+    it('全部分组为空时进入空态', () => {
+        const wrapper = mount(CaomeiVirtualList, {
+            props: { groups: [{ label: '空组', items: [] }], items: [] },
+        })
+        mountedWrappers.push(wrapper)
+        expect(wrapper.find('.caomei-virtual-list__empty').exists()).toBe(true)
+        expect(wrapper.find('[data-reka-virtualizer]').exists()).toBe(false)
+    })
+
+    it('横向模式忽略 groups 并告警一次', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const wrapper = mount(CaomeiVirtualList, {
+            props: { groups, items: [], horizontal: true },
+            slots: { default: ({ item }: { item: unknown }) => h('div', { class: 'virtual-row' }, String(item)) },
+        })
+        mountedWrappers.push(wrapper)
+        await settle()
+
+        expect(wrapper.find('.caomei-virtual-list__empty').exists()).toBe(true)
+        expect(warn).toHaveBeenCalledTimes(1)
+        warn.mockRestore()
+    })
+
+    it('滚动越过首个分组头后显示粘性浮层', async () => {
+        const wrapper = mountGrouped()
+        const viewport = await measureViewport(wrapper)
+        expect(wrapper.find('.caomei-virtual-list__sticky-header').exists()).toBe(false)
+
+        viewport.scrollTop = 40
+        viewport.dispatchEvent(new Event('scroll'))
+        await settle()
+
+        const sticky = wrapper.find('.caomei-virtual-list__sticky-header')
+        expect(sticky.exists()).toBe(true)
+        expect(sticky.text()).toBe('分组 A')
+        expect(sticky.attributes('aria-hidden')).toBe('true')
+        expect((sticky.element as HTMLElement).style.height).toBe('36px')
+    })
+})

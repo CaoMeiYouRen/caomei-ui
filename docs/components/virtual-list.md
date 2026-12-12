@@ -56,6 +56,20 @@
 - 内容高度参与计算时，把插槽给出的 `measureElement` 绑定到行根；行根由虚拟层注入 `data-index`，测量 ref 必须落在该根上。
 - **密度契约**：纯 CSS 切换 `data-density` 不会改变行高估算。行高随密度变化时，使用方必须同步换传新的 `item-height` / `estimate-size`，或调用暴露的 `measure()`。
 
+## 分组与粘性
+
+提供 `groups` 后进入分组模式：按「分组头 + 条目」扁平行窗口化，`items` 被忽略（两者同时提供时告警一次，以 `groups` 为准）。
+
+<demo
+    vue="../examples/virtual-list/grouped.vue"
+    ssg="true"
+/>
+
+- `#group-header` 插槽作用域为 `group` / `groupIndex` / `virtualItem`；缺省渲染 `label`。行根必须是单个元素，高度与 `groupHeaderHeight` 一致（默认头由组件写入行高）。
+- `stickyGroupHeaders` 默认 `true`：当前分组头滚出视口后，顶部浮层显示该分组 `label`（`aria-hidden`、不拦截指针）。浮层仅在分组带 `label` 时出现；切组时直接替换，不做推挤动画。
+- **索引语义**：默认插槽的 `index` 是组内局部下标；`scrollToIndex()` 与 `virtualItem.index` 使用包含分组头的扁平行下标。
+- 全部分组的 `items` 为空时进入空态。`groups` 与 `items` 同时提供时以 `groups` 为准并告警一次；横向模式不支持分组。
+
 ## 属性
 
 | 属性 | 类型 | 默认 | 说明 |
@@ -69,12 +83,16 @@
 | `empty` | `boolean` | `false` | 显式空态；`items` 为空时同样进入空态 |
 | `emptyText` | `string` | 当前语言「暂无数据」 | 空态文案；`empty` 插槽优先 |
 | `scrollbar` | `'auto' \| 'always' \| 'hover' \| 'scroll' \| 'glimpse'` | `'hover'` | 滚动条显隐策略 |
+| `groups` | `readonly VirtualListGroup<T>[]` | — | 分组数据；提供后进入分组模式，`items` 忽略 |
+| `groupHeaderHeight` | `number` | `36` | 分组头行高（px） |
+| `stickyGroupHeaders` | `boolean` | `true` | 分组头滚出视口后在顶部显示当前分组（仅分组模式，需分组带 `label`） |
 
 ## 插槽
 
 | 插槽 | 说明 |
 | --- | --- |
-| `default` | 行内容；作用域 `item` / `index` / `virtualItem` / `measureElement`，根必须单元素 |
+| `default` | 行内容；作用域 `item` / `index`（组内局部下标）/ `virtualItem` / `measureElement`，根必须单元素 |
+| `group-header` | 分组头内容（仅分组模式）；作用域 `group` / `groupIndex` / `virtualItem`，根必须单元素 |
 | `empty` | 自定义空态，替换 `emptyText` |
 
 ## 暴露方法
@@ -85,7 +103,7 @@
 | --- | --- |
 | `getVirtualizer()` | 底层虚拟化器；未挂载时返回 `undefined` |
 | `measure()` | 重新测量所有行；行高变化后调用 |
-| `scrollToIndex(index, options?)` | 滚动到指定下标；`options.align` 支持 `start` / `center` / `end` / `auto` |
+| `scrollToIndex(index, options?)` | 滚动到指定下标；分组模式下为**扁平行下标**（含分组头）；`options.align` 支持 `start` / `center` / `end` / `auto` |
 | `scrollToOffset(offset, options?)` | 滚动到指定偏移 |
 | `getVirtualItems()` | 当前虚拟窗口 |
 | `getTotalSize()` | 全部条目的总高度（横向时为总宽度） |

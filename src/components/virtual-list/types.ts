@@ -61,6 +61,40 @@ export interface VirtualListProps<T> {
      * @en Scrollbar visibility strategy
      */
     scrollbar?: 'auto' | 'always' | 'hover' | 'scroll' | 'glimpse'
+    /**
+     * 分组数据；提供后进入分组模式（按「分组头 + 条目」扁平行窗口化），`items` 被忽略。
+     * 组内条目下标是默认插槽的 `index`；`scrollToIndex` / `virtualItem.index` 使用扁平行下标。
+     * @en Grouped data; when provided, rows are windowed as flattened "group header + item" rows
+     * and `items` is ignored. The default slot `index` is the index within its group;
+     * `scrollToIndex` / `virtualItem.index` use the flattened row index.
+     */
+    groups?: readonly VirtualListGroup<T>[]
+    /**
+     * 分组头行高（px）
+     * @default 36
+     * @en Group-header row height in px
+     */
+    groupHeaderHeight?: number
+    /**
+     * 分组头滚出视口后是否在顶部显示当前分组（仅分组模式；需分组带 `label`）
+     * @default true
+     * @en Whether to pin the current group label at the top once its header scrolls out
+     * (grouped mode only; requires a group `label`)
+     */
+    stickyGroupHeaders?: boolean
+}
+
+/**
+ * 分组数据（`VirtualList` 的分组模式）。
+ * @en Grouped data for `VirtualList`'s grouped mode.
+ */
+export interface VirtualListGroup<T> {
+    /** 分组稳定键；缺省用分组下标 */
+    key?: string | number
+    /** 分组头文案；缺省时默认头为空，仍可使用 `#group-header` 插槽 */
+    label?: string
+    /** 组内条目 */
+    items: readonly T[]
 }
 
 /**

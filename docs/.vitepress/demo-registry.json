@@ -1469,6 +1469,10 @@
       {
         "key": "examples/virtual-list/dynamic.vue",
         "source": "docs/components/virtual-list.md"
+      },
+      {
+        "key": "examples/virtual-list/grouped.vue",
+        "source": "docs/components/virtual-list.md"
       }
     ],
     "/components/watermark": [
@@ -2954,6 +2958,10 @@
       },
       {
         "key": "i18n/en-US/examples/virtual-list/dynamic.vue",
+        "source": "docs/i18n/en-US/components/virtual-list.md"
+      },
+      {
+        "key": "i18n/en-US/examples/virtual-list/grouped.vue",
         "source": "docs/i18n/en-US/components/virtual-list.md"
       }
     ],

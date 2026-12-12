@@ -46,7 +46,7 @@ interface VirtualListGroup<T> {
 
 - 虚拟化按**扁平行下标**窗口化；`scrollToIndex` / `getVirtualItems()` 在分组模式下使用扁平行下标（含分组头行），文档与类型注释同步说明。
 - 默认插槽作用域的 `index` 为**组内局部下标**；`virtualItem.index` 为扁平行下标。
-- `getTotalSize()` 为全部分组头 + 条目高度之和；`estimateSize` 回调在分组模式下按扁平行下标调用（分组头固定 `groupHeaderHeight`，条目不传 `estimateSize` 时用 `itemHeight`）。
+- `getTotalSize()` 为全部分组头 + 条目高度之和；`estimateSize` 回调查询在分组模式下接收**组内局部下标**（与默认插槽一致），分组头固定 `groupHeaderHeight`，用户传入的数字 `estimateSize` 作为条目固定行高。
 
 ### 3.2 粘性分组头
 

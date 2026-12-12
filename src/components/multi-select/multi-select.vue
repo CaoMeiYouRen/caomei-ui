@@ -32,8 +32,11 @@ import {
 import { labelAttrs } from '../_shared/use-label-attrs'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { MultiSelectProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiMultiSelect', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 /** 开启空值选项后表单值由隐藏输入承载，原生 `required` 校验不再生效，开发期提示改用提交前校验 */
 function warnRequiredWithHiddenInputs(): void {
@@ -414,6 +417,7 @@ onBeforeUnmount(() => {
             <ComboboxContent
                 ref="contentRef"
                 class="caomei-multi-select__content"
+                :style="overlayStyle"
                 position="popper"
                 :side-offset="4"
                 :body-lock="bodyLock"

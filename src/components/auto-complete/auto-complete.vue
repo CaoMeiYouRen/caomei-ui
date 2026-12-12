@@ -33,8 +33,11 @@ import type {
     AutoCompleteOption,
     AutoCompleteProps,
 } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiAutoComplete', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const icons = useInternalIcons()
 
@@ -592,6 +595,7 @@ watch(normalizedOptions, () => {
             <ComboboxContent
                 ref="contentRef"
                 class="caomei-auto-complete__content"
+                :style="overlayStyle"
                 position="popper"
                 :side-offset="4"
                 :body-lock="bodyLock"

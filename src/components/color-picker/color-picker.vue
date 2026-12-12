@@ -15,8 +15,11 @@ import { CaomeiPopoverTrigger } from '../popover'
 import CaomeiIconTooltip from '../tooltip/icon-tooltip.vue'
 import CaomeiColorPickerPanel from './color-picker-panel.vue'
 import type { ColorPickerProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiColorPicker', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const props = withDefaults(defineProps<ColorPickerProps>(), {
     format: 'hex',
@@ -169,6 +172,7 @@ function onUpdate(value: string): void {
                 <PopoverContent
                     ref="contentRef"
                     class="caomei-color-picker__panel"
+                    :style="overlayStyle"
                     align="start"
                     :side-offset="4"
                     @escape-key-down="markEscapeClose"

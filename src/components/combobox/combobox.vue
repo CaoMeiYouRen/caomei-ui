@@ -31,8 +31,11 @@ import {
 import { labelAttrs } from '../_shared/use-label-attrs'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { ComboboxProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiCombobox', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const icons = useInternalIcons()
 
@@ -383,6 +386,7 @@ onBeforeUnmount(() => {
             <ComboboxContent
                 ref="contentRef"
                 class="caomei-combobox__content"
+                :style="overlayStyle"
                 position="popper"
                 :side-offset="4"
                 :body-lock="bodyLock"

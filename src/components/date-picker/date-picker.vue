@@ -16,10 +16,13 @@ import MonthYearPanel from './month-year-panel.vue'
 import PopoverTriggerId from './popover-trigger-id.vue'
 import TimeInput from './time-input.vue'
 import type { DatePickerModelValue, DatePickerProps, DatePickerRange, TimeParts } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 // 组合 Reka Popover + 内部 CalendarPanel / CalendarRangePanel：面板日历与本库 Calendar 共用接线与可访问名，
 // 避免 Reka DatePicker / DateRangePicker 内建英文文案（Event Date）无法本地化。
 defineOptions({ name: 'CaomeiDatePicker', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const icons = useInternalIcons()
 
@@ -426,6 +429,7 @@ watchEffect(() => {
             <PopoverContent
                 ref="contentRef"
                 class="caomei-date-picker__content"
+                :style="overlayStyle"
                 align="start"
                 :side-offset="6"
                 :aria-label="panelLabel"

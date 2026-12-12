@@ -7,8 +7,11 @@ import { CaomeiPopoverTrigger } from '../popover'
 import TimeWheel from './time-wheel.vue'
 import { buildTimeValue, clamp } from './utils'
 import type { TimePickerEmits, TimePickerProps, TimePickerStep } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiTimePicker', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const props = withDefaults(defineProps<TimePickerProps>(), {
     modelValue: null,
@@ -393,6 +396,7 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
             <PopoverPortal v-if="mode !== 'input'">
                 <PopoverContent
                     class="caomei-time-picker__content"
+                    :style="overlayStyle"
                     align="start"
                     :side-offset="6"
                     :aria-label="accessibleName ?? hourLabel"

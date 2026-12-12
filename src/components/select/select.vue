@@ -23,8 +23,11 @@ import { useAttrForwarding } from '../_shared/use-attr-forwarding'
 import { labelAttrs } from '../_shared/use-label-attrs'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { SelectOptionGroup, SelectProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiSelect', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const icons = useInternalIcons()
 
@@ -341,6 +344,7 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
             <SelectContent
                 ref="contentRef"
                 class="caomei-select__content"
+                :style="overlayStyle"
                 position="popper"
                 :side-offset="4"
                 :body-lock="bodyLock"

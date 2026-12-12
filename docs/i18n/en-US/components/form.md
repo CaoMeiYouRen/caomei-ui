@@ -148,6 +148,36 @@ A non-empty `error` implies an invalid state and renders a `role="alert"` error 
 - `FormItem` places the label **above** the control, suitable for regular forms; `FloatLabel` floats the label **inside** the control, suitable for compact layouts.
 - Do not use both visible labels on the same field, or the field gets two accessible names; when a floating label is needed, keep only the `FloatLabel` `<label>` and let `FormItem` own hint / error.
 
+## Styling
+
+The vertical rhythm is split by segment: label → control uses `--caomei-form-item-label-gap`, while control → hint / error (and between the two messages) uses `--caomei-form-item-message-gap`. When neither is set they fall back to the legacy `--caomei-form-item-gap`, then to `--caomei-space-1`; setting only the legacy hook keeps the exact pre-split rendering.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `--caomei-form-item-gap` | `--caomei-space-1` (4px) | Legacy unified gap; fallback for the grouped hooks |
+| `--caomei-form-item-label-gap` | falls back to `--caomei-form-item-gap` | Label → control gap |
+| `--caomei-form-item-message-gap` | falls back to `--caomei-form-item-gap` | Control → hint / error and message-to-message gap |
+| `--caomei-form-item-label-font-size` | `--caomei-font-size-sm` (12px) | Label font size |
+| `--caomei-form-item-label-line-height` | `1.4` | Label line height (unitless or `normal`) |
+| `--caomei-form-item-label-color` | `--caomei-color-text` | Label text colour |
+| `--caomei-form-item-required-color` | `--caomei-color-danger-text` | Required asterisk colour |
+| `--caomei-form-item-required-gap` | `--caomei-space-1` | Gap between label text and asterisk |
+| `--caomei-form-item-message-font-size` | `--caomei-font-size-sm` (12px) | Hint / error font size |
+| `--caomei-form-item-message-line-height` | `1.4` | Hint / error line height |
+| `--caomei-form-item-hint-color` | `--caomei-color-text-muted` | Hint text colour |
+| `--caomei-form-item-error-color` | `--caomei-color-danger-text` | Error text colour |
+| `--caomei-form-item-invalid-label-color` | `--caomei-color-danger-text` | Invalid-state label colour |
+| `--caomei-form-gap` | `--caomei-space-4` (16px) | Gap between fields (`CaomeiForm` container only) |
+
+Downstream code that used a single gap plus a negative message margin can switch to the two grouped gaps and drop the negative margin; label / message line heights move to the line-height hooks.
+
+<demo
+    vue="../examples/form/rhythm.vue"
+    ssg="true"
+/>
+
+> `FormItem` also works standalone; then the spacing between fields belongs to the host layout. Inside `CaomeiForm`, use `--caomei-form-gap`. Neither changes the defaults.
+
 ## Mobile
 
 - Fields follow the container (`width: 100%`), so narrow screens need no extra styling; labels sit above the control and long labels wrap naturally.

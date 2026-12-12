@@ -148,6 +148,36 @@
 - `FormItem` 的标签在控件**上方**，适合常规表单布局；`FloatLabel` 的标签浮在控件**内部**，适合紧凑布局。
 - 同一字段不要同时使用两者的可见标签，否则会出现两个可访问名；需要浮标签时，仅保留 `FloatLabel` 的 `<label>`，`FormItem` 只负责 hint / error。
 
+## 样式定制
+
+字段纵向节奏按分组控制：标签 → 控件用 `--caomei-form-item-label-gap`，控件 → 帮助 / 错误（以及两条消息之间）用 `--caomei-form-item-message-gap`。两者未设置时回退到统一的历史钩子 `--caomei-form-item-gap`，再回退 `--caomei-space-1`；只设置旧钩子时渲染与拆分前逐值一致。
+
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `--caomei-form-item-gap` | `--caomei-space-1`（4px） | 统一间距的历史钩子；分组钩子缺省时的回退 |
+| `--caomei-form-item-label-gap` | 回退 `--caomei-form-item-gap` | 标签 → 控件间距 |
+| `--caomei-form-item-message-gap` | 回退 `--caomei-form-item-gap` | 控件 → 帮助 / 错误、消息之间间距 |
+| `--caomei-form-item-label-font-size` | `--caomei-font-size-sm`（12px） | 标签字号 |
+| `--caomei-form-item-label-line-height` | `1.4` | 标签行高（无单位数值或 `normal`） |
+| `--caomei-form-item-label-color` | `--caomei-color-text` | 标签文字色 |
+| `--caomei-form-item-required-color` | `--caomei-color-danger-text` | 必填星号颜色 |
+| `--caomei-form-item-required-gap` | `--caomei-space-1` | 标签文字与星号间距 |
+| `--caomei-form-item-message-font-size` | `--caomei-font-size-sm`（12px） | 帮助 / 错误字号 |
+| `--caomei-form-item-message-line-height` | `1.4` | 帮助 / 错误行高 |
+| `--caomei-form-item-hint-color` | `--caomei-color-text-muted` | 帮助文字色 |
+| `--caomei-form-item-error-color` | `--caomei-color-danger-text` | 错误文字色 |
+| `--caomei-form-item-invalid-label-color` | `--caomei-color-danger-text` | 失败态标签色 |
+| `--caomei-form-gap` | `--caomei-space-4`（16px） | `CaomeiForm` 字段之间距（仅 `Form` 容器生效） |
+
+迁移前使用「统一 gap + 消息负 margin」的下游，可改为分别设置 `--caomei-form-item-label-gap` 与 `--caomei-form-item-message-gap`，不再需要负 margin；标签 / 消息行高改由行高钩子控制。
+
+<demo
+    vue="../examples/form/rhythm.vue"
+    ssg="true"
+/>
+
+> `FormItem` 可单独使用，此时字段间距由宿主布局决定；包在 `CaomeiForm` 内时用 `--caomei-form-gap` 调整字段之间距。两项都不改变默认值。
+
 ## 移动端适配
 
 - 字段宽度随容器（`width: 100%`），窄屏不需要额外改样式；标签在控件上方，长标签自然折行。

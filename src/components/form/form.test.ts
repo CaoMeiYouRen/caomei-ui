@@ -253,6 +253,29 @@ describe('CaomeiFormItem', () => {
         expect(wrapper.get('.caomei-form-item').classes()).toContain('caomei-form-item--invalid')
     })
 
+    it('子节点顺序固定为 标签 → 控件 → 帮助 → 错误', async () => {
+        const wrapper = mount(CaomeiFormItem, {
+            props: {
+                label: '名称',
+                hint: '请输入名称',
+                error: '名称不能为空',
+            },
+            slots: {
+                default: () => h('input', { class: 'field-control' }),
+            },
+        })
+        await nextTick()
+
+        const order = Array.from(wrapper.get('.caomei-form-item').element.children)
+            .map((element) => element.className.split(' ')[0])
+        expect(order).toEqual([
+            'caomei-form-item__label',
+            'caomei-form-item__control',
+            'caomei-form-item__hint',
+            'caomei-form-item__error',
+        ])
+    })
+
     it('点击可见标签聚焦内部控件', async () => {
         const wrapper = mount(CaomeiFormItem, {
             props: { label: '名称' },

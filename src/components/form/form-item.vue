@@ -350,11 +350,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/*
+  纵向节奏按段落分离：标签 → 控件用 `--caomei-form-item-label-gap`，
+  控件 → 帮助 / 错误（以及两条消息之间）用 `--caomei-form-item-message-gap`。
+  两者都回退到历史钩子 `--caomei-form-item-gap`，再回退 `--caomei-space-1`：
+  只设置旧钩子时保持 4px 统一节奏，与拆分前逐值一致。容器不再使用 `gap`，
+  避免分段落 margin 与 gap 叠加。
+*/
 .caomei-form-item {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: var(--caomei-form-item-gap, var(--caomei-space-1));
     width: 100%;
 }
 
@@ -362,10 +368,11 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: baseline;
     gap: var(--caomei-form-item-required-gap, var(--caomei-space-1));
+    margin-block-end: var(--caomei-form-item-label-gap, var(--caomei-form-item-gap, var(--caomei-space-1)));
     color: var(--caomei-form-item-label-color, var(--caomei-color-text));
     font-size: var(--caomei-form-item-label-font-size, var(--caomei-font-size-sm));
     font-weight: 500;
-    line-height: 1.4;
+    line-height: var(--caomei-form-item-label-line-height, 1.4);
 }
 
 .caomei-form-item__label--clickable {
@@ -383,9 +390,9 @@ onBeforeUnmount(() => {
 
 .caomei-form-item__hint,
 .caomei-form-item__error {
-    margin: 0;
+    margin: var(--caomei-form-item-message-gap, var(--caomei-form-item-gap, var(--caomei-space-1))) 0 0;
     font-size: var(--caomei-form-item-message-font-size, var(--caomei-font-size-sm));
-    line-height: 1.4;
+    line-height: var(--caomei-form-item-message-line-height, 1.4);
 }
 
 .caomei-form-item__hint {

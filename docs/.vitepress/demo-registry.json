@@ -633,6 +633,10 @@
       {
         "key": "examples/form/validation.vue",
         "source": "docs/components/form.md"
+      },
+      {
+        "key": "examples/form/rhythm.vue",
+        "source": "docs/components/form.md"
       }
     ],
     "/components/hover-card": [
@@ -2110,6 +2114,10 @@
       },
       {
         "key": "i18n/en-US/examples/form/validation.vue",
+        "source": "docs/i18n/en-US/components/form.md"
+      },
+      {
+        "key": "i18n/en-US/examples/form/rhythm.vue",
         "source": "docs/i18n/en-US/components/form.md"
       }
     ],

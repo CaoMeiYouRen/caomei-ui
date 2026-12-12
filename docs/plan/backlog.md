@@ -61,6 +61,7 @@
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 | 分组虚拟列表动态测量 + 粘性组合 | [Phase 63 M5-3 记录](../design/governance/2026-12-12-phase63-m5-3-grouped-e2e-perf.md)：粘性判定基于虚拟窗口 `start` / `end`，动态测量大幅偏离估算时切换点会偏移（下次滚动修正）。**触发条件 = 下游使用动态行高分组列表，或出现粘性错位反馈** | 2 | 1 | 延后 |
+| E2E spec 的 CI 登记守卫 | [Phase 64 归档批次](../design/governance/2026-12-13-phase64-archive.md) §3：全量测试移交 CI 后，新增 `test/e2e/*.e2e.ts` 若未登记到 `.github/workflows/test.yml` 对应族 job，只会在周回归跑到、PR 门禁漏检。候选 = 机检 spec 清单与 CI job / 周回归清单双向对账（同 `check:dependabot-policy` 的 job name 对账形态）。**触发条件 = 再次出现新 spec 未进 PR 门禁，或用户要求机检** | 2 | 2 | 延后 |
 | Image 预览交互态视觉基线 | [Phase 63 M3-2 记录](../design/governance/2026-12-12-phase63-m3-2-image-preview-baseline.md)：当前只冻结默认打开态（亮 / 暗），缩放 / 旋转 / 拖动后的像素未冻结，行为由 E2E 承担。**触发条件 = 预览交互出现回归且行为用例未捕获** | 2 | 1 | 延后 |
 
 ### 1.7 服务层候选（composables）

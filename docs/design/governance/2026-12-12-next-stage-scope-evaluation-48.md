@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | `HEAD` | `4df3dc6d`（2026-12-12） | `git log -1` |
 | `latest` | `1.6.0`（2026-12-05 发布） | `package.json` / npm |
-| `v1.6.0..HEAD` | **125 个提交**（33 个 `feat` / `fix`） | `git rev-list --count v1.6.0..HEAD` |
+| `v1.6.0..4df3dc6d` | **125 个提交**（33 个 `feat` / `fix`） | `git rev-list --count v1.6.0..4df3dc6d` |
 | 预期版本 | **`1.7.0`**（minor；含新组件 / 新 prop / 新能力） | 发布节奏与版本策略 |
 | 消费方可见变化 | **breaking 0 / additive 1182 / changed 0** | `pnpm check:consumer-impact --baseline=<v1.6.0 源码树> --current=. --fail-on-breaking` |
 | open issue / PR | 0 / 0 | `gh issue list` / `gh pr list` |

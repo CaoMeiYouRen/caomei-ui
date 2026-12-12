@@ -2,7 +2,7 @@
 
 本文档归档已完成阶段的原子条目与验收结论。当前阶段完成后，从 [todo.md](./todo.md) 迁入此处。
 
-> **载体口径（2026-12-09 起）**：本文件**只保留归档索引**（Phase 0 ~ Phase 64，逐阶段摘要 + 深度归档链接）与归档格式说明；所有阶段的完整归档块统一存放于[深度归档](./archive/)，主窗口不再承载正文。迁移与压缩日志见[深度归档索引](./archive/index.md)。阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存迁出的原始正文。
+> **载体口径（2026-12-09 起）**：本文件**只保留归档索引**（Phase 0 ~ Phase 65，逐阶段摘要 + 深度归档链接）与归档格式说明；所有阶段的完整归档块统一存放于[深度归档](./archive/)，主窗口不再承载正文。迁移与压缩日志见[深度归档索引](./archive/index.md)。阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存迁出的原始正文。
 
 ## 归档格式
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 归档索引（Phase 0 ~ Phase 64）
+## 归档索引（Phase 0 ~ Phase 65）
 
 > 完整归档块见「深度归档」列；阶段交付摘要如下（每行一行，细节以深度归档与治理记录为准）。
 
@@ -93,5 +93,6 @@
 | Phase 62 | 2026-12-12 | `1.7.0` 发布收口与视觉表面一致性：发布 `1.7.0`、下游只读复验、Button / Select / Input 表面钩子、DataTable 视觉 token、浮层视觉 token、周回归 E2E 并发与分片；交付 15 / 15 | [phase-62](./archive/todo-archive-phases-62.md) |
 | Phase 63 | 2026-12-12 | 视觉收口与组件能力（`1.8.0` 预备）：Form / FormItem 节奏钩子、Paginator 根样式钩子与变量集中声明、焦点采样与 Image 预览基线、`ActionSheet` 多档高度、分组虚拟列表；交付 14 / 14，不发布 | [phase-63](./archive/todo-archive-phases-63.md) |
 | Phase 64 | 2026-12-13 | 文档前门与浮层层级专项：README / 首页 / getting-started / 导航、组件页合同与文档门禁、浮层自动分层（模态 / 锚定 / 特殊层）、嵌套演示与回归门禁；交付 12 / 12，不发布 | [phase-64](./archive/todo-archive-phases-64.md) |
+| Phase 65 | 2026-12-13 | 组件能力补强与收口：单行上传评估（维持留下游）、Card filled 独立钩子、浮层注释纠偏、Release 单测去重、E2E CI 登记守卫、issue #123 关闭；交付 7 / 7，不发布 | [phase-65](./archive/todo-archive-phases-65.md) |
 
 ---

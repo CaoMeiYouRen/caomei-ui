@@ -57,6 +57,7 @@
 | [phase-62.md](./todo-archive-phases-62.md) | Phase 62（`1.7.0` 发布收口、下游只读复验、Button / Select / Input 表面钩子、DataTable 视觉 token、浮层视觉 token、周回归 E2E 并发与分片） |
 | [phase-63.md](./todo-archive-phases-63.md) | Phase 63（视觉收口与组件能力：Form 节奏钩子、Paginator 根样式钩子与变量集中声明、焦点采样与 Image 预览基线、`ActionSheet` 多档高度、分组虚拟列表；不发布） |
 | [phase-64.md](./todo-archive-phases-64.md) | Phase 64（文档前门与浮层层级专项：README / 首页 / getting-started / 导航、组件页合同与文档门禁、浮层自动分层、嵌套演示与回归门禁；不发布） |
+| [phase-65.md](./todo-archive-phases-65.md) | Phase 65（组件能力补强与收口：单行上传评估、Card filled 钩子、浮层注释、Release 单测去重、E2E CI 登记守卫、issue #123 关闭；不发布） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 
@@ -103,3 +104,4 @@
 - 2026-12-12（Phase 62 归档批次）：Phase 62 入窗并**当日归档**（6 条主线 / 15 条原子条目，交付 15 / 15；发布 `1.7.0`）。主窗口维持「只保留索引」口径，完整块写入 [phase-62](./todo-archive-phases-62.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-12-phase62-archive.md)**。
 - 2026-12-12（Phase 63 归档批次）：Phase 63 入窗并**当日归档**（6 条主线 / 14 条原子条目，交付 14 / 14；不发布 `1.8.0`）。主窗口维持「只保留索引」口径，完整块写入 [phase-63](./todo-archive-phases-63.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-12-phase63-archive.md)**。
 - 2026-12-13（Phase 64 归档批次）：Phase 64 登记并**当日完成归档**（3 条主线 / 12 条原子条目，交付 12 / 12；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-64](./todo-archive-phases-64.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-13-phase64-archive.md)**。
+- 2026-12-13（Phase 65 归档批次）：Phase 65 登记并**当日完成归档**（4 条主线 / 7 条原子条目，交付 7 / 7；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-65](./todo-archive-phases-65.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-13-phase65-archive.md)**。

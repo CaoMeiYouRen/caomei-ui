@@ -23,7 +23,7 @@ export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..'
 
 export const NON_COMPONENT_PAGES = new Set(['index', 'showcase', 'composables', 'icons', 'locale'])
 
-/** Top 20 组件（M1-1 实测名单）。 */
+/** Top 20 组件（文档前门合同实测名单）。 */
 export const TOP_COMPONENTS = [
     'button',
     'input',

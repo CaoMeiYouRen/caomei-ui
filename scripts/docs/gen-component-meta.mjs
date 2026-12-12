@@ -37,7 +37,7 @@ export function findComponentEntry(componentDir, entryName) {
 }
 
 /** 扫描组件目录，返回 `{ name, dir, file }` 列表。 */
-export function collectComponentEntries(root = projectRoot) {
+export function collectComponentEntries(root = projectRoot, { includeSecondary = false } = {}) {
     const componentsDir = join(root, 'src/components')
     if (!existsSync(componentsDir)) {
         throw new Error(`组件目录不存在：${componentsDir}`)
@@ -58,11 +58,13 @@ export function collectComponentEntries(root = projectRoot) {
      * 与主组件同目录、但有独立文档页的二级组件：目录扫描只认同名入口，
      * 这些文件需要显式登记，`<ComponentApi name="cell-group">` 才有数据。
      */
-    for (const [name, spec] of Object.entries(SECONDARY_COMPONENT_FILES)) {
-        const dir = join(componentsDir, spec.dir)
-        const file = join(dir, spec.file)
-        if (existsSync(file)) {
-            entries.push({ name, dir, file })
+    if (includeSecondary) {
+        for (const [name, spec] of Object.entries(SECONDARY_COMPONENT_FILES)) {
+            const dir = join(componentsDir, spec.dir)
+            const file = join(dir, spec.file)
+            if (existsSync(file)) {
+                entries.push({ name, dir, file })
+            }
         }
     }
     return entries
@@ -108,9 +110,9 @@ export function normalizeComponentMeta(meta) {
 }
 
 /** 用给定 checker 全量抽取组件元数据。 */
-export function collectMetaWithChecker(checker, root = projectRoot) {
+export function collectMetaWithChecker(checker, root = projectRoot, options = {}) {
     const result = {}
-    for (const { name, file } of collectComponentEntries(root)) {
+    for (const { name, file } of collectComponentEntries(root, options)) {
         result[name] = normalizeComponentMeta(checker.getComponentMeta(file))
     }
     return result
@@ -129,7 +131,7 @@ export function createComponentMetaCollector(root = projectRoot) {
 
     return {
         collect() {
-            return collectMetaWithChecker(checker, root)
+            return collectMetaWithChecker(checker, root, { includeSecondary: true })
         },
         updateFile(fileName, text) {
             checker.updateFile(fileName, text)
@@ -155,12 +157,12 @@ export function writeComponentMetaFile(meta, root = projectRoot) {
     return outFile
 }
 
-export function collectComponentMeta(root = projectRoot) {
-    return collectMetaWithChecker(createChecker(join(root, 'tsconfig.json')), root)
+export function collectComponentMeta(root = projectRoot, options = {}) {
+    return collectMetaWithChecker(createChecker(join(root, 'tsconfig.json')), root, options)
 }
 
 export function writeComponentMeta(root = projectRoot) {
-    return writeComponentMetaFile(collectComponentMeta(root), root)
+    return writeComponentMetaFile(collectComponentMeta(root, { includeSecondary: true }), root)
 }
 
 if (isDirectExecution(import.meta.url)) {

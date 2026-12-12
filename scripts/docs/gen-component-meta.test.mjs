@@ -84,6 +84,11 @@ describe('collectComponentEntries', () => {
         expect(collectComponentEntries(root).map((entry) => entry.name).sort()).toEqual([
             'button',
             'cell',
+            'switch',
+        ])
+        expect(collectComponentEntries(root, { includeSecondary: true }).map((entry) => entry.name).sort()).toEqual([
+            'button',
+            'cell',
             'cell-group',
             'switch',
         ])

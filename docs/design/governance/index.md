@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase63-m1-3-form-visual-review.md](./2026-12-12-phase63-m1-3-form-visual-review.md)：**Phase 63 M1-3 Form 视觉与对比度复核**。`capture:styles` 408 → 412 项（+4 覆盖采样），8 条差异全部归属 M1-2 节奏拆分，重冻结后 0 差异；`test:visual` 61 passed；对比度契约 + a11y 120 passed、预设对比度 E2E 3 passed；颜色未改，默认值变化无。
 - [2026-12-12-phase63-m1-1-form-rhythm-contract.md](./2026-12-12-phase63-m1-1-form-rhythm-contract.md)：**Phase 63 M1-1 Form / FormItem 节奏审计与契约**。复算 `caomei-auth` 7 处覆盖：真缺口为标签行高 / 消息行高 / 消息与控件间距 3 个钩子，另 3 个为已披露变量、1 个为宿主布局；契约新增 `--caomei-form-item-label-gap` / `-message-gap` / `-label-line-height` / `-message-line-height`（默认等价现状），给出逐项下游等价写法与 M1-2 落点；不改默认值。
 - [2026-12-12-phase63-registration.md](./2026-12-12-phase63-registration.md)：**Phase 63 登记批次（视觉收口与组件能力，`1.8.0` 预备）**。用户裁定 D1 = C 混合 / D2 = C2 / C3 两个新能力都纳入 / D3 = `1.8.0` 等下一窗口 / D4 = 允许重冻结视觉基线 / D5 = 下游只读 + 升级指引；**6 条主线 / 14 条原子条目**（3 + 2 + 2 + 3 + 3 + 1 = 14）：M1 Form 节奏、M2 Paginator / 已披露变量、M3 焦点 / Image 回归、M4 `ActionSheet` 多档、M5 分组虚拟列表、M6 收口；本阶段不发布 `1.8.0`。
 - [2026-12-12-next-stage-scope-evaluation-49.md](./2026-12-12-next-stage-scope-evaluation-49.md)：**第四十九轮范围评估（下一阶段规划输入）**。1.7.0 已发布、无进行中阶段、CI 全绿；下游 `momei` 1.7.0 同环境对照 23 / 29 张截图一致，`caomei-auth` 用实例级 `zIndex` 管理弹窗层级；盘点 C1 ~ C14（Form 节奏 / ActionSheet 多档 / 分组虚拟列表 / Paginator 特异性 / 焦点采样等），给出 A 能力优先 / B 视觉收口（推荐）/ C 混合 / D 质量基建；D1 ~ D5 待用户裁定，不构成登记。

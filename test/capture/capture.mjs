@@ -144,8 +144,8 @@ const HIT_PSEUDO_PROPS = ['position', 'width', 'height']
  */
 const FORM_PROPS = ['display', 'flex-direction', 'gap', 'width', 'font-size', 'color']
 const FORM_ITEM_PROPS = ['display', 'flex-direction', 'gap', 'width']
-const FORM_LABEL_PROPS = ['font-size', 'font-weight', 'color', 'gap', 'line-height']
-const FORM_MESSAGE_PROPS = ['font-size', 'color', 'line-height']
+const FORM_LABEL_PROPS = ['font-size', 'font-weight', 'color', 'gap', 'line-height', 'margin-bottom']
+const FORM_MESSAGE_PROPS = ['font-size', 'color', 'line-height', 'margin-top']
 
 /**
  * 折行前置守卫：三个多值字段的值片必须跨 ≥2 行。
@@ -403,6 +403,15 @@ function buildStaticSamples() {
     add('form.hint', '[data-cap="form:default"] .caomei-form-item__hint', FORM_MESSAGE_PROPS)
     add('form.error', '[data-cap="form:error"] .caomei-form-item__error', FORM_MESSAGE_PROPS)
     add('form.invalid-label', '[data-cap="form:error"] .caomei-form-item__label', ['color'])
+
+    /*
+     * 节奏覆盖：`form:override` 就地声明 16px / normal / 8px / 4px / 24px 档位。
+     * 采样必须逐项命中覆盖值——单一默认采样无法区分「钩子接错」与「回退默认值」。
+     */
+    add('form.override.root', '[data-cap="form:override"] .caomei-form', ['gap'])
+    add('form.override.label', '[data-cap="form:override"] .caomei-form-item__label', FORM_LABEL_PROPS)
+    add('form.override.hint', '[data-cap="form:override"] .caomei-form-item__hint', FORM_MESSAGE_PROPS)
+    add('form.override.error', '[data-cap="form:override"] .caomei-form-item__error', FORM_MESSAGE_PROPS)
 
     return samples
 }

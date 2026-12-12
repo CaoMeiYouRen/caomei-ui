@@ -76,6 +76,17 @@ const buttonTones = ['none', 'neutral', 'primary', 'success', 'warning', 'danger
 const messageVariants = ['soft', 'solid', 'outline', 'simple'] as const
 const boxVariants = ['soft', 'solid', 'outline'] as const
 
+/** FormItem 节奏覆盖夹具：认证卡片式节奏（16px / normal / 8px / 4px）。 */
+const formRhythmOverride: Record<string, string> = {
+    '--caomei-form-item-label-font-size': '16px',
+    '--caomei-form-item-message-font-size': '16px',
+    '--caomei-form-item-label-line-height': 'normal',
+    '--caomei-form-item-message-line-height': 'normal',
+    '--caomei-form-item-label-gap': '8px',
+    '--caomei-form-item-message-gap': '4px',
+    '--caomei-form-gap': '24px',
+}
+
 const options = [
     { label: '选项一', value: 'a' },
     { label: '选项二', value: 'b' },
@@ -964,6 +975,30 @@ ui.setDialog = (size, open) => {
                     <CaomeiFormItem
                         label="名称"
                         name="name"
+                        error="错误"
+                        required
+                    >
+                        <template #default="{id, name: fieldName, invalid, required: _required, 'aria-required': _ariaRequired, ...aria}">
+                            <CaomeiInput
+                                :id="id"
+                                v-model="captureFormName"
+                                :name="fieldName"
+                                :invalid="invalid"
+                                v-bind="aria"
+                            />
+                        </template>
+                    </CaomeiFormItem>
+                </CaomeiForm>
+            </div>
+            <div
+                class="case"
+                data-cap="form:override"
+            >
+                <CaomeiForm :style="formRhythmOverride">
+                    <CaomeiFormItem
+                        label="名称"
+                        name="name"
+                        hint="提示"
                         error="错误"
                         required
                     >

@@ -1,5 +1,5 @@
 {
-    "capturedAt": "2026-12-09T10:24:21.488Z",
+    "capturedAt": "2026-12-12T09:48:45.790Z",
     "chromiumVersion": "159.0.8154.6",
     "viewport": "1280x800",
     "entries": {
@@ -1873,7 +1873,7 @@
         "form.item": {
             "display": "flex",
             "flex-direction": "column",
-            "gap": "4px",
+            "gap": "normal",
             "width": "1232px"
         },
         "form.label": {
@@ -1881,7 +1881,8 @@
             "font-weight": "500",
             "color": "rgb(26, 26, 26)",
             "gap": "4px",
-            "line-height": "16.8px"
+            "line-height": "16.8px",
+            "margin-bottom": "4px"
         },
         "form.required": {
             "color": "rgb(185, 28, 28)"
@@ -1889,15 +1890,40 @@
         "form.hint": {
             "font-size": "12px",
             "color": "rgb(104, 111, 120)",
-            "line-height": "16.8px"
+            "line-height": "16.8px",
+            "margin-top": "4px"
         },
         "form.error": {
             "font-size": "12px",
             "color": "rgb(185, 28, 28)",
-            "line-height": "16.8px"
+            "line-height": "16.8px",
+            "margin-top": "4px"
         },
         "form.invalid-label": {
             "color": "rgb(185, 28, 28)"
+        },
+        "form.override.root": {
+            "gap": "24px"
+        },
+        "form.override.label": {
+            "font-size": "16px",
+            "font-weight": "500",
+            "color": "rgb(185, 28, 28)",
+            "gap": "4px",
+            "line-height": "normal",
+            "margin-bottom": "8px"
+        },
+        "form.override.hint": {
+            "font-size": "16px",
+            "color": "rgb(104, 111, 120)",
+            "line-height": "normal",
+            "margin-top": "4px"
+        },
+        "form.override.error": {
+            "font-size": "16px",
+            "color": "rgb(185, 28, 28)",
+            "line-height": "normal",
+            "margin-top": "4px"
         },
         "trigger.date-picker.attrs": {
             "dump": "BUTTON aria-expanded=\"false\" aria-haspopup=\"dialog\" aria-label=\"日期\" class=\"caomei-date-picker caomei-date-picker--md\" data-state=\"closed\" id=\"reka-popover-trigger-v-*\" type=\"button\""

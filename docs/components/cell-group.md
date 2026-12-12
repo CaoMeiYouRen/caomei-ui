@@ -41,15 +41,8 @@
 
 ## API
 
-`CaomeiCellGroup` 的公开属性与插槽：
+`CaomeiCellGroup` 的公开属性与插槽由组件元数据生成：
 
-| 属性 | 类型 | 默认 | 说明 |
-| --- | --- | --- | --- |
-| `title` | `string` | — | 分组标题；根节点始终为 `role="group"`，带标题时另补 `aria-labelledby` |
-
-| 插槽 | 说明 |
-| --- | --- |
-| `default` | 单元格列表，通常放 `CaomeiCell` |
-| `title` | 自定义分组标题内容，覆盖 `title` 属性 |
+<ComponentApi name="cell-group" />
 
 `CaomeiCell` 的属性与插槽见 [Cell](./cell)。

@@ -35,6 +35,12 @@
 
 > Element Plus 的 `el-alert` **恒**输出 `role="alert"`；本库把「是否播报」显式交还给使用方（默认不播报），差异见下方迁移表。
 
+## 无障碍
+
+- 默认不进入 live region（静态档），取舍见上文「静态档：role 与 live region 取舍」。
+- 关闭按钮为原生 `<button>`，可访问名取当前语言「关闭」，键盘可操作；图标为装饰性。
+- 标题 / 描述与正文按文档序朗读；不要把 Alert 当作异步结果播报通道，交互结果请用 Message / Toast。
+
 ## 与 Message / Toast 的分工
 
 | | Alert（本组件） | Message | Toast |

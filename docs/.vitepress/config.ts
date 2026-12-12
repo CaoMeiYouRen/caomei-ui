@@ -290,19 +290,31 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
                 sidebar: {
                     '/en-US/guide/': [
                         {
-                            text: 'Guide',
+                            text: 'Start',
                             items: [
                                 { text: 'Getting Started', link: '/en-US/guide/getting-started' },
+                                { text: 'Installation & dependencies', link: '/en-US/guide/installation' },
+                                { text: 'Theming', link: '/en-US/guide/theming' },
                                 { text: 'Versioning & Compatibility', link: '/en-US/guide/version-policy' },
                                 { text: 'Upgrade to 1.0', link: '/en-US/guide/upgrade-to-1.0' },
-                                { text: 'Local Linking', link: '/en-US/guide/local-linking' },
+                            ],
+                        },
+                        {
+                            text: 'Usage',
+                            items: [
                                 { text: 'Mobile & Responsive', link: '/en-US/guide/mobile' },
                                 { text: 'Mobile readiness matrix', link: '/en-US/guide/mobile-readiness' },
+                                { text: 'Migration from PrimeVue', link: '/en-US/guide/primevue-migration' },
+                                { text: 'Overriding styles', link: '/en-US/guide/overriding-styles' },
+                                { text: 'Local Linking', link: '/en-US/guide/local-linking' },
+                            ],
+                        },
+                        {
+                            text: 'Development',
+                            items: [
                                 { text: 'Development', link: '/en-US/guide/development' },
                                 { text: 'Release', link: '/en-US/guide/release' },
                                 { text: 'AI Development', link: '/en-US/guide/ai-development' },
-                                { text: 'Migration from PrimeVue', link: '/en-US/guide/primevue-migration' },
-                                { text: 'Overriding styles', link: '/en-US/guide/overriding-styles' },
                             ],
                         },
                     ],
@@ -563,19 +575,31 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
         sidebar: {
             '/guide/': [
                 {
-                    text: '指南',
+                    text: '开始',
                     items: [
                         { text: '快速上手', link: '/guide/getting-started' },
+                        { text: '安装与依赖', link: '/guide/installation' },
+                        { text: '主题定制', link: '/guide/theming' },
                         { text: '版本与兼容策略', link: '/guide/version-policy' },
                         { text: '升级到 1.0', link: '/guide/upgrade-to-1.0' },
-                        { text: '本地联调', link: '/guide/local-linking' },
+                    ],
+                },
+                {
+                    text: '使用',
+                    items: [
                         { text: '移动端与响应式', link: '/guide/mobile' },
                         { text: '移动端就绪矩阵', link: '/guide/mobile-readiness' },
+                        { text: '从 PrimeVue 迁移', link: '/guide/primevue-migration' },
+                        { text: '下游样式覆盖指引', link: '/guide/overriding-styles' },
+                        { text: '本地联调', link: '/guide/local-linking' },
+                    ],
+                },
+                {
+                    text: '开发',
+                    items: [
                         { text: '开发指南', link: '/guide/development' },
                         { text: '发布指南', link: '/guide/release' },
                         { text: 'AI 协同开发', link: '/guide/ai-development' },
-                        { text: '从 PrimeVue 迁移', link: '/guide/primevue-migration' },
-                        { text: '下游样式覆盖指引', link: '/guide/overriding-styles' },
                     ],
                 },
             ],

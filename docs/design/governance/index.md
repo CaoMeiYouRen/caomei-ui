@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase64-m1-3-docs-component-contract.md](./2026-12-12-phase64-m1-3-docs-component-contract.md)：**Phase 64 M1-3 组件页合同 P1**。生成器登记 `cell-group` 二级组件并改用 `<ComponentApi>`；`alert` / `form` 补中英无障碍节；组件总览加常用组件 + 按任务选型；新增 `installation` / `theming` 指南页（中英）并把指南侧栏拆为开始 / 使用 / 开发；文档构建与浏览器检查通过。
 - [2026-12-12-phase64-m1-2-docs-front-door.md](./2026-12-12-phase64-m1-2-docs-front-door.md)：**Phase 64 M1-2 文档前门 P0 实现**。README 198 → 123 行（安装 / Button 示例前置，版本长段删除）、首页 34 → 69 行（安装 + 组件预览 + 3 条用户路径）、getting-started 99 → 89 行（移除可选 peer / 裸 Node ESM / 本地联调 / 路线图）、顶部导航 6 → 5 项 + 版本；`typecheck:docs` / `docs:build` / 文档守卫通过，真实浏览器 0 error。
 - [2026-12-12-phase64-m1-1-docs-proposal.md](./2026-12-12-phase64-m1-1-docs-proposal.md)：**Phase 64 M1-1 issue #123 提案研判与文档分层契约**。结论 go（P0 + P1，P2 条件）：README / 首页 / getting-started / 导航为真实前门问题；组件页缺口实测缩为 `cell-group` API 形态、`alert` / `form` 无障碍节、总览选型与指南侧栏；非 PrimeVue 组件迁移节登记例外；定义 P0 页面结构与 P2 门禁（最多 2 个）。
 - [2026-12-12-phase64-registration.md](./2026-12-12-phase64-registration.md)：**Phase 64 登记批次（文档前门与浮层层级专项）**。用户 2026-12-12 指定研究并考虑执行 `caomei-ui#123`、浮层层级专项（弹窗上再弹窗及所有覆盖型组件）、其他问题；**3 条主线 / 12 条原子条目**（4 + 6 + 2 = 12）：M1 文档前门与组件页合同、M2 浮层层级专项、M3 问题处置与收口；本阶段不默认发布，任何 release 触发须窗口日 + 用户授权。

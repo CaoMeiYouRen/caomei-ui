@@ -14,6 +14,11 @@ import { isDirectExecution } from '../shared/cli.mjs'
 
 export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
+/** 与主组件同目录、但有独立文档页的二级组件。 */
+const SECONDARY_COMPONENT_FILES = {
+    'cell-group': { dir: 'cell', file: 'cell-group.vue' },
+}
+
 /**
  * 解析组件目录内的 SFC 入口文件。
  *
@@ -47,6 +52,17 @@ export function collectComponentEntries(root = projectRoot) {
         const file = findComponentEntry(dir, entry.name)
         if (file) {
             entries.push({ name: entry.name, dir, file })
+        }
+    }
+    /*
+     * 与主组件同目录、但有独立文档页的二级组件：目录扫描只认同名入口，
+     * 这些文件需要显式登记，`<ComponentApi name="cell-group">` 才有数据。
+     */
+    for (const [name, spec] of Object.entries(SECONDARY_COMPONENT_FILES)) {
+        const dir = join(componentsDir, spec.dir)
+        const file = join(dir, spec.file)
+        if (existsSync(file)) {
+            entries.push({ name, dir, file })
         }
     }
     return entries

@@ -178,6 +178,13 @@
 
 > `FormItem` 可单独使用，此时字段间距由宿主布局决定；包在 `CaomeiForm` 内时用 `--caomei-form-gap` 调整字段之间距。两项都不改变默认值。
 
+## 无障碍
+
+- 标签以 `aria-labelledby` 关联到控件，不使用 `<label for>`（组型控件的根不是 labelable 元素）；点击标签聚焦首个可聚焦控件。
+- `hint` / `error` 仅在实际渲染时进入 `aria-describedby`；错误行 `role="alert"`，失败提交后聚焦文档顺序上的首个无效字段。
+- 必填星号 `aria-hidden`；`required` / `aria-required` 由插槽作用域交给使用方绑定，组件不自动注入。
+- 键盘 / 读屏验证建议覆盖：Tab 顺序、错误播报、必填语义；组件不内建 rules DSL。
+
 ## 移动端适配
 
 - 字段宽度随容器（`width: 100%`），窄屏不需要额外改样式；标签在控件上方，长标签自然折行。

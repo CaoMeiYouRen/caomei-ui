@@ -35,6 +35,12 @@ A persistent notice has no close button by default; provide content via `title` 
 
 > Element Plus's `el-alert` **always** emits `role="alert"`; this library hands the announcement decision back to the consumer (off by default) — see the migration table below.
 
+## Accessibility
+
+- Alert stays out of the live region by default (static tier); see "The static tier: role and live region trade-off" above.
+- The close button is a native `<button>` whose accessible name is the locale's "Close"; the icon is decorative.
+- Title / description and body are read in document order; do not use Alert as an async result channel — use Message / Toast for interaction results.
+
 ## Alert vs Message vs Toast
 
 | | Alert (this component) | Message | Toast |

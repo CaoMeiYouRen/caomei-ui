@@ -178,6 +178,13 @@ Downstream code that used a single gap plus a negative message margin can switch
 
 > `FormItem` also works standalone; then the spacing between fields belongs to the host layout. Inside `CaomeiForm`, use `--caomei-form-gap`. Neither changes the defaults.
 
+## Accessibility
+
+- The label is linked with `aria-labelledby` rather than `<label for>` (group roots are not labelable); clicking the label focuses the first focusable control.
+- `hint` / `error` enter `aria-describedby` only when actually rendered; the error row uses `role="alert"` and a failed submit focuses the first invalid field in document order.
+- The required asterisk is `aria-hidden`; `required` / `aria-required` are passed through the slot scope, never injected automatically.
+- Keyboard / screen-reader checks should cover tab order, error announcements and required semantics; the component ships no rules DSL.
+
 ## Mobile
 
 - Fields follow the container (`width: 100%`), so narrow screens need no extra styling; labels sit above the control and long labels wrap naturally.

@@ -4,6 +4,19 @@
 
 > 响应式断点、触摸密度轴与 P0 命中区属**跨组件能力**，统一见[移动端与响应式](../guide/mobile.md)；跨组件的样式入口（主色 / 焦点环 / 输入外壳 / 禁用态 / 层级 / 动效）见[设计规范 §2.5](../design/design-spec.md) 与 [§2.6](../design/design-spec.md)；本页只登记组件能力，不重复其条款。
 
+## 常用组件
+
+先看最常用的 10 个：[Button](./button) / [Input](./input) / [Select](./select) / [Dialog](./dialog) / [DataTable](./data-table) / [Toast](./toast) / [Tabs](./tabs) / [Card](./card) / [DatePicker](./date-picker) / [Form](./form)。
+
+## 按任务选型
+
+| 我要做 | 首选 | 常见搭配 |
+| --- | --- | --- |
+| 表单录入与校验 | [Form](./form) + [Input](./input) | [Select](./select) / [Checkbox](./checkbox) / [Switch](./switch) |
+| 反馈与确认 | [Message](./message) / [Toast](./toast) | [Alert](./alert) / [ConfirmDialog](./confirm-dialog) |
+| 导航与层级 | [Tabs](./tabs) / [Breadcrumb](./breadcrumb) | [Menu](./menu) / [Drawer](./drawer) |
+| 数据展示 | [DataTable](./data-table) | [Paginator](./paginator) / [Card](./card) / [Tag](./tag) |
+
 ## 基础与布局
 
 - [Avatar 头像](./avatar)：头像用于展示用户或实体的图像，未提供图片或加载失败时显示回退内容，基于 Reka UI Avatar 封装。

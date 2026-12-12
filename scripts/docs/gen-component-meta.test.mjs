@@ -76,12 +76,15 @@ describe('collectComponentEntries', () => {
         const root = makeWorkspace({
             button: ['button.vue', 'types.ts'],
             switch: ['switch.vue'],
+            cell: ['cell.vue', 'cell-group.vue'],
             _shared: ['use-attr-forwarding.ts'],
             multi: ['A.vue', 'B.vue'],
         })
 
         expect(collectComponentEntries(root).map((entry) => entry.name).sort()).toEqual([
             'button',
+            'cell',
+            'cell-group',
             'switch',
         ])
     })

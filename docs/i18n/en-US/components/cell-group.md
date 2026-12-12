@@ -41,15 +41,8 @@ The container draws the dividers itself (`.caomei-cell-group__list > .caomei-cel
 
 ## API
 
-Public props and slots of `CaomeiCellGroup`:
+Public props and slots of `CaomeiCellGroup`, generated from the component metadata:
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title` | `string` | — | Group title; the root always exposes `role="group"`, adding `aria-labelledby` only when a title is present |
-
-| Slot | Description |
-| --- | --- |
-| `default` | The cell list, usually `CaomeiCell` rows |
-| `title` | Custom group title content, overriding the `title` prop |
+<ComponentApi name="cell-group" />
 
 For `CaomeiCell` props and slots see [Cell](/en-US/components/cell).

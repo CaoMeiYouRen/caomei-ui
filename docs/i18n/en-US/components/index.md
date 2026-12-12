@@ -4,6 +4,19 @@ caomei-ui provides desktop- and mobile-friendly components built on [Reka UI](ht
 
 > Responsive breakpoints, the touch density axis and P0 hit areas are **cross-component capabilities** documented in [Mobile & responsive](/en-US/guide/mobile); this page only lists components and does not repeat those rules.
 
+## Common components
+
+Start with the ten most-used: [Button](/en-US/components/button) / [Input](/en-US/components/input) / [Select](/en-US/components/select) / [Dialog](/en-US/components/dialog) / [DataTable](/en-US/components/data-table) / [Toast](/en-US/components/toast) / [Tabs](/en-US/components/tabs) / [Card](/en-US/components/card) / [DatePicker](/en-US/components/date-picker) / [Form](/en-US/components/form).
+
+## Choose by task
+
+| I want to build | Start with | Common companions |
+| --- | --- | --- |
+| Forms and validation | [Form](/en-US/components/form) + [Input](/en-US/components/input) | [Select](/en-US/components/select) / [Checkbox](/en-US/components/checkbox) / [Switch](/en-US/components/switch) |
+| Feedback and confirmation | [Message](/en-US/components/message) / [Toast](/en-US/components/toast) | [Alert](/en-US/components/alert) / [ConfirmDialog](/en-US/components/confirm-dialog) |
+| Navigation and layers | [Tabs](/en-US/components/tabs) / [Breadcrumb](/en-US/components/breadcrumb) | [Menu](/en-US/components/menu) / [Drawer](/en-US/components/drawer) |
+| Data display | [DataTable](/en-US/components/data-table) | [Paginator](/en-US/components/paginator) / [Card](/en-US/components/card) / [Tag](/en-US/components/tag) |
+
 ## Translated component pages
 
 Component pages are translated incrementally and listed in the same order as the Chinese sidebar. Pages available in English so far:

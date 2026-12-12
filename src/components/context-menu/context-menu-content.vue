@@ -7,8 +7,11 @@ import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import CaomeiContextMenuItem from './context-menu-item.vue'
 import CaomeiContextMenuSeparator from './context-menu-separator.vue'
 import type { ContextMenuContentProps, ContextMenuModelItem } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiContextMenuContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const props = withDefaults(defineProps<ContextMenuContentProps>(), {
     loop: true,
@@ -65,6 +68,7 @@ function onModelSelect(item: ContextMenuModelItem, event: Event): void {
             :loop="loop"
             :force-mount="forceMount"
             class="caomei-context-menu__content"
+            :style="overlayStyle"
             @open-auto-focus="onOpenAutoFocus"
             @close-auto-focus="release"
         >

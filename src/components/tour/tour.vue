@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 import { suppressOutside } from '../../_shared/open-state-inert'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiButton } from '../button'
@@ -21,6 +22,8 @@ import type {
 } from './types'
 
 defineOptions({ name: 'CaomeiTour', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('tour')
 
 const props = withDefaults(defineProps<TourProps>(), {
     placement: 'bottom',
@@ -480,6 +483,7 @@ onBeforeUnmount(() => {
             ref="overlayEl"
             v-bind="$attrs"
             class="caomei-tour"
+            :style="overlayStyle"
             :data-unmasked="mask ? undefined : 'true'"
             :role="mask ? 'dialog' : 'region'"
             :aria-modal="mask ? 'true' : undefined"

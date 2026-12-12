@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { TooltipContent, TooltipPortal } from 'reka-ui'
 import type { TooltipContentProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiTooltipContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('tooltip')
 
 withDefaults(defineProps<TooltipContentProps>(), {
     side: 'top',
@@ -26,6 +29,7 @@ withDefaults(defineProps<TooltipContentProps>(), {
             :force-mount="forceMount"
             :aria-label="ariaLabel"
             class="caomei-tooltip__content"
+            :style="overlayStyle"
         >
             <slot />
         </TooltipContent>

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { NavigationMenuList, NavigationMenuRoot, NavigationMenuViewport } from 'reka-ui'
 import type { NavigationMenuProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiNavigationMenu', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 withDefaults(defineProps<NavigationMenuProps>(), {
     delayDuration: 200,
@@ -28,7 +31,10 @@ const modelValue = defineModel<string | undefined>('modelValue', { default: unde
         <NavigationMenuList class="caomei-navigation-menu__list">
             <slot />
         </NavigationMenuList>
-        <NavigationMenuViewport class="caomei-navigation-menu__viewport" />
+        <NavigationMenuViewport
+            class="caomei-navigation-menu__viewport"
+            :style="overlayStyle"
+        />
     </NavigationMenuRoot>
 </template>
 

@@ -5,8 +5,11 @@ import { CaomeiIcon, useInternalIcons } from '../../icons'
 import { CaomeiPopover, CaomeiPopoverTrigger } from '../popover'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { NotificationPanelItem, NotificationPanelProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiNotificationPanel', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const props = withDefaults(defineProps<NotificationPanelProps>(), {
     items: () => [],
@@ -125,6 +128,7 @@ function markAll(): void {
             <PopoverContent
                 ref="contentRef"
                 class="caomei-notification-panel"
+                :style="overlayStyle"
                 :aria-label="title || label || undefined"
                 tabindex="-1"
                 side="bottom"

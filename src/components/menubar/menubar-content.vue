@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { MenubarContent, MenubarPortal } from 'reka-ui'
 import type { MenubarContentProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiMenubarContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 // 菜单栏为非模态浮层（Reka `MenubarMenu` 固定 `modal: false`）：
 // 不做打开态整页隔离，点击外部或切换触发器即关闭，背景保持可交互。
@@ -28,6 +31,7 @@ withDefaults(defineProps<MenubarContentProps>(), {
             :loop="loop"
             :force-mount="forceMount"
             class="caomei-menubar__content"
+            :style="overlayStyle"
         >
             <slot />
         </MenubarContent>

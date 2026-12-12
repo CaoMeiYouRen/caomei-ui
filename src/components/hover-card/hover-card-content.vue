@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { HoverCardContent, HoverCardPortal } from 'reka-ui'
 import type { HoverCardContentProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiHoverCardContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 withDefaults(defineProps<HoverCardContentProps>(), {
     side: 'bottom',
@@ -23,6 +26,7 @@ withDefaults(defineProps<HoverCardContentProps>(), {
             :align-offset="alignOffset"
             :force-mount="forceMount"
             class="caomei-hover-card__content"
+            :style="overlayStyle"
         >
             <slot />
         </HoverCardContent>

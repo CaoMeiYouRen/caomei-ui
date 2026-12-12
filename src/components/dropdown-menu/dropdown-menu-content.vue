@@ -13,8 +13,11 @@ import CaomeiDropdownMenuSeparator from './dropdown-menu-separator.vue'
 import { openStateKey, triggerElementKey } from '../_shared/trigger-element'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { DropdownMenuContentProps, DropdownMenuModelItem } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiDropdownMenuContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const contentRef = ref<{ $el?: unknown } | null>(null)
 const triggerRef = inject(triggerElementKey, null)
@@ -62,6 +65,7 @@ function onModelSelect(item: DropdownMenuModelItem, event: Event): void {
             :loop="loop"
             :force-mount="forceMount"
             class="caomei-dropdown-menu__content"
+            :style="overlayStyle"
             @open-auto-focus="sync"
             @close-auto-focus="release"
         >
@@ -90,6 +94,7 @@ function onModelSelect(item: DropdownMenuModelItem, event: Event): void {
                     <DropdownMenuSubContent
                         :side-offset="8"
                         class="caomei-dropdown-menu__content"
+                        :style="overlayStyle"
                     >
                         <template
                             v-for="(subItem, subIndex) in item.items"
@@ -116,6 +121,7 @@ function onModelSelect(item: DropdownMenuModelItem, event: Event): void {
                                 <DropdownMenuSubContent
                                     :side-offset="8"
                                     class="caomei-dropdown-menu__content"
+                                    :style="overlayStyle"
                                 >
                                     <template
                                         v-for="(level3Item, level3Index) in subItem.items"

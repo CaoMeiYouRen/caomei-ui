@@ -4,8 +4,11 @@ import { inject, ref } from 'vue'
 import { openStateKey, triggerElementKey } from '../_shared/trigger-element'
 import { useOpenStateIsolation } from '../_shared/use-open-state-isolation'
 import type { PopoverContentProps } from './types'
+import { useOverlayStyle } from '../../_shared/overlay-layer'
 
 defineOptions({ name: 'CaomeiPopoverContent', inheritAttrs: false })
+
+const overlayStyle = useOverlayStyle('dropdown')
 
 const emit = defineEmits<{
     /**
@@ -66,6 +69,7 @@ function onOutsideDismiss(event: Event): void {
             :avoid-collisions="avoidCollisions"
             :disable-outside-pointer-events="disableOutsidePointerEvents"
             class="caomei-popover__content"
+            :style="overlayStyle"
             @open-auto-focus="onOpenAutoFocus"
             @close-auto-focus="release"
             @pointer-down-outside="onOutsideDismiss"

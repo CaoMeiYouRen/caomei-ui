@@ -108,6 +108,8 @@
 | `--caomei-dropdown-menu-padding` | `--caomei-space-1` | 面板内边距 |
 | `--caomei-dropdown-menu-bg` | `--caomei-color-bg-elevated` | 面板背景色 |
 | `--caomei-dropdown-menu-border` | `--caomei-color-border` | 面板描边色 |
+| `--caomei-dropdown-menu-radius` | `--caomei-radius-md` | 面板圆角 |
+| `--caomei-dropdown-menu-shadow` | `--caomei-shadow-md` | 面板阴影 |
 | `--caomei-dropdown-menu-item-gap` | `--caomei-space-2` | 条目内元素间距 |
 | `--caomei-dropdown-menu-item-padding-x` | `--caomei-space-2` | 条目水平内边距 |
 | `--caomei-dropdown-menu-item-padding-y` | `--caomei-space-2` | 条目垂直内边距 |

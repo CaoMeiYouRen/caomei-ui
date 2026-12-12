@@ -56,6 +56,14 @@
 >
 > 需要让后打开的浮层**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配。两层也可分别经 `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` 覆盖。
 
+## 样式定制
+
+| 变量 | 默认 | 说明 |
+| :--- | :--- | :--- |
+| `--caomei-drawer-shadow` | `--caomei-shadow-lg` | 面板阴影 |
+| `--caomei-drawer-size` | 按 `size` 档位（320 / 420 / 560px） | 左右向宽度 / 上下向高度的尺寸上限 |
+| `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由实例级 `zIndex` 写入 |
+
 ## 移动端适配
 
 - 左右向抽屉宽度按 `min(90vw, size)` 收敛，上下向按 `min(90vh, size)`；`dvh` 回退已内置，地址栏收起 / 展开不跳动。

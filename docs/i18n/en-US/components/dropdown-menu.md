@@ -108,6 +108,8 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-dropdown-menu-padding` | `--caomei-space-1` | Panel padding |
 | `--caomei-dropdown-menu-bg` | `--caomei-color-bg-elevated` | Panel background color |
 | `--caomei-dropdown-menu-border` | `--caomei-color-border` | Panel border color |
+| `--caomei-dropdown-menu-radius` | `--caomei-radius-md` | Panel radius |
+| `--caomei-dropdown-menu-shadow` | `--caomei-shadow-md` | Panel shadow |
 | `--caomei-dropdown-menu-item-gap` | `--caomei-space-2` | Gap between elements inside an item |
 | `--caomei-dropdown-menu-item-padding-x` | `--caomei-space-2` | Item horizontal padding |
 | `--caomei-dropdown-menu-item-padding-y` | `--caomei-space-2` | Item vertical padding |

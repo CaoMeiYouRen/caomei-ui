@@ -62,6 +62,8 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `--caomei-popover-padding` | `--caomei-space-3` | Panel padding |
 | `--caomei-popover-bg` | `--caomei-color-bg-elevated` | Panel background color |
 | `--caomei-popover-border` | `--caomei-color-border` | Panel border color |
+| `--caomei-popover-radius` | `--caomei-radius-lg` | Panel radius |
+| `--caomei-popover-shadow` | `--caomei-shadow-md` | Panel shadow |
 | `--caomei-popover-radius` | `--caomei-radius-lg` | Panel border radius |
 | `--caomei-popover-arrow-bg` | panel background | Arrow fill color |
 | `--caomei-popover-trigger-height` | `--caomei-control-height-md` | Trigger height |

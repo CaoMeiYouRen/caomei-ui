@@ -187,11 +187,11 @@ onUnmounted(() => {
     max-height: 85vh;
     overflow: auto;
     padding: var(--caomei-space-4);
-    border-radius: var(--caomei-radius-lg);
+    border-radius: var(--caomei-confirm-dialog-radius, var(--caomei-radius-lg));
     background: var(--caomei-color-bg-elevated);
     color: var(--caomei-color-text);
     font-family: var(--caomei-font-sans);
-    box-shadow: var(--caomei-shadow-lg);
+    box-shadow: var(--caomei-confirm-dialog-shadow, var(--caomei-shadow-lg));
     transform: translate(-50%, -50%);
 }
 

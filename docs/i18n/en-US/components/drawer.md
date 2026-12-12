@@ -56,6 +56,14 @@ The `#header` slot replaces the content of the title area while the close button
 >
 > To place a layer opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order. The two layers can also be overridden separately via `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index`.
 
+## Style customization
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `--caomei-drawer-shadow` | `--caomei-shadow-lg` | panel shadow |
+| `--caomei-drawer-size` | per `size` tier (320 / 420 / 560px) | width cap (left / right) or height cap (top / bottom) |
+| `--caomei-drawer-z-index` / `--caomei-drawer-overlay-z-index` | `1001` / `1000` | content / overlay level; written by the instance `zIndex` |
+
 ## Mobile
 
 - Left / right drawers converge to `min(90vw, size)` and top / bottom drawers to `min(90vh, size)`; the `dvh` fallback is built in, so the address bar collapsing does not shift the panel.

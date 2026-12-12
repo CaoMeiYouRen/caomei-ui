@@ -111,6 +111,8 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-confirm-dialog-width` | `400px` | Dialog maximum width (`100vw - 2 * space-4` on narrow screens) |
+| `--caomei-confirm-dialog-radius` | `--caomei-radius-lg` | panel radius |
+| `--caomei-confirm-dialog-shadow` | `--caomei-shadow-lg` | panel shadow |
 | `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | Content / overlay level; written by the request-level `zIndex` (or the provider's `zIndex`) and falls back to the fixed tiers when omitted |
 
 ```css

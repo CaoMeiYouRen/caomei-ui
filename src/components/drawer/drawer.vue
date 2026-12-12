@@ -158,7 +158,7 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
     background: var(--caomei-color-bg-elevated);
     color: var(--caomei-color-text);
     font-family: var(--caomei-font-sans);
-    box-shadow: var(--caomei-shadow-lg);
+    box-shadow: var(--caomei-drawer-shadow, var(--caomei-shadow-lg));
 }
 
 :where(.caomei-drawer__content--sm) {

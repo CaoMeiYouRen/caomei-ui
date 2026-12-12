@@ -72,6 +72,15 @@ Besides the controlled `open`, you can pass a trigger element via the `trigger` 
 >
 > To place a dialog opened later **deterministically** above its parent, pass an instance-level `zIndex` (integer): the content takes that value and the overlay takes `zIndex - 1`. For example, keep the parent at the default 1001 and pass `1003` to the child — the child overlay (1002) then dims the parent content as well. It only lifts the current instance: it does not change the default tiers and does not assign levels by open order, so sibling dialogs still follow the portal's mount order and the consumer manages nesting explicitly. The two layers can also be overridden separately via `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index`.
 
+## Style customization
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `--caomei-dialog-radius` | `--caomei-radius-lg` | panel radius |
+| `--caomei-dialog-shadow` | `--caomei-shadow-lg` | panel shadow |
+| `--caomei-dialog-width` | per `size` / `breakpoints` | panel width cap (still shrinks on narrow screens) |
+| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | content / overlay level; written by the instance `zIndex` |
+
 ## Mobile
 
 - On narrow screens (≤640px) the width narrows to `calc(100vw - 2 × space-4)`; tablets keep `min(90vw, 480px)` (the `size` step). The footer wraps when the buttons do not fit.

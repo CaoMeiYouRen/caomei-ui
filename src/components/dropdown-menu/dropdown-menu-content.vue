@@ -203,10 +203,10 @@ function onModelSelect(item: DropdownMenuModelItem, event: Event): void {
     padding: var(--caomei-dropdown-menu-padding, var(--caomei-space-1));
     overflow: hidden auto;
     border: 1px solid var(--caomei-dropdown-menu-border, var(--caomei-color-border));
-    border-radius: var(--caomei-radius-md);
+    border-radius: var(--caomei-dropdown-menu-radius, var(--caomei-radius-md));
     background: var(--caomei-dropdown-menu-bg, var(--caomei-color-bg-elevated));
     color: var(--caomei-color-text);
-    box-shadow: var(--caomei-shadow-md);
+    box-shadow: var(--caomei-dropdown-menu-shadow, var(--caomei-shadow-md));
     font-family: var(--caomei-font-sans);
     transform-origin: var(--reka-dropdown-menu-content-transform-origin);
     animation: caomei-dropdown-menu-in var(--caomei-motion-duration-fast) var(--caomei-motion-ease-out);

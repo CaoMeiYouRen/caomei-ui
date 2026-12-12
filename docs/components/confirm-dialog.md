@@ -111,6 +111,8 @@ confirmDialog.cancel() // 主动取消（解析为 false）
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-confirm-dialog-width` | `400px` | 对话框宽度上限（窄屏下为 `100vw - 2 * space-4`） |
+| `--caomei-confirm-dialog-radius` | `--caomei-radius-lg` | 面板圆角 |
+| `--caomei-confirm-dialog-shadow` | `--caomei-shadow-lg` | 面板阴影 |
 | `--caomei-confirm-dialog-z-index` / `--caomei-confirm-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由请求级 `zIndex`（或 Provider 的 `zIndex`）写入，未设置时回退固定档位 |
 
 ```css

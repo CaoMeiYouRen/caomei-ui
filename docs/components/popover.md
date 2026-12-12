@@ -63,6 +63,8 @@
 | `--caomei-popover-bg` | `--caomei-color-bg-elevated` | 面板背景色 |
 | `--caomei-popover-border` | `--caomei-color-border` | 面板描边色 |
 | `--caomei-popover-radius` | `--caomei-radius-lg` | 面板圆角 |
+| `--caomei-popover-shadow` | `--caomei-shadow-md` | 面板阴影 |
+| `--caomei-popover-radius` | `--caomei-radius-lg` | 面板圆角 |
 | `--caomei-popover-arrow-bg` | 面板背景色 | 箭头填充色 |
 | `--caomei-popover-trigger-height` | `--caomei-control-height-md` | 触发器高度 |
 | `--caomei-popover-trigger-gap` | `--caomei-space-1` | 触发器内图标与文本间距 |

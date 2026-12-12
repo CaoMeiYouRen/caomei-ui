@@ -95,7 +95,7 @@ function onOutsideDismiss(event: Event): void {
     border-radius: var(--caomei-popover-radius, var(--caomei-radius-lg));
     background: var(--caomei-popover-bg, var(--caomei-color-bg-elevated));
     color: var(--caomei-color-text);
-    box-shadow: var(--caomei-shadow-md);
+    box-shadow: var(--caomei-popover-shadow, var(--caomei-shadow-md));
     font-family: var(--caomei-font-sans);
     font-size: var(--caomei-font-size-md);
     outline: none;

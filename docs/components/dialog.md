@@ -72,6 +72,15 @@
 >
 > 需要让后打开的弹窗**确定性地**落在父层之上时，传入实例级 `zIndex`（须为整数）：内容取该值、遮罩取 `zIndex - 1`。例如父层保持默认 1001、上层传 `1003`，上层遮罩（1002）也会压暗父层内容。它只抬升当前实例、不改变默认档位，也不按打开顺序自动分配——并列声明多个弹窗时，同层顺序仍取决于 Portal 的挂载顺序，嵌套层级由使用方显式管理。两层也可分别经 `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` 覆盖。
 
+## 样式定制
+
+| 变量 | 默认 | 说明 |
+| :--- | :--- | :--- |
+| `--caomei-dialog-radius` | `--caomei-radius-lg` | 面板圆角 |
+| `--caomei-dialog-shadow` | `--caomei-shadow-lg` | 面板阴影 |
+| `--caomei-dialog-width` | 按 `size` / `breakpoints` 档位 | 面板宽度上限（窄屏仍按视口内收） |
+| `--caomei-dialog-z-index` / `--caomei-dialog-overlay-z-index` | `1001` / `1000` | 内容 / 遮罩层级；由实例级 `zIndex` 写入 |
+
 ## 移动端适配
 
 - 窄屏（≤640px）宽度按 `calc(100vw - 2 × space-4)` 内收；平板沿用 `min(90vw, 480px)`（`size` 档位内收）。页脚按钮放不下时换行。

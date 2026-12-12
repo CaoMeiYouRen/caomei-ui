@@ -196,11 +196,11 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
     max-height: 85vh;
     overflow: hidden;
     padding: var(--caomei-space-4);
-    border-radius: var(--caomei-radius-lg);
+    border-radius: var(--caomei-dialog-radius, var(--caomei-radius-lg));
     background: var(--caomei-color-bg-elevated);
     color: var(--caomei-color-text);
     font-family: var(--caomei-font-sans);
-    box-shadow: var(--caomei-shadow-lg);
+    box-shadow: var(--caomei-dialog-shadow, var(--caomei-shadow-lg));
     transform: translate(-50%, -50%);
 }
 

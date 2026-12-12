@@ -144,3 +144,39 @@ for (const item of FIELD_CASES) {
         }
     })
 }
+
+test('Input 表面覆盖钩子直接生效', async ({ page }) => {
+    const target = '#input-surface-hooks .caomei-field.caomei-input'
+    const input = page.locator(target)
+    await expect(input).toBeVisible()
+
+    const read = (): Promise<{ background: string, border: string, radius: string, paddingRight: string, gap: string }> =>
+        input.evaluate((element) => {
+            const style = getComputedStyle(element)
+            return {
+                background: style.backgroundColor,
+                border: style.borderTopColor,
+                radius: style.borderTopLeftRadius,
+                paddingRight: style.paddingRight,
+                gap: style.columnGap,
+            }
+        })
+
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('DOM.enable')
+    await cdp.send('CSS.enable')
+    const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: target })
+    expect(nodeId, 'Input 表面钩子字段未命中').toBeTruthy()
+
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] })
+    await page.waitForTimeout(300)
+    expect(await read()).toEqual({
+        background: 'rgb(1, 2, 3)',
+        border: 'rgb(4, 5, 6)',
+        radius: '12px',
+        paddingRight: '20px',
+        gap: '0px',
+    })
+    await cdp.detach()
+})

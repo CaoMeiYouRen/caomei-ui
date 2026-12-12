@@ -121,11 +121,32 @@ defineExpose({ focus, blur, inputRef })
   共享层 `field-shell.css` 的 `.caomei-field` 基类提供。
 */
 .caomei-input {
+    /* 表面覆盖钩子：与 Button / Select 的 *-bg* / *-border* 同型；默认回退到字段外壳既有变量。 */
+    --caomei-field-bg: var(--caomei-input-bg, var(--caomei-color-bg));
+    --caomei-field-border-color: var(--caomei-input-border, var(--caomei-color-control-border));
+    --caomei-field-border-radius: var(--caomei-input-radius, var(--caomei-radius-md));
+    --caomei-field-disabled-bg: var(--caomei-input-disabled-bg, var(--caomei-color-bg-elevated));
+
     display: inline-flex;
     align-items: center;
-    gap: var(--caomei-space-1);
+    gap: var(--caomei-input-gap, var(--caomei-space-1));
 
     /* width: 100% 由 .caomei-field 基类提供 */
+    padding-inline-end: var(--caomei-input-padding-end, var(--caomei-field-padding-inline));
+}
+
+/*
+  字段表面反馈：默认在既有字段外壳之上叠加极轻的文本色混合；
+  `:not(:focus-within)` 避免覆盖字段的聚焦描边，disabled / readonly 保持既有语义。
+*/
+.caomei-field.caomei-input:hover:not(:focus-within, .caomei-field--disabled, .caomei-field--readonly) {
+    background: var(--caomei-input-bg-hover, color-mix(in srgb, var(--caomei-color-text) 4%, var(--caomei-input-bg, var(--caomei-color-bg))));
+    border-color: var(--caomei-input-border-hover, color-mix(in srgb, var(--caomei-color-text) 16%, var(--caomei-input-border, var(--caomei-color-control-border))));
+}
+
+.caomei-field.caomei-input:active:not(:focus-within, .caomei-field--disabled, .caomei-field--readonly) {
+    background: var(--caomei-input-bg-active, color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-input-bg, var(--caomei-color-bg))));
+    border-color: var(--caomei-input-border-active, color-mix(in srgb, var(--caomei-color-text) 24%, var(--caomei-input-border, var(--caomei-color-control-border))));
 }
 
 /*

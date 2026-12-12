@@ -55,6 +55,21 @@ Use the `prefix` / `suffix` slots to place icons or text on either side; `type="
     ssg="true"
 />
 
+## Style customization
+
+Input reuses the shared field shell `--caomei-field-*` variables; the surface states add these aliases (defaults stay unchanged):
+
+| Variable | Default | Description |
+|------|------|------|
+| `--caomei-input-bg` / `--caomei-input-bg-hover` / `--caomei-input-bg-active` | field background / 4% text mix / 8% text mix | default / hover / active background |
+| `--caomei-input-border` / `--caomei-input-border-hover` / `--caomei-input-border-active` | control border / 16% text mix / 24% text mix | default / hover / active border |
+| `--caomei-input-radius` | `--caomei-radius-md` | radius |
+| `--caomei-input-gap` | `--caomei-space-1` | prefix / suffix gap |
+| `--caomei-input-padding-end` | field shell horizontal padding | end padding (clear button reservation) |
+| `--caomei-input-disabled-bg` | `--caomei-color-bg-elevated` | disabled background |
+
+hover / active do not apply under `:focus-within`, disabled or readonly, so the focus outline and existing semantics stay intact.
+
 ## Accessibility
 
 - `label` provides an accessible name when there is no visible label and maps to `aria-label`. Use this prop; `label` takes precedence over a passed-in `aria-label`, and the passed-in value applies when `label` is not provided (or empty).

@@ -55,6 +55,21 @@
     ssg="true"
 />
 
+## 样式定制
+
+Input 复用共享字段外壳的 `--caomei-field-*` 变量；表面状态额外提供以下别名（默认值保持不变）：
+
+| 变量 | 默认 | 说明 |
+|------|------|------|
+| `--caomei-input-bg` / `--caomei-input-bg-hover` / `--caomei-input-bg-active` | 字段背景 / 文本色 4% 混合 / 文本色 8% 混合 | 默认 / hover / active 背景 |
+| `--caomei-input-border` / `--caomei-input-border-hover` / `--caomei-input-border-active` | 控件边界色 / 文本色 16% 混合 / 文本色 24% 混合 | 默认 / hover / active 边框 |
+| `--caomei-input-radius` | `--caomei-radius-md` | 圆角 |
+| `--caomei-input-gap` | `--caomei-space-1` | 前缀 / 后缀与输入框间距 |
+| `--caomei-input-padding-end` | 字段外壳横向内边距 | 右侧内边距（为清除按钮预留） |
+| `--caomei-input-disabled-bg` | `--caomei-color-bg-elevated` | 禁用态背景 |
+
+hover / active 在 `:focus-within`、禁用与只读态下不生效，避免覆盖聚焦描边与既有语义。
+
 ## 无障碍
 
 - `label` 用于无可见标签时提供可访问名，映射为 `aria-label`。请使用该 prop；`label` 优先级高于透传的 `aria-label`，未提供（或为空）时透传值生效。

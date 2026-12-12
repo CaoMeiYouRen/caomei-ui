@@ -4914,6 +4914,22 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 }"
             />
         </section>
+        <!--
+          Input 表面状态覆盖钩子（见 `test/e2e/field-overflow.e2e.ts`）：
+          内联 hook 覆盖 hover 背景 / 边框、圆角、gap 与右侧内边距。
+        -->
+        <section id="input-surface-hooks" class="fixture__case">
+            <CaomeiInput
+                id="input-surface-hook"
+                :style="{
+                    '--caomei-input-bg-hover': 'rgb(1, 2, 3)',
+                    '--caomei-input-border-hover': 'rgb(4, 5, 6)',
+                    '--caomei-input-radius': '12px',
+                    '--caomei-input-gap': '0px',
+                    '--caomei-input-padding-end': '20px'
+                }"
+            />
+        </section>
     </main>
 </template>
 

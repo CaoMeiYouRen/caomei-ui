@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-12-phase62-m3-visual-baseline.md](./2026-12-12-phase62-m3-visual-baseline.md)：**Phase 62 M3 视觉基线复核**。Button / Select / Input 表面钩子默认值回退既有样式；`capture:styles` 408 项 0 差异、`test:visual` 61 passed、Button 对比度 E2E 7 passed、Select / Input 定向 E2E 20 / 3 passed；无需重冻结基线。
 - [2026-12-12-phase62-m5-overlay-tokens.md](./2026-12-12-phase62-m5-overlay-tokens.md)：**Phase 62 M5 浮层视觉 token 与基线复核**。Dialog / Drawer / ConfirmDialog / Popover / DropdownMenu 的阴影 / 圆角改为组件级 hook，Tooltip 纳入契约；`capture:styles` 408 项 0 差异、`test:visual` 61 passed、契约测试 6 例通过；默认视觉未变，无需重冻结基线。
 - [2026-12-12-phase62-m1-release.md](./2026-12-12-phase62-m1-release.md)：**Phase 62 M1 `1.7.0` 发布执行记录**。Release run `48937282181` success；tag `v1.7.0` @ `3dd97792`、GitHub Release、npm `latest` 与 shasum 校验通过；下游 `caomei-auth` / `dependfix` success，`momei` typecheck / build / 关键流 success、视觉 4 张基线差异待下游重采；发布前置周回归 `48933199915` success（E2E 2 workers 43m01s）。
 - [2026-12-12-weekly-e2e-sharding.md](./2026-12-12-weekly-e2e-sharding.md)：**周回归 E2E 分片优化**。3 个 project matrix（mobile / tablet / desktop，各 2 workers）+ `E2E Visual & Gallery` 独立并行 job；分片覆盖 1635 例（568 / 522 / 545）；验证 run `48938895590` success，整条周回归 **19m16s**（desktop 18m45s 长尾，visual 5m14s），较 2 workers 单 job 43m01s 再省 23m45s。

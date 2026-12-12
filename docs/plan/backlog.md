@@ -14,7 +14,7 @@
 | ActionSheet 多档高度 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5；2026-12-12 扫描 | 现固定 `min(90dvh, 420px)`；下游需要多档时用 `Drawer` 自定义，不 fork。**触发条件 = 第二个下游或页面级需求** | 3 | 2 | 延后 |
 | 分组虚拟列表（分组头 / 粘性） | 同上 | `VirtualList` 只做平面窗口化；下游一期用 `InfiniteScroll` + 分页。**触发条件 = 1000 条基准后或第二个下游** | 3 | 2 | 延后 |
 | Form / FormItem 视觉节奏 | [第四十七轮评估](../design/governance/2026-12-10-next-stage-scope-evaluation-47.md) V6 | 标签 / 帮助 / 错误行的间距与行高节奏统一；`caomei-auth` 有 7 处 FormItem 覆盖。**触发条件 = 下一轮视觉打磨** | 3 | 2 | 延后 |
-| 模态层级栈（实例基数 + 浮层派生） | [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)；2026-12-12 momei 并列弹窗错序反馈 | 默认固定档位（overlay 1000 / modal 1001）下，并列弹窗的层叠退化为 Portal 挂载顺序，后打开者可能落到先打开者下方；实例级 `zIndex`（方案 B，2026-12-12 已交付）提供显式抬升，但需使用方自管顺序且遮罩不会自动压暗父层。完整方案 B2 = 模态基数 + 8 个锚定浮层派生 + Toast / Image 口径，估 24–26 文件。**触发条件 = 方案 B 无法覆盖（嵌套深度 ≥2、需自动压暗父层，或下游不愿自管顺序）** | 4 | 2 | 延后 |
+| 模态层级栈（实例基数 + 浮层派生） | [嵌套遮罩层级评估](../design/governance/2026-11-15-phase34-m2-1-nested-overlay-layering.md)；2026-12-12 momei 并列弹窗错序反馈；2026-12-12 caomei-auth `dialog-layers.ts`（工作区，未提交） | 默认固定档位（overlay 1000 / modal 1001）下，并列弹窗的层叠退化为 Portal 挂载顺序，后打开者可能落到先打开者下方；实例级 `zIndex`（方案 B，2026-12-12 已交付）提供显式抬升，但需使用方自管顺序且遮罩不会自动压暗父层。完整方案 B2 = 模态基数 + 8 个锚定浮层派生 + Toast / Image 口径，估 24–26 文件。**触发条件 = 方案 B 无法覆盖（嵌套深度 ≥2、需自动压暗父层，或下游不愿自管顺序）**；`caomei-auth` 已用「基础 1001 / 二级 1003 / 确认 1005」显式层级，说明方案 B 当前可覆盖，触发仍未满足 | 4 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -61,7 +61,7 @@
 | dev 形态 hydration 守护 | 生产构建静默修补使告警恒 0；候选 = 固化为命令 / 常驻用例。**触发条件 = 首页结构或主题层新增客户端状态，或再次出现可疑反馈** | 3 | 2 | 延后 |
 | `conventional-changelog` `!` 补丁撤回 | **触发条件 = preset parser 原生识别 `type(scope)!:`**；动作 = 删除 `headerPattern` 覆盖并复跑定向测试与 CHANGELOG diff | 2 | 1 | 延后 |
 | SEC-B03 / B04 / B05 low 豁免复核 | 已留痕「豁免 + 理由 + 复核条件」（[决策留痕](../design/governance/2026-12-07-phase58-m2-1-security-decisions.md)）；**触发条件 = 下一轮安全审计按复核条件对照** | 2 | 2 | 延后 |
-| 文档表格列数一致性机检 | [Phase 60 归档批次](../design/governance/2026-12-09-phase60-archive.md)：空单元格 / 丢列对 `lint-md`、链接与治理检查全透明（GFM 静默丢弃超出表头的单元格）；候选 = 在 `scripts/docs/` 增加「表头列数 ↔ 数据行列数」检查并接入 `docs:check`，附失败路径用例与负向验证。**触发条件 = 下一次治理批次** | 2 | 2 | 延后 |
+
 | 桌面紧凑密度轴 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D2：现只有尺寸档与 `data-density="touch"`；暂无桌面高密度需求。**触发条件 = 管理端下游提出高密度表格 / 表单需求**（对齐 AntD `compactAlgorithm` 的能力，不照搬算法） | 2 | 1 | 延后 |
 | 异步态 `aria-busy` 统一 | [Phase 60 M4-2](../design/governance/2026-12-09-phase60-m4-2-difference-triage.md) D3：`aria-busy` 已见于 Button / DataTable / DataView / List / SearchBar / Statistic（源码判读集合）；Chart / Image 等仍用占位层，标注面未完全统一。**触发条件 = 下游无障碍审计提出状态播报需求** | 2 | 1 | 延后 |
 | 焦点采样面扩面（`capture:styles`） | [Phase 61 M3-1](../design/governance/2026-12-10-phase61-m3-1-visual-baseline.md) §4：焦点采样只覆盖 Button 54 项与输入族的非描边反馈；其余 57 个组件目录的 `:focus-visible` 与 `outline-offset` 未纳入。动作 = fixture 新增 `data-cap` 与采样定义，按批次抽样；**触发条件 = 下一次视觉回归批次** | 2 | 2 | 延后 |
@@ -77,8 +77,8 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 下游复验：`typecheck` / `build` / 关键流 success；视觉回归 4 张基线差异（`admin-posts-list` / `admin-theme-settings` 明暗），待 momei 重采基线。`Avatar` 根 attrs 透传已由上游 `avatar.test.ts`「class 与其余属性透传到根元素」证明，momei 2026-11-17 的 Fragment 结论可能针对其 `AppAvatar` 包装层，待下游核实。本仓只读 | 3 | 2 | 延后 |
-| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；1.7.0 下游复验 success，`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
+| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 升级记录（工作区，未提交）：同环境 23 / 29 张截图逐像素一致，3 处差异分别归因于 `Select` 落点修复（主题设置下移 8px）、`Paginator` 区间文案与关闭按钮抗锯齿；剩余 `Avatar` `xlarge` / `DataTable` `manualSorting` / `selectionColumnWidth` / 列 `minWidth` / 表级插槽待下游接线。`Avatar` 根 attrs 透传已由上游 `avatar.test.ts` 证明，momei 旧 Fragment 结论可能针对其包装层，待下游核实。本仓只读 | 3 | 2 | 延后 |
+| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；2026-12-12 正在升级 1.7.0（工作区，未提交），已新增 `utils/web/dialog-layers.ts` 用实例级 `zIndex` 管理二级弹窗 / 确认框（1003 / 1005）；`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
 | `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 §1.1，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
 
 ### 1.9 图标体系候选

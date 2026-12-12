@@ -125,10 +125,11 @@ const FORM_AXIS_CASES = [
     { key: 'action-sheet-lg', label: 'ActionSheet@lg 档', target: '.caomei-action-sheet', setup: 'action-sheet-lg' },
     { key: 'grouped-virtual-list', label: '分组虚拟列表@顶部', target: '#virtual-list-grouped .caomei-virtual-list', setup: 'grouped-list-top' },
     { key: 'grouped-virtual-list-sticky', label: '分组虚拟列表@粘性头', target: '#virtual-list-grouped .caomei-virtual-list', setup: 'grouped-list-sticky' },
+    { key: 'overlay-nested-dialog', label: '嵌套 Dialog', target: '.overlay-inner-dialog', setup: 'overlay-nested-dialog' },
 ] as const
 
 /** 形态轴面下界守卫：轴面被静默移除即失败。 */
-const MIN_FORM_AXIS = 12
+const MIN_FORM_AXIS = 13
 
 /**
  * 宽屏视口基线：独立夹具段，不复用 `SAMPLE_SECTIONS` 的 1280 循环，
@@ -268,6 +269,13 @@ async function prepareFormAxis(page: Page, setup: string, theme: string): Promis
             element.scrollTop = 100
         })
         await page.waitForSelector('.caomei-virtual-list__sticky-header')
+    }
+    if (setup === 'overlay-nested-dialog') {
+        await page.locator('#overlay-layers').scrollIntoViewIfNeeded()
+        await page.click('#overlay-outer-open')
+        await page.waitForSelector('.caomei-dialog__content')
+        await page.click('#overlay-inner-open')
+        await page.waitForSelector('.overlay-inner-dialog')
     }
     if (theme === 'dark') {
         await page.evaluate(() => {

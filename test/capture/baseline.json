@@ -1,5 +1,5 @@
 {
-    "capturedAt": "2026-12-12T10:11:30.867Z",
+    "capturedAt": "2026-12-12T15:18:38.454Z",
     "chromiumVersion": "159.0.8154.6",
     "viewport": "1280x800",
     "entries": {
@@ -2737,7 +2737,7 @@
             "height": "800px",
             "animation-duration": "0.2s",
             "transition-duration": "0s",
-            "z-index": "1001",
+            "z-index": "1101",
             "background-color": "rgb(247, 247, 248)"
         },
         "drawer.lg.content": {
@@ -2745,7 +2745,7 @@
             "height": "800px",
             "animation-duration": "0.2s",
             "transition-duration": "0s",
-            "z-index": "1001",
+            "z-index": "1201",
             "background-color": "rgb(247, 247, 248)"
         },
         "drawer.overlay": {
@@ -2755,21 +2755,21 @@
         },
         "dialog.sm.content": {
             "width": "360px",
-            "z-index": "1001",
+            "z-index": "1301",
             "background-color": "rgb(247, 247, 248)"
         },
         "dialog.md.content": {
             "width": "480px",
-            "z-index": "1001",
+            "z-index": "1401",
             "background-color": "rgb(247, 247, 248)"
         },
         "dialog.lg.content": {
             "width": "640px",
-            "z-index": "1001",
+            "z-index": "1501",
             "background-color": "rgb(247, 247, 248)"
         },
         "dialog.overlay": {
-            "z-index": "1000"
+            "z-index": "1300"
         },
         "confirm-dialog.content": {
             "background-color": "rgb(247, 247, 248)"

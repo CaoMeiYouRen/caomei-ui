@@ -61,6 +61,7 @@ import {
     CaomeiDrawer,
     CaomeiDropdownMenu,
     CaomeiDropdownMenuContent,
+    CaomeiDropdownMenuItem,
     CaomeiMenubar,
     CaomeiNavigationMenu,
     CaomeiNavigationMenuContent,
@@ -1010,18 +1011,28 @@ const formMotionTagSelected = ref(false)
  */
 const interactionDialogOpen = ref(false)
 const interactionDialogInput = ref('')
+
+const overlayOuterOpen = ref(false)
+const overlayInnerOpen = ref(false)
+const overlayDrawerOpen = ref(false)
+const overlayDrawerDialogOpen = ref(false)
 const ConfirmDriver = defineComponent({
     name: 'E2eConfirmDriver',
-    setup() {
+    props: {
+        buttonId: { type: String, default: 'confirm-open' },
+        title: { type: String, default: '确认操作' },
+        description: { type: String, default: '是否继续？' },
+    },
+    setup(props) {
         const confirm = useConfirm()
         return () =>
             h(
                 'button',
                 {
-                    id: 'confirm-open',
+                    id: props.buttonId,
                     type: 'button',
                     onClick: () => {
-                        void confirm.confirm({ title: '确认操作', description: '是否继续？' })
+                        void confirm.confirm({ title: props.title, description: props.description })
                     },
                 },
                 '打开确认框',
@@ -2487,6 +2498,93 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             <CaomeiConfirmDialog>
                 <ConfirmDriver />
             </CaomeiConfirmDialog>
+        </section>
+
+        <!--
+          浮层层级用例（见 test/e2e/overlay-layers.e2e.ts）：外层 Dialog → 内层 Dialog /
+          Select / DropdownMenu / Tooltip / ConfirmDialog；Drawer → Dialog。
+        -->
+        <section id="overlay-layers" class="fixture__case">
+            <CaomeiButton id="overlay-outer-open" @click="overlayOuterOpen = true">
+                打开外层对话框
+            </CaomeiButton>
+            <CaomeiDialog
+                v-model:open="overlayOuterOpen"
+                title="外层对话框"
+                description="用于验证自动层级。"
+            >
+                <div class="overlay-stack">
+                    <CaomeiSelect
+                        id="overlay-select"
+                        v-model="overlaySelectValue"
+                        :options="fvFieldOptions"
+                        label="选择"
+                    />
+                    <CaomeiDropdownMenu>
+                        <CaomeiDropdownMenuTrigger as-child>
+                            <CaomeiButton id="overlay-dropdown-trigger" variant="secondary">
+                                更多操作
+                            </CaomeiButton>
+                        </CaomeiDropdownMenuTrigger>
+                        <CaomeiDropdownMenuContent>
+                            <CaomeiDropdownMenuItem>编辑</CaomeiDropdownMenuItem>
+                            <CaomeiDropdownMenuItem>复制</CaomeiDropdownMenuItem>
+                        </CaomeiDropdownMenuContent>
+                    </CaomeiDropdownMenu>
+                    <CaomeiTooltipProvider>
+                        <CaomeiTooltip>
+                            <CaomeiTooltipTrigger as-child unstyled>
+                                <CaomeiButton id="overlay-tooltip-trigger" variant="secondary">
+                                    悬停查看提示
+                                </CaomeiButton>
+                            </CaomeiTooltipTrigger>
+                            <CaomeiTooltipContent>
+                                提示应高于外层对话框。
+                            </CaomeiTooltipContent>
+                        </CaomeiTooltip>
+                    </CaomeiTooltipProvider>
+                    <CaomeiButton id="overlay-inner-open" @click="overlayInnerOpen = true">
+                        再开一层
+                    </CaomeiButton>
+                    <CaomeiConfirmDialog>
+                        <ConfirmDriver
+                            button-id="overlay-confirm-open"
+                            title="层级确认"
+                            description="确认框应高于外层对话框。"
+                        />
+                    </CaomeiConfirmDialog>
+                </div>
+
+                <CaomeiDialog
+                    v-model:open="overlayInnerOpen"
+                    class="overlay-inner-dialog"
+                    title="内层对话框"
+                    size="sm"
+                    description="关闭后回到外层。"
+                >
+                    <p>内层内容</p>
+                </CaomeiDialog>
+            </CaomeiDialog>
+
+            <CaomeiButton id="overlay-drawer-open" @click="overlayDrawerOpen = true">
+                打开抽屉
+            </CaomeiButton>
+            <CaomeiDrawer
+                v-model:open="overlayDrawerOpen"
+                title="抽屉"
+                description="用于验证抽屉内对话框。"
+            >
+                <CaomeiButton id="overlay-drawer-dialog-open" @click="overlayDrawerDialogOpen = true">
+                    抽屉内打开对话框
+                </CaomeiButton>
+                <CaomeiDialog
+                    v-model:open="overlayDrawerDialogOpen"
+                    title="抽屉内对话框"
+                    size="sm"
+                >
+                    <p>抽屉内对话框</p>
+                </CaomeiDialog>
+            </CaomeiDrawer>
         </section>
 
         <!--
@@ -5553,6 +5651,12 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     border-bottom: 1px solid var(--caomei-color-border);
     font-size: var(--caomei-font-size-sm);
     line-height: 32px;
+}
+
+.overlay-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .virtual-grouped-header {

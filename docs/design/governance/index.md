@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-13-phase65-m3-2-release-dedup.md](./2026-12-13-phase65-m3-2-release-dedup.md)：**Phase 65 M3-2 Release 单测去重**。`package.json` 拆为 `verify:static` / `verify:build` / `verify` / `verify:release`；发布预检改用 `verify:release`，单测只跑一次（覆盖率）且覆盖率校验紧随其后；`release.yml` 与 `manual-release.mjs` 同步。契约测试 3 passed；`verify:static` / `verify:build` 通过；全链路 `verify:release` 留待周回归 / 发布预检。
 - [2026-12-13-phase65-m2-1-card-filled-hook.md](./2026-12-13-phase65-m2-1-card-filled-hook.md)：**Phase 65 M2-1 Card filled 独立钩子**。新增 `--caomei-card-filled-bg`，未设置时回退 `--caomei-card-bg`（既有覆盖语义不变）、再回退 `--caomei-color-bg-elevated`；`outlined` / `elevated` 不消费。E2E 2 passed（旧钩子兼容 / 新钩子优先 / outlined 不受影响）；`capture:styles` 420 项 0 差异；中英文档与 theming 口径同步。
 - [2026-12-13-phase65-m1-1-upload-field-review.md](./2026-12-13-phase65-m1-1-upload-field-review.md)：**Phase 65 M1-1 单行上传字段形态评估（复核）**。快照 `2340dcf0`；`momei` 5 文件 / 7 处仍为唯一同类字段，`caomei-auth` / `caomei-todo` / `dependfix` / `afdian-linker` / `rss-impact-next` 均无同形态字段；Phase 60 M3-1 的「第二个下游且编排高度一致」条件未满足 → **维持留下游**，M1-2 以结论关闭、不实现组件。
 - [2026-12-13-phase65-registration.md](./2026-12-13-phase65-registration.md)：**Phase 65 登记批次（组件能力补强与收口）**。用户 2026-12-13 裁定方向 C、本阶段不发布、质量小项全取、单行上传先评估、issue #123 带证据关闭；**4 条主线 / 7 条原子条目**（构成对账 2 + 1 + 3 + 1 = 7；M1-2 为条件条目）：单行上传评估与条件实现 / Card filled 独立钩子 / 质量小项（浮层注释、Release 单测去重、E2E CI 登记守卫）/ issue #123 研究与关闭。

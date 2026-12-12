@@ -25,7 +25,7 @@
  * （或以 `--dry-run` 预览），避免误触发不可逆动作。
  *
  * dist-tag 不变量：预发布版本（含 `-` 后缀）默认发 `next` 且**禁止**发 `latest`；
- * 正式版默认发 `latest`。`preflight` 另生成覆盖率证据（`test:coverage` + `check:coverage`）。
+ * 正式版默认发 `latest`。`preflight` 走 `pnpm verify:release`（静态 / 构建 / 治理门禁 + 单测一次 + 覆盖率校验）。
  *
  * 发布前安全门禁（强制）：`preflight` 与 `publish` 都会执行
  * [安全规范 §2.1](../../docs/standards/security.md) 的告警门禁；`SECURITY_ALERTS_TOKEN`
@@ -513,16 +513,14 @@ async function stepPreflight(ctx) {
     process.stdout.write(`[preflight] 当前 package.json version = ${readPackageVersion(root)}，目标 = ${ctx.version}（dist-tag = ${ctx.tag}）\n`)
     process.stdout.write('[preflight] 人工确认项：长期任务门槛复核轮已执行并留痕（发布前触发义务）\n')
     if (ctx.dryRun) {
-        process.stdout.write('[preflight] dry-run：跳过安全告警门禁 / 审计证据门禁 / pnpm verify / test:coverage / check:coverage / npm 凭据与版本探测\n')
+        process.stdout.write('[preflight] dry-run：跳过安全告警门禁 / 审计证据门禁 / pnpm verify:release / npm 凭据与版本探测\n')
         return
     }
     // 安全门禁放在 verify 之前：被 critical / high 阻塞时不必再等全量质量门。
     await runSecurityGate(ctx, 'preflight')
     await runAuditGate(ctx, 'preflight')
-    run('pnpm', ['verify'], { cwd: root })
-    // 覆盖率证据：verify 不含覆盖率校验，故在预检内单独生成并断言（发布前置）。
-    run('pnpm', ['test:coverage'], { cwd: root })
-    run('pnpm', ['check:coverage'], { cwd: root })
+    // 发布预检：静态 / 构建 / 治理门禁 + 单测一次（覆盖率）+ 覆盖率校验。
+    run('pnpm', ['verify:release'], { cwd: root })
     const probe = capture('npm', ['view', `${PACKAGE_NAME}@${ctx.version}`, 'version'], { cwd: root })
     const published = output(probe)
     if (probe.status === 0 && published && !/E404|not found|No match/iu.test(published)) {

@@ -229,7 +229,7 @@ function moveToSource(): void {
 }
 
 .caomei-transfer__search:focus-visible {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     outline: none;
     box-shadow: var(--caomei-focus-glow);
 }

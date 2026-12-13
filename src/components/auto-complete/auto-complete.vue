@@ -655,7 +655,7 @@ watch(normalizedOptions, () => {
 }
 
 .caomei-auto-complete:focus-within {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     box-shadow: var(--caomei-focus-glow);
 }
 

@@ -187,6 +187,14 @@ function onPeriod(value: string | number): void {
 <style scoped>
 :where(.caomei-time-wheel) {
     --caomei-time-picker-wheel-item-height: 2.25rem;
+
+    /* 与字段段位同宽：3 段 × 2.25rem + 2 个 0.75rem 分隔符 */
+    --caomei-time-picker-wheel-column-width: 2.25rem;
+}
+
+/* 面板与字段等宽，并为右侧滚轮入口预留同一空间，时分秒中心才能与字段对齐 */
+.caomei-time-wheel {
+    padding-inline: 0 calc(var(--caomei-time-picker-trigger-size, 1.5rem) + var(--caomei-space-1));
 }
 
 .caomei-time-wheel {
@@ -194,8 +202,7 @@ function onPeriod(value: string | number): void {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--caomei-space-1);
-    padding-inline: var(--caomei-space-1);
+    gap: 0;
 }
 
 .caomei-time-wheel__band {
@@ -211,11 +218,13 @@ function onPeriod(value: string | number): void {
 .caomei-time-wheel__separator {
     position: relative;
     z-index: var(--caomei-z-raise);
+    width: var(--caomei-time-picker-separator-width, 0.75rem);
     color: var(--caomei-color-text-muted);
     font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
 :where(.caomei-time-wheel__period) {
-    --caomei-time-picker-wheel-column-width: 3.75rem;
+    --caomei-time-picker-wheel-column-width: var(--caomei-time-picker-period-width, 3.75rem);
 }
 </style>

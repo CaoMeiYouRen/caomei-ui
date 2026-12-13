@@ -78,7 +78,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 | `--caomei-time-picker-color` | `--caomei-color-text` | 文本颜色 |
 | `--caomei-time-picker-trigger-size` | `1.5rem` | 滚轮入口按钮边长（`wheel` / `both`） |
 | `--caomei-time-picker-wheel-item-height` | `2.25rem` | 滚轮单行高度（同时决定面板高度与吸附步长） |
-| `--caomei-time-picker-wheel-column-width` | `3.25rem` | 滚轮列宽 |
+| `--caomei-time-picker-wheel-column-width` | `2.25rem` | 滚轮列宽（与字段段位同宽，保证弹层数字与字段对齐） |
 | `--caomei-time-picker-z-index` | `--caomei-z-dropdown` | 滚轮面板层级 |
 
 ## 从 PrimeVue 迁移
@@ -98,7 +98,8 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 ## 移动端适配
 
 - 320 / 390 / 768：portal 面板 `max-width` / `max-height` 取 popper 可用宽高（变量缺失时不设固定上限），空间不足时面板内滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
-- `input` 按内容收敛（无入口不保留留白）；`wheel` / `both` 共用入口预留档位，宽度一致，末段（秒）与入口不再重叠。`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`，窄屏不撑破所在列。
+- `input` 按内容收敛（无入口不保留留白）；`wheel` / `both` 共用入口预留档位，宽度一致，末段（秒）与入口不再重叠。
+- 滚轮面板与字段等宽，滚轮列沿用字段段位宽度，时分秒中心与字段上方数字对齐（按默认 token 计算；若覆盖 `--caomei-time-picker-padding-inline` / `-trigger-size`，请在 `.caomei-time-picker__content` 上设置同名变量以保持对齐）。`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`，窄屏不撑破所在列。
 - `data-density="touch"` 放大高度与字号、默认内容宽度不变；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
 
 <ComponentApi name="time-picker" />

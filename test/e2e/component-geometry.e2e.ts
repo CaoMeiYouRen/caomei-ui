@@ -311,6 +311,39 @@ test.describe('组件尺寸门禁', () => {
         expect(wheelDelta.y, '两种模式的垂直偏移应一致').toBeCloseTo(bothDelta.y, 0)
     })
 
+    test('滚轮面板与字段等宽，时分秒中心与字段对齐', async ({ page }) => {
+        for (const selector of [TIME_MODES.wheel, TIME_MODES.both]) {
+            await openPanel(page, selector)
+            const metrics = await page.locator('.caomei-time-picker__content').evaluate((panel, root) => {
+                const field = document.querySelector<HTMLElement>(`${root} .caomei-time-picker__field`)
+                if (!field) {
+                    throw new Error('缺少字段')
+                }
+                const center = (element: Element): number => {
+                    const rect = element.getBoundingClientRect()
+                    return rect.x + rect.width / 2
+                }
+                const segments = [...field.querySelectorAll('.caomei-time-picker__segment')].map(center)
+                const options = [...panel.querySelectorAll('.caomei-time-wheel__option--selected')].map(center)
+                return {
+                    fieldWidth: field.getBoundingClientRect().width,
+                    panelWidth: panel.getBoundingClientRect().width,
+                    segments,
+                    options,
+                }
+            }, selector)
+
+            expect(metrics.panelWidth, `${selector}: 面板应与字段等宽`).toBeCloseTo(metrics.fieldWidth, 0)
+            expect(metrics.options, `${selector}: 选中时分秒中心应与字段段位一致`).toHaveLength(3)
+            expect(metrics.options).toHaveLength(metrics.segments.length)
+            for (const [index, center] of metrics.options.entries()) {
+                expect(center, `${selector}: 第 ${index + 1} 段中心应对齐`).toBeCloseTo(metrics.segments[index], 0)
+            }
+            await page.keyboard.press('Escape')
+            await expect(page.locator('.caomei-time-picker__content')).toBeHidden()
+        }
+    })
+
     test('表单控件高度与圆角遵守字段外壳规范', async ({ page }) => {
         const selectors = [
             `${ROOT} .caomei-input`,

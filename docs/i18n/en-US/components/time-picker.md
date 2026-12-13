@@ -53,7 +53,7 @@ Wheel selection keeps the `minValue` / `maxValue` clamp, `showSeconds`, `pad` an
 
 ## Style customization
 
-Time text has a predictable length, so the default width only reserves room for the time itself and **no longer inherits the selector family's `20rem`**. `input` shrinks to its content (`max-width: fit-content`), so the digits no longer sit between dead space; `wheel` and `both` share the content tier to reserve room for the wheel entry (with seconds `11.5rem`, minutes only `8.5rem`, plus `3.75rem` for the 12-hour period), so the two wheel modes keep the same width. To align with other form controls or fill the column, override `--caomei-time-picker-max-width` to `100%` (or `none`); both forms then stretch.
+Time text has a predictable length, so the default width only reserves room for the time itself and **no longer inherits the selector family's `20rem`**. `input` shrinks to its content (`max-width: fit-content`), so the digits no longer sit between dead space; `wheel` and `both` share the content tier to reserve room for the wheel entry (with seconds `11.5rem`, minutes only `8.5rem`, plus `3.75rem` for the 12-hour period), so the two wheel modes keep the same width. The panel matches the field width and its columns reuse the field segment width, so hour / minute / second centres line up with the field (based on the default tokens; if you override `--caomei-time-picker-padding-inline` / `-trigger-size`, set the same variables on `.caomei-time-picker__content` to keep them aligned). To align with other form controls or fill the column, override `--caomei-time-picker-max-width` to `100%` (or `none`); both forms then stretch.
 
 ```css
 /* align with Select / Input in the same column */
@@ -78,7 +78,7 @@ The touch density axis still scales height and font size; the default content wi
 | `--caomei-time-picker-color` | `--caomei-color-text` | Text color |
 | `--caomei-time-picker-trigger-size` | `1.5rem` | Wheel entry button size in `both` mode |
 | `--caomei-time-picker-wheel-item-height` | `2.25rem` | Wheel row height (also the panel height and snap step) |
-| `--caomei-time-picker-wheel-column-width` | `3.25rem` | Wheel column width |
+| `--caomei-time-picker-wheel-column-width` | `2.25rem` | Wheel column width (matches the field segment so panel digits align with the field) |
 | `--caomei-time-picker-z-index` | `--caomei-z-dropdown` | Wheel panel layer |
 
 ## Migration from PrimeVue

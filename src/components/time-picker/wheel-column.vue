@@ -88,7 +88,7 @@ const interactive = computed(() => !props.disabled && !props.readonly)
 .caomei-time-wheel__column {
     box-sizing: border-box;
     position: relative;
-    width: var(--caomei-time-picker-wheel-column-width, 3.25rem);
+    width: var(--caomei-time-picker-wheel-column-width, var(--caomei-time-picker-segment-width, 2.25rem));
     height: calc(var(--caomei-time-picker-wheel-item-height, 2.25rem) * 5);
     padding-block: calc(var(--caomei-time-picker-wheel-item-height, 2.25rem) * 2);
     overflow-y: auto;

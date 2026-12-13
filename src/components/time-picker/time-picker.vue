@@ -675,7 +675,9 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 .caomei-time-picker__content {
     box-sizing: border-box;
     z-index: var(--caomei-time-picker-z-index, var(--caomei-z-dropdown));
-    width: max-content;
+
+    /* 与触发器（整条字段）等宽：滚轮列与字段段位共用同一布局，数字中心对齐 */
+    width: var(--reka-popover-trigger-width, max-content);
 
     /*
       窄屏上限：面板不得超出 popper 可用宽 / 可用高（`--reka-popover-content-available-*` 由 Reka

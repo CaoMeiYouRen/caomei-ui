@@ -1,75 +1,60 @@
-# Development Guide
+# Development guide
 
-## Requirements
+For developers joining the repository: environment, commands, layout and the commit flow. This page keeps only what onboarding needs; rules and machine-facing conventions live in the [development standard](/standards/development).
 
-- Node.js >= 22
-- pnpm (use the version pinned by `packageManager` in the root `package.json`)
+## Environment and setup
 
-## Setup
-
-```bash
-pnpm install
-```
+- Node.js >= 22.22.2 (22.23.5+ for `pnpm commit`) and pnpm (version pinned by `packageManager` in the root `package.json`).
+- Setup: `pnpm install`.
 
 ## Common commands
 
-| Command | Description |
-|------|------|
-| `pnpm dev` | Start the playground dev/demo environment |
-| `pnpm build` | Build the library output (tsdown) |
-| `pnpm build:watch` | tsdown watch mode |
-| `pnpm lint` | ESLint check and fix |
-| `pnpm lint:css` | Stylelint check and fix |
-| `pnpm lint:md` | Markdown check |
-| `pnpm typecheck` | `vue-tsc --noEmit` |
-| `pnpm typecheck:docs` | Type-check the docs site (runs `docs:gen` first) |
-| `pnpm test` | Unit tests |
-| `pnpm test:coverage` | Coverage |
-| `pnpm test:e2e` | Playwright E2E |
-| `pnpm check:nuxt` | Minimal Nuxt consumption smoke (requires `pnpm build` first) |
-| `pnpm test:nuxt-smoke` | Build + minimal Nuxt consumption smoke |
-| `pnpm docs:dev` | Docs site development |
-| `pnpm docs:build` | Docs site build |
+| Task | Command |
+|------|---------|
+| Local development / demo | `pnpm dev` |
+| Build the library | `pnpm build` |
+| Lint | `pnpm lint` (ESLint), `pnpm lint:css` (Stylelint), `pnpm lint:md` (Markdown) |
+| Type check | `pnpm typecheck` |
+| Unit tests | `pnpm test` / `pnpm test:coverage` |
+| E2E and visual regression | `pnpm test:e2e` / `pnpm test:visual` (`test:visual:update` rewrites baselines) |
+| Docs site | `pnpm docs:dev` / `pnpm docs:build` |
+| Release and verification | `pnpm release`, `pnpm verify` |
 
-## Directory conventions
+## Repository layout
 
 ```
 src/
-├─ components/    # Components (kebab-case directory + kebab-case.vue)
-├─ composables/   # useToast / useConfirm / useTheme / useLocale / provideLocale
-├─ locale/        # Component built-in text
-├─ styles/        # tokens and base styles
-├─ icons/         # Icon wrappers
-├─ resolver/      # unplugin resolver
-├─ nuxt/          # Nuxt module
-├─ types.ts       # Shared types
-└─ index.ts       # Public API exports
-playground/       # Local dev/demo environment and Nuxt smoke fixture (not published)
-docs/             # VitePress docs site
-examples/         # Integration examples
-test/             # Tests
+├─ components/   # components (kebab-case folder + kebab-case.vue)
+├─ composables/  # composition APIs
+├─ locale/       # built-in copy
+├─ styles/       # tokens and base styles
+├─ icons/        # icon wrapper
+├─ resolver/     # unplugin resolver
+├─ nuxt/         # Nuxt module
+├─ types.ts      # shared types
+└─ index.ts      # public exports
+playground/      # local demo and Nuxt smoke fixture (not published)
+docs/            # VitePress site
+test/            # unit, E2E, visual and contract tests
 ```
 
 ## Adding a component
 
-1. Confirm the component belongs to the component set in `docs/design/components.md` (Chinese); if not, start with the [Backlog](/plan/backlog) (Chinese).
-2. Create `src/components/<name>/`: `<name>.vue` + `types.ts` + `index.ts` (kebab-case for both directories and files).
-3. Export the component and types from `src/index.ts`.
-4. Add unit tests and component documentation.
-5. Pass the quality gates and the `@code-reviewer` Review Gate.
+1. Confirm the component belongs to the set in [component design](/design/components); otherwise go through the [Backlog](/plan/backlog) first.
+2. Create `src/components/<name>/`: `<name>.vue` + `types.ts` + `index.ts`.
+3. Export the component and its types from `src/index.ts`.
+4. Add unit tests and a docs page.
+5. Pass the quality gates and `@code-reviewer` Review Gate before committing.
 
-## Quality gates
+## Quality and commits
 
-See [Development standards - Quality gates](/standards/development#_11-质量门) (Chinese) and [Testing standards - Verification matrix](/standards/testing#_5-验证矩阵) (Chinese).
+- Before committing run `pnpm lint:check`, `pnpm typecheck` and the tests for the affected scope; full E2E / visual runs belong to CI.
+- Use Conventional Commits (Chinese description): `pnpm commit` locally (the repo's commitizen; `git cz` when commitizen is installed globally), or `conventional-committer` in AI sessions; never push automatically.
+- commitizen 6 requires Node `^22.23.5 || ^24.22.3 || >=26.13.1`; `pnpm commit` fails below that range while a plain `git commit` still works (CI never calls it).
+- Gates, verification matrix and review rules are in the [development standard](/standards/development) and [testing standard](/standards/testing).
 
-## Notes
+## Local environment gotchas
 
-- **Do not introduce Tailwind / UnoCSS.**
-- The component prefix is always `Caomei`; component directory and file naming is always kebab-case.
-- Public API changes must consider backward compatibility.
-- After modifying a `types.ts` referenced by `defineProps<ImportedType>()`, the dev server may serve semi-stale HMR output (the template references the new prop while `defineProps` is not updated); on abnormal behavior, restart the dev server before investigating the source.
-- Vite / VitePress bundle config with `codeSplitting: false`, so relative dynamic imports are inlined (the dependency is pulled in as soon as the config loads) and cannot be used to defer loading.
-- `docs:preview` serves the old build output; `pkill -f "vitepress preview"` does not match the real process name (`vitepress.js preview`), so browser validation should use the dev server or restart preview by port.
-- When a script contains a non-statically-analyzable `import(variable)`, Vitest / Vite injects the `/@vite/client` helper, which breaks parsing of `.mjs` files with a shebang; run artifact-loading smoke tests in a child process.
-- The in-repo Nuxt fixture consumes the build output through a symlink from its `node_modules` to the repo root (equivalent to `link:`); the script verifies the target with `realpath` before reusing or rebuilding, so it never consumes a non-local artifact by mistake.
-- After adding a Nuxt fixture, sync `.gitignore` (`.nuxt` / `.output`), the ESLint `ignores` and the root `tsconfig` `exclude`; otherwise `eslint .` scans the generated bundles and `vue-tsc` fails on missing Nuxt auto-import types.
+- After editing a `types.ts` referenced by `defineProps<ImportedType>()`, HMR may serve a half-stale result: restart the dev server before debugging.
+- `docs:preview` serves an old build; use the dev server or restart preview on its port.
+- Other engineering pitfalls (Vite config bundling, Nuxt fixture symlinks, Playwright flags) are in the [development standard](/standards/development).

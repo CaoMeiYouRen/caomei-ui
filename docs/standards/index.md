@@ -18,6 +18,11 @@
 | AI 资产治理 | [ai-governance.md](./ai-governance.md) | agents / skills 库存、镜像、外部资产准入与治理 |
 | 会话机制 | [session-wisdom-distillation.md](./session-wisdom-distillation.md) | `.session/` 任务态、蒸馏触发条件、条目格式、工作流与脚本契约 |
 
+## 怎么读
+
+- 人类上手先看[开发指南](../guide/development.md)；本目录承载执行与评审细则（AI / CI 同样消费），条目只写「要做什么」。
+- 组件用法与逐组件差异看[组件文档](../components/index.md)与[设计文档](../design/index.md)，不在规范里重复。
+
 ## 使用约定
 
 - 修改任何规范前，先确认其是否与 `AGENTS.md` 冲突；冲突时以 `AGENTS.md` 为准。

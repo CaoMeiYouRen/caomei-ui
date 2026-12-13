@@ -12,6 +12,11 @@
 | [documentation-site.md](./documentation-site.md) | 文档站与组件演示方案（demo 渲染、API 自动生成） |
 | [governance/](./governance/) | 治理决策与经验归档（按需创建） |
 
+## 怎么读
+
+- 想知道「为什么这样设计」看本目录；「要做什么」看[项目规范](../standards/index.md)；「怎么用」看[组件文档](../components/index.md)。
+- 逐组件用法以组件页为准；跨组件规则与逐组件迁移映射在 [design-spec §7](./design-spec.md)。
+
 ## 约定
 
 - 设计文档记录「为什么这样设计」，规范文档（`docs/standards/`）记录「要做什么」。

@@ -45,7 +45,7 @@ PrimeVue v4's `Calendar` (a historical alias of `DatePicker` — the same compon
 | `locale` (a **global config** on the PrimeVue side, not a component prop) | `locale` (a prop here; defaults to the injected locale, explicit value wins) |
 | — | `weekStartsOn` / `weekdayFormat` / `fixedWeeks` / `preventDeselect`, `pagedNavigation`, `initialFocus` and `label` (accessible name) are new here |
 
-**Not implemented**: `selectionMode`'s `multiple` / `range` (multi-select and range; see §7 and the [Backlog](/plan/backlog), Chinese), `showOtherMonths` / `selectOtherMonths`, `numberOfMonths`, `disabledDates` / `disabledDays` / `maxDateCount`, `view` (month/year views), `showButtonBar`, `responsiveOptions` / `breakpoint`, `showOnFocus` and so on.
+**Not implemented**: Calendar does not expose `selectionMode`; `multiple` / `range` belong to DatePicker (see §7 and the [Backlog](/plan/backlog), Chinese), `showOtherMonths` / `selectOtherMonths`, `numberOfMonths`, `disabledDates` / `disabledDays` / `maxDateCount`, `view` (month/year views), `showButtonBar`, `responsiveOptions` / `breakpoint`, `showOnFocus` and so on.
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 

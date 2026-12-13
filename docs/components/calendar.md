@@ -45,7 +45,7 @@ PrimeVue v4 的 `Calendar`（`DatePicker` 的历史别名，两者为同一组�
 | `locale`（PrimeVue 侧为**全局 config**，非组件 prop） | `locale`（本组件为 prop；缺省跟随注入语言，显式值优先） |
 | 无 | `weekStartsOn` / `weekdayFormat` / `fixedWeeks` / `preventDeselect`、`pagedNavigation`、`initialFocus`、`label`（可访问名）为本库新增 |
 
-**未实现**：`selectionMode` 的 `multiple` / `range`（多选与范围选择，见 §7 与 [Backlog](../plan/backlog.md)）、`showOtherMonths` / `selectOtherMonths`、`numberOfMonths`、`disabledDates` / `disabledDays` / `maxDateCount`、`view`（月 / 年视图）、`showButtonBar`、`responsiveOptions` / `breakpoint`、`showOnFocus` 等。
+**未实现**：Calendar 不暴露 `selectionMode`；`multiple` / `range` 属 DatePicker（多选与范围选择，见 §7 与 [Backlog](../plan/backlog.md)）、`showOtherMonths` / `selectOtherMonths`、`numberOfMonths`、`disabledDates` / `disabledDays` / `maxDateCount`、`view`（月 / 年视图）、`showButtonBar`、`responsiveOptions` / `breakpoint`、`showOnFocus` 等。
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 

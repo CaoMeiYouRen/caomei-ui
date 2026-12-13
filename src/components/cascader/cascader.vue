@@ -122,7 +122,7 @@ function clear(): void {
             <button
                 v-if="clearable && hasValue && !disabled"
                 type="button"
-                class="caomei-cascader__clear"
+                class="caomei-cascader__clear caomei-hit-target"
                 :aria-label="messages.cascader.clear"
                 @click.stop="clear"
             >
@@ -160,7 +160,7 @@ function clear(): void {
                             @keydown.enter.prevent="select(option, index)"
                             @keydown.space.prevent="select(option, index)"
                         >
-                            <span>{{ option.label }}</span>
+                            <span class="caomei-cascader__label">{{ option.label }}</span>
                             <CaomeiIcon
                                 v-if="option.children?.length"
                                 :icon="icons.chevronRight"
@@ -245,12 +245,19 @@ function clear(): void {
   Portal 面板样式说明：面板经 `PopoverPortal` 挂到 body，scoped 的 `data-v` 落在 popper 包裹层而非
   面板本体，故改为命名空间化的非 scoped 规则（与 Popover / Select / TreeSelect 同口径）。
   注：`.caomei-cascader__content` 与 `.caomei-popover__content` 同为单类选择器，本组件的差异化
-  声明依赖注入顺序（组件样式晚于 popover 产物）；E2E 的 `padding` / `border-radius` / 列容器
-  `max-width` 断言守住结果，防止退回被 popover 基线覆盖的形态。
+  声明（`padding` / `border-radius` / `min-width` / `max-width`）依赖注入顺序（组件样式晚于
+  popover 产物）；E2E 的 `padding` / `border-radius` / 列容器 `max-width` / 面板与列容器宽度一致
+  断言守住结果，防止退回被 popover 基线覆盖的形态。
 -->
 <style>
 .caomei-cascader__content {
+    /*
+      面板宽度随列内容收缩：popover 基线 min-width（12rem）会把单列撑宽，留下右侧无法命中的空白；
+      max-width 同步放宽到列容器的限宽，避免多列被 popover 的 20rem 上限裁掉末列。
+    */
     z-index: var(--caomei-cascader-z-index, var(--caomei-z-dropdown));
+    min-width: 0;
+    max-width: min(40rem, var(--reka-popover-content-available-width, 80vw));
     padding: var(--caomei-space-1);
     border: 1px solid var(--caomei-color-border);
     border-radius: var(--caomei-radius-md);
@@ -260,12 +267,17 @@ function clear(): void {
 
 .caomei-cascader__columns {
     display: flex;
-    max-width: min(40rem, 80vw);
+    width: max-content;
+
+    /* 扣除面板左右内边距（2 × space-1）与边框（2px），列容器不越过内容盒，避免面板自身横向滚动 */
+    max-width: calc(min(40rem, var(--reka-popover-content-available-width, 80vw)) - 2 * var(--caomei-space-1) - 2px);
     overflow: auto;
 }
 
 .caomei-cascader__column {
-    min-width: 10rem;
+    flex: 0 0 auto;
+    min-width: var(--caomei-cascader-column-min-width, 10rem);
+    max-width: var(--caomei-cascader-column-max-width, 16rem);
     max-height: 16rem;
     margin: 0;
     padding: 0;
@@ -291,6 +303,14 @@ function clear(): void {
 .caomei-cascader__option:hover,
 .caomei-cascader__option--active {
     background: var(--caomei-color-bg);
+}
+
+.caomei-cascader__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .caomei-cascader__option--disabled {

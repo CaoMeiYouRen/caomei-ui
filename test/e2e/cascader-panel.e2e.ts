@@ -12,7 +12,8 @@ import { expect, test as base, type Locator } from '@playwright/test'
  * 断言口径（均可判别「规则未命中」与「规则命中」两种结果）：
  * - 面板 `padding` = `--caomei-space-1`（4px）；基线形态是 12px；
  * - 面板 `border-radius` = `--caomei-radius-md`（8px）；基线形态是 12px；
- * - 列容器 `max-width` = `min(40rem, 80vw)`；基线形态是无限制（面板宽度决定）。
+ * - 列容器 `max-width` = 面板上限扣除内边距与边框（`min(40rem, 80vw) - 2 × space-1 - 2px`）；
+ *   基线形态是无限制（面板宽度决定）。
  */
 
 /**
@@ -76,24 +77,87 @@ test.describe('Cascader 面板样式', () => {
         expect(metrics.borderRadius, '面板圆角应为 --caomei-radius-md（8px）').toBe('8px')
     })
 
-    test('列容器按 min(40rem, 80vw) 限宽，未被面板宽度顶开', async ({ page }) => {
+    test('列容器限宽等于面板内容盒，未被 popover 基线顶开', async ({ page }) => {
         const panel = await openPanel(page)
         const columns = panel.locator(COLUMNS)
         const metrics = await columns.evaluate((element) => {
             const rect = element.getBoundingClientRect()
+            const panelElement = element.closest('.caomei-cascader__content') as HTMLElement
+            const panelStyle = getComputedStyle(panelElement)
             return {
                 width: rect.width,
-                maxWidth: getComputedStyle(element).maxWidth,
-                viewportWidth: window.innerWidth,
+                maxWidth: Number.parseFloat(getComputedStyle(element).maxWidth),
+                panelMaxWidth: Number.parseFloat(panelStyle.maxWidth),
+                panelChrome: Number.parseFloat(panelStyle.paddingLeft) + Number.parseFloat(panelStyle.paddingRight)
+                    + Number.parseFloat(panelStyle.borderLeftWidth) + Number.parseFloat(panelStyle.borderRightWidth),
             }
         })
 
-        const expectedMax = Math.min(640, metrics.viewportWidth * 0.8)
-        expect(metrics.width, '列容器宽度不应超过 min(40rem, 80vw)').toBeLessThanOrEqual(expectedMax + TOLERANCE)
-        const maxWidthPx = Number.parseFloat(metrics.maxWidth)
-        if (Number.isFinite(maxWidthPx)) {
-            expect(Math.abs(maxWidthPx - expectedMax), '列容器 max-width 应解析为 min(40rem, 80vw)').toBeLessThanOrEqual(TOLERANCE)
+        const expectedMax = metrics.panelMaxWidth - metrics.panelChrome
+        expect(metrics.width, '列容器宽度不应超过面板内容盒').toBeLessThanOrEqual(expectedMax + TOLERANCE)
+        expect(Math.abs(metrics.maxWidth - expectedMax), '列容器 max-width 应扣除面板内边距与边框').toBeLessThanOrEqual(TOLERANCE)
+        expect(metrics.panelMaxWidth, '面板上限不得超过 40rem').toBeLessThanOrEqual(640 + TOLERANCE)
+    })
+
+    test('列容器随内容收缩且悬停行铺满列宽，右侧不留死区', async ({ page }) => {
+        const panel = await openPanel(page)
+
+        const measure = () => panel.evaluate((element) => {
+            const columns = element.querySelector('.caomei-cascader__columns') as HTMLElement
+            const lists = [...columns.querySelectorAll('.caomei-cascader__column')] as HTMLElement[]
+            const style = getComputedStyle(element)
+            const option = lists[0].querySelector('.caomei-cascader__option') as HTMLElement
+            return {
+                panelInnerWidth: element.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight),
+                panelScrollWidth: element.scrollWidth,
+                panelClientWidth: element.clientWidth,
+                columnsWidth: columns.getBoundingClientRect().width,
+                columnSum: lists.reduce((sum, list) => sum + list.getBoundingClientRect().width, 0),
+                columnClientWidth: lists[0].clientWidth,
+                optionWidth: option.getBoundingClientRect().width,
+            }
+        })
+
+        const single = await measure()
+        // 面板不再被 popover 基线 min-width 撑宽：列容器宽度等于面板内容宽与各列宽度之和
+        expect(Math.abs(single.columnsWidth - single.panelInnerWidth), '列容器应收缩到内容宽度，不被面板撑开').toBeLessThanOrEqual(TOLERANCE)
+        expect(Math.abs(single.columnsWidth - single.columnSum), '列容器宽度应等于各列宽度之和').toBeLessThanOrEqual(TOLERANCE)
+        expect(Math.abs(single.optionWidth - single.columnClientWidth), '悬停行应铺满列宽').toBeLessThanOrEqual(TOLERANCE)
+
+        // 展开第二列后同样成立：面板不被 popover 的 20rem 上限裁掉末列
+        await panel.locator('.caomei-cascader__option').first().click()
+        await expect(panel.locator('.caomei-cascader__column')).toHaveCount(2)
+        const multi = await measure()
+        // 宽屏有足够空间时列容器等于各列之和、面板不裁末列；窄屏按既有口径在列容器内横向滚动
+        if ((page.viewportSize()?.width ?? 0) >= 700) {
+            expect(Math.abs(multi.columnsWidth - multi.columnSum), '多列时列容器宽度应等于各列宽度之和').toBeLessThanOrEqual(TOLERANCE)
+            expect(multi.panelScrollWidth, '宽屏多列时面板不应出现横向裁剪').toBeLessThanOrEqual(multi.panelClientWidth + TOLERANCE)
         }
+    })
+
+    test('列和达到上限时列容器在面板内滚动，面板自身不横向溢出', async ({ page }) => {
+        const panel = await openPanel(page)
+        await panel.locator('.caomei-cascader__option').first().click()
+        await expect(panel.locator('.caomei-cascader__column')).toHaveCount(2)
+        // 把两列各放宽到 20rem（合计 640），超过面板内容盒上限，触发列容器限宽
+        await panel.evaluate((element) => {
+            element.querySelectorAll<HTMLElement>('.caomei-cascader__column').forEach((list) => {
+                list.style.minWidth = '20rem'
+                list.style.maxWidth = '20rem'
+            })
+        })
+        const metrics = await panel.evaluate((element) => {
+            const columns = element.querySelector('.caomei-cascader__columns') as HTMLElement
+            return {
+                panelScrollWidth: element.scrollWidth,
+                panelClientWidth: element.clientWidth,
+                columnsScrollWidth: columns.scrollWidth,
+                columnsClientWidth: columns.clientWidth,
+            }
+        })
+
+        expect(metrics.panelScrollWidth, '面板不应横向滚动').toBeLessThanOrEqual(metrics.panelClientWidth + TOLERANCE)
+        expect(metrics.columnsScrollWidth, '列容器应在自身内部横向滚动').toBeGreaterThan(metrics.columnsClientWidth)
     })
 
     test('面板内多列可见且首列条目可点选', async ({ page }) => {

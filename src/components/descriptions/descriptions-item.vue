@@ -65,6 +65,7 @@ const itemStyle = computed<StyleValue>(() => ({
 
 .caomei-descriptions__label {
     flex-shrink: 0;
+    max-width: 100%;
     color: var(--caomei-color-text-muted);
     font-size: var(--caomei-descriptions-label-size, var(--caomei-font-size-sm));
     overflow-wrap: anywhere;
@@ -75,6 +76,7 @@ const itemStyle = computed<StyleValue>(() => ({
 }
 
 .caomei-descriptions__value {
+    flex: 1 1 0;
     min-width: 0;
     margin: 0;
     color: var(--caomei-color-text);
@@ -112,6 +114,18 @@ const itemStyle = computed<StyleValue>(() => ({
 @media (width <= 640px) {
     .caomei-descriptions__item {
         grid-column: 1 / -1;
+    }
+}
+
+/*
+  容器比视口更窄时（组件嵌在窄卡片 / 弹层里，视口仍很宽）：横向条目退为纵向，
+  标签在上、内容在下。此时列数按视口不会收敛，但标签与内容不再抢同一行——
+  允许观感变差，不允许文字重叠。
+*/
+@container (width <= 640px) {
+    .caomei-descriptions__item--horizontal {
+        flex-direction: column;
+        gap: var(--caomei-descriptions-item-gap, var(--caomei-space-1));
     }
 }
 </style>

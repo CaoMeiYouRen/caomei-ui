@@ -27,14 +27,16 @@ Descriptions present read-only fields as label / value pairs, typically in the b
 ## Bordered and layout
 
 - `bordered` renders each item as a bordered cell with a muted label area, matching a detail-page table look.
-- `layout="vertical"` puts the label above the value; `horizontal` (default) keeps them on one line.
+- `layout="vertical"` puts the label above the value; `horizontal` (default) keeps them on one line (stacked inside a ≤640px container).
 - `size` accepts `sm` / `md` (default) / `lg`, controlling label / value sizes and item spacing.
 
 ## Responsive behavior and long content
 
-- Responsiveness uses the **viewport** width only: 320 / 768 / 1280 fall into one / two / `columns` columns.
+- The **column count** follows the viewport only: 320 / 768 / 1280 fall into one / two / `columns` columns.
 - Labels and values use `overflow-wrap: anywhere`, so a long unbroken string wraps inside the item and never breaks the container.
 - Items spanning more columns than available are treated as full-row items at ≤1024px.
+- Inside a container **narrower than or equal to 640px** (a narrow card or popover), horizontal items stack vertically (label above value): the column count still follows the viewport, but label and value no longer compete for the same line, so text never overlaps.
+- This uses container queries, so place the component in a **block-level container with a definite width**; shrink-to-fit contexts such as `inline-block` or `width: max-content` collapse its width to nearly zero.
 
 ## Boundary with DataTable
 

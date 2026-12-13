@@ -50,6 +50,41 @@ test('长内容与跨列条目不产生横向溢出', async ({ page }) => {
     expect(Math.abs(widths.item - widths.grid)).toBeLessThanOrEqual(1)
 })
 
+test('宽视口内的窄容器按 640px 阈值切换纵向，标签与内容不重叠', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+    const grid = page.locator(GRID)
+    await grid.scrollIntoViewIfNeeded()
+
+    const measure = () => grid.evaluate((element) => [...element.querySelectorAll('.caomei-descriptions__item')].map((item) => {
+        const label = item.querySelector('.caomei-descriptions__label')
+        const value = item.querySelector('.caomei-descriptions__value')
+        if (!label || !value) {
+            return { direction: 'row', overlaps: false, stacked: true }
+        }
+        const labelBox = label.getBoundingClientRect()
+        const valueBox = value.getBoundingClientRect()
+        const direction = getComputedStyle(item).flexDirection
+        return {
+            direction,
+            overlaps: labelBox.right > valueBox.left + 1 && labelBox.bottom > valueBox.top + 1,
+            stacked: labelBox.bottom <= valueBox.top + 1,
+        }
+    }))
+
+    for (const [width, expected] of [[700, 'row'], [640, 'column'], [320, 'column']] as const) {
+        await grid.evaluate((element, nextWidth) => {
+            element.style.width = `${nextWidth}px`
+        }, width)
+        const items = await measure()
+        expect(items.every((item) => item.direction === expected), `${width}px 容器应为 ${expected} 布局`).toBe(true)
+        expect(items.some((item) => item.overlaps), `${width}px 容器内标签与内容不得重叠`).toBe(false)
+        if (expected === 'column') {
+            expect(items.every((item) => item.stacked), `${width}px 容器内标签应在内容上方`).toBe(true)
+        }
+    }
+})
+
 test('bordered + vertical 形态输出边框与纵向布局', async ({ page }) => {
     await page.goto('/')
     const item = page.locator(`${BORDERED} .caomei-descriptions__item`).first()

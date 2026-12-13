@@ -59,6 +59,14 @@ const rootStyle = computed<StyleValue>(() => ({
     gap: var(--caomei-descriptions-gap, var(--caomei-space-3));
     width: 100%;
     min-width: 0;
+
+    /*
+      为子项提供容器查询上下文：列数仍随视口（见 .caomei-descriptions 的媒体查询），
+      容器 ≤640px 时横向条目退为纵向，避免标签与内容抢同一行。
+      代价：inline-size containment 使组件在 inline-block / max-content 等收缩上下文中
+      失去内容撑宽能力，须放在有确定宽度的块级容器里使用（文档已登记）。
+    */
+    container-type: inline-size;
     margin: 0;
     font-family: var(--caomei-font-sans);
 }

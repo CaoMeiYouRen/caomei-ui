@@ -20,7 +20,7 @@ const open = ref(false)
             label="筛选条件"
         >
             <template #trigger>
-                <span class="collapsible-controlled__title">筛选条件</span>
+                筛选条件
             </template>
             <p class="collapsible-controlled__content">
                 当前状态：{{ open ? '已展开' : '已收起' }}。
@@ -36,14 +36,8 @@ const open = ref(false)
     gap: var(--caomei-space-2);
 }
 
-.collapsible-controlled__title {
-    padding: var(--caomei-space-2) 0;
-    font-weight: 600;
-}
-
 .collapsible-controlled__content {
     margin: 0;
-    padding: var(--caomei-space-2) 0 var(--caomei-space-3);
     color: var(--caomei-color-text-muted);
 }
 </style>

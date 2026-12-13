@@ -5,7 +5,7 @@ import { CaomeiCollapsible } from '@/components/collapsible'
 <template>
     <CaomeiCollapsible label="Release notes">
         <template #trigger>
-            <span class="collapsible-demo__title">Release notes</span>
+            Release notes
         </template>
         <p class="collapsible-demo__content">
             caomei-ui ships in stages. The current stage closes gates and adds two additive features; no new release.
@@ -14,14 +14,8 @@ import { CaomeiCollapsible } from '@/components/collapsible'
 </template>
 
 <style scoped>
-.collapsible-demo__title {
-    padding: var(--caomei-space-2) 0;
-    font-weight: 600;
-}
-
 .collapsible-demo__content {
     margin: 0;
-    padding: var(--caomei-space-2) 0 var(--caomei-space-3);
     color: var(--caomei-color-text-muted);
 }
 </style>

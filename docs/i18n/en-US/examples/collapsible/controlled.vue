@@ -20,7 +20,7 @@ const open = ref(false)
             label="Filters"
         >
             <template #trigger>
-                <span class="collapsible-controlled__title">Filters</span>
+                Filters
             </template>
             <p class="collapsible-controlled__content">
                 Current state: {{ open ? 'expanded' : 'collapsed' }}.
@@ -36,14 +36,8 @@ const open = ref(false)
     gap: var(--caomei-space-2);
 }
 
-.collapsible-controlled__title {
-    padding: var(--caomei-space-2) 0;
-    font-weight: 600;
-}
-
 .collapsible-controlled__content {
     margin: 0;
-    padding: var(--caomei-space-2) 0 var(--caomei-space-3);
     color: var(--caomei-color-text-muted);
 }
 </style>

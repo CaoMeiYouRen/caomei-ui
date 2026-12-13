@@ -468,6 +468,30 @@
         }
     },
     {
+        "name": "Chart",
+        "group": {
+            "zh": "高级组件",
+            "en": "Advanced"
+        },
+        "example": "chart/basic.vue",
+        "description": {
+            "zh": "以 ECharts 内核渲染图表：option 原样透传、容器自适应、主题与语言跟随宿主；需自备 echarts + vue-echarts 内核。",
+            "en": "Render charts on an ECharts kernel: the option passes through, the container resizes with the host, and theme and locale follow the host; bring your own echarts + vue-echarts kernel."
+        }
+    },
+    {
+        "name": "QRCode",
+        "group": {
+            "zh": "高级组件",
+            "en": "Advanced"
+        },
+        "example": "qrcode/basic.vue",
+        "description": {
+            "zh": "把文本或链接编码为二维码，支持容错级别、静区、配色与居中图标。",
+            "en": "Encode text or links as a QR code with error-correction levels, quiet zone, colors and a centered icon."
+        }
+    },
+    {
         "name": "RichTextEditor",
         "group": {
             "zh": "高级组件",

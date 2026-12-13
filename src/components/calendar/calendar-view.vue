@@ -218,7 +218,8 @@ const parts = computed(() => (props.range
 }
 
 .caomei-calendar__day:hover:not([data-disabled], [data-selected]) {
-    background: var(--caomei-color-bg-elevated);
+    /* 悬停是「将要选中」的预览态：须区别于面板底色与选中实底主色 */
+    background: var(--caomei-color-bg-hover);
 }
 
 .caomei-calendar__day:focus-visible {

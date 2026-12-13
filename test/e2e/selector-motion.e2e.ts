@@ -252,6 +252,27 @@ test.describe('expressive 面板与选择状态', () => {
     })
 })
 
+test.describe('Calendar 日期悬停态', () => {
+    test('悬停底色区别于弹层底色，选中态不被覆盖', async ({ page }) => {
+        // 在 DatePicker 弹层内取证：弹层底色即 bg-elevated，回退到旧值（bg-elevated）时本用例会失败
+        await page.locator(DATE_TRIGGER).click()
+        await expect(page.locator(DATE_CONTENT)).toBeVisible()
+        const panelBg = await page.locator(DATE_CONTENT).evaluate((element) => getComputedStyle(element).backgroundColor)
+
+        const day = page.locator(`${DATE_CONTENT} .caomei-calendar__day:not([data-selected], [data-disabled], [data-outside-view], [data-unavailable])`).first()
+        await expect(day).toBeVisible()
+        await day.hover()
+        const hover = await day.evaluate((element) => getComputedStyle(element).backgroundColor)
+        expect(hover, '悬停底色不得与弹层底色相同').not.toBe(panelBg)
+
+        const selected = page.locator(`${DATE_CONTENT} .caomei-calendar__day[data-selected]`).first()
+        if (await selected.count()) {
+            const selectedBg = await selected.evaluate((element) => getComputedStyle(element).backgroundColor)
+            expect(selectedBg, '选中态保持主色实底，不被悬停覆盖').not.toBe(hover)
+        }
+    })
+})
+
 test.describe('minimal 不新增动效', () => {
     test('面板 / 指示器 / 日期 / 手柄 / 按钮均保持既有行为', async ({ page }) => {
         await openSelect(page)

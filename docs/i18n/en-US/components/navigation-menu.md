@@ -13,7 +13,7 @@ Site-level navigation: a set of triggers sharing one content viewport, opened by
 
 ## Content panels
 
-The panel is rendered by Reka into the root viewport and the viewport sizes itself to the active panel; a panel can hold links, copy or any layout.
+The panel is rendered by Reka into the root viewport; the viewport sizes itself to the active panel, and its left edge aligns with the active trigger below the menu, so the pointer moves straight down into the panel without crossing other triggers. When space is tight the viewport clamps to the page edge (physical left in RTL for now); a panel can hold links, copy or any layout.
 
 <demo
     vue="../examples/navigation-menu/panel.vue"

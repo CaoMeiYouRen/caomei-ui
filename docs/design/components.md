@@ -97,7 +97,7 @@
 | Toolbar | 封装 | Toolbar | 稳定 | （**已实现**） |
 | ToggleButton | 封装 | Toggle | 稳定 | 单按钮开关态（**已实现**） |
 | Drawer | 封装 Dialog 派生（四向定位 + 滑入动画） | Dialog（Reka `Drawer` 为 Vaul 形态、不负责面板定位，未采用） | 稳定 | 四向 `position`（默认 `left`）；见 [设计规范 §7](./design-spec.md)（**已实现**） |
-| DatePicker / Calendar | 封装 | DatePicker / Calendar / DateField / RangeCalendar | Alpha | 日期类整体 Alpha（**已实现**；范围选择零用量未实现，见 [设计规范 §7](./design-spec.md)） |
+| DatePicker / Calendar | 封装 | DatePicker / Calendar / DateField / RangeCalendar | Alpha | 日期类整体 Alpha（**已实现**：日期 / 时间 / 范围；范围用 `selectionMode="range"` / `month-range` / `year-range`，见 [设计规范 §7](./design-spec.md)） |
 | ColorPicker | 封装（组合 ColorArea / ColorSlider / ColorField；色板自建单选组） | Color 系列 | Alpha | 组合 color primitive，色板不用 `ColorSwatchPicker`（见 [设计规范 §7](./design-spec.md)）（**已实现**） |
 | Combobox | 封装 Combobox（单值 + 内联筛选） | Combobox | 稳定 | 输入即筛选的单值组合框：空态 / 禁用 / 受控 / 清除；模型只能取自 `options`，自由文本由 AutoComplete 承担（**已实现**） |
 | InputGroup / FloatLabel | 自建 | 无 | — | Reka 2.10.4 无通用表单字段包装（Field / Form），仅 Label 与各类型 `*Field`（**注**：2.11.0 已提供 `FormRoot` / `Field*`，见 §5 末段）；`InputGroup` 负责成员边框 / 圆角拼接，`FloatLabel` 提供 `over` / `in` 两态（**已实现**） |

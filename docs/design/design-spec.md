@@ -6,7 +6,7 @@
 
 ## 1. 目标与原则
 
-- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。描边型焦点环已收敛到 §2.5 的 `--caomei-focus-ring-*` 语义 token（`Message` 关闭按钮的 `currentcolor` 与 `Image` 预览关闭按钮的深底白环属登记例外）；外发光型焦点（`field-shell` 的 `--caomei-field-focus-*`，以及 `DatePicker` / `InputOtp` 自绘的 `color-mix()` 环）不走描边 token，属另一套表达。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
+- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。描边型焦点环已收敛到 §2.5 的 `--caomei-focus-ring-*` 语义 token（`Message` 关闭按钮的 `currentcolor` 与 `Image` 预览关闭按钮的深底白环属登记例外）；外发光型焦点（`field-shell` 的 `--caomei-field-focus-*`，以及 `DatePicker` / `InputOtp` / `TimePicker` / `TimeInput` / `ColorPicker` 输入 / `Editable` 输入 / `AutoComplete` / `Combobox` / `MultiSelect` / `TagsInput` / `Transfer` 自绘的 `--caomei-focus-glow` 环）不走描边 token，属另一套表达；其中**段位级聚焦**改为浅底 + 段位内 1px 主色描边（对浅底 ≥3:1，不再用外扩实底描边），`Editable` 默认边界为控件边界色、聚焦转主色，外发光仅作装饰。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
 - **100% 可覆盖**：所有视觉由 token 决定，消费者可整体覆盖。
 - **多套预设**：`minimal`（极简，缺省）、`caomei`（源 caomei-auth）、`momei`（源 momei）与设计向的 `sakura` / `forest` / `ink`，均含亮 / 暗两态。
 - **不引入 Tailwind / UnoCSS**。
@@ -41,7 +41,7 @@
 | `--caomei-color-border` | 边框 / 分隔线 | `#e5e7eb` | `#2a2a2e` |
 | `--caomei-color-<tone>-text` | tone 的**文字安全前景**（soft / outline / 文本型消费点） | `#1d4ed8` / `#166534` / `#92400e` / `#b91c1c` / `#4b5563`（primary / success / warning / danger / neutral） | 取对应 tone 亮阶（`var(--caomei-color-<tone>)`）；neutral 取 `text-muted` |
 | `--caomei-color-control-border` | **交互控件边界**（输入 / 复选 / 单选 / 开关轨道 / 滑块轨道 / 分段 / 触发器 / 上传区） | `#8a8b8d` | `#67676a` |
-| `--caomei-color-bg-hover` | **悬停底**（列表 / 菜单项、DatePicker 月 / 年面板的导航与网格项；8% 文本色混 `bg-elevated`，由主题块重算） | `color-mix(in srgb, #1a1a1a 8%, #f7f7f8)` | `color-mix(in srgb, #f5f5f5 8%, #17171a)` |
+| `--caomei-color-bg-hover` | **悬停底**（列表 / 菜单项、DatePicker 月 / 年面板的导航与网格项、日历日期格、时间段位聚焦浅底；8% 文本色混 `bg-elevated`，由主题块重算） | `color-mix(in srgb, #1a1a1a 8%, #f7f7f8)` | `color-mix(in srgb, #f5f5f5 8%, #17171a)` |
 | `--caomei-color-bg-selected` | **列表 / 菜单项选中底**（10% 主色混 `bg-elevated`，由主题块重算） | `color-mix(in srgb, #2563eb 10%, #f7f7f8)` | `color-mix(in srgb, #60a5fa 10%, #17171a)` |
 
 > `--caomei-color-<tone>` 随主题自适应；`--caomei-color-<tone>-solid` 跨主题稳定，保证实底与 `--caomei-color-on-solid` 的对比度；**替换品牌色时需同时覆盖对应的 `-solid`**。若自定义强调色会被当作底色承载文字 / 图标（`primary` 作底的按钮、选中态等），还需同时覆盖 `--caomei-color-primary-foreground`——它随主题变化（暗色为深色 `#0b0b0d`），只改 `primary` 不改它会与自定义色失配；Nuxt 模块可用 `primary-foreground` 别名覆盖——注意别名写入的是**单条 `:root` 声明**（同一值跨明暗），需要按明暗分别取值时仍以 CSS 覆盖为准。
@@ -154,6 +154,7 @@
 | `--caomei-focus-ring-style` | `solid` | 描边样式 |
 | `--caomei-focus-ring-color` | `var(--caomei-color-primary)` | 描边颜色；同层改主色即跟随（子树局部改主色需同层重设） |
 | `--caomei-focus-ring-offset` | —（不在根上预设） | 只覆盖、不预设的统一入口；组件以 `var(--caomei-focus-ring-offset, <本组件默认>)` 消费。根上一旦存在同名变量，fallback 恒不可达，内嵌组件的负偏移会被压平并造成描边被父级裁切 |
+| `--caomei-focus-glow` | `0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent)` | 自绘外发光型组件的装饰环；**不单独承担聚焦可见性**，须与 ≥3:1 的边框跃迁或段位内 1px 主色描边并用。与 `--caomei-focus-ring-color` 同口径：同层改主色即跟随，**子树局部改主色需同层一并重设** |
 
 覆盖方式：
 
@@ -230,7 +231,7 @@
     - **非文本对比度（WCAG 1.4.11）**：新增 `--caomei-color-control-border`，字段族 / Checkbox / Radio / Switch / Slider 轨道 / SelectButton / 触发器 / 上传区 / 分页与步骤指示器的边界改用它；**6 预设 × 明暗**对 `bg` 与 `bg-elevated` 均 ≥ 3:1。`--caomei-color-border` 仅保留装饰性分隔线用途。边界加深属 1.0 的**可见外观变化**（字段 / 开关 / 分页等边界比此前明显），下游可用对应覆盖钩子回退；该变化在 1.0 发布说明中披露。
     - **仍维持的例外**：`caomei` 预设 `primary-solid` 配 `on-solid` 白字 4.17:1（品牌源保真，见上）；momei `primary-solid` 的跨主题派生例外（9.58 / 6.18）。
     - `.caomei-calendar__weekday` 亮色 **4.83:1**（on `bg`）/ 4.52:1（on `bg-elevated`）库内达标，历史值 4.48:1 系站点 `--vp-c-bg-soft` 口径（见 [M2 一致性收口记录](./governance/2026-09-26-m2-style-token-consistency.md) §3 #6）。
-- 焦点态必须可见，不得仅用颜色细微变化表示状态：交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达焦点描边；输入类控件走 `field-shell` 的外发光焦点（`--caomei-field-focus-*`）。
+- 焦点态必须可见，不得仅用颜色细微变化表示状态：描边型交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达；输入类控件走 `field-shell` 的外发光（`--caomei-field-focus-*`）或自绘外发光（`--caomei-focus-glow`），并须同时提供 ≥3:1 的边框 / 边界跃迁；**段位级聚焦**（TimePicker / TimeInput）以浅底 + 1px 主色内描边表示，不得只靠 <3:1 的底色变化。
 - **在册盘点须覆盖全集而非被点名项**：数值 / 对比度类盘点若只覆盖被点名的条目，修复共享公式时会遗漏同根因缺口。修复共享公式前须对全 tone / 全预设复算；超出授权范围的残余缺口转载体行登记，不静默扩面（实例见 [M2 对比度与配色口径收口记录](./governance/2026-09-28-m2-contrast-and-pairing.md)）。
 
 ## 4. 主题与暗色
@@ -418,7 +419,7 @@
 >
 > Password 迁移映射（已实现）：`feedback` → `feedback`（**默认值分歧且为有意**：PrimeVue 默认 `true`，此处默认 `false`。momei 32 处 `<Password>` 仅 8 处显式传 `feedback`，其余 24 处大多为外部服务凭据（密钥 / Token）字段、强度条无实际意义；其中安装向导的 `admin_password` 为用户自设密码，迁移后建议显式传 `:feedback="true"`；默认关闭可避免这些字段凭空多出区块。迁移后这 24 处将失去原先由 PrimeVue 默认开启的强度浮层，属有意行为变更而非回归）。显式开启后显示内联强度计量条与文案，聚焦或有值时可见，空值未聚焦仅保留读屏器 live region；`prompt-label` / `weak-label` / `medium-label` / `strong-label` → `promptLabel` / `weakLabel` / `mediumLabel` / `strongLabel`（默认取内建 locale `password.prompt` / `weak` / `medium` / `strong`）；`toggle-mask` → 内建切换按钮（无需 prop）；`medium-regex` / `strong-regex` 未实现（下游无用量，强度规则固定）；`show-clear` → `clearable`；`size`（`small` / `large`）→ `size`（`sm` / `lg`）；`invalid` 同名。**未实现（补）**：`mask-icon` / `unmask-icon`、`variant`（`outlined` / `filled`）、`append-to`。
 
-> Calendar / DatePicker 迁移映射（已实现，基础日期选择）：`min-value` / `max-value` → `minValue` / `maxValue`；`date-format` → `dateFormat`（PrimeVue 风格 token，缺省按 `locale` 输出本地化短日期）；`show-icon` → `showIcon`（`icon-display="input"` 即本组件默认形态）；`fluid`（撑满容器宽度）迁移时删除，需要真正全宽时把 `--caomei-date-picker-max-width` 覆盖为 `none`（本组件默认带 `20rem` 上限）。对外 `v-model` 沿用 PrimeVue 的原生 `Date` 语义；Reka primitive 使用 `@internationalized/date` 的 `DateValue`，转换收敛在 `_shared/date`（新增该运行时依赖）。时间选择已实现：`show-time` → `showTime`、`hour-format` → `hourFormat`、`show-seconds` → `showSeconds`（面板底部自建时间输入，含时间时选中日期不自动收起；因 Reka `TimeField` 的日序判定仅识别英文、非英文 12 小时制会误判，未直接封装该 primitive）；**范围选择未实现**（`selection-mode`，momei 零用量，经用户决策 2026-09-15 移入 [Backlog](../plan/backlog.md)）。**已知行为差异**：PrimeVue `DatePicker` 是可键入的 input，本组件为「触发按钮 + 面板」，不支持手工键入日期（迁移时需确认下游无键入依赖）；默认宽度按日期内容封顶（日期 12rem / 含时间 15rem / 区间 18rem），需要与其它表单对齐时覆盖 `--caomei-date-picker-max-width` 为 `100%`；`locale` 仅控制日期 / 日历语言，与内建文案语言相互独立（本库 i18n 机制未暴露 locale tag），需一致时显式传入；**PrimeVue 侧的 `locale` 为全局 config 而非组件 prop**，`weekStartsOn` / `weekdayFormat` / `fixedWeeks` / `preventDeselect` 与 `pagedNavigation` / `initialFocus` 均为本库新增。
+> DatePicker 迁移映射（已实现：日期 / 时间 / 范围；Calendar 不暴露 `selectionMode`）：`min-value` / `max-value` → `minValue` / `maxValue`；`date-format` → `dateFormat`（PrimeVue 风格 token，缺省按 `locale` 输出本地化短日期）；`show-icon` → `showIcon`（`icon-display="input"` 即本组件默认形态）；`fluid`（撑满容器宽度）迁移时删除，需要真正全宽时把 `--caomei-date-picker-max-width` 覆盖为 `none`。对外 `v-model` 沿用 PrimeVue 的原生 `Date` 语义；Reka primitive 使用 `@internationalized/date` 的 `DateValue`，转换收敛在 `_shared/date`（新增该运行时依赖）。时间选择已实现：`show-time` → `showTime`、`hour-format` → `hourFormat`、`show-seconds` → `showSeconds`（面板底部自建时间输入，含时间时选中日期不自动收起；因 Reka `TimeField` 的日序判定仅识别英文、非英文 12 小时制会误判，未直接封装该 primitive）；**范围选择已实现**：`selection-mode="range"` → `selectionMode="range"`（`v-model` 为 `[Date, Date]`，未选择为 `null`；半开区间不写回；`multiple` 未实现；`range` 与 `showTime` / `showSeconds` / `hourFormat` 不可同用），月 / 年区间对应 `month-range` / `year-range`（两端按粒度归一化）。**已知行为差异**：PrimeVue `DatePicker` 是可键入的 input，本组件为「触发按钮 + 面板」，不支持手工键入日期（迁移时需确认下游无键入依赖）；默认宽度按日期内容封顶（日期 12rem / 含时间 15rem / 区间 18rem），需要与其它表单对齐时覆盖 `--caomei-date-picker-max-width` 为 `100%`；`locale` 仅控制日期 / 日历语言，与内建文案语言相互独立（本库 i18n 机制未暴露 locale tag），需一致时显式传入；**PrimeVue 侧的 `locale` 为全局 config 而非组件 prop**，`weekStartsOn` / `weekdayFormat` / `fixedWeeks` / `preventDeselect` 与 `pagedNavigation` / `initialFocus` 均为本库新增。
 
 > Drawer 迁移映射（已实现）：`visible` → `v-model:open`；`header` → `title`（或 `#header` 插槽，插槽替换标题区域、关闭按钮保留）；`position` → `position`（四向；**默认值对齐 PrimeVue 的 `left`**）；`dismissable` → `closeOnOverlay`；`showCloseIcon` → `closable`；`closeOnEscape` → `closeOnEsc`；`modal` → `modal`。**已知差异**：PrimeVue `blockScroll` 默认 `false`（`modal` 仅加遮罩、不锁滚动），本库 `modal="true"` 同时锁定页面滚动（更严格）；`position="full"` 未实现（momei 零用量，全屏场景可用 `modal="false"` + `style` 铺满）；层级默认按打开顺序自动分层（单层基线为遮罩 1000 / 面板 1001；实例级 `zIndex` 可显式固定）、关闭按钮形态固定；`size` 为本库新增档位（PrimeVue 无此 prop，宽度经 `style` 传入，内联样式优先于档位）。**未暴露项（下游零用量）**：生命周期事件 `show` / `before-hide` / `hide` / `after-show` / `after-hide`，插槽 `#closebutton` / `#closeicon` / `#container`，prop `baseZIndex` / `autoZIndex` / `closeButtonProps` / `closeIcon`。实现取向：封装 **Reka UI 稳定的 Dialog primitive** + 四向定位 CSS，而非 Reka `Drawer`（Alpha，Vaul 形态）——后者不负责面板定位（仅输出 `data-swipe-direction` 与滑动 CSS 变量），定位仍需消费方自绘，却额外引入滑动 / 吸附 / 嵌套抽屉状态与 Alpha API 漂移风险；下游仅需侧边面板、无滑动手势用量。
 

@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | `HEAD` / `origin/master` | `4e483cb5` | `git rev-parse` |
 | `latest` | `1.7.0`（2026-12-12 05:45 UTC 发布） | `npm view caomei-ui dist-tags` |
-| `v1.7.0..HEAD` | **61 个提交**（14 feat / 2 fix / 2 perf / 10 test / 33 docs） | `git log --oneline v1.7.0..HEAD` |
+| `v1.7.0..4e483cb5` | **61 个提交**（14 feat / 2 fix / 2 perf / 10 test / 33 docs） | `git log --oneline v1.7.0..4e483cb5` |
 | 进行中阶段 | 无（Phase 65 已于 2026-12-13 归档，7 / 7） | `todo.md` / `roadmap.md` |
 | CI（`4e483cb5`） | Test（7 job）/ CodeQL / Security Alerts / Deploy Pages / TODO 全 success | `gh run list` |
 | 工作区 | 干净；本地与 `origin/master` 同步 | `git status` |

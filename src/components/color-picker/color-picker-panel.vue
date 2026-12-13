@@ -329,8 +329,9 @@ function onUpdate(value: unknown): void {
 }
 
 .caomei-color-picker__input:focus-visible {
-    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
-    outline-offset: var(--caomei-focus-ring-offset, 1px);
+    border-color: var(--caomei-color-primary);
+    outline: none;
+    box-shadow: var(--caomei-focus-glow);
 }
 
 .caomei-color-picker__swatches {

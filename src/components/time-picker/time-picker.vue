@@ -488,6 +488,9 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 
 .caomei-time-picker__field:focus-within {
     border-color: var(--caomei-color-primary);
+
+    /* 字段级聚焦用外发光（与 field-shell / InputOtp 同表达）；段位内另有 1px 主色内描边定位当前段，见 __segment:focus */
+    box-shadow: var(--caomei-focus-glow);
 }
 
 .caomei-time-picker--disabled .caomei-time-picker__field {
@@ -551,9 +554,12 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
     height: 100%;
 }
 
-.caomei-time-picker__segment:focus-visible {
-    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
-    outline-offset: var(--caomei-focus-ring-offset, 1px);
+.caomei-time-picker__segment:focus {
+    /* 段位浅底与字段底对比不足，另加 1px 主色内描边承担「哪一段在编辑」（≥3:1） */
+    border-radius: var(--caomei-radius-sm);
+    background: var(--caomei-color-bg-hover);
+    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    outline: none;
 }
 
 .caomei-time-picker__segment[data-empty] {
@@ -580,6 +586,13 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
     color: inherit;
     font: inherit;
     text-align: center;
+}
+
+.caomei-time-picker__period:focus {
+    border-radius: var(--caomei-radius-sm);
+    background: var(--caomei-color-bg-hover);
+    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    outline: none;
 }
 
 .caomei-time-picker__period--display {

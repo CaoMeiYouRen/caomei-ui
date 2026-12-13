@@ -252,6 +252,7 @@ function onDayPeriodChange(event: Event): void {
 
 .caomei-time-input:focus-within {
     border-color: var(--caomei-color-primary);
+    box-shadow: var(--caomei-focus-glow);
 }
 
 .caomei-time-input--disabled {
@@ -282,11 +283,12 @@ function onDayPeriodChange(event: Event): void {
     text-align: center;
 }
 
-.caomei-time-input__field:focus-visible,
-.caomei-time-input__period:focus-visible {
+.caomei-time-input__field:focus,
+.caomei-time-input__period:focus {
     border-radius: var(--caomei-radius-sm);
-    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
-    outline-offset: var(--caomei-focus-ring-offset, -1px);
+    background: var(--caomei-color-bg-hover);
+    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    outline: none;
 }
 
 .caomei-time-input__field:disabled,

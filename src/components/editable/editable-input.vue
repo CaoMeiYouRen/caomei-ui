@@ -22,7 +22,7 @@ defineProps<EditableInputProps>()
     max-width: 100%;
     min-height: var(--caomei-control-height-sm);
     padding: 0 var(--caomei-space-2);
-    border: 1px solid var(--caomei-color-primary);
+    border: 1px solid var(--caomei-color-control-border);
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg);
     color: inherit;
@@ -30,7 +30,9 @@ defineProps<EditableInputProps>()
 }
 
 .caomei-editable__input:focus-visible {
-    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
-    outline-offset: var(--caomei-focus-ring-offset, 1px);
+    /* 默认边界用控件边界色，聚焦转主色：1px 边界跃迁承担 ≥3:1 的可见性，外发光仅作装饰 */
+    border-color: var(--caomei-color-primary);
+    outline: none;
+    box-shadow: var(--caomei-focus-glow);
 }
 </style>

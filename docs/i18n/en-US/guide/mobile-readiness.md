@@ -2,14 +2,11 @@
 
 > For consumers and maintainers: every public component page with its 320 / 390 / 768 shape, fallback strategy and known limits. The **single source of truth** for behaviour is [Responsive design §3](/design/responsive) (Chinese); this page only maps it per page and records gaps.
 
-## How this table is built
+## How to use
 
-- Rows = **registered matrix pages** (currently **105 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`. The 11 pages added on 2026-12-03 (`picker` / `qrcode` / `splitter` / `statistic` / `sticky` / `tag-group` / `tour` / `tree` / `tree-select` / `tree-virtualizer` / `watermark`) complete the matrix.
-- Data comes from **the §3 behaviour patterns plus a source-code check**; items not measured separately say so in the Known limits column instead of claiming a measurement.
-- Viewports: 320 (an interior point of the sm step) / 390 (mobile matrix) / 768 (tablet matrix); desktop (≥1024) is noted only where the row differs.
-- Counts: **66 rows** carry a §3 pattern (Source gives the number) and **39 rows** have no dedicated rule (container-driven, fixed or inline-block; see each row's degradation); the former 7 "source rule, not in §3" rows were back-filled into §3 #22 ~ #26 on 2026-11-23. The Toast height cap (`100vh` / `100dvh`) and the Image preview layer (`90vw` / `90vh`) do not form a separate behaviour pattern (other viewport-relative sizing is registered as #1 / #2 / #20) and follow the `dvh` wording and safe-area tokens in [Mobile and responsive](/en-US/guide/mobile).
-- Count reconciliation: the registration estimate counted pages with page-level mobile prose (30 + 41 = 71); this table maps §3 patterns plus source rules and registers 105 rows (Phase 50 added SwipeAction / PullRefresh / InfiniteScroll / DragSort). The two sets differ; see the note at the end.
-- Beyond the three matrix widths there is a **360 / 375 / 414 representative-resolution + desktop 1024** supplementary section (see “Supplementary readings” below) covering the 9 mobile members and 5 desktop-first pages; method and deviation log live in the [M2-1 record](/design/governance/2026-12-09-phase60-m2-1-mobile-multi-width).
+- Read [responsive design §3](/design/responsive) for the behaviour contract, then use this page to look up a component's 320 / 390 / 768 shape and known limits.
+- Rows = registered matrix pages (currently **105 rows**), excluding the overview `index`, `composables`, `icons`, `locale` and `showcase`.
+- Counts: **66 rows** carry a §3 pattern and **39 rows** have no dedicated rule (container-driven, fixed or inline-block); this page registers 105 rows in total, reconciled one-to-one with component pages.
 
 ## Matrix
 
@@ -29,7 +26,7 @@
 | `calendar` | Inline, content-sized (about 198×213), does not scale with the viewport | same | same | No panel scroll fallback; overlay and scrolling belong to DatePicker | Overflows under a 198px container | §3 #6 |
 | `card` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
 | `carousel` | Track follows the container width; with the default single slide each slide is 100% wide; navigators float above the content | same | same | No dedicated narrow-screen rule: carousel width follows the container, overflow is clipped by the track | not measured separately | No dedicated rule |
-| `cascader` | Column container max-width = min(40rem, 80vw) with horizontal scroll | same | same | Converges to the available width (80vw applies to the column container) | — | §3 #24 |
+| `cascader` | Column container capped at min(40rem, available width) minus the panel's padding and border, with horizontal scroll | same | same | Converges to the available width (the cap is applied to the column container after the panel chrome) | — | §3 #24 |
 | `cell` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `cell-group` | Row height ≥44; single-line truncation; tabs share width | same | same | Touch density 52 | — | §3 #19 |
 | `chart` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Layout measured at three widths; feel / real device not measured | No dedicated rule |
@@ -123,6 +120,9 @@
 
 ## Supplementary readings (360 / 375 / 414 / desktop)
 
+<details>
+<summary>Expand the readings and the re-run command</summary>
+
 > Supplements the three-width matrix (320 / 390 / 768) with the 360 / 375 / 414 representative resolutions and desktop 1024. Measured: page-level horizontal overflow, element clipping and hit-target box readings; it does not replace the main matrix rows. Re-run: `pnpm exec vitepress dev docs --port 5206` then `node scripts/audit/mobile-matrix.mjs http://localhost:5206 --widths=360,375,414,1024 --components=<comma separated pages>`.
 
 | Component | 360 | 375 | 414 | 1024 | Readings |
@@ -141,6 +141,8 @@
 | `language-switcher` | ok | ok | ok | ok | `scrollWidth === clientWidth`, no clipping |
 | `toolbar` | ok | ok | ok | ok | Wraps or scrolls within groups; members never clip |
 | `data-table` | ok | ok | ok | ok | Body scrolls horizontally at 360 / 375 / 414 (326/270, 326/285, 326/324) and stops at 1024; row-group / row-expander button box `scrollWidth/clientWidth` 19/14 |
+
+</details>
 
 ## Known gaps and usage advice
 

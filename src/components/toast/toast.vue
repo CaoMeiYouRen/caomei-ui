@@ -153,7 +153,7 @@ function onAnimationEnd(id: string, event: AnimationEvent): void {
             </ToastAction>
             <ToastClose
                 v-if="item.closable !== false"
-                class="caomei-toast__close"
+                class="caomei-hit-target caomei-toast__close"
                 :aria-label="closeLabel"
             >
                 <CaomeiIcon :icon="icons.dismiss" />

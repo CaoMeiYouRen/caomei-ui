@@ -118,7 +118,7 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
                         ignore-non-keyboard-focus
                     >
                         <DialogClose
-                            class="caomei-drawer__close"
+                            class="caomei-drawer__close caomei-hit-target"
                             :aria-label="closeLabel"
                         >
                             <CaomeiIcon :icon="icons.dismiss" />

@@ -16,7 +16,7 @@ const forwardedAttrs = useLabelAttrs(() => props.label)
 <template>
     <PopoverClose
         v-bind="forwardedAttrs"
-        class="caomei-popover__close"
+        class="caomei-hit-target caomei-popover__close"
     >
         <slot />
     </PopoverClose>

@@ -169,6 +169,7 @@ function textContentOf(item: TreeNode): string {
             <template #default="{item}">
                 <TreeItem
                     v-bind="item.bind"
+                    as="div"
                     class="caomei-tree-virtualizer__item"
                     :disabled="Boolean(item.value.disabled)"
                     :style="{'--caomei-tree-level': String(item.level)}"
@@ -227,6 +228,7 @@ function textContentOf(item: TreeNode): string {
     outline-offset: var(--caomei-focus-ring-offset, -2px);
 }
 
+/* 虚拟层固定渲染 div，条目也用 div：避免 li 在无列表容器时显示默认圆点 */
 .caomei-tree-virtualizer__row {
     display: flex;
     align-items: center;
@@ -237,6 +239,19 @@ function textContentOf(item: TreeNode): string {
     padding-right: var(--caomei-space-2);
     border-radius: var(--caomei-radius-sm);
     cursor: pointer;
+}
+
+/*
+  行悬停保留 6% 混色（口径见 design-spec §2.2「混色例外」）：基底是页面 / 面板本身，
+  归并到 bg-hover 会改变渲染值。
+*/
+.caomei-tree-virtualizer__item:where(:not([aria-disabled='true'], [aria-selected='true'])) > .caomei-tree-virtualizer__row:hover {
+    background: var(--caomei-tree-virtualizer-hover-bg, color-mix(in srgb, var(--caomei-color-text) 6%, transparent));
+}
+
+.caomei-tree-virtualizer__item[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: var(--caomei-disabled-opacity);
 }
 
 .caomei-tree-virtualizer__item[aria-selected='true'] > .caomei-tree-virtualizer__row {

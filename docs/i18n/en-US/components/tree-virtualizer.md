@@ -45,5 +45,6 @@ The example below holds 4200 nodes (200 groups × 20 children) while the DOM onl
 | `--caomei-tree-virtualizer-item-height` | `28px` | Row height, must match `itemHeight` |
 | `--caomei-tree-virtualizer-indent` | `--caomei-space-4` | Indent per level |
 | `--caomei-tree-virtualizer-selected-bg` | `color-mix(in srgb, --caomei-color-primary 12%, transparent)` | Selected row background |
+| `--caomei-tree-virtualizer-hover-bg` | `color-mix(in srgb, --caomei-color-text 6%, transparent)` | Hover row background |
 
 <ComponentApi name="tree-virtualizer" />

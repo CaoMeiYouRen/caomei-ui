@@ -45,5 +45,6 @@
 | `--caomei-tree-virtualizer-item-height` | `28px` | 行高，须与 `itemHeight` 一致 |
 | `--caomei-tree-virtualizer-indent` | `--caomei-space-4` | 每层缩进 |
 | `--caomei-tree-virtualizer-selected-bg` | `color-mix(in srgb, --caomei-color-primary 12%, transparent)` | 选中行底色 |
+| `--caomei-tree-virtualizer-hover-bg` | `color-mix(in srgb, --caomei-color-text 6%, transparent)` | 悬停行底色 |
 
 <ComponentApi name="tree-virtualizer" />

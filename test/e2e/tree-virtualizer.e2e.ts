@@ -71,6 +71,21 @@ test('方向键在当前渲染窗口内移动焦点', async ({ page }) => {
     expect(focusedIndex, '焦点移到下一行的 data-index').toBe('1')
 })
 
+test('条目为 div 且无列表圆点，悬停行有底色反馈', async ({ page }) => {
+    const item = page.locator(`${ITEM}:not([aria-selected='true'], [aria-disabled='true'])`).first()
+    const tag = await item.evaluate((element) => element.tagName)
+    expect(tag, '虚拟层条目应为 div，避免 li 默认圆点').toBe('DIV')
+    const display = await item.evaluate((element) => getComputedStyle(element).display)
+    expect(display, '条目不应呈现列表项标记').not.toBe('list-item')
+
+    const row = item.locator('.caomei-tree-virtualizer__row')
+    const before = await row.evaluate((element) => getComputedStyle(element).backgroundColor)
+    await row.hover()
+    await expect.poll(async () => row.evaluate((element) => getComputedStyle(element).backgroundColor), {
+        message: '悬停行应有底色反馈',
+    }).not.toBe(before)
+})
+
 test('容器带可访问名与 tree 角色', async ({ page }) => {
     const scroller = page.locator(SCROLLER)
     await expect(scroller).toHaveAttribute('role', 'tree')

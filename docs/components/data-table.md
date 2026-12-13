@@ -424,6 +424,6 @@
 2. PrimeVue 的 `expandedRows` 支持行对象数组与 `{ [key]: true }` 记录两种形态，本库只支持行 key 数组（`rowKey` 口径）；PrimeVue 的展开按钮 `aria-label` 在展开态取 `aria.expandRow`、收起态取 `aria.collapseRow`，与按钮实际动作相反，本库按动作取名；展开行横跨全部数据列、不参与冻结列吸边；未提供 `#expansion` 槽时无可见展开区。
 3. 分组标题行横跨全部数据列、不参与冻结列吸边；PrimeVue 在 subheader 模式下不渲染分组列的数据单元格（数据行整体左移一列、与表头错位），本库保留空白占位以维持列对齐；PrimeVue 的分组切换按钮无 `aria-expanded` 与内建可访问名（仅 chevron），本库补 `aria-expanded` + `aria-label`；`#groupfooter` 与 `rowGroupMode="rowspan"`（行合并）不实现。
 
-> 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
+> 迁移流程与通用差异见[从 PrimeVue 迁移](../guide/primevue-migration.md)；本组件的逐条映射见[设计规范 §7](../design/design-spec.md) 与本节。
 
 <ComponentApi name="data-table" />

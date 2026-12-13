@@ -64,7 +64,7 @@
 
 **已知差异（有意）**：PrimeVue 的 `ConfirmPopup` 由全局容器 + 命令式 `require()` 驱动；本组件改为声明式包裹，每个触发按钮各自持有一个面板，受控开合与加载态由使用方掌握。`accept` / `reject` 回调改为 `confirm` / `cancel` 事件。
 
-> 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
+> 迁移流程与通用差异见[从 PrimeVue 迁移](../guide/primevue-migration.md)；本组件的逐条映射见[设计规范 §7](../design/design-spec.md) 与本节。
 
 ## 移动端适配
 

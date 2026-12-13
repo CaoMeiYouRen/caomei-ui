@@ -106,7 +106,7 @@
 | `:rows-per-page-options` | `rowsPerPageOptions`（切换时监听 `update:itemsPerPage`） |
 | `template`（含 `CurrentPageReport`） | `#report` 插槽（作用域 `page` / `pages` / `total`，见「报表插槽」示例）；更复杂的 `template` 内容仍由父级自渲染 |
 
-> 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
+> 迁移流程与通用差异见[从 PrimeVue 迁移](../guide/primevue-migration.md)；本组件的逐条映射见[设计规范 §7](../design/design-spec.md) 与本节。
 
 ## 移动端适配
 

@@ -91,7 +91,7 @@
 
 **未实现**：`#chip` / `#chipicon` 插槽、`removeTokenIcon` / `chipIcon`、`variant`（`outlined` / `filled`）、`pt` / `dt` / `unstyled`、对象型标签值（Reka 的 `convertValue` / `displayValue` 未暴露）。
 
-> 迁移流程、通用陷阱与逐组件对照入口见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
+> 迁移流程与通用差异见[从 PrimeVue 迁移](../guide/primevue-migration.md)；本组件的逐条映射见[设计规范 §7](../design/design-spec.md) 与本节。
 
 ## 移动端适配
 

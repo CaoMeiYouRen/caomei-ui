@@ -487,9 +487,9 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 .caomei-time-picker__field:focus-within {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
 
-    /* 字段级聚焦用外发光（与 field-shell / InputOtp 同表达）；段位内另有 1px 主色内描边定位当前段，见 __segment:focus */
+    /* 字段级聚焦用中性外发光；当前编辑段以下划线定位，见 __segment:focus */
     box-shadow: var(--caomei-focus-glow);
 }
 
@@ -500,8 +500,8 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 
 /*
   段位布局：输入与滚轮显示共用同一组宽度 / 对齐，避免同一字段在三种模式下数字位置漂移。
-  段位占据整行并居中：有无右缘滚轮入口（chevron）时文本都不再贴左，
-  也让「输入（无入口）」与「滚轮 / 输入 + 滚轮」三种模式视觉一致。
+  段位占据整行并居中：input 按内容收敛；wheel / both 为右缘入口预留空间，
+  末段不会再贴到 chevron 下方。
 */
 .caomei-time-picker__segments {
     display: flex;
@@ -513,8 +513,8 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 /*
-  输入 + 滚轮模式的入口改为绝对定位在右缘：它不再占用段位的 flex 空间，
-  三种模式的段位起点因此一致；段位在整行居中，无箭头时也不再贴左。
+  输入 + 滚轮模式的入口绝对定位在右缘、不占段位 flex 空间；
+  wheel / both 通过段组右侧内边距为入口预留，input 不预留。
 */
 .caomei-time-picker__trigger--peek {
     position: absolute;
@@ -527,10 +527,11 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 /*
   「输入 + 滚轮」为入口预留右侧空间：入口绝对定位在字段右缘、不占段位空间，
   段位若仍按整条内容宽居中，末段（秒）的可点击盒会伸到入口下方（默认档实测重叠 7px，
-  `component-geometry.e2e.ts` 现以「末段右缘 ≤ 入口左缘」守住）。预留入口宽 + gap 后
-  末段不再与入口重叠；仅 both 模式生效，input / wheel 的段位位置不变。
+  `component-geometry.e2e.ts` 现以「末段右缘 ≤ 入口左缘」守住）。wheel / both 预留
+  入口宽 + space-1；input 无入口、不预留。
 */
-.caomei-time-picker__field--both .caomei-time-picker__segments {
+.caomei-time-picker__field--both .caomei-time-picker__segments,
+.caomei-time-picker__field--wheel .caomei-time-picker__segments {
     padding-inline-end: calc(var(--caomei-time-picker-trigger-size, 1.5rem) + var(--caomei-space-1));
 }
 
@@ -555,10 +556,10 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 .caomei-time-picker__segment:focus {
-    /* 段位浅底与字段底对比不足，另加 1px 主色内描边承担「哪一段在编辑」（≥3:1） */
+    /* 段位浅底不足以单独表达焦点：加 2px 中性下划线（对底色 ≥3:1），不明显抢视觉 */
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg-hover);
-    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    box-shadow: inset 0 -2px 0 var(--caomei-color-text-muted);
     outline: none;
 }
 
@@ -591,7 +592,7 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 .caomei-time-picker__period:focus {
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg-hover);
-    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    box-shadow: inset 0 -2px 0 var(--caomei-color-text-muted);
     outline: none;
 }
 
@@ -642,7 +643,7 @@ function onSegmentKeydown(event: KeyboardEvent, part: 'hour' | 'minute' | 'secon
 }
 
 .caomei-time-picker__trigger:focus-visible {
-    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-color-text);
     outline-offset: var(--caomei-focus-ring-offset, 1px);
 }
 

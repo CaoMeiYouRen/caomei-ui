@@ -64,7 +64,8 @@
      * 焦点环语义：交互组件的 `:focus-visible` 统一消费这三个 token。
      * - `color` 以主色表达，在声明主色的同一层级改 `--caomei-color-primary` 即跟随；
      *   子树内局部改主色时需同层一并重设 `--caomei-focus-ring-color`。
-     * - `--caomei-focus-glow` 与 `color` 同口径：同层改主色即跟随，子树局部改主色需同层重设。
+     * - `--caomei-focus-glow` 跟随文字色（不随品牌主色）：同层改 `--caomei-color-text` 即跟随，
+     *   子树局部改文字色需同层一并重设。
      * - `offset` 有意不在 `:root` 预设：组件以 `var(--caomei-focus-ring-offset, <本组件默认>)` 消费，
      *   根上一旦存在同名变量，fallback 恒不可达，会把内嵌组件（tree / cell / select-button 等）
      *   的负偏移一并压平并造成描边被父级裁切。下游需要统一覆盖时在根节点设一次即可。
@@ -73,8 +74,8 @@
     --caomei-focus-ring-style: solid;
     --caomei-focus-ring-color: var(--caomei-color-primary);
 
-    /* 自绘外发光型焦点：仅作装饰，可见性由边框跃迁或段位 1px 内描边承担（见 design-spec §2.5） */
-    --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
+    /* 自绘外发光型焦点：中性微光，仅作装饰；可见性由中性边框跃迁或段位下划线承担（见 design-spec §2.5） */
+    --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-text) 12%, transparent);
     --caomei-font-sans: system-ui, -apple-system, sans-serif;
     --caomei-space-1: 4px;
     --caomei-space-2: 8px;
@@ -237,7 +238,7 @@
 
     /* 派生 token 须在本块重算：嵌套暗色子树里主色已换，根上求值会取到亮色主色。 */
     --caomei-focus-ring-color: var(--caomei-color-primary);
-    --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
+    --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-text) 12%, transparent);
     --caomei-color-text: #f5f5f5;
     --caomei-color-text-muted: #a1a1aa;
     --caomei-color-border: #2a2a2e;
@@ -261,7 +262,7 @@
         --caomei-color-bg-hover: color-mix(in srgb, var(--caomei-color-text) 8%, var(--caomei-color-bg-elevated));
         --caomei-color-bg-selected: color-mix(in srgb, var(--caomei-color-primary) 10%, var(--caomei-color-bg-elevated));
         --caomei-focus-ring-color: var(--caomei-color-primary);
-        --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
+        --caomei-focus-glow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-text) 12%, transparent);
         --caomei-color-text: #f5f5f5;
         --caomei-color-text-muted: #a1a1aa;
         --caomei-color-border: #2a2a2e;

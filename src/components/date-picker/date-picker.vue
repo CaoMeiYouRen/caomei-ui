@@ -545,7 +545,7 @@ watchEffect(() => {
 }
 
 .caomei-date-picker:focus-visible {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     outline: 0;
     box-shadow: var(--caomei-focus-glow);
 }

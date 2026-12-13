@@ -329,7 +329,7 @@ function onUpdate(value: unknown): void {
 }
 
 .caomei-color-picker__input:focus-visible {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     outline: none;
     box-shadow: var(--caomei-focus-glow);
 }

@@ -26,9 +26,9 @@
     --caomei-field-font-family: var(--caomei-font-sans);
     --caomei-field-transition: border-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard), box-shadow var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
 
-    /* 聚焦态 */
-    --caomei-field-focus-border-color: var(--caomei-color-primary);
-    --caomei-field-focus-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
+    /* 聚焦态：文本录入控件用中性加深边框 + 中性微光，不使用品牌蓝 */
+    --caomei-field-focus-border-color: var(--caomei-color-text);
+    --caomei-field-focus-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-text) 12%, transparent);
 
     /* 非法态 */
     --caomei-field-invalid-border-color: var(--caomei-color-danger);

@@ -31,7 +31,7 @@ defineProps<EditableInputProps>()
 
 .caomei-editable__input:focus-visible {
     /* 默认边界用控件边界色，聚焦转主色：1px 边界跃迁承担 ≥3:1 的可见性，外发光仅作装饰 */
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     outline: none;
     box-shadow: var(--caomei-focus-glow);
 }

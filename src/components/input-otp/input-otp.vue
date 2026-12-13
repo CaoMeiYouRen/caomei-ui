@@ -165,7 +165,7 @@ function onUpdate(value: string[] | (number | undefined)[]): void {
 }
 
 .caomei-input-otp__cell:focus-visible {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     outline: none;
     box-shadow: var(--caomei-focus-glow);
 }

@@ -251,7 +251,7 @@ function onDayPeriodChange(event: Event): void {
 }
 
 .caomei-time-input:focus-within {
-    border-color: var(--caomei-color-primary);
+    border-color: var(--caomei-color-text);
     box-shadow: var(--caomei-focus-glow);
 }
 
@@ -287,7 +287,7 @@ function onDayPeriodChange(event: Event): void {
 .caomei-time-input__period:focus {
     border-radius: var(--caomei-radius-sm);
     background: var(--caomei-color-bg-hover);
-    box-shadow: inset 0 0 0 1px var(--caomei-color-primary);
+    box-shadow: inset 0 -2px 0 var(--caomei-color-text-muted);
     outline: none;
 }
 

@@ -162,11 +162,11 @@ test.describe('组件尺寸门禁', () => {
             measureTimeField(page, TIME_MODES.wheel),
             measureTimeField(page, TIME_MODES.both),
         ])
-        // 滚轮模式为右侧入口预留 space-1 + 入口宽（28px）；两模式数字基线仍按同一段位宽排布。
+        // wheel / both 使用同一入口预留档位，两种滚轮模式宽度必须一致。
         expect(
-            Math.abs(wheel.width - (input.width + 28)),
-            `wheel 应为入口预留 28px，实测 ${input.width} / ${wheel.width}`,
-        ).toBeLessThanOrEqual(1)
+            Math.abs(wheel.width - both.width),
+            `wheel / both 宽度应一致，实测 ${wheel.width} / ${both.width}`,
+        ).toBeLessThanOrEqual(0.5)
         // 无入口形态按内容收敛：段位 + 两个分隔符 + 左右内边距 + 边框 ≈ 150px。
         expect(input.width, '无入口字段宽度应收敛到内容宽度').toBeGreaterThanOrEqual(140)
         expect(input.width, '无入口字段不得再保留入口档位的空白').toBeLessThanOrEqual(160)

@@ -484,7 +484,7 @@ onBeforeUnmount(() => {
 
 .caomei-multi-select:focus-within {
     border-color: var(--caomei-color-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent);
+    box-shadow: var(--caomei-focus-glow);
 }
 
 .caomei-multi-select--invalid {

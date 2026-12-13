@@ -217,7 +217,30 @@ function moveToSource(): void {
 }
 
 .caomei-transfer__search {
+    box-sizing: border-box;
+    min-height: var(--caomei-control-height-sm);
     margin: var(--caomei-space-2);
+    padding: 0 var(--caomei-space-2);
+    border: 1px solid var(--caomei-color-control-border);
+    border-radius: var(--caomei-radius-md);
+    background: var(--caomei-color-bg);
+    color: var(--caomei-color-text);
+    font: inherit;
+}
+
+.caomei-transfer__search:focus-visible {
+    border-color: var(--caomei-color-primary);
+    outline: none;
+    box-shadow: var(--caomei-focus-glow);
+}
+
+.caomei-transfer__option input {
+    accent-color: var(--caomei-color-primary);
+}
+
+.caomei-transfer__option input:focus-visible {
+    outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
+    outline-offset: var(--caomei-focus-ring-offset, 2px);
 }
 
 .caomei-transfer__list {

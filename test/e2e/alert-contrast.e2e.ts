@@ -87,6 +87,30 @@ test.describe('Alert 对比度复核', () => {
         expect(describeFailures(cells), '存在低于阈值的组合').toBe('')
     })
 
+    test('图标与标题首行垂直居中', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await page.goto('/')
+        const metrics = await page.locator(`${CELLS}:has(.caomei-message__title)`).evaluateAll((elements) => elements.map((element) => {
+            const icon = element.querySelector('.caomei-message__icon')
+            const title = element.querySelector('.caomei-message__title')
+            if (!icon || !title) {
+                return { delta: Number.NaN }
+            }
+            const iconBox = icon.getBoundingClientRect()
+            // 只取标题首行（多行标题时块中心不等于首行中心）
+            const range = document.createRange()
+            range.selectNodeContents(title)
+            const firstLine = range.getClientRects()[0]
+            return {
+                delta: (iconBox.top + iconBox.height / 2) - (firstLine.top + firstLine.height / 2),
+            }
+        }))
+        expect(metrics.length, '受检面应为全部带标题的 Alert（5 色调 × 3 变体）').toBeGreaterThanOrEqual(15)
+        for (const metric of metrics) {
+            expect(Math.abs(metric.delta), '图标中心应与标题首行中心对齐').toBeLessThanOrEqual(0.5)
+        }
+    })
+
     test('静态档：Alert 不构成 live region', async ({ page }) => {
         await page.goto('/')
 

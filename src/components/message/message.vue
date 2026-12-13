@@ -194,7 +194,10 @@ const rootClass = computed(() => [
 .caomei-message__icon {
     display: inline-flex;
     flex-shrink: 0;
-    margin-top: 2px;
+
+    /* 与标题首行垂直居中：行高 1.5em、图标 1em，余量上下各 0.25em；
+       自定义 #icon 若尺寸不是 1em，需由插槽自行负责对齐 */
+    margin-top: 0.25em;
 }
 
 .caomei-message__body {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
 import { computed, ref, useAttrs, useId } from 'vue'
+import { CaomeiIcon, useInternalIcons } from '../../icons'
 import { useLabelAttrs } from '../_shared/use-label-attrs'
 import type { CollapsibleProps } from './types'
 
@@ -20,6 +21,8 @@ const props = withDefaults(defineProps<CollapsibleProps>(), {
 const emit = defineEmits<{
     'update:open': [value: boolean]
 }>()
+
+const icons = useInternalIcons()
 
 const internalOpen = ref(false)
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 布尔 prop 未传入时运行期为 undefined（withDefaults 显式置空）
@@ -71,7 +74,13 @@ const triggerAria = { 'aria-controls': null } as const
             v-bind="triggerAria"
             class="caomei-collapsible__trigger"
         >
-            <slot name="trigger" />
+            <span class="caomei-collapsible__title">
+                <slot name="trigger" />
+            </span>
+            <CaomeiIcon
+                :icon="icons.chevronDown"
+                class="caomei-collapsible__chevron"
+            />
         </CollapsibleTrigger>
         <CollapsibleContent
             class="caomei-collapsible__content"
@@ -100,14 +109,35 @@ const triggerAria = { 'aria-controls': null } as const
     justify-content: space-between;
     gap: var(--caomei-collapsible-trigger-gap, var(--caomei-space-3));
     width: 100%;
-    padding: 0;
+    padding: var(--caomei-collapsible-trigger-padding-y, var(--caomei-space-3)) var(--caomei-collapsible-trigger-padding-x, var(--caomei-space-4));
     border: none;
+    border-bottom: 1px solid var(--caomei-collapsible-border, var(--caomei-color-border));
     background: transparent;
     color: inherit;
     font: inherit;
+    font-weight: 500;
+    line-height: 1.4;
     text-align: start;
     cursor: pointer;
     transition: background-color var(--caomei-motion-duration-base) var(--caomei-motion-ease-standard);
+}
+
+.caomei-collapsible__title {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--caomei-collapsible-title-gap, var(--caomei-space-2));
+    min-width: 0;
+}
+
+.caomei-collapsible__chevron {
+    flex: none;
+    color: var(--caomei-collapsible-chevron-color, var(--caomei-color-text-muted));
+    transition: transform var(--caomei-motion-duration-slow) var(--caomei-motion-ease-standard);
+}
+
+.caomei-collapsible__trigger[data-state='open'] .caomei-collapsible__chevron {
+    transform: rotate(180deg);
 }
 
 .caomei-collapsible__trigger:hover:not([data-disabled]) {
@@ -129,12 +159,18 @@ const triggerAria = { 'aria-controls': null } as const
     line-height: 1.6;
 }
 
+.caomei-collapsible__panel {
+    padding: var(--caomei-collapsible-panel-padding-y, var(--caomei-space-3)) var(--caomei-collapsible-panel-padding-x, var(--caomei-collapsible-trigger-padding-x, var(--caomei-space-4)));
+}
+
 .caomei-collapsible__content[data-state='open'] {
-    animation: caomei-collapsible-slide-down var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out);
+    animation: caomei-collapsible-slide-down var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out), caomei-collapsible-fade-in var(--caomei-motion-duration-base) var(--caomei-motion-ease-out);
 }
 
 .caomei-collapsible__content[data-state='closed'] {
-    animation: caomei-collapsible-slide-up var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out);
+    /* 淡出时长不得短于高度动画：Reka 的 Presence 命中任意一条 animationend 即卸载内容，
+       短时长会让高度动画被提前截断，面板越高跳变越大 */
+    animation: caomei-collapsible-slide-up var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out), caomei-collapsible-fade-out var(--caomei-motion-duration-slow) var(--caomei-motion-ease-standard);
 }
 
 @keyframes caomei-collapsible-slide-down {
@@ -178,15 +214,16 @@ const triggerAria = { 'aria-controls': null } as const
 }
 
 :where([data-motion='expressive']) .caomei-collapsible__content[data-state='open'] {
-    animation: caomei-collapsible-slide-down var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out), caomei-collapsible-fade-in var(--caomei-motion-duration-base) var(--caomei-motion-ease-out);
+    animation: caomei-collapsible-slide-down var(--caomei-motion-duration-slower) var(--caomei-motion-ease-out), caomei-collapsible-fade-in var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out);
 }
 
 :where([data-motion='expressive']) .caomei-collapsible__content[data-state='closed'] {
-    animation: caomei-collapsible-slide-up var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out), caomei-collapsible-fade-out var(--caomei-motion-duration-slow) var(--caomei-motion-ease-out);
+    animation: caomei-collapsible-slide-up var(--caomei-motion-duration-slower) var(--caomei-motion-ease-out), caomei-collapsible-fade-out var(--caomei-motion-duration-slower) var(--caomei-motion-ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .caomei-collapsible__trigger {
+    .caomei-collapsible__trigger,
+    .caomei-collapsible__chevron {
         transition: none;
     }
 

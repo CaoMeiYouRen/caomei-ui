@@ -29,6 +29,7 @@ test('非受控点击开合并输出 aria-expanded', async ({ page }) => {
     const content = page.locator(BASIC_CONTENT)
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(trigger.locator('.caomei-collapsible__chevron')).toHaveCount(1)
     await expect(content).toBeHidden()
 
     await trigger.click()
@@ -90,6 +91,30 @@ test('键盘 Enter / Space 切换开合', async ({ page }) => {
     await page.keyboard.press('Space')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(content).toBeHidden()
+})
+
+test.describe('收起动效', () => {
+    test.use({ reducedMotion: 'no-preference' })
+
+    test('淡出时长不短于高度动画，收起后内容卸载', async ({ page }) => {
+        const trigger = page.locator(BASIC_TRIGGER)
+        await trigger.click()
+        await expect(page.locator(BASIC_CONTENT)).toBeVisible()
+
+        await trigger.click()
+        const content = page.locator(`${BASIC} .caomei-collapsible__content`)
+        // 先等状态翻转再读声明值，避免固定等待与 200ms 卸载点竞态
+        await expect(content).toHaveAttribute('data-state', 'closed')
+        // Reka 的 Presence 命中任意一条 animationend 即卸载内容：短时长会让高度动画提前截断
+        const durations = await content.evaluate((element) =>
+            getComputedStyle(element).animationDuration.split(',').map((value) => Number.parseFloat(value)),
+        )
+        expect(durations.length).toBeGreaterThan(1)
+        expect(durations.every((value) => value > 0), '动画时长不得退化为 0').toBe(true)
+        expect(Math.min(...durations)).toBeCloseTo(Math.max(...durations), 3)
+
+        await expect(page.locator(BASIC_CONTENT)).toHaveCount(0, { timeout: 2000 })
+    })
 })
 
 test('收起时内容离开 DOM，根 label 授予 group 语义', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import { expectSettled } from '../../../test/helpers/settle'
 import { CaomeiCollapsible } from './index'
@@ -124,6 +124,45 @@ describe('CaomeiCollapsible', () => {
             expect(wrapper.get('.caomei-collapsible__content').attributes('hidden')).toBeDefined()
             expect(wrapper.get('.caomei-collapsible__panel').text()).toContain('面板内容')
         })
+    })
+
+    it('内建指示箭头为装饰性图标，展开后 aria-expanded 与 data-state 同步切换', async () => {
+        const wrapper = mountCollapsible()
+        const chevron = wrapper.get('.caomei-collapsible__chevron')
+        const trigger = wrapper.get('.caomei-collapsible__trigger')
+
+        expect(chevron.attributes('aria-hidden')).toBe('true')
+        expect(trigger.attributes('aria-expanded')).toBe('false')
+        expect(trigger.attributes('data-state')).toBe('closed')
+
+        await trigger.trigger('click')
+        await expectSettled(() => {
+            expect(trigger.attributes('aria-expanded')).toBe('true')
+            expect(trigger.attributes('data-state')).toBe('open')
+        })
+    })
+
+    it('富内容 #trigger 只替换标题，箭头仍保留在触发器内', () => {
+        const wrapper = mount(CaomeiCollapsible, {
+            props: { label: '发布检查' },
+            slots: {
+                trigger: () => [h('span', '发布检查'), h('span', { class: 'rich-count' }, '3 项')],
+                default: () => '面板内容',
+            },
+        })
+        const trigger = wrapper.get('.caomei-collapsible__trigger')
+
+        expect(wrapper.get('.caomei-collapsible__title').text()).toBe('发布检查3 项')
+        expect(wrapper.get('.caomei-collapsible__title .rich-count').text()).toBe('3 项')
+        expect(trigger.find('.caomei-collapsible__chevron').exists()).toBe(true)
+        expect(wrapper.find('.caomei-collapsible__title .caomei-collapsible__chevron').exists()).toBe(false)
+    })
+
+    it('title 插槽包裹在标题容器内，触发器文本只含插槽内容', () => {
+        const wrapper = mountCollapsible()
+
+        expect(wrapper.get('.caomei-collapsible__title').text()).toBe('展开设置')
+        expect(wrapper.get('.caomei-collapsible__trigger').text()).toBe('展开设置')
     })
 
     it('提供 label 时根容器授予 group 与 aria-label', () => {

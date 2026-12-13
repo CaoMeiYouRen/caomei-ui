@@ -53,7 +53,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 
 ## 样式定制
 
-时间文本长度可预见，默认宽度只保留刚好展示时分秒的内容宽度，**不再继承选择器家族的 `20rem`**。无右缘入口的 `input` / `wheel` 模式按内容收敛（`max-width: fit-content`），不会在数字两侧留下约 9px 的空白；`both` 模式仍以内容档位封顶，为滚轮入口预留空间（含秒 `11.5rem`、只到分钟 `8.5rem`、12 小时制再加 `3.75rem`）。需要与其它表单控件对齐或撑满所在列时，把 `--caomei-time-picker-max-width` 覆盖为 `100%`（或 `none`），两种形态都会随之拉伸。
+时间文本长度可预见，默认宽度只保留刚好展示时分秒的内容宽度，**不再继承选择器家族的 `20rem`**。`input` 模式按内容收敛（`max-width: fit-content`），不会在数字右侧留下入口空白；`wheel` / `both` 为右缘入口预留 `入口宽 + space-1`（`both` 另以内容档位封顶：含秒 `11.5rem`、只到分钟 `8.5rem`、12 小时制再加 `3.75rem`）。需要与其它表单控件对齐或撑满所在列时，把 `--caomei-time-picker-max-width` 覆盖为 `100%`（或 `none`），两种形态都会随之拉伸。
 
 ```css
 /* 与同列 Select / Input 对齐 */
@@ -76,7 +76,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 | `--caomei-time-picker-radius` | `--caomei-radius-md` | 圆角 |
 | `--caomei-time-picker-bg` | `--caomei-color-bg` | 背景色 |
 | `--caomei-time-picker-color` | `--caomei-color-text` | 文本颜色 |
-| `--caomei-time-picker-trigger-size` | `1.5rem` | `both` 模式下滚轮入口的按钮边长 |
+| `--caomei-time-picker-trigger-size` | `1.5rem` | 滚轮入口按钮边长（`wheel` / `both`） |
 | `--caomei-time-picker-wheel-item-height` | `2.25rem` | 滚轮单行高度（同时决定面板高度与吸附步长） |
 | `--caomei-time-picker-wheel-column-width` | `3.25rem` | 滚轮列宽 |
 | `--caomei-time-picker-z-index` | `--caomei-z-dropdown` | 滚轮面板层级 |
@@ -98,8 +98,7 @@ TimePicker 用于录入一天内的时间：默认精确到秒并补 0（`09:30:
 ## 移动端适配
 
 - 320 / 390 / 768：portal 面板 `max-width` / `max-height` 取 popper 可用宽高（变量缺失时不设固定上限），空间不足时面板内滚动（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
-- `input` / `wheel` 字段按内容收敛（无入口不保留留白），`both` 保留入口档位；`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`，窄屏不撑破所在列。
-- `both` 模式为滚轮入口预留右侧空间（入口宽 + `space-1`），末段（秒）与入口不再重叠（默认档此前实测约 7px）；`input` / `wheel` 模式段位位置不变。
+- `input` 按内容收敛（无入口不保留留白）；`wheel` / `both` 为滚轮入口预留右侧空间（入口宽 + `space-1`），末段（秒）与入口不再重叠。`--caomei-time-picker-max-width` 可覆盖为 `100%` 或 `none`，窄屏不撑破所在列。
 - `data-density="touch"` 放大高度与字号、默认内容宽度不变；面板经 Portal 挂到 `body`，祖先上的密度属性不作用于面板，需要时把属性挂在 `<html>`（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
 
 <ComponentApi name="time-picker" />

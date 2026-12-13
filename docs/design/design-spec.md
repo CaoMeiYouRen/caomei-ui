@@ -6,7 +6,7 @@
 
 ## 1. 目标与原则
 
-- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。描边型焦点环已收敛到 §2.5 的 `--caomei-focus-ring-*` 语义 token（`Message` 关闭按钮的 `currentcolor` 与 `Image` 预览关闭按钮的深底白环属登记例外）；外发光型焦点（`field-shell` 的 `--caomei-field-focus-*`，以及 `DatePicker` / `InputOtp` / `TimePicker` / `TimeInput` / `ColorPicker` 输入 / `Editable` 输入 / `AutoComplete` / `Combobox` / `MultiSelect` / `TagsInput` / `Transfer` 自绘的 `--caomei-focus-glow` 环）不走描边 token，属另一套表达；其中**段位级聚焦**改为浅底 + 段位内 1px 主色描边（对浅底 ≥3:1，不再用外扩实底描边），`Editable` 默认边界为控件边界色、聚焦转主色，外发光仅作装饰。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
+- **组件与样式解耦**：组件只消费 `--caomei-*` 语义 token，不硬编码品牌色 / 尺寸。现状：组件样式块内无 `#hex` / `rgb()` / `rgba()` 字面量（`check:design` 预算 0）；elevation 阴影与遮罩由 §2.6 token 承载。描边型焦点环已收敛到 §2.5 的 `--caomei-focus-ring-*` 语义 token（`Message` 关闭按钮的 `currentcolor` 与 `Image` 预览关闭按钮的深底白环属登记例外）；外发光型焦点（`field-shell` 的 `--caomei-field-focus-*`，以及 `DatePicker` / `InputOtp` / `TimePicker` / `TimeInput` / `ColorPicker` 输入 / `Editable` 输入 / `AutoComplete` / `Combobox` / `MultiSelect` / `TagsInput` / `Transfer` 自绘的 `--caomei-focus-glow` 环）不走描边 token，属另一套表达；其中**段位级聚焦**为浅底 + 2px 中性下划线（对浅底 ≥3:1，不使用品牌蓝、也不叠外扩实底描边），`Editable` 默认边界为控件边界色、聚焦转中性文字色，外发光仅作装饰。文本录入控件的聚焦一律为「中性边框加深 + 中性微光」。尚未收敛的一类为 AutoComplete / DatePicker 面板的自适应阴影。
 - **100% 可覆盖**：所有视觉由 token 决定，消费者可整体覆盖。
 - **多套预设**：`minimal`（极简，缺省）、`caomei`（源 caomei-auth）、`momei`（源 momei）与设计向的 `sakura` / `forest` / `ink`，均含亮 / 暗两态。
 - **不引入 Tailwind / UnoCSS**。
@@ -154,7 +154,7 @@
 | `--caomei-focus-ring-style` | `solid` | 描边样式 |
 | `--caomei-focus-ring-color` | `var(--caomei-color-primary)` | 描边颜色；同层改主色即跟随（子树局部改主色需同层重设） |
 | `--caomei-focus-ring-offset` | —（不在根上预设） | 只覆盖、不预设的统一入口；组件以 `var(--caomei-focus-ring-offset, <本组件默认>)` 消费。根上一旦存在同名变量，fallback 恒不可达，内嵌组件的负偏移会被压平并造成描边被父级裁切 |
-| `--caomei-focus-glow` | `0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 20%, transparent)` | 自绘外发光型组件的装饰环；**不单独承担聚焦可见性**，须与 ≥3:1 的边框跃迁或段位内 1px 主色描边并用。与 `--caomei-focus-ring-color` 同口径：同层改主色即跟随，**子树局部改主色需同层一并重设** |
+| `--caomei-focus-glow` | `0 0 0 2px color-mix(in srgb, var(--caomei-color-text) 12%, transparent)` | 自绘外发光型组件的**中性**装饰环；不单独承担聚焦可见性，须与 ≥3:1 的边框跃迁或段位 2px 中性下划线并用。与 `--caomei-focus-ring-color` 不同：跟随文字色，不随品牌主色 |
 
 覆盖方式：
 
@@ -231,7 +231,7 @@
     - **非文本对比度（WCAG 1.4.11）**：新增 `--caomei-color-control-border`，字段族 / Checkbox / Radio / Switch / Slider 轨道 / SelectButton / 触发器 / 上传区 / 分页与步骤指示器的边界改用它；**6 预设 × 明暗**对 `bg` 与 `bg-elevated` 均 ≥ 3:1。`--caomei-color-border` 仅保留装饰性分隔线用途。边界加深属 1.0 的**可见外观变化**（字段 / 开关 / 分页等边界比此前明显），下游可用对应覆盖钩子回退；该变化在 1.0 发布说明中披露。
     - **仍维持的例外**：`caomei` 预设 `primary-solid` 配 `on-solid` 白字 4.17:1（品牌源保真，见上）；momei `primary-solid` 的跨主题派生例外（9.58 / 6.18）。
     - `.caomei-calendar__weekday` 亮色 **4.83:1**（on `bg`）/ 4.52:1（on `bg-elevated`）库内达标，历史值 4.48:1 系站点 `--vp-c-bg-soft` 口径（见 [M2 一致性收口记录](./governance/2026-09-26-m2-style-token-consistency.md) §3 #6）。
-- 焦点态必须可见，不得仅用颜色细微变化表示状态：描边型交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达；输入类控件走 `field-shell` 的外发光（`--caomei-field-focus-*`）或自绘外发光（`--caomei-focus-glow`），并须同时提供 ≥3:1 的边框 / 边界跃迁；**段位级聚焦**（TimePicker / TimeInput）以浅底 + 1px 主色内描边表示，不得只靠 <3:1 的底色变化。
+- 焦点态必须可见，不得仅用颜色细微变化表示状态：描边型交互组件以 §2.5 的 `--caomei-focus-ring-*` 表达；输入类控件走 `field-shell` 的外发光（`--caomei-field-focus-*`）或自绘外发光（`--caomei-focus-glow`），并须同时提供 ≥3:1 的边框 / 边界跃迁；**段位级聚焦**（TimePicker / TimeInput）以浅底 + 2px 中性下划线表示，不得只靠 <3:1 的底色变化；文本录入控件不使用品牌色焦点框。
 - **在册盘点须覆盖全集而非被点名项**：数值 / 对比度类盘点若只覆盖被点名的条目，修复共享公式时会遗漏同根因缺口。修复共享公式前须对全 tone / 全预设复算；超出授权范围的残余缺口转载体行登记，不静默扩面（实例见 [M2 对比度与配色口径收口记录](./governance/2026-09-28-m2-contrast-and-pairing.md)）。
 
 ## 4. 主题与暗色

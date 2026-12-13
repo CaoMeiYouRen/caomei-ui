@@ -66,7 +66,7 @@ function isMotionDisabled(property: string, duration: string): boolean {
 }
 
 test.describe('时间输入段位聚焦', () => {
-    test('DatePicker 时间输入以浅底 + 1px 内描边定位，字段带外发光', async ({ page }) => {
+    test('DatePicker 时间输入以浅底 + 2px 中性下划线定位，字段带外发光', async ({ page }) => {
         await page.locator('#geometry-date-time').click()
         const panel = page.locator(DATE_PICKER_PANEL)
         await expect(panel).toBeVisible()
@@ -77,8 +77,8 @@ test.describe('时间输入段位聚焦', () => {
             const style = getComputedStyle(element)
             return { boxShadow: style.boxShadow, background: style.backgroundColor }
         })
-        expect(segment.boxShadow, '段位内应有 1px 主色描边').toContain('inset')
-        expect(segment.boxShadow).toContain('1px')
+        expect(segment.boxShadow, '段位应有中性下划线').toContain('inset')
+        expect(segment.boxShadow).toContain('-2px')
         expect(segment.background, '当前段应有浅底提示').not.toBe('rgba(0, 0, 0, 0)')
 
         const field = await panel.locator('.caomei-time-input').evaluate((element) => getComputedStyle(element).boxShadow)

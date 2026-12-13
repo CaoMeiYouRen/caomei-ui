@@ -68,6 +68,7 @@ async function measureTimeField(page: Page, rootSelector: string): Promise<Field
         const segmentRects = segments.map((element) => element.getBoundingClientRect())
         const separators = [...field.querySelectorAll<HTMLElement>('.caomei-time-picker__separator')]
         const peekTrigger = field.querySelector<HTMLElement>('.caomei-time-picker__wheel-trigger')
+            ?? field.querySelector<HTMLElement>('.caomei-time-picker__wheel-icon')
         return {
             x: rect.x,
             y: rect.y,
@@ -161,24 +162,35 @@ test.describe('组件尺寸门禁', () => {
             measureTimeField(page, TIME_MODES.wheel),
             measureTimeField(page, TIME_MODES.both),
         ])
+        // 滚轮模式为右侧入口预留 space-1 + 入口宽（28px）；两模式数字基线仍按同一段位宽排布。
         expect(
-            Math.abs(input.width - wheel.width),
-            `无入口的 input / wheel 宽度应一致，实测 ${input.width} / ${wheel.width}`,
-        ).toBeLessThanOrEqual(0.5)
+            Math.abs(wheel.width - (input.width + 28)),
+            `wheel 应为入口预留 28px，实测 ${input.width} / ${wheel.width}`,
+        ).toBeLessThanOrEqual(1)
         // 无入口形态按内容收敛：段位 + 两个分隔符 + 左右内边距 + 边框 ≈ 150px。
         expect(input.width, '无入口字段宽度应收敛到内容宽度').toBeGreaterThanOrEqual(140)
         expect(input.width, '无入口字段不得再保留入口档位的空白').toBeLessThanOrEqual(160)
+        expect(wheel.width, '滚轮模式仅保留入口预留').toBeLessThanOrEqual(188)
         expect(both.width, 'both 模式保留为入口预留的内容档位（11.5rem = 184px）').toBeLessThanOrEqual(185)
         expect(both.width, 'both 模式应宽于无入口模式').toBeGreaterThan(input.width + 20)
 
-        // 无入口时左右留白应 ≤ 0.5px（设计值 = 无额外留白），而不是入口档位下的约 9px。
-        for (const [label, metric] of [['input', input], ['wheel', wheel]] as const) {
-            const first = metric.segmentOffsets[0] ?? 0
-            const last = (metric.segmentOffsets.at(-1) ?? 0) + (metric.segmentWidths.at(-1) ?? 0)
-            const contentLeft = metric.paddingLeft + 1
-            const contentRight = metric.width - metric.paddingRight - 1
-            expect(Math.abs(first - contentLeft), `${label}: 段组左侧不得残留空白`).toBeLessThanOrEqual(0.5)
-            expect(Math.abs(contentRight - last), `${label}: 段组右侧不得残留空白`).toBeLessThanOrEqual(0.5)
+        // 输入模式无入口：左右留白 ≤ 0.5px（无额外留白）。
+        {
+            const first = input.segmentOffsets[0] ?? 0
+            const last = (input.segmentOffsets.at(-1) ?? 0) + (input.segmentWidths.at(-1) ?? 0)
+            const contentLeft = input.paddingLeft + 1
+            const contentRight = input.width - input.paddingRight - 1
+            expect(Math.abs(first - contentLeft), 'input: 段组左侧不得残留空白').toBeLessThanOrEqual(0.5)
+            expect(Math.abs(contentRight - last), 'input: 段组右侧不得残留空白').toBeLessThanOrEqual(0.5)
+        }
+        // 滚轮模式为右侧入口预留空间：末段与入口之间至少留 space-1。
+        {
+            const last = (wheel.segmentOffsets.at(-1) ?? 0) + (wheel.segmentWidths.at(-1) ?? 0)
+            expect(wheel.triggerLeft, 'wheel: 应渲染滚轮入口').not.toBeNull()
+            if (wheel.triggerLeft !== null) {
+                expect(wheel.triggerLeft - last, 'wheel: 末段与入口至少间隔 space-1').toBeGreaterThanOrEqual(4)
+            }
+            expect(wheel.width, 'wheel: 为入口预留后应宽于输入模式').toBeGreaterThan(input.width)
         }
 
         const minuteOnly = await measureTimeField(page, `${ROOT} #geometry-time-minute`)
@@ -243,6 +255,12 @@ test.describe('组件尺寸门禁', () => {
                     Math.abs((first - contentLeft) - (reservedStart - last)),
                     `${label}: 段组应在入口预留后的空间内居中`,
                 ).toBeLessThanOrEqual(1.5)
+            } else if (label === 'wheel') {
+                const last = (metric.segmentOffsets.at(-1) ?? 0) + (metric.segmentWidths.at(-1) ?? 0)
+                expect(metric.triggerLeft, 'wheel: 应渲染滚轮入口').not.toBeNull()
+                if (metric.triggerLeft !== null) {
+                    expect(metric.triggerLeft - last, 'wheel: 末段与入口至少间隔 space-1').toBeGreaterThanOrEqual(4)
+                }
             } else {
                 for (const [segmentIndex, offset] of metric.segmentOffsets.entries()) {
                     expect(offset, `${label}: 第 ${segmentIndex + 1} 段起点应一致`).toBeCloseTo(base.segmentOffsets[segmentIndex], 0)

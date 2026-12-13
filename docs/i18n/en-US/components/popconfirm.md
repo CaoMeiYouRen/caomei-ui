@@ -64,7 +64,7 @@ Spacing and font sizes inside the panel reuse `--caomei-space-*` / `--caomei-fon
 
 **Known intentional difference**: PrimeVue's `ConfirmPopup` is driven by a global container plus imperative `require()`; this component wraps each trigger declaratively, so every trigger owns its panel and the consumer controls open state and loading. `accept` / `reject` callbacks become `confirm` / `cancel` events.
 
-> See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process, common pitfalls and the per-component index.
+> See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process and shared differences; the per-component mapping lives in design spec §7 and this section.
 
 ## Mobile
 

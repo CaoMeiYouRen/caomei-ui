@@ -89,7 +89,7 @@ The field is `width: 100%` with no width cap; constrain it at the usage site wit
 
 **Not implemented**: the `#chip` / `#chipicon` slots, `removeTokenIcon` / `chipIcon`, `variant` (`outlined` / `filled`), `pt` / `dt` / `unstyled`, and object tag values.
 
-> For the workflow, common pitfalls and the per-component index see [Migration from PrimeVue](/en-US/guide/primevue-migration).
+> For the workflow and shared differences see [Migration from PrimeVue](/en-US/guide/primevue-migration); this component's mapping lives in [design spec §7](/design/design-spec) and this section.
 
 ## Mobile
 

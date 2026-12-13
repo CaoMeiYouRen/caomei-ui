@@ -419,6 +419,6 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `:default-sort-order="-1"` | `sortDescFirst` (a **table-level** boolean; PrimeVue offers column-level and table-level numbers, this library only the table-level one) |
 | `removableSort` | **No toggle provided**; sort keys always cycle through "asc → desc → removed" (same as the single-column path) |
 
-> For the workflow, common pitfalls and the per-component index see [Migration from PrimeVue](/en-US/guide/primevue-migration).
+> For the workflow and shared differences see [Migration from PrimeVue](/en-US/guide/primevue-migration); this component's mapping lives in [design spec §7](/design/design-spec) and this section.
 
 <ComponentApi name="data-table" />

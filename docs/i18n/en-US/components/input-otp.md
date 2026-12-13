@@ -76,7 +76,7 @@ The `sm` / `lg` steps override these variables inside `:where()`, so consumers c
 
 **Not implemented**: `variant` (`outlined` / `filled`), `fluid` (the field is `width: 100%` by default), `pt` / `dt` / `unstyled`, and PrimeVue's theme passthrough such as separator slots.
 
-> See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process, common pitfalls and the per-component index.
+> See [Migrating from PrimeVue](../guide/primevue-migration.md) for the process and shared differences; the per-component mapping lives in design spec §7 and this section.
 
 ## Mobile
 

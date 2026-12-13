@@ -161,7 +161,7 @@ Truncation prerequisite: the text element is single-line (`nowrap` + `overflow: 
 
 **Not implemented / not exposed**: `loadingIcon` (built-in indicator), `badgeClass` / `iconClass` (the badge and icon elements carry fixed class names you can override), `raised` / `plain` / `link` and `variant="outlined" | "text" | "link"` (express these with `variant` / `tone`).
 
-> For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration) (**trap table additions**: Button icon-only shape, `iconPosition` ignored when `iconOnly`, `iconOnly` requires `label`).
+> For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration); see this section for the Button differences.
 
 ## Mobile
 

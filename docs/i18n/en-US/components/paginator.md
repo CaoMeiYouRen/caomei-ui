@@ -106,7 +106,7 @@ The root is `<nav class="caomei-paginator">`; host-provided `class` / `style` / 
 | `:rows-per-page-options` | `rowsPerPageOptions` (listen to `update:itemsPerPage` for changes) |
 | `template` (including `CurrentPageReport`) | The `#report` slot (scope `page` / `pages` / `total`; see the "Report slot" example); more complex `template` content is still rendered by the parent |
 
-> For the workflow, common pitfalls and the per-component index see [Migration from PrimeVue](/en-US/guide/primevue-migration).
+> For the workflow and shared differences see [Migration from PrimeVue](/en-US/guide/primevue-migration); this component's mapping lives in [design spec §7](/design/design-spec) and this section.
 
 ## Mobile
 

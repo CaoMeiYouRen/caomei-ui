@@ -145,6 +145,73 @@ describe('CaomeiTreeVirtualizer 渲染窗口', () => {
     })
 })
 
+describe('CaomeiTreeVirtualizer 箭头热区', () => {
+    it('禁用节点不可选中、不可展开', async () => {
+        const items: TreeNode[] = [{ id: 'a', label: '禁用组', disabled: true, children: [{ id: 'a-1', label: '子项' }] }]
+        const selected = ref<string[]>([])
+        const expanded = ref<string[]>([])
+        const Host = defineComponent({
+            setup: () => () => h(CaomeiTreeVirtualizer, {
+                items,
+                itemHeight: ITEM_HEIGHT,
+                height: `${VIEWPORT_HEIGHT}px`,
+                modelValue: selected.value,
+                expanded: expanded.value,
+                'onUpdate:modelValue': (keys: string[]) => {
+                    selected.value = keys
+                },
+                'onUpdate:expanded': (keys: string[]) => {
+                    expanded.value = keys
+                },
+            }),
+        })
+        const wrapper = mount(Host, { attachTo: document.body })
+        mountedWrappers.push(wrapper)
+        await measure(wrapper as unknown as ReturnType<typeof mount>)
+
+        await wrapper.findAll('.caomei-tree-virtualizer__toggle')[0].trigger('click')
+        await wrapper.findAll('.caomei-tree-virtualizer__item')[0].trigger('click')
+        await settle()
+        expect(expanded.value, '禁用节点不应展开').toEqual([])
+        expect(selected.value, '禁用节点不应选中').toEqual([])
+    })
+
+    it('父节点箭头只切换展开、不写回选中；叶子箭头区域点击仍选中', async () => {
+        const items = buildItems(2, 2)
+        const selected = ref<string[]>([])
+        const expanded = ref<string[]>([])
+        const Host = defineComponent({
+            setup: () => () => h(CaomeiTreeVirtualizer, {
+                items,
+                itemHeight: ITEM_HEIGHT,
+                height: `${VIEWPORT_HEIGHT}px`,
+                modelValue: selected.value,
+                expanded: expanded.value,
+                'onUpdate:modelValue': (keys: string[]) => {
+                    selected.value = keys
+                },
+                'onUpdate:expanded': (keys: string[]) => {
+                    expanded.value = keys
+                },
+            }),
+        })
+        const wrapper = mount(Host, { attachTo: document.body })
+        mountedWrappers.push(wrapper)
+        await measure(wrapper as unknown as ReturnType<typeof mount>)
+
+        const parentToggle = wrapper.findAll('.caomei-tree-virtualizer__toggle')[0]
+        await parentToggle.trigger('click')
+        await settle()
+        expect(expanded.value, '箭头应切换展开').toContain('root-0')
+        expect(selected.value, '箭头不应改变选中').toEqual([])
+
+        const childToggle = wrapper.findAll('.caomei-tree-virtualizer__toggle')[1]
+        await childToggle.trigger('click')
+        await settle()
+        expect(selected.value, '叶子箭头区域仍冒泡选中').toEqual(['root-0-0'])
+    })
+})
+
 describe('CaomeiTreeVirtualizer 选择', () => {
     it('点击节点写回选中的键（单选只保留一项）', async () => {
         const items = buildItems(3, 0)

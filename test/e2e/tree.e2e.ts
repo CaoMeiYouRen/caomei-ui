@@ -54,3 +54,33 @@ test('展开 / 选中 / 键盘导航在真实浏览器中生效', async ({ page 
     await page.keyboard.press('Home')
     await expect(parent).toBeFocused()
 })
+
+test('点击展开箭头只展开不选中，命中区不小于 24px', async ({ page }) => {
+    await page.goto('/')
+    const parent = page.locator(ITEM).filter({ hasText: '基础' })
+    await expect(parent).toHaveAttribute('aria-expanded', 'false')
+    await expect(parent).toHaveAttribute('aria-selected', 'false')
+
+    const toggle = parent.locator('.caomei-tree__toggle')
+    const hitSize = await toggle.evaluate((element) => getComputedStyle(element, '::after').width)
+    expect(Number.parseFloat(hitSize), '箭头命中区不小于 24px').toBeGreaterThanOrEqual(24)
+
+    // 命中区真实可点：在视觉盒外侧 3px（24px 命中区内）点击也应命中原生箭头逻辑
+    await toggle.scrollIntoViewIfNeeded()
+    const box = await toggle.boundingBox()
+    expect(box).not.toBeNull()
+    if (box) {
+        await page.mouse.click(box.x - 3, box.y + box.height / 2)
+        await expect(parent, '命中区扩展位点击应展开').toHaveAttribute('aria-expanded', 'true')
+        await expect(parent, '命中区扩展位点击不应改变选中').toHaveAttribute('aria-selected', 'false')
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+        await expect(parent, '视觉盒内点击应收起').toHaveAttribute('aria-expanded', 'false')
+    }
+
+    await toggle.click()
+    await expect(parent).toHaveAttribute('aria-expanded', 'true')
+    await expect(parent, '箭头只负责展开，不应改变选中值').toHaveAttribute('aria-selected', 'false')
+
+    await toggle.click()
+    await expect(parent).toHaveAttribute('aria-expanded', 'false')
+})

@@ -74,6 +74,26 @@ function labelOf(item: TreeNode): string {
     return (item[props.labelKey] as string | undefined) ?? ''
 }
 
+/**
+ * 箭头热区只切换展开、不触发选中（与 `CaomeiTree` 同口径）；键盘侧仍有方向键等价操作。
+ */
+function toggleExpanded(item: TreeNode): void {
+    const key = getKey(item)
+    const next = expandedKeys.value.includes(key)
+        ? expandedKeys.value.filter((entry) => entry !== key)
+        : [...expandedKeys.value, key]
+    onExpandedUpdate(next)
+}
+
+/** 叶子节点的箭头热区继续冒泡给行，保持「点哪都选中」 */
+function onToggleClick(event: MouseEvent, item: TreeNode): void {
+    if (item.disabled || !getChildren(item)?.length) {
+        return
+    }
+    event.stopPropagation()
+    toggleExpanded(item)
+}
+
 function isExpanded(item: TreeNode): boolean {
     return expandedKeys.value.includes(getKey(item))
 }
@@ -150,13 +170,15 @@ function textContentOf(item: TreeNode): string {
                 <TreeItem
                     v-bind="item.bind"
                     class="caomei-tree-virtualizer__item"
+                    :disabled="Boolean(item.value.disabled)"
                     :style="{'--caomei-tree-level': String(item.level)}"
                 >
                     <span class="caomei-tree-virtualizer__row">
                         <span
-                            class="caomei-tree-virtualizer__toggle"
+                            class="caomei-hit-target caomei-tree-virtualizer__toggle"
                             :class="{'caomei-tree-virtualizer__toggle--expanded': isExpanded(item.value)}"
                             aria-hidden="true"
+                            @click="onToggleClick($event, item.value)"
                         >
                             <CaomeiIcon
                                 v-if="item.hasChildren"
@@ -234,6 +256,10 @@ function textContentOf(item: TreeNode): string {
 
 .caomei-tree-virtualizer__toggle--expanded {
     transform: rotate(90deg);
+}
+
+.caomei-tree-virtualizer__item:not([aria-disabled='true']) .caomei-tree-virtualizer__toggle:hover {
+    color: var(--caomei-color-text);
 }
 
 .caomei-tree-virtualizer__label {

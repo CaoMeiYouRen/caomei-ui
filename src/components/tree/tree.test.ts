@@ -195,6 +195,23 @@ describe('CaomeiTree', () => {
         expect(empty.querySelector('.caomei-tree__toggle svg')).toBeNull()
     })
 
+    it('禁用节点与整树禁用时，箭头点击都不展开', async () => {
+        const disabledTree = mount(CaomeiTree, {
+            props: { items: [{ id: 'a', label: '基础', children: [{ id: 'a-1', label: '按钮' }] }], disabled: true },
+        })
+        await disabledTree.get('.caomei-tree__toggle').trigger('click')
+        await nextTick()
+        expect(disabledTree.emitted('update:expanded')).toBeUndefined()
+
+        const disabledNode = mount(CaomeiTree, {
+            props: { items: [{ id: 'a', label: '基础', disabled: true, children: [{ id: 'a-1', label: '按钮' }] }] },
+        })
+        await disabledNode.get('.caomei-tree__toggle').trigger('click')
+        await nextTick()
+        expect(disabledNode.emitted('update:expanded')).toBeUndefined()
+        expect(disabledNode.emitted('update:modelValue')).toBeUndefined()
+    })
+
     it('单选模式只采用首个键，避免多键输入让槽与 aria 不一致', () => {
         const wrapper = mount(CaomeiTree, { props: { items: tree, modelValue: ['a', 'b'] } })
         const selected = itemElements(wrapper).filter((node) => node.getAttribute('aria-selected') === 'true')

@@ -37,7 +37,7 @@ Pass recursive data through `items`: node keys come from `id` (`itemKey` can ren
 ## Accessibility
 
 - The root is `role="tree"`, nodes are `role="treeitem"` with `aria-level`; nodes with children add `aria-expanded`, selection adds `aria-selected`, disabled nodes add `aria-disabled` (`setsize` / `posinset` count siblings at the same level).
-- The chevron is **decorative** (`aria-hidden`): expansion is owned by the node itself, so screen readers do not announce a second "expand button".
+- The chevron is a **pointer-only expand / collapse entry** (`aria-hidden`; the keyboard equivalents are `ArrowRight` / `ArrowLeft`): clicking it changes only the expanded state, never the selection; on leaf nodes the chevron area still bubbles so the click selects.
 - Focus uses roving tabindex: only the current node is reachable with Tab, and arrow keys move inside the tree.
 
 ## Theming

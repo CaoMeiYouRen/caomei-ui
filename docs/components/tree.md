@@ -37,7 +37,7 @@
 ## 无障碍
 
 - 根为 `role="tree"`，节点为 `role="treeitem"` 并带 `aria-level`；有子节点的节点额外输出 `aria-expanded`，选中态输出 `aria-selected`，禁用节点输出 `aria-disabled`。
-- 折叠箭头是**装饰**（`aria-hidden`）：展开 / 收起由节点本身承担，读屏不会重复播报「展开按钮」。
+- 折叠箭头是**指针专用的展开 / 收起入口**（`aria-hidden`，键盘等价操作为 `ArrowRight` / `ArrowLeft`）：点击箭头只改展开态、不改变选中；叶子节点的箭头区域继续冒泡，点击仍选中。
 - 焦点采用 roving tabindex：树内只有当前项可 Tab 命中，方向键在树内移动。
 
 ## 样式定制

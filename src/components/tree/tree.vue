@@ -81,6 +81,28 @@ function labelOf(item: TreeNode): string {
     return (item[props.labelKey] as string | undefined) ?? ''
 }
 
+/**
+ * 箭头热区只切换展开、不触发选中：树行点击会同时展开并选中，而箭头是明确的「展开」入口，
+ * 小目标下误触会直接改选中值。键盘侧仍有 ArrowRight / ArrowLeft 等价操作。
+ */
+function toggleExpanded(item: TreeNode): void {
+    const key = getKey(item)
+    const next = expandedKeys.value.includes(key)
+        ? expandedKeys.value.filter((entry) => entry !== key)
+        : [...expandedKeys.value, key]
+    onExpandedUpdate(next)
+}
+
+/** 叶子节点的箭头热区是空的：点击继续冒泡给行，保持「点哪都选中」的既有行为 */
+function onToggleClick(event: MouseEvent, item: TreeNode): void {
+    /* 禁用节点（含整棵树禁用）不响应箭头：交回 primitive 自己吞掉，避免绕过它的 disabled 判定 */
+    if (props.disabled || item.disabled || !getChildren(item)?.length) {
+        return
+    }
+    event.stopPropagation()
+    toggleExpanded(item)
+}
+
 function isExpanded(item: TreeNode): boolean {
     return expandedKeys.value.includes(getKey(item))
 }
@@ -160,9 +182,10 @@ function onExpandedUpdate(keys: TreeItemKey[] = []): void {
             >
                 <span class="caomei-tree__row">
                     <span
-                        class="caomei-tree__toggle"
+                        class="caomei-hit-target caomei-tree__toggle"
                         :class="{'caomei-tree__toggle--expanded': isExpanded(entry.value)}"
                         aria-hidden="true"
+                        @click="onToggleClick($event, entry.value)"
                     >
                         <CaomeiIcon
                             v-if="entry.hasChildren"
@@ -253,6 +276,11 @@ function onExpandedUpdate(keys: TreeItemKey[] = []): void {
 
 .caomei-tree__toggle--expanded {
     transform: rotate(90deg);
+}
+
+/* 箭头是可独立点击的展开入口：悬停时提亮，提示「这一小块只负责展开」；禁用项不提亮 */
+.caomei-tree__item:not([aria-disabled='true']) .caomei-tree__toggle:hover {
+    color: var(--caomei-color-text);
 }
 
 .caomei-tree__label {

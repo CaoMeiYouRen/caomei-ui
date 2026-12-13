@@ -4,6 +4,8 @@ A tree built for **large lists**: only rows near the viewport are rendered, so t
 
 ## Basic usage
 
+Expand / collapse behaves like `CaomeiTree`: clicking a parent's chevron changes only the expanded state, never the selection; a leaf's chevron hit area still bubbles to select. Nodes with `item.disabled` cannot be selected or expanded.
+
 `height` fixes the scroll container's height (virtualization needs a known height to compute the visible window). `itemHeight` is the estimated row height (28px by default); the component mirrors it into `--caomei-tree-virtualizer-item-height` so the style follows automatically. If you override that variable yourself, keep it equal to `itemHeight`, otherwise scroll positioning drifts.
 
 <demo

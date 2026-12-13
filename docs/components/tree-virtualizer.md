@@ -4,6 +4,8 @@
 
 ## 基础用法
 
+展开 / 折叠语义与 `CaomeiTree` 一致：点击父节点箭头只改展开态、不改选中，叶子箭头的命中区继续冒泡选中；`item.disabled` 的节点不可选中、不可展开。
+
 滚动容器的高度由 `height` 决定（虚拟化需要确定高度才能算出可视区间）；`itemHeight` 是行高估算值（默认 28px），组件会把它同步到 `--caomei-tree-virtualizer-item-height` 供样式消费，两者天然一致；若你自行覆盖该变量，必须与 `itemHeight` 保持相等，否则滚动定位会累积偏移。
 
 <demo

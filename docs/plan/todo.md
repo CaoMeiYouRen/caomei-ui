@@ -11,3 +11,5 @@
 ## 未完成项指针
 
 > 未完成项与条件候选统一维护在 [Backlog](./backlog.md)：RTL / 真机 / `CommandMenu` / 分组动态测量 / Image 交互态基线等见 §1.1 / §1.4 / §1.5 / §1.6 / §1.11，下游协同见 §1.8。发布按[发布指南](../guide/release.md) §1 的强制授权规则执行；下游仓库维持只读。上一阶段归档见[归档索引](./todo-archive.md)。最近推送 `4e483cb5` 已通过全部 CI 工作流。
+
+> **1.8.0 升级注意（发布时必写）**：`Collapsible` 默认外观已改为内建 `ChevronDown` + 底部分隔线 + 触发器内边距 / 字重 500，并新增 `.caomei-collapsible__title` 包裹层；触发器插槽收窄为「只替换标题」。发版时按[发布指南](../guide/release.md) §10.1 写入 `docs/release-notes/1.8.0.md`，完整影响面与迁移步骤写入 `docs/release-notes/1.8.0-upgrade.md`。同时登记本次焦点外观调整：TimePicker / TimeInput 段位改为浅底 + 1px 主色内描边、Editable 输入默认边界改控件边界色，外发光型组件统一消费 `--caomei-focus-glow`；`Tree` / `TreeVirtualizer` 的展开箭头改为「只展开不选中」，箭头热区按 24px 命中区扩面；`TreeVirtualizer` 的 `disabled` 节点补全「不可选中、不可展开」语义。

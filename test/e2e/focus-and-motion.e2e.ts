@@ -65,6 +65,27 @@ function isMotionDisabled(property: string, duration: string): boolean {
     return property.trim() === 'none' || parseDurations(duration).every((value) => value === 0)
 }
 
+test.describe('时间输入段位聚焦', () => {
+    test('DatePicker 时间输入以浅底 + 1px 内描边定位，字段带外发光', async ({ page }) => {
+        await page.locator('#geometry-date-time').click()
+        const panel = page.locator(DATE_PICKER_PANEL)
+        await expect(panel).toBeVisible()
+
+        const hour = panel.locator('.caomei-time-input input').first()
+        await hour.click()
+        const segment = await hour.evaluate((element) => {
+            const style = getComputedStyle(element)
+            return { boxShadow: style.boxShadow, background: style.backgroundColor }
+        })
+        expect(segment.boxShadow, '段位内应有 1px 主色描边').toContain('inset')
+        expect(segment.boxShadow).toContain('1px')
+        expect(segment.background, '当前段应有浅底提示').not.toBe('rgba(0, 0, 0, 0)')
+
+        const field = await panel.locator('.caomei-time-input').evaluate((element) => getComputedStyle(element).boxShadow)
+        expect(field, '时间输入外壳应有外发光').not.toBe('none')
+    })
+})
+
 test.describe('日历日格焦点环不被面板裁切', () => {
     test('日格焦点环（含外扩）完整落在面板可视区内', async ({ page }) => {
         const panel = await openDatePickerPanel(page)

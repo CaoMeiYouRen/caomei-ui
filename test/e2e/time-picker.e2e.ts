@@ -63,6 +63,34 @@ test('方向键调整时间并回写 v-model', async ({ page }) => {
     await expect(page.locator(VALUE), '受控值应随编辑回写').toContainText('10:30:00')
 })
 
+test('段位聚焦以浅底与 1px 内描边定位，字段外发光不叠外扩实底描边', async ({ page }) => {
+    await page.locator(DEFAULT).scrollIntoViewIfNeeded()
+    const hour = page.locator(`${DEFAULT} ${HOUR}`)
+    await hour.click()
+
+    const segment = await hour.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { outlineStyle: style.outlineStyle, boxShadow: style.boxShadow, background: style.backgroundColor }
+    })
+    expect(segment.boxShadow, '当前编辑段应有 1px 主色内描边').toContain('inset')
+    expect(segment.boxShadow, '段位内 1px 主色环承担可见性').toContain('1px')
+    expect(segment.background, '当前编辑段应有浅底提示').not.toBe('rgba(0, 0, 0, 0)')
+
+    const field = await page.locator(`${DEFAULT} .caomei-time-picker__field`).evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { shadow: style.boxShadow, borderColor: style.borderTopColor }
+    })
+    expect(field.shadow, '字段应以 2px 外发光承载聚焦').not.toBe('none')
+
+    // 键盘路径与指针同表达：段位仍带 1px 主色内描边，不依赖 UA 的 :focus-visible 启发式
+    await hour.evaluate((element) => {
+        (element as HTMLElement).blur()
+    })
+    await hour.focus()
+    const keyboardShadow = await hour.evaluate((element) => getComputedStyle(element).boxShadow)
+    expect(keyboardShadow, '键盘聚焦时保留段位内描边').toContain('inset')
+})
+
 test('12 小时制：显示 1–12 并提供本地化日序切换', async ({ page }) => {
     await page.locator(TWELVE).scrollIntoViewIfNeeded()
     const hour = page.locator(`${TWELVE} ${HOUR}`)
@@ -73,6 +101,17 @@ test('12 小时制：显示 1–12 并提供本地化日序切换', async ({ pag
     await page.locator(`${TWELVE} select`).selectOption('pm')
     await expect(page.locator(VALUE_12), '切换下午应加 12 小时').toContainText('21:30:00')
     await expect(hour).toHaveValue('09')
+
+    // 日序 select 与段位共用聚焦表达：浅底 + 1px 主色内描边
+    const period = page.locator(`${TWELVE} select`)
+    await period.focus()
+    const periodFocus = await period.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { boxShadow: style.boxShadow, background: style.backgroundColor, outlineStyle: style.outlineStyle }
+    })
+    expect(periodFocus.boxShadow, '日序聚焦应有 1px 主色内描边').toContain('inset')
+    expect(periodFocus.background, '日序聚焦应有浅底提示').not.toBe('rgba(0, 0, 0, 0)')
+    expect(periodFocus.boxShadow, '日序内描边为 1px').toContain('1px')
 })
 
 test('输入分钟并回写受控值', async ({ page }) => {

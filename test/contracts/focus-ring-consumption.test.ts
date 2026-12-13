@@ -64,7 +64,13 @@ describe('焦点环消费面', () => {
 
     it('消费焦点环颜色的组件数不低于下界', () => {
         const consumers = files.filter((file) => contentOf(file).includes(FOCUS_OUTLINE))
-        expect(consumers.length).toBeGreaterThanOrEqual(68)
+        // 旧实测 70；TimeInput / Editable 改用自绘外发光（--caomei-focus-glow）后为 68；下界 68 → 66，余量 2
+        expect(consumers.length).toBeGreaterThanOrEqual(66)
+    })
+
+    it('外发光消费者数量不低于下界', () => {
+        const consumers = files.filter((file) => contentOf(file).includes('var(--caomei-focus-glow)'))
+        expect(consumers.length).toBeGreaterThanOrEqual(8)
     })
 
     it('焦点偏移以统一入口消费并保留组件默认值', () => {

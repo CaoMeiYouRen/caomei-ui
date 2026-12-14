@@ -57,6 +57,7 @@ const separator = computed(() => context?.separator.value ?? '/')
 
 <style scoped>
 .caomei-breadcrumb__item {
+    list-style: none;
     display: inline-flex;
     align-items: center;
     min-width: 0;

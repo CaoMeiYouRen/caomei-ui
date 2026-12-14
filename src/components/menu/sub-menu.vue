@@ -112,6 +112,7 @@ function setOpen(value: boolean): void {
   收起的面板由 Presence 卸载（折叠项天然不进入键盘序列与可访问树）。
 */
 .caomei-menu__submenu {
+    list-style: none;
     min-width: 0;
 
     /* 复位宿主文档对相邻 `li` 的间距（与普通项一致） */

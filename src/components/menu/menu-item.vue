@@ -89,6 +89,7 @@ const ariaDisabled = computed(() => (props.disabled ? 'true' : undefined))
   约束：两者须在 `<CaomeiMenu>` 内使用；单独渲染 MenuItem 不会带入 `.caomei-menu` 前缀的共享样式。
 */
 .caomei-menu__item-wrapper {
+    list-style: none;
     min-width: 0;
 
     /* 复位宿主文档对相邻 `li` 的间距，避免菜单项间距被放大 */

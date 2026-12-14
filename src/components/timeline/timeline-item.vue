@@ -50,6 +50,7 @@ const slots = useSlots()
 
 <style scoped>
 .caomei-timeline__item {
+    list-style: none;
     position: relative;
     display: flex;
     gap: var(--caomei-space-3);

@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-14-ui-feedback-retrospective.md](./2026-12-14-ui-feedback-retrospective.md)：**UI / 视觉反馈复盘与回归增强**。复盘 10 项反馈的层次 / 性质 / 漏检原因（声明层≠渲染、状态轴与关系几何缺失、scoped 未命中第三方 wrapper、affordance 未进验收、视觉基线覆盖有限）；新增测试规范 §5.3 状态轴 / 渲染样式契约 / 反馈→守卫闭环；嵌套模态复核由 overlay-layers / C6 / 视觉面覆盖。
 - [2026-12-14-neutral-focus-decision.md](./2026-12-14-neutral-focus-decision.md)：**文本录入控件中性焦点决策**。排查确认无全局 `:focus-visible`；对照 Ant Design / Element Plus / MUI / shadcn 后，文本录入改为中性边框 + 12% 文字色微光、段位 2px 中性下划线，非文本控件保留主色描边环；对比度 4.31–17.72:1。
 - [2026-12-13-next-stage-scope-evaluation-52.md](./2026-12-13-next-stage-scope-evaluation-52.md)：**第五十二轮范围评估（下一阶段规划输入）**。快照 `4e483cb5` / `latest` 1.7.0 / CI 全绿 / 开放 issue 0 / 审计 12-12 Pass；`v1.7.0..4e483cb5` 61 个提交（14 feat，semantic-release 推断 1.8.0）；候选 C1 ~ C10，方向 A 发布 + 下游（推荐）、B 发布 + RTL、C RTL、D 质量与文档；待用户裁定 D1 ~ D5。
 - [2026-12-13-overlay-default-stack-docs.md](./2026-12-13-overlay-default-stack-docs.md)：**浮层默认堆栈语义与文档纠偏**（用户反馈）。Phase 64 已实现打开顺序自动分层，但 Dialog / Drawer / ConfirmDialog 中英文档、类型注释与设计规范仍保留 1.7.0 的「手动 zIndex / Portal DOM 顺序」口径；本次统一改为「默认堆栈，`zIndex` 为高级覆盖」，并新增并列 Dialog（预览声明在主弹窗之前）E2E；`overlay-layers` 5 passed。1.7.0 用户升级前仍需显式 `zIndex`。

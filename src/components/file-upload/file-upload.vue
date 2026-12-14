@@ -362,7 +362,7 @@ defineExpose({ upload, clear })
                         >
                             <button
                                 type="button"
-                                class="caomei-file-upload__remove"
+                                class="caomei-file-upload__remove caomei-hit-target"
                                 :disabled="disabled"
                                 :aria-label="removeLabel(file.name)"
                                 @click="remove(index)"

@@ -123,6 +123,7 @@ describe('CaomeiFileUpload', () => {
 
         const removeButtons = wrapper.findAll('.caomei-file-upload__remove')
         expect(removeButtons[0].attributes('aria-label')).toBe('移除 a.png')
+        expect(removeButtons[0].classes(), '移除按钮应接入 24px 命中区原语').toContain('caomei-hit-target')
 
         await removeButtons[0].trigger('click')
 

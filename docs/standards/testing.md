@@ -121,6 +121,8 @@
 
 - 组件把 `class` / 插槽节点透传给第三方 primitive 的外层 wrapper 时，`<style scoped>` 可能只落在 wrapper 上而不命中真实节点（NavigationMenu 列表、TreeVirtualizer 条目即此类）。此类组件必须：① 使用命名空间化非 scoped 块，或 ② 在 E2E 断言真实节点的 `display` / `flex-direction` / `gap` / `list-style` 等 computed 值。静态 `check:design` 只校验声明层，不替代渲染断言。
 
+**列表标记**：组件模板渲染 `<li>` 或 `as="li"` 时，须在该组件文件内声明 `list-style: none` / `list-style-type: none`（同文件的列表容器复位也可；跨组件父级复位不代替——子件单独渲染时会重新长出 marker）；`pnpm check:list-markers` 为常驻守卫，第三方 primitive 动态渲染的条目由组件级 E2E 兜底。
+
 **交互与可访问性**：
 
 - 图标 / 箭头 / 清除类指针入口命中区 ≥24×24（`caomei-hit-target` 原语），并断言视觉盒外 3px 仍命中、且不改变选中态。

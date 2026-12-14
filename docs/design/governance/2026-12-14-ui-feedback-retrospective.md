@@ -39,6 +39,7 @@
 | 渲染样式契约 | `navigation-menu.e2e.ts`（列表 computed display / flex-direction、触发器同行横向）、`tree-virtualizer.e2e.ts`（条目 tag / 非 list-item） | 防 scoped 未命中 wrapper / primitive 默认标签泄漏 |
 | 交互与可访问性 | `tree.e2e.ts`（箭头 24px、外侧 3px 点击、禁用不响应）、`collapsible.e2e.ts`（箭头与收起时长） | 命中区与可折叠交互 |
 | 视觉基线 | `components.visual.ts` 形态轴（含嵌套 Dialog、时间滚轮面板） | 已有基线覆盖的默认外观变更同批重冻结 |
+| 静态组件守卫 | `check:list-markers`（`governance:check` 链） | 组件模板含 `<li>` / `as="li"` 必须自证 `list-style: none`；哨兵 + 下界防收窄 |
 | 规范 | [测试规范 §5.3](../../standards/testing.md#_5-3-ui-视觉反馈回归矩阵-2026-12-14) | 状态轴、关系几何、渲染样式契约、反馈 → 守卫闭环 |
 
 ## 4. 门槛与后续
@@ -47,5 +48,6 @@
 
 - **反馈 → 守卫闭环**：每条使用方 UI 反馈至少新增一条「回退即失败」的常驻断言，并在交付说明记录负向对照；不允许只修样式不补测试。
 - **已有视觉基线覆盖的默认外观变化**：同步视觉基线（`test:visual:update`）并提交；尚无基线覆盖的组件以 E2E / 几何 / 计算样式断言验收，并在记录中说明未加基线的原因。
+- **默认列表标记**：组件内字面 `<li>` / `as="li"` 一律自证 `list-style: none`；`check:list-markers` 拦截遗漏；primitive 动态渲染的条目（TreeVirtualizer 类）仍由 `tree-virtualizer.e2e.ts` 等渲染断言兜底。
 - **设计 vs 缺陷**：属设计选择的先改设计规范 / 组件页，再改代码，避免下一轮按旧口径回改。
 - **通用装置（已登记 [Backlog §1.6](../../plan/backlog.md#_1-6-基建与治理候选)）**：为「class 透传第三方 wrapper」建立通用 computed-style 冒烟装置；当前以命名空间非 scoped 块 + 组件级 E2E 兜底。触发条件 = 出现第三起同类 scoped 未命中或用户明确要求，届时按候选行评估。

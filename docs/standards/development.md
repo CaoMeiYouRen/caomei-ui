@@ -170,6 +170,7 @@ const attrs = computed(() => {
 - 同一规则内不得重复声明同名属性（含自定义属性）：后写覆盖先写、先写者恒为死代码（调色 / 改值时易误改被覆盖的那条），`check:design` 的重复声明守卫 `[dup-decl]` 为预算 0，**无例外清单**。注意「先写安全值、后写 `color-mix()`」这类写法**不构成渐进增强回退**：后写声明含 `var()` 时不会被解析期丢弃，而是级联选中后在计算值期非法 → 置 `unset`（同下一条 IACVT 机制），故先写值在任何引擎都不会生效；需要渐进增强时应改用 `@supports (color: color-mix(in srgb, red, blue))` 或自定义属性中间变量 + 单条声明。规则面为**平铺规则**（`scanRules` 不展开 CSS 嵌套内部）。
 - 禁用态不透明度只走 `--caomei-disabled-opacity`：组件内禁止 `opacity: 0.5 / 0.6` 字面量（`@keyframes` 的动画中间态除外，不同值档位不得顺手归并），`check:design` 的不透明度守卫为预算 0。
 - 类名前缀拼写由 `check:class-prefix` 守卫（`governance:check` 链内，预算 0）：`src/**` 样式区（`.vue` 的 `<style>` 块与 `.css` / `.scss`）中的类名令牌，**以 `ca` 开头者必须以 `caomei-` 开头**——前缀写错（`caumei-` / `caum-`）会让规则**永不命中**、样式静默失效（2026-09-29 0.4.0 修复的缺陷类）。受检面内实测零误报、允许名单为空（名单受反向校验，条目失效即报错）；边界：`docs/**` 示例与 `playground/**` 不在面内，模板侧拼写与「以其它字母开头」的拼写错误不在面内（后者需另立规则）。
+- 列表标记由 `check:list-markers` 守卫（`governance:check` 链内）：组件模板含 `<li>` / `as="li"` 时须在**同一文件**声明 `list-style: none` / `list-style-type: none`（列表容器或项自身均可；跨组件父级复位不代替）；受检面下界与哨兵防收窄，primitive 动态渲染的条目由组件级 E2E 兜底。
 - 区块间距压缩须覆盖全部合法邻接组合（`header+body` / `body+footer` / `header+footer`）；条件渲染会产生直邻组合，避免仅依赖 `+` 选择器漏判而出现双倍间距。
 - 同特异性规则由源码顺序决定胜负：`striped` 与 `hover` 同时命中时，`hover` 必须声明在 `striped` 之后。
 - portal / popper 挂载的子组件 scoped `data-v` 落在包裹层，`.comp__content[data-v-x]` 不命中；改用命名空间化的非 scoped 规则。Reka 嵌套子组件（如 `CheckboxIndicator`）不回传父级 scoped `data-v`，可在父级默认插槽内自绘（代价：丢失 `Presence` / `forceMount` 动画）。浮层子部件的共享样式宜集中到 Content 的非 scoped 命名空间块。

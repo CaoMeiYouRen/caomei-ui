@@ -42,6 +42,16 @@ test('面板对齐激活触发器，指针斜向移入面板不切换或关闭',
     const panel = page.locator(PANEL).first()
     await expect(panel).toBeVisible()
     const triggers = page.locator(TRIGGER)
+    const listLayout = await page.locator(`${NAV} .caomei-navigation-menu__list`).evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { display: style.display, direction: style.flexDirection }
+    })
+    expect(listLayout.display, '导航条列表应实际应用 flex（非裸列表）').toBe('flex')
+    expect(listLayout.direction).toBe('row')
+    const triggerTops = await triggers.evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().top)))
+    const triggerLefts = await triggers.evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().left)))
+    expect(new Set(triggerTops).size, '触发器应在同一行').toBe(1)
+    expect(new Set(triggerLefts).size, '触发器应横向排布').toBeGreaterThan(1)
     await expect(triggers.nth(0), '首个触发器应展开').toHaveAttribute('aria-expanded', 'true')
     await expect(triggers.nth(1), '第二个触发器不应展开').toHaveAttribute('aria-expanded', 'false')
 

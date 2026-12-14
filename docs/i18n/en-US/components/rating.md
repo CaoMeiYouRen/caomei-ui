@@ -28,6 +28,7 @@ Rating collects or displays a score: five stars and whole-step increments by def
 - The root is `role="radiogroup"`; its name resolves as explicit `label` > forwarded `aria-label` > built-in locale text (separate fallbacks for interactive and read-only).
 - Every interactive step is `role="radio"` named after its numeric value (such as `3.5`); the unit lives in the group name, avoiding plural mistakes across languages.
 - Keyboard: `Tab` reaches the current score or the first item, arrow keys (← → ↑ ↓) move and commit, and `Space` selects the focused item.
+- Hit target: in the default whole-star mode (`step=1`), each star has a 24×24 invisible hit area (the visual box stays at icon size) and the default star gap is derived from the icon size so adjacent target centres stay ≥24px apart (WCAG 2.5.8); keep ≥24px between separate Rating instances. See the mobile section below for the half-star boundary.
 
 ## Form integration
 
@@ -54,7 +55,7 @@ An unrated field has the model `0`, so while interactive and with `name` present
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `--caomei-rating-icon-size` | follows the `size` preset | Icon size (`sm` / `md` / `lg`) |
-| `--caomei-rating-gap` | `--caomei-space-1` | Gap between stars |
+| `--caomei-rating-gap` | Whole stars auto-derived from the icon size (at least `--caomei-space-1`); half stars use `--caomei-space-1` | Gap between stars; whole stars keep adjacent target centres ≥24px apart by default |
 | `--caomei-rating-empty-color` | `--caomei-color-control-border` | Empty star colour |
 | `--caomei-rating-fill-color` | `--caomei-color-primary-text` | Filled star colour |
 
@@ -75,6 +76,6 @@ An unrated field has the model `0`, so while interactive and with `name` present
 
 - At 320 / 390 / 768 the rating is laid out by content (`inline-flex`) and the row width comes from the consumer's container, with no narrow-screen rule of its own (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
 - Star icons use `--caomei-rating-icon-size` (mapped to a font-size token by the `size` tier) and grow with `data-density="touch"` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
-- Known boundary: a star button's hit area is its icon size with no invisible extension, so touch devices should use the `lg` tier (24px icons, 27px under `data-density="touch"`); the `md` tier is 16px by default and 18px at touch density, both short of 24px.
+- Known boundary: half-star mode (`step=0.5`) still uses two separate step indicators per star (about 8px wide per half at `md`), short of 24px; this is recorded in the [Backlog](/plan/backlog) (Chinese) (planned change: one target per star with half selected by pointer position). In whole-star mode, all size tiers and touch density satisfy 24×24 through the default gap and invisible hit area.
 
 <ComponentApi name="rating" />

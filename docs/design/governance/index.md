@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-15-rating-target-size.md](./2026-12-15-rating-target-size.md)：**Rating 默认整星命中区修复与半星边界记录**。对照 Element Plus / Ant Design / MUI / Naive UI / TDesign / Arco / Vuetify / PrimeVue 与 WCAG 2.5.8，确认整星走「目标 ≥24 / 间距 ≥24」两条路径、半星主流按指针位置取值（Note 1）；本轮默认整星接入 `caomei-hit-target` 不可见扩展并按图标尺寸反推间距（图标视觉尺寸不变），半星独立 step 目标合规问题登记 Backlog；证据见记录 §4 / §5。
 - [2026-12-14-release-1.8.0-upgrade-notes.md](./2026-12-14-release-1.8.0-upgrade-notes.md)：**`1.8.0` 发布升级注意登记**。汇总 `v1.7.0..HEAD` 消费方可见变化（浮层默认堆栈、Collapsible、中性焦点、TimePicker、Alert/Message、TreeVirtualizer、NavigationMenu、Tree 命中区、ActionSheet、VirtualList、Form、Card、InputNumber 等）；仅作发布说明素材，不构成发布授权、不登记阶段编号。
 - [2026-12-14-ui-feedback-retrospective.md](./2026-12-14-ui-feedback-retrospective.md)：**UI / 视觉反馈复盘与回归增强**。复盘 10 项反馈的层次 / 性质 / 漏检原因（声明层≠渲染、状态轴与关系几何缺失、scoped 未命中第三方 wrapper、affordance 未进验收、视觉基线覆盖有限）；新增测试规范 §5.3 状态轴 / 渲染样式契约 / 反馈→守卫闭环；嵌套模态复核由 overlay-layers / C6 / 视觉面覆盖。
 - [2026-12-14-neutral-focus-decision.md](./2026-12-14-neutral-focus-decision.md)：**文本录入控件中性焦点决策**。排查确认无全局 `:focus-visible`；对照 Ant Design / Element Plus / MUI / shadcn 后，文本录入改为中性边框 + 12% 文字色微光、段位 2px 中性下划线，非文本控件保留主色描边环；对比度 4.31–17.72:1。

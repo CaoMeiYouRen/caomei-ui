@@ -28,6 +28,7 @@ Rating 用于收集或展示分值：默认 5 颗星、整星步进，可开启�
 - 根元素为 `role="radiogroup"`，名称按「显式 `label` > 透传 `aria-label` > 内建文案」取值（可交互 / 只读各一条兜底）。
 - 每个可交互步进是 `role="radio"`，可访问名即该步进的数值（如 `3.5`）；单位语义由区域名提供，避免各语言单复数错误。
 - 键盘：`Tab` 进入当前分值或第一项，方向键（← → ↑ ↓）移动并提交，`Space` 选中当前项。
+- 命中区：默认整星步进（`step=1`）的每颗星接入 `24×24` 不可见命中区（视觉盒仍为图标尺寸），默认星间距按图标尺寸反推，保证相邻目标中心距 ≥24px（WCAG 2.5.8）；相邻独立评分实例之间请保留 ≥24px 间距。半星模式的边界见下方移动端适配。
 
 ## 表单集成
 
@@ -54,7 +55,7 @@ Rating 用于收集或展示分值：默认 5 颗星、整星步进，可开启�
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-rating-icon-size` | 随 `size` 档位 | 图标尺寸（`sm` / `md` / `lg`） |
-| `--caomei-rating-gap` | `--caomei-space-1` | 星级间距 |
+| `--caomei-rating-gap` | 整星按图标尺寸自动补足（不小于 `--caomei-space-1`）；半星为 `--caomei-space-1` | 星级间距；整星默认保证相邻目标中心距 ≥24px |
 | `--caomei-rating-empty-color` | `--caomei-color-control-border` | 空星颜色 |
 | `--caomei-rating-fill-color` | `--caomei-color-primary-text` | 填充星颜色 |
 
@@ -75,6 +76,6 @@ Rating 用于收集或展示分值：默认 5 颗星、整星步进，可开启�
 
 - 320 / 390 / 768 三档随内容排布（`inline-flex`），整行宽度由使用方容器决定，无专属窄屏规则（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
 - 星级图标取 `--caomei-rating-icon-size`（按 `size` 档映射字号 token），`data-density="touch"` 下随档位放大（见[移动端指南](../guide/mobile.md#触摸密度轴与尺寸覆盖)）。
-- 已知边界：星标按钮的命中面由图标尺寸决定，未做不可见命中区扩展；触摸设备建议使用 `lg` 档（图标 24px，`data-density="touch"` 下 27px），`md` 档默认 16px / 触摸 18px 均不足 24px。
+- 已知边界：半星模式（`step=0.5`）仍由每星两个独立 step 指示器承接（`md` 半星按钮约 8px 宽），尚未达到 24px；该问题已登记 [Backlog](../plan/backlog.md)（改为单星内按指针位置取半星）。整星模式在所有尺寸档与触摸密度下均由默认间距与不可见命中区满足 24×24。
 
 <ComponentApi name="rating" />

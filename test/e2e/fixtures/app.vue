@@ -5200,6 +5200,44 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 打开主弹窗
             </CaomeiButton>
         </section>
+        <!--
+          Rating 尺寸档命中区几何用例（追加在 `<main>` 末尾，避免改变既有受检面位置；见 `test/e2e/rating.e2e.ts`）。
+          sm / md / lg 与 data-density="touch" 三档逐一纵向排布，避免相邻实例的 24px 命中区互相覆盖。
+        -->
+        <section id="rating-sizes" class="fixture__case">
+            <CaomeiRating
+                :model-value="3"
+                label="小号评分"
+                size="sm"
+            />
+            <CaomeiRating
+                :model-value="3"
+                label="中号评分"
+                size="md"
+            />
+            <CaomeiRating
+                :model-value="3"
+                label="大号评分"
+                size="lg"
+            />
+            <div data-density="touch">
+                <CaomeiRating
+                    :model-value="3"
+                    label="触摸小号评分"
+                    size="sm"
+                />
+                <CaomeiRating
+                    :model-value="3"
+                    label="触摸中号评分"
+                    size="md"
+                />
+                <CaomeiRating
+                    :model-value="3"
+                    label="触摸大号评分"
+                    size="lg"
+                />
+            </div>
+        </section>
     </main>
 </template>
 
@@ -5301,6 +5339,15 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .fixture__case {
     box-sizing: border-box;
     max-width: 100%;
+}
+
+/* Rating 尺寸档几何用例：逐档纵向排开，避免相邻实例的 24px 命中区互相覆盖 */
+#rating-sizes,
+#rating-sizes [data-density='touch'] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--caomei-space-3);
 }
 
 .content-stress {

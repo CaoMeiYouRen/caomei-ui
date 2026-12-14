@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { expectHitTargetGeometry } from './helpers/hit-target'
 
 /**
  * Rating（常驻，三视口矩阵）：点击 / 键盘 / 只读 / 半星。
@@ -27,6 +28,29 @@ test.describe('Rating', () => {
         await expect(rating.locator('[role="radio"][aria-label="4"]')).toHaveAttribute('aria-checked', 'true')
     })
 
+    test('默认整星命中区 ≥24×24 且视觉盒保持图标尺寸', async ({ page }) => {
+        await page.goto('/')
+
+        const cases = [
+            { key: 'sm', label: 'sm', iconSize: 14, selector: '#rating-sizes > .caomei-rating--sm' },
+            { key: 'md', label: 'md', iconSize: 16, selector: '#rating-sizes > .caomei-rating--md' },
+            { key: 'lg', label: 'lg', iconSize: 24, selector: '#rating-sizes > .caomei-rating--lg' },
+            { key: 'touch-sm', label: 'touch sm', iconSize: 16, selector: '#rating-sizes [data-density="touch"] .caomei-rating--sm' },
+            { key: 'touch-md', label: 'touch md', iconSize: 18, selector: '#rating-sizes [data-density="touch"] .caomei-rating--md' },
+            { key: 'touch-lg', label: 'touch lg', iconSize: 27, selector: '#rating-sizes [data-density="touch"] .caomei-rating--lg' },
+        ] as const
+
+        for (const { key, label, iconSize, selector } of cases) {
+            const count = await expectHitTargetGeometry(
+                page,
+                `${selector} .caomei-rating__step.caomei-hit-target`,
+                `Rating ${label} 整星`,
+                iconSize,
+            )
+            expect(count, `Rating ${key} 应受检 5 个整星目标`).toBe(5)
+        }
+    })
+
     test('只读态不可交互', async ({ page }) => {
         await page.goto('/')
         const rating = page.locator('#rating-readonly .caomei-rating')
@@ -51,6 +75,8 @@ test.describe('Rating', () => {
         await page.goto('/')
         const rating = page.locator('#rating-half .caomei-rating')
         await expect(rating).toBeVisible()
+        // 整星间距反推只作用于 step=1；半星保持既有 --caomei-space-1（md 为 4px）
+        expect(await rating.evaluate((element) => getComputedStyle(element).gap)).toBe('4px')
 
         const fourth = rating.locator('.caomei-rating__item').nth(3)
         await fourth.scrollIntoViewIfNeeded()

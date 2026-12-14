@@ -45,6 +45,30 @@ describe('CaomeiRating', () => {
         wrapper.unmount()
     })
 
+    it('默认整星步进接入 24px 命中区原语，半星保持独立指示器', async () => {
+        const whole = mount(CaomeiRating, { props: { modelValue: 0 }, attachTo: document.body })
+        await nextTick()
+
+        expect(whole.get('.caomei-rating').classes()).toContain('caomei-rating--whole')
+        const wholeSteps = whole.findAll('.caomei-rating__step')
+        expect(wholeSteps).toHaveLength(5)
+        for (const step of wholeSteps) {
+            expect(step.classes()).toContain('caomei-hit-target')
+        }
+        whole.unmount()
+
+        const half = mount(CaomeiRating, { props: { modelValue: 0, step: 0.5 }, attachTo: document.body })
+        await nextTick()
+
+        expect(half.get('.caomei-rating').classes()).not.toContain('caomei-rating--whole')
+        const halfSteps = half.findAll('.caomei-rating__step')
+        expect(halfSteps).toHaveLength(10)
+        for (const step of halfSteps) {
+            expect(step.classes()).not.toContain('caomei-hit-target')
+        }
+        half.unmount()
+    })
+
     it('step=0.5 时每个星有两个指示器，半星可选且只着色最右一格', async () => {
         const wrapper = mount(CaomeiRating, { props: { modelValue: 0.5, step: 0.5 }, attachTo: document.body })
         await nextTick()

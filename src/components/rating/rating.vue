@@ -27,19 +27,23 @@ const locale = useLocale()
 /** 交互停用：`readonly` 与 `disabled` 都落到 primitive 的 `disabled`（不可聚焦、不可改值） */
 const inactive = computed(() => props.disabled || props.readonly)
 
-const rootClass = computed(() => [
-    'caomei-rating',
-    `caomei-rating--${props.size}`,
-    {
-        'caomei-rating--readonly': props.readonly,
-        'caomei-rating--disabled': props.disabled,
-    },
-])
-
 const items = computed(() => Array.from({ length: Math.max(1, Math.floor(props.max)) }, (_, index) => index + 1))
 
 /** 分值网格：`0.5` 步进或整星 */
 const grid = computed(() => (props.step === 0.5 ? 0.5 : 1))
+
+/** 默认整星步进：每星一个目标，可安全扩展 24px 命中区；半星由 step 级指示器承接（见已知边界） */
+const isWholeStar = computed(() => grid.value === 1)
+
+const rootClass = computed(() => [
+    'caomei-rating',
+    `caomei-rating--${props.size}`,
+    {
+        'caomei-rating--whole': isWholeStar.value,
+        'caomei-rating--readonly': props.readonly,
+        'caomei-rating--disabled': props.disabled,
+    },
+])
 
 /** 指针悬停中的分值（用于预览）；离开评分区域即清空 */
 const hovered = ref<number | null>(null)
@@ -145,6 +149,7 @@ function stepLabel(step: number): string {
                     :key="value"
                     :step="value"
                     class="caomei-rating__step"
+                    :class="{'caomei-hit-target': isWholeStar}"
                     :data-painted="isPainted(value) ? '' : undefined"
                     :aria-label="stepLabel(value)"
                     @mouseenter="hoverStep(value)"
@@ -165,6 +170,14 @@ function stepLabel(step: number): string {
     display: inline-flex;
     gap: var(--caomei-rating-gap, var(--caomei-space-1));
     vertical-align: middle;
+}
+
+/*
+ * 整星步进：默认间距按命中区反推（图标 + 间距留 1px 余量补足 24px 中心距，且不低于既有 space-1）；
+ * 半星步进保持 `--caomei-space-1`，待单星单目标改造时再处理命中区。
+ */
+.caomei-rating--whole {
+    gap: var(--caomei-rating-gap, max(var(--caomei-space-1), calc(var(--caomei-hit-target-min, 24px) - var(--caomei-rating-icon-size) + 1px)));
 }
 
 /* 尺寸档位的默认值：基类与三档都用 `:where()` 归零特异性，使用方可直接覆盖 */
@@ -220,6 +233,16 @@ function stepLabel(step: number): string {
     color: transparent;
     cursor: pointer;
     outline: none;
+}
+
+/*
+ * 整星步进的命中区扩展：视觉盒保持图标尺寸，::after 扩到 24px（WCAG 2.5.8）。
+ * - `.caomei-hit-target` 的 relative 不能覆盖步进的绝对定位；
+ * - 整星不需要半星的 `overflow: hidden` 裁切，放开后 ::after 才不会被裁掉。
+ */
+.caomei-rating__step.caomei-hit-target {
+    position: absolute;
+    overflow: visible;
 }
 
 /* 只有「不超过当前分值的最右一格」着色，半星即该格被裁到 50% 宽 */

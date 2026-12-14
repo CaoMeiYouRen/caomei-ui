@@ -71,6 +71,14 @@ test.describe('导航骨架', () => {
         await expect(page.locator(CURRENT)).toHaveText('概览')
     })
 
+    test('菜单 / 面包屑的 li 均无默认列表标记', async ({ page }) => {
+        const items = page.locator(`${SECTION} li`)
+        await expect(items.first()).toBeVisible()
+        const styles = await items.evaluateAll((elements) => elements.map((element) => getComputedStyle(element).listStyleType))
+        expect(styles.length, '夹具应包含菜单与面包屑 li').toBeGreaterThanOrEqual(4)
+        expect(styles.every((style) => style === 'none'), '组件 li 不得显示默认圆点').toBe(true)
+    })
+
     test('ArrowDown / ArrowUp / Home / End 在项之间移动焦点', async ({ page }) => {
         await focusNth(page, 0)
         expect(await focusedText(page)).toBe('概览')

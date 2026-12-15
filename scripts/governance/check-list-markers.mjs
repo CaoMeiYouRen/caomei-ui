@@ -56,12 +56,47 @@ export const ALLOWED_FILES = []
 const LI_RE = /<li(?=[\s/>])|(?<![\w-])as\s*=\s*(?:"li"|'li'|"\s*'li'\s*"|'\s*"li"\s*')/i
 const RESET_RE = /list-style(?:-type)?\s*:\s*none/i
 
-/** 剥离 HTML / 行 / 块注释（保留 `https://` 等协议），避免注释中的标记与声明被计入。 */
-function stripComments(content) {
-    return content
-        .replaceAll(/<!--[\s\S]*?-->/g, '')
-        .replaceAll(/\/\*[\s\S]*?\*\//g, '')
-        .replaceAll(/(?<!:)\/\/[^\n]*/g, '')
+/**
+ * 剥离 HTML / 行 / 块注释（保留 `https://` 等协议），避免注释中的标记与声明被计入。
+ *
+ * 逐字符单遍扫描，避免使用多字符正则替换做净化（CodeQL `js/incomplete-multi-character-sanitization`）。
+ * 与旧的三段正则替换不同：嵌套 / 未闭合注释按首个分隔符处理；输出不承诺清除删除注释后由相邻字符
+ * 重新拼接出的 `<!--` 序列。
+ */
+export function stripComments(content) {
+    let result = ''
+    let index = 0
+    while (index < content.length) {
+        if (content.startsWith('<!--', index)) {
+            const end = content.indexOf('-->', index + 4)
+            if (end === -1) {
+                result += content.slice(index)
+                break
+            }
+            index = end + 3
+            continue
+        }
+        if (content.startsWith('/*', index)) {
+            const end = content.indexOf('*/', index + 2)
+            if (end === -1) {
+                result += content.slice(index)
+                break
+            }
+            index = end + 2
+            continue
+        }
+        if (content.startsWith('//', index) && content[index - 1] !== ':') {
+            const end = content.indexOf('\n', index + 2)
+            if (end === -1) {
+                break
+            }
+            index = end
+            continue
+        }
+        result += content[index]
+        index += 1
+    }
+    return result
 }
 
 function walk(dir) {

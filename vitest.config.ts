@@ -5,6 +5,14 @@ import { configDefaults, defineConfig } from 'vitest/config'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+/**
+ * 固定测试环境标识：Vitest 会沿用父进程的 `NODE_ENV`，外部 shell / CI 注入
+ * `NODE_ENV=production` 时会导致 `warnDev` 静默、Vue 解析到生产构建、告警类断言随环境漂移。
+ * 必须在配置模块求值阶段（Vite 解析依赖与创建 worker 之前）覆盖，worker 会继承该值；
+ * 需要断言生产静默的用例继续用 `vi.stubEnv('NODE_ENV', 'production')` 临时覆盖。
+ */
+process.env.NODE_ENV = 'test'
+
 export default defineConfig({
     plugins: [vue()],
     test: {

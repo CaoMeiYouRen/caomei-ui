@@ -222,7 +222,7 @@
     "@lint-md/cli": "^2.3.1",
     "@nuxt/kit": "^4.6.3",
     "@nuxt/schema": "^4.6.3",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/npm": "^13.2.0",
     "@tsdown/css": "^0.23.0",

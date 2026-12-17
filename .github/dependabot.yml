@@ -4,7 +4,7 @@ updates:
     directory: /
     open-pull-requests-limit: 20
     schedule:
-      interval: monthly
+      interval: weekly
       timezone: Asia/Shanghai
       time: "04:00"
     # 版本更新只保留 patch / minor，major 转人工处理；安全更新不受 update-types 限制。
@@ -18,7 +18,7 @@ updates:
     directory: /
     open-pull-requests-limit: 20
     schedule:
-      interval: monthly
+      interval: weekly
       time: "04:00"
       timezone: Asia/Shanghai
     allow:

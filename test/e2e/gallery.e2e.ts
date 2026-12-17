@@ -57,12 +57,14 @@ const POPCONFIRM_CONTENT = '.caomei-popconfirm'
 const NON_ROOT_IN_STAGE = new Set(['Dialog', 'Popconfirm'])
 
 /**
- * 视觉上不含文本的组件（输入型）：`toBeEmpty` 只判文本，输入框与图标不产生文本，
+ * 视觉上不含文本的组件（输入型 / 画布型）：`toBeEmpty` 只判文本，输入框与画布不产生文本，
  * 这类组件改为断言「关键控件存在」，与根类名断言共同证明真实渲染。
  */
 const TEXTLESS_STAGE: Record<string, string> = {
     // 输入型组件：stage 无文本，以关键控件是否存在证明真实渲染
     Combobox: '.caomei-combobox input[role="combobox"]',
+    // 画布型组件：内核就绪后只渲染 canvas，无文本节点
+    Chart: '.caomei-chart__canvas canvas',
 }
 
 function toKebabCase(name: string): string {

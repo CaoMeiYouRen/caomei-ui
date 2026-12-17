@@ -19,11 +19,12 @@ function resolveRepoRoot() {
 
 const PROJECT_ROOT = resolveRepoRoot()
 
+const LOCALE_ATTRS = 'rel="alternate" lang="en-US" hreflang="en-US" dir="ltr" data-allow-mismatch="attribute"'
 const desktopAnchor =
-    '<a class="VPLink link" href="/en-US/components/locale"><!--[--><span>English</span><!--]--></a>'
-const mobileAnchor = '<a class="link" href="/en-US/components/locale">English</a>'
+    `<a class="VPLink link" href="/en-US/components/locale" ${LOCALE_ATTRS}><!--[--><span>English</span><!--]--></a>`
+const mobileAnchor = `<a class="link" href="/en-US/components/locale" ${LOCALE_ATTRS}>English</a>`
 const tabletAnchor =
-    '<a class="VPLink link" href="/en-US/components/locale"><span>English</span></a>'
+    `<a class="VPLink link" href="/en-US/components/locale" ${LOCALE_ATTRS}><span>English</span></a>`
 
 describe('collectHrefsForLabel', () => {
     it('提取默认主题三种菜单标记下的链接', () => {
@@ -87,22 +88,43 @@ describe('checkPage', () => {
                 page: 'locale.html',
                 label: 'English',
                 expected: '/en-US/components/locale',
+                lang: 'en-US',
                 reason: '已翻译页回切对应路由',
             }),
         ).toEqual([])
     })
 
     it('出现回首页链接时报告不一致', () => {
-        const dir = writeDist({ 'locale.html': '<a href="/en-US/">English</a>' })
+        const dir = writeDist({
+            'locale.html': `<a href="/en-US/" ${LOCALE_ATTRS}>English</a>`,
+        })
         const errors = checkPage(dir, {
             page: 'locale.html',
             label: 'English',
             expected: '/en-US/components/locale',
+            lang: 'en-US',
             reason: '已翻译页回切对应路由',
         })
 
         expect(errors).toHaveLength(1)
         expect(errors[0]).toContain('链接为 /en-US/')
+    })
+
+    it('语言链接缺少 lang / hreflang / dir 等属性时逐项报出', () => {
+        const dir = writeDist({ 'locale.html': '<a href="/en-US/components/locale">English</a>' })
+        const errors = checkPage(dir, {
+            page: 'locale.html',
+            label: 'English',
+            expected: '/en-US/components/locale',
+            lang: 'en-US',
+            reason: '已翻译页回切对应路由',
+        })
+
+        expect(errors).toHaveLength(4)
+        expect(errors.join('\n')).toContain('属性 lang 应为 en-US')
+        expect(errors.join('\n')).toContain('属性 hreflang 应为 en-US')
+        expect(errors.join('\n')).toContain('属性 dir 应为 ltr')
+        expect(errors.join('\n')).toContain('属性 rel 应为 alternate')
     })
 })
 
@@ -123,6 +145,7 @@ describe('仓库不变量（回链策略受检面）', () => {
         expect(ROUTING_CASES.length).toBeGreaterThanOrEqual(5)
         for (const entry of ROUTING_CASES) {
             expect(existsSync(sourceOf(entry.page))).toBe(true)
+            expect(entry.lang, `${entry.page} 的语言链接应声明目标语言标识`).toMatch(/^[a-z]{2}-[A-Z]{2}$/)
         }
     })
 })

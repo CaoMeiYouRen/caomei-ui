@@ -14,7 +14,7 @@
 | 位置 | `src/components/rich-text-editor/`（内核 `md-editor-v3@7.1.2`） |
 | 原判定 | markdown-it 显式 `html: false`（原始 HTML 转义），残余面为 mermaid / katex / echarts 预览与 iframe 白名单 |
 | 处置 | **修复（文档面）** |
-| 落点 | [组件页「安全与信任边界」](../../components/rich-text-editor.md#安全与信任边界) 与 [英文页 Security and trust boundary](../../i18n/en-US/components/rich-text-editor.md#security-and-trust-boundary)：写明输入假定、**内核默认的 scheme 校验**（markdown-it 拦截 `vbscript:` / `javascript:` / `file:` / `data:`，仅放行 `data:image/*`）、默认开启的渲染面（mermaid / katex / echarts）、下游三条消毒路径（含经属性透传使用内核 `sanitize` / `no-mermaid` 等逃生舱）与 iframe 口径 |
+| 落点 | [组件页「安全与信任边界」](../../components/rich-text-editor.md#安全与信任边界) 与 [英文页 Security and trust boundary](/en-US/components/rich-text-editor#security-and-trust-boundary)：写明输入假定、**内核默认的 scheme 校验**（markdown-it 拦截 `vbscript:` / `javascript:` / `file:` / `data:`，仅放行 `data:image/*`）、默认开启的渲染面（mermaid / katex / echarts）、下游三条消毒路径（含经属性透传使用内核 `sanitize` / `no-mermaid` 等逃生舱）与 iframe 口径 |
 | 复核条件 | 内核升级改默认值（例如默认开启原生 HTML）、或本组件开放 `sanitize` / `noMermaid` 等入口时重评；下游出现「回显未消毒用户 Markdown」的实证即升级为候选修复 |
 
 ### SEC-B03 `href` / `src` / `style` 直通 props

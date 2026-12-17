@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfigWithTheme, type DefaultTheme, type Plugin } from 'vitepress'
+import { defineConfig, type DefaultTheme, type Plugin } from 'vitepress'
 import { vitepressDemoPlugin } from 'vitepress-demo-plugin/markdown'
 import { normalizePath } from 'vite'
 
@@ -10,10 +10,9 @@ const srcDir = path.resolve(dirname, '../../src')
 const componentsDir = path.resolve(srcDir, 'components')
 
 /**
- * VitePress 1.6 的 `themeConfig.i18nRouting` 仅支持布尔值（函数形态自 2.0 起），
- * 因此用别名替换默认主题内部的 `composables/langs`，由站内实现按「该页是否已翻译」
- * 生成语言菜单链接；三个菜单消费者（桌面 / 平板 / 移动端）共用该实现，
- * 详见 theme/composables/langs.ts。
+ * 本站为「部分翻译」：语言菜单按 `themeConfig.routingPages` 判断目标页是否已翻译。
+ * 经 Vite alias 替换默认主题内部的 `composables/langs`，桌面 / 平板 / 移动端菜单共用
+ * 同一实现（详见 theme/composables/langs.ts）；构建期校验该内部模块存在，防升级后别名静默失效。
  */
 const langsComposablePath = path.resolve(dirname, 'theme/composables/langs.ts')
 
@@ -219,7 +218,7 @@ function componentMetaWatch(): Plugin {
     }
 }
 
-export default defineConfigWithTheme<CaomeiThemeConfig>({
+export default defineConfig<CaomeiThemeConfig>({
     title: 'caomei-ui',
     description: '基于 Vue 3 + Reka UI 的自建组件库',
     lang: 'zh-CN',
@@ -250,6 +249,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
         root: {
             label: '简体中文',
             lang: 'zh-CN',
+            dir: 'ltr',
             themeConfig: {
                 // 顶层为共享项；语言切换按钮标签仅中文 locale 需要，英文走默认 Change language
                 langMenuLabel: '切换语言',
@@ -260,6 +260,7 @@ export default defineConfigWithTheme<CaomeiThemeConfig>({
         'en-US': {
             label: 'English',
             lang: 'en-US',
+            dir: 'ltr',
             link: '/en-US/',
             description: 'A Vue 3 component library built on Reka UI',
             themeConfig: {

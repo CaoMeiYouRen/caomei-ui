@@ -1,13 +1,13 @@
 # 浏览器验证实操手册（references）
 
-> 沉淀自 caomei-ui 历次真机验证（VitePress 1.6.4 / Playwright + Chromium），同类经验条目见[经验归档](../../../../docs/design/governance/experience-archive.md)。本文件只承载 **how-to**；判定标准与阈值以 [测试规范](../../../../docs/standards/testing.md) / [主题与样式设计](../../../../docs/design/theming.md) 为准，命令与选择器如随版本失效请就地更新本文件，不要把细节写回 `.ai/overrides/skills/ui-validator.md` 正文。
+> 沉淀自 caomei-ui 历次真机验证（VitePress 2.0.0-alpha.21 / Playwright + Chromium），同类经验条目见[经验归档](../../../../docs/design/governance/experience-archive.md)。本文件只承载 **how-to**；判定标准与阈值以 [测试规范](../../../../docs/standards/testing.md) / [主题与样式设计](../../../../docs/design/theming.md) 为准，命令与选择器如随版本失效请就地更新本文件，不要把细节写回 `.ai/overrides/skills/ui-validator.md` 正文。
 
 ## 1. 入口与端口
 
 | 场景 | 命令 | 说明 |
 | --- | --- | --- |
 | 库源码改动 | `pnpm docs:dev` | 默认 5173；端口被占时 VitePress 自动顺延（注意实际端口，别对着旧进程断言） |
-| 构建产物 / SSG 行为 | `pnpm docs:build` → `pnpm docs:preview` | preview 默认 4173，**服务的是既有 dist**；改完必须重新 build。脚本无端口参数，需要时用 `pnpm exec vitepress preview docs --port <port>`（VitePress 1.6.4 的 preview 不消费 `--host`，监听地址由 `listen` 决定；只有 `docs:dev` 支持 `--host`） |
+| 构建产物 / SSG 行为 | `pnpm docs:build` → `pnpm docs:preview` | preview 默认 4173，**服务的是既有 dist**；改完必须重新 build。脚本无端口参数，需要时用 `pnpm exec vitepress preview docs --port <port>`（VitePress 2.0.0-alpha.21 的 preview 不消费 `--host`，监听地址由 `listen` 决定；只有 `docs:dev` 支持 `--host`） |
 | playground / 下游集成 | `pnpm dev` 或下游项目入口 | 组件尚无文档页、或验证对象是集成行为时使用 |
 
 - 清场：按端口取 PID 后精确终止——Linux / WSL2 用 `ss -ltnp | grep <port>` 取 PID 后 `kill <pid>`；macOS 用 `lsof -ti:<port>` 后 `kill <pid>`；Windows 用 `netstat -ano | findstr LISTENING | findstr :<port>` 取 PID 后 `taskkill /PID <pid> /F`（或 PowerShell `Stop-Process -Id <pid>`）。`findstr :5173` 会子串命中 `:51730`，故需先过滤 `LISTENING` 再精确比对端口。
@@ -36,7 +36,7 @@ const browser = await chromium.launch({
 - 断言取实测值而非布尔感觉：几何（boundingRect、`scrollWidth`）、computed style（如 `getComputedStyle(el).borderTopColor`）、`aria-*`、与播报值一致。
 - 颜色 / 档位类断言要数值敏感：「颜色变了」这类弱断言在 0×0 元素、错索引元素上都会假阳性。
 
-## 4. 文档站结构选择器速查（VitePress 1.6.4）
+## 4. 文档站结构选择器速查（VitePress 2.0.0-alpha.21）
 
 | 目标 | 选择器 / 入口 | 备注 |
 | --- | --- | --- |

@@ -253,6 +253,6 @@ const attrs = computed(() => {
 - **不可静态分析的 `import(变量)`** 会让 Vitest / Vite 注入 `/@vite/client` helper，含 shebang 的 `.mjs` 解析失败；产物加载冒烟应放子进程执行。
 - **仓库内 Nuxt fixture** 通过 `node_modules` 软链（等价 `link:`）消费构建产物；脚本须用 `realpath` 比对目标后再决定复用 / 重建。
 - **引入 Nuxt fixture 后**须同步 `.gitignore`（`.nuxt` / `.output`）、ESLint `ignores` 与根 `tsconfig` `exclude`，否则 `eslint .` 会扫描产物、`vue-tsc` 会因缺自动导入类型报错。
-- **`vitepress preview` 不消费 `--host`**（1.6.4 的 `serve()` 只读取 `port` / `root` / `base`）；写进文档的 CLI 开关必须核源码或实测。
+- **`vitepress preview` 不消费 `--host`**（1.6.4 与 2.0.0-alpha.21 的 `serve()` 均只读取 `port` / `root` / `base`）；写进文档的 CLI 开关必须核源码或实测。
 - **`--single-process` 下** `newContext()` 可成功但 `newPage()` 报 Target closed；浏览器自动化须避开该组合。
 - **`pnpm commit`（commitizen）有独立 Node 下限**（当前 `^22.23.5 || ^24.22.3 || >=26.13.1`），低于该版本时交互式提交会失败；CI 不调用它，普通 `git commit` 不受影响。

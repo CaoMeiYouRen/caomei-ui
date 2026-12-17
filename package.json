@@ -267,7 +267,7 @@
     "vitest": "^5.1.0",
     "vue": "^3.5.45",
     "vue-component-meta": "^3.3.11",
-    "vue-echarts": "8.3.2",
+    "vue-echarts": "8.4.0",
     "vue-tsc": "^3.3.11"
   },
   "peerDependencies": {

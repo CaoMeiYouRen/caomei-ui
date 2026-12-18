@@ -53,9 +53,9 @@ defineSlots<{
 }>()
 
 /** 分组模式下扁平化后的行。 */
-type GroupedRow<T>
-    = | { kind: 'header', group: VirtualListGroup<T>, groupIndex: number, key: string }
-        | { kind: 'item', item: T, index: number, groupIndex: number, key: string }
+type GroupedRow<T> =
+    | { kind: 'header', group: VirtualListGroup<T>, groupIndex: number, key: string }
+    | { kind: 'item', item: T, index: number, groupIndex: number, key: string }
 
 const messages = useLocale()
 

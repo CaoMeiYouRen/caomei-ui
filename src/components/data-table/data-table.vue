@@ -756,9 +756,9 @@ const hiddenGroupColumnKey = computed(() => {
 type DataTableRow = Row<typeof dataTableFeatures, T>
 
 /** 渲染条目：分组标题行与数据行交错排列 */
-type DataTableDisplayEntry
-    = | { kind: 'group', id: string, value: unknown, groupKey: string, firstRow: T, index: number, expanded: boolean }
-        | { kind: 'row', id: string, row: DataTableRow, index: number }
+type DataTableDisplayEntry =
+    | { kind: 'group', id: string, value: unknown, groupKey: string, firstRow: T, index: number, expanded: boolean }
+    | { kind: 'row', id: string, row: DataTableRow, index: number }
 
 /*
  * 分组按「连续同值」切分（对齐 PrimeVue）：只在当前渲染行序上计算，

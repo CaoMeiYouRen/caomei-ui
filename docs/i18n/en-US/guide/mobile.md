@@ -81,6 +81,7 @@ Since `1.1.0` there is a **preset- and colour-scheme-independent** touch density
 - **Orthogonal to `data-preset` / `data-theme` / `.dark`**: it changes sizes only, never colours.
 - **Overlay panels are not inherited**: `CaomeiSelect` / `CaomeiMultiSelect` / `CaomeiAutoComplete` / `CaomeiDatePicker` portal their panels to `body`. Put the attribute on `<html>` to enlarge both the trigger and the panel; on a local container only that subtree's triggers follow, while panel text keeps the default size.
 - **Still overridable**: override the tokens when you need finer control (for example, only taller buttons).
+- **InputNumber step buttons**: width follows the available component width (`clamp(24px, 14%, min(control height, 44px))`); under touch density wide containers can grow them to 44px, while at the default `12rem` cap the value area still comes first.
 
 If the app only needs larger controls on narrow screens, skip the axis and override tokens inside a media query:
 

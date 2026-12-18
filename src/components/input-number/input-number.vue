@@ -376,18 +376,21 @@ defineExpose({ focus, blur, inputRef })
     }
 }
 
-/* 尺寸档位仅声明按钮宽度变量（高度/字号由 .caomei-field 基类的变量控制）。
-   宽度 = 控件高度 × 75%，下限 24px（WCAG 2.5.8 目标尺寸）、上限 27px（数值区优先）；
-   触摸密度轴放大控件高度时同步放大，到 27px 封顶。 */
+/*
+  尺寸档位仅声明按钮宽度变量（高度/字号由 .caomei-field 基类的变量控制）。
+  宽度随组件可用宽度动态取值（14%）：窄容器时让位数值区，宽容器时放大点击目标。
+  - 下限 24px（WCAG 2.5.8 目标尺寸；默认 12rem 上限下约 26.6px，仍以数值区优先）；
+  - 上限 = min(控件高度, 44px)（桌面最高与控件等高，触摸密度放大高度时到 44px 封顶）。
+*/
 :where(.caomei-field--sm) {
-    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-sm) * 0.75), 27px);
+    --caomei-input-number-button-width: clamp(24px, 14%, min(var(--caomei-control-height-sm), 44px));
 }
 
 :where(.caomei-field--md) {
-    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-md) * 0.75), 27px);
+    --caomei-input-number-button-width: clamp(24px, 14%, min(var(--caomei-control-height-md), 44px));
 }
 
 :where(.caomei-field--lg) {
-    --caomei-input-number-button-width: clamp(24px, calc(var(--caomei-control-height-lg) * 0.75), 27px);
+    --caomei-input-number-button-width: clamp(24px, 14%, min(var(--caomei-control-height-lg), 44px));
 }
 </style>

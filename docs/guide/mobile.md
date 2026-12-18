@@ -81,6 +81,7 @@
 - **与 `data-preset` / `data-theme` / `.dark` 正交**：只改尺寸，不改任何颜色。
 - **浮层面板不穿透**：`CaomeiSelect` / `CaomeiMultiSelect` / `CaomeiAutoComplete` / `CaomeiDatePicker` 的面板经 Portal 挂到 `body`。属性挂在 `<html>` 时触发器与面板一同放大；挂在局部容器时只有该子树的触发器跟随，面板内容维持默认字号。
 - **可继续覆盖**：需要更细的控制（例如只放大按钮高度）时，仍可直接覆盖对应 token，密度轴只提供一组默认值。
+- **InputNumber 步进按钮**：宽度随组件可用宽度动态变化（`clamp(24px, 14%, min(控件高度, 44px))`）；触摸密度下宽容器可放大到 44px，默认 `12rem` 上限下仍优先保证数值区。
 
 如果应用只需要在窄屏放大，也可以不用密度轴、直接按视口覆盖 token：
 

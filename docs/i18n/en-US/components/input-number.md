@@ -93,6 +93,6 @@ Besides `update:modelValue` (committed on blur or Enter), it also provides `focu
 ## Mobile
 
 - At 320 / 390 / 768 the field is `width: 100%` and its cap comes from `--caomei-input-number-max-width` or the consumer's container (see the width note above); with `data-density="touch"` that cap opens up to `none` (see the [mobile guide](/en-US/guide/mobile#touch-density-axis-and-size-overrides)).
-- The number input shrinks first (`flex: 1` + `min-width: 0`) while the step buttons stay tappable (`flex-shrink: 0`), so narrow screens never crop them (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- The number input shrinks first (`flex: 1` + `min-width: 0`) while the step buttons stay tappable (`flex-shrink: 0`); with steppers the field's horizontal padding is `0` and button width follows the available component width: `clamp(24px, 14%, min(control height, 44px))` (about 26.6px at the default `12rem` cap, growing to the control height / 44px cap in wider containers; overridable with `--caomei-input-number-button-width`). Narrow containers yield space to the value — the 11-digit grouped value `40,000,000,000` stays fully visible at the default `12rem` cap — while wider containers (especially full-width touch density) give the buttons a larger touch target. Narrow screens never crop the buttons (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
 
 <ComponentApi name="input-number" />

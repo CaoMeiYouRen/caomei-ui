@@ -128,7 +128,7 @@
 表单控件默认 `width: 100%` 以适配表单栅格；其中数值输入框与选择器另设可覆盖的默认 `max-width`，避免在宽容器中过度拉伸：
 
 - `--caomei-input-number-max-width`（默认 `12rem`）
-- `--caomei-input-number-button-width`（步进按钮宽，默认按尺寸取 24–27px；有按钮时外壳左右内边距为 0，数值区优先）
+- `--caomei-input-number-button-width`（步进按钮宽，默认随组件可用宽度动态：`clamp(24px, 14%, min(控件高度, 44px))`，默认 `12rem` 上限下约 26.6px、宽容器最高 44px，下限 24px；有按钮时外壳左右内边距为 0，数值区优先）
 - `--caomei-select-max-width`（默认 `20rem`）
 
 `MultiSelect` / `AutoComplete` 的上限不各自声明默认值，按回退链取 `--caomei-select-max-width`，可用 `--caomei-multi-select-max-width` / `--caomei-auto-complete-max-width` 单独覆盖。
@@ -204,6 +204,7 @@
 
 - **不是预设**：不进入 `data-preset` 命名空间，避免与品牌 / 明暗交叉；也不随视口自动切换（窄屏自动切换需由使用方把属性放进媒体查询内的容器）。
 - **宽度上限只放开通用选择器**：`MultiSelect` / `AutoComplete` 经回退链继承 `--caomei-select-max-width`，因此同样放开；`DatePicker` / `TimePicker` 使用内容档位默认宽度，不随密度轴放开（触摸下仍放大高度与字号）；`Input` / `Textarea` 本就不设上限。
+- **InputNumber 步进按钮**：宽 `clamp(24px, 14%, min(控件高度, 44px))`（见 §4.1）；触摸密度放大控件高度时允许按钮在宽容器中放大到 44px 上限，默认 `12rem` 上限下仍约 26.6px 并优先数值区。
 - **浮层面板不穿透**：`Select` / `MultiSelect` / `AutoComplete` / `DatePicker` 的面板经 Portal 挂到 `body`，token 不会从内层容器穿透到面板内容。把属性挂在 `<html>` 时触发器与面板一同生效；挂在局部容器时只有该子树的触发器跟随。
 - **命中区不在本轴内**：密度轴只改尺寸，不改变可点范围。P0 的清除 / 关闭按钮与 P1 的表单控件盒另由 `--caomei-hit-target-min`（默认 `24px`，WCAG 2.5.8）与 `.caomei-hit-target` 不可见命中区原语承载，视觉盒不随该轴变化而放大；多行值片的行距 +2px（4 → 6）使相邻 24px 命中区不重叠；调大该 token 时须保证**相邻目标的轴距（`max(|dx|, |dy|)`）不小于该值**，并同时覆盖 `.caomei-tags-input` / `.caomei-multi-select` / `.caomei-auto-complete` 的 `row-gap`（默认行距只按 24px 计算）。P2（行高受限与内联行）已由 Phase 31 M4-1 交付：行高受限目标复用同一 `::after` 原语，普通 Input 由控件盒填满外壳内容高，详见[响应式设计 §3 #16](./responsive.md) / [P2 记录](./governance/2026-11-12-phase31-m4-1-touch-target-p2.md)。
 - 使用方视角的用法与示例见[移动端与响应式 §触摸密度轴](../guide/mobile.md)。

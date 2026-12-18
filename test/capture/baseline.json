@@ -1,6 +1,6 @@
 {
-    "capturedAt": "2026-12-12T17:18:53.453Z",
-    "chromiumVersion": "159.0.8154.6",
+    "capturedAt": "2026-12-17T17:18:24.152Z",
+    "chromiumVersion": "160.0.8195.19",
     "viewport": "1280x800",
     "entries": {
         "size.auto-complete.sm": {
@@ -203,7 +203,7 @@
             "border-top-left-radius": "8px"
         },
         "tier.input-number-button.sm": {
-            "width": "24px",
+            "width": "28px",
             "height": "26px"
         },
         "tier.date-picker.sm": {
@@ -274,7 +274,7 @@
             "border-top-left-radius": "8px"
         },
         "tier.input-number-button.md": {
-            "width": "27px",
+            "width": "36px",
             "height": "34px"
         },
         "tier.date-picker.md": {
@@ -345,7 +345,7 @@
             "border-top-left-radius": "8px"
         },
         "tier.input-number-button.lg": {
-            "width": "27px",
+            "width": "44px",
             "height": "42px"
         },
         "tier.date-picker.lg": {
@@ -2496,32 +2496,32 @@
             "border-left-color": "rgba(0, 0, 0, 0)"
         },
         "state.input.focus": {
-            "box-shadow": "color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 0px 2px",
-            "border-top-color": "rgb(37, 99, 235)"
+            "box-shadow": "color(srgb 0.101961 0.101961 0.101961 / 0.12) 0px 0px 0px 2px",
+            "border-top-color": "rgb(26, 26, 26)"
         },
         "state.input.invalid": {
             "box-shadow": "color(srgb 0.862745 0.14902 0.14902 / 0.2) 0px 0px 0px 2px",
             "border-top-color": "rgb(220, 38, 38)"
         },
         "state.textarea.focus": {
-            "box-shadow": "color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 0px 2px",
-            "border-top-color": "rgb(37, 99, 235)"
+            "box-shadow": "color(srgb 0.101961 0.101961 0.101961 / 0.12) 0px 0px 0px 2px",
+            "border-top-color": "rgb(26, 26, 26)"
         },
         "state.textarea.invalid": {
             "box-shadow": "color(srgb 0.862745 0.14902 0.14902 / 0.2) 0px 0px 0px 2px",
             "border-top-color": "rgb(220, 38, 38)"
         },
         "state.input-number.focus": {
-            "box-shadow": "color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 0px 2px",
-            "border-top-color": "rgb(37, 99, 235)"
+            "box-shadow": "color(srgb 0.101961 0.101961 0.101961 / 0.12) 0px 0px 0px 2px",
+            "border-top-color": "rgb(26, 26, 26)"
         },
         "state.input-number.invalid": {
             "box-shadow": "color(srgb 0.862745 0.14902 0.14902 / 0.2) 0px 0px 0px 2px",
             "border-top-color": "rgb(220, 38, 38)"
         },
         "state.select.focus": {
-            "box-shadow": "color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 0px 2px",
-            "border-top-color": "rgb(37, 99, 235)"
+            "box-shadow": "color(srgb 0.101961 0.101961 0.101961 / 0.12) 0px 0px 0px 2px",
+            "border-top-color": "rgb(26, 26, 26)"
         },
         "state.select.invalid": {
             "box-shadow": "color(srgb 0.862745 0.14902 0.14902 / 0.2) 0px 0px 0px 2px",

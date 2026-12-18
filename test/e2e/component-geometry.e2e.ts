@@ -427,9 +427,75 @@ test.describe('组件尺寸门禁', () => {
         expect(metrics.buttonWidths).toHaveLength(2)
         for (const width of metrics.buttonWidths) {
             expect(width, '步进按钮宽度下限 24px（WCAG 2.5.8）').toBeGreaterThanOrEqual(24)
-            expect(width, '步进按钮宽度上限 27px').toBeLessThanOrEqual(27)
+            expect(width, '默认 12rem 上限下步进按钮宽度上限 27px').toBeLessThanOrEqual(27)
         }
         expect(metrics.textWidth, '默认 12rem 宽下数值应完整可见').toBeLessThanOrEqual(metrics.textArea)
+    })
+
+    test('InputNumber 步进按钮随可用宽度动态放大，触摸密度最高 44px', async ({ page }) => {
+        const input = page.locator(`${ROOT} #geometry-input-number`)
+        const field = input.locator('xpath=..')
+        const readButtons = () => field.evaluate((element) => [...element.querySelectorAll<HTMLElement>('.caomei-input-number__button')]
+            .map((button) => {
+                const rect = button.getBoundingClientRect()
+                return { width: rect.width, height: rect.height }
+            }))
+
+        // 极窄容器：落到 24px 下限（WCAG 2.5.8），数值区继续让位
+        await field.evaluate((element) => {
+            element.style.width = '160px'
+            element.style.maxWidth = 'none'
+        })
+        await expect.poll(async () => (await readButtons())[0].width).toBeCloseTo(24, 0)
+
+        // 默认 12rem 上限：按钮保持在 24–27px（数值区优先）
+        await field.evaluate((element) => {
+            element.style.width = '192px'
+            element.style.maxWidth = '192px'
+        })
+        const narrow = await readButtons()
+        expect(narrow).toHaveLength(2)
+        for (const button of narrow) {
+            expect(button.width).toBeGreaterThanOrEqual(24)
+            expect(button.width).toBeLessThanOrEqual(27)
+        }
+
+        // 中等容器（240px）：按 14% 连续放大，未到上限
+        await field.evaluate((element) => {
+            element.style.width = '240px'
+            element.style.maxWidth = 'none'
+        })
+        const medium = await readButtons()
+        for (const button of medium) {
+            expect(button.width).toBeGreaterThan(27)
+            expect(button.width).toBeLessThan(36)
+            expect(button.width).toBeCloseTo(33.3, 0)
+        }
+
+        // 宽容器（桌面 md）：按钮放大到与控件等高 36px
+        await field.evaluate((element) => {
+            element.style.width = '320px'
+            element.style.maxWidth = 'none'
+        })
+        await expect.poll(async () => (await readButtons())[0].width).toBeCloseTo(36, 0)
+        const wide = await readButtons()
+        for (const button of wide) {
+            expect(button.width).toBeGreaterThan(27)
+            expect(button.width).toBeCloseTo(36, 0)
+        }
+
+        // 宽容器 + 触摸密度：按钮放大到 44px 目标上限
+        await field.evaluate((element) => {
+            element.style.width = '360px'
+            element.style.maxWidth = 'none'
+            element.setAttribute('data-density', 'touch')
+        })
+        await expect.poll(async () => (await readButtons())[0].width).toBeCloseTo(44, 0)
+        const touch = await readButtons()
+        for (const button of touch) {
+            expect(button.width).toBeCloseTo(44, 0)
+            expect(button.height, '触摸密度放大控件高度，按钮高度随控件内容高').toBeGreaterThan(36)
+        }
     })
 
     test('几何快照留档', async ({ page }, testInfo) => {

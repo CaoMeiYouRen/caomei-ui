@@ -46,6 +46,22 @@ const selectedNodes = computed(() => resolvePath(model.value ?? []))
 const displayText = computed(() => selectedNodes.value.map((node) => node.label).join(props.separator))
 const hasValue = computed(() => selectedNodes.value.length > 0)
 
+/**
+ * 触发器可访问名：显式 `label` 为前缀，并拼接当前可见文案（占位或已选路径）。
+ * WCAG 2.5.3（Label in Name）要求可访问名包含可见文本，避免 `aria-label` 覆盖占位 / 选中值。
+ */
+const triggerLabel = computed(() => {
+    const label = props.label?.trim()
+    if (!label) {
+        return undefined
+    }
+    const visible = displayText.value || props.placeholder
+    if (!visible || label.includes(visible)) {
+        return label
+    }
+    return `${label} ${visible}`
+})
+
 /** 打开时把活动路径对齐到已选路径；无选择时回到根列 */
 watch(open, (isOpen) => {
     if (isOpen) {
@@ -105,7 +121,7 @@ function clear(): void {
                 <button
                     type="button"
                     class="caomei-cascader__trigger"
-                    v-bind="labelAttrs(label)"
+                    :aria-label="triggerLabel"
                     :aria-expanded="open"
                     :disabled="disabled"
                 >

@@ -9,12 +9,17 @@ const amount = ref<number | null>(10)
 
 <template>
     <div class="demo-col">
-        <CaomeiInputNumber v-model="grouped" />
-        <CaomeiInputNumber v-model="plain" :use-grouping="false" />
+        <CaomeiInputNumber v-model="grouped" label="Grouped number" />
+        <CaomeiInputNumber
+            v-model="plain"
+            :use-grouping="false"
+            label="Ungrouped number"
+        />
         <CaomeiInputNumber
             v-model="amount"
             :min-fraction-digits="2"
             :max-fraction-digits="2"
+            label="Amount (two decimals)"
         />
     </div>
 </template>

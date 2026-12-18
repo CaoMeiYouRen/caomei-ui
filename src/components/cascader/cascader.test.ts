@@ -130,3 +130,19 @@ describe('CaomeiCascader 边界', () => {
         expect(document.body.textContent).toContain('暂无数据')
     })
 })
+
+describe('CaomeiCascader 可访问名', () => {
+    it('label 与占位 / 已选可见文本合并，满足 Label in Name', () => {
+        const empty = mountCascader([], { label: '所在地区', placeholder: '请选择省市' })
+        expect(empty.wrapper.get('.caomei-cascader__trigger').attributes('aria-label')).toBe('所在地区 请选择省市')
+
+        const selected = mountCascader(['zhejiang', 'hangzhou'], { label: '所在地区', placeholder: '请选择省市' })
+        expect(selected.wrapper.get('.caomei-cascader__trigger').attributes('aria-label')).toBe('所在地区 浙江 / 杭州')
+    })
+
+    it('未提供 label 时不额外声明 aria-label', () => {
+        const { wrapper } = mountCascader([], { placeholder: '请选择省市' })
+
+        expect(wrapper.get('.caomei-cascader__trigger').attributes('aria-label')).toBeUndefined()
+    })
+})

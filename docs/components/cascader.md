@@ -27,7 +27,7 @@
 
 ## 无障碍
 
-- 触发器是原生 `button`，带 `aria-expanded`；可用 `label` 命名。
+- 触发器是原生 `button`，带 `aria-expanded`；可用 `label` 命名，组件会把 `label` 与当前可见文案（占位或已选路径）合并为 `aria-label`，满足 Label in Name（WCAG 2.5.3）。
 - 面板每列是 `role="listbox"`，条目是 `role="option"` 并带 `aria-selected` / `aria-disabled`；可用 Enter / Space 选择。
 - 清除按钮是独立按钮，带可访问名；不与触发器嵌套。
 

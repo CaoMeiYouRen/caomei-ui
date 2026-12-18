@@ -27,7 +27,7 @@ Cascader selects one path from a multi-level option tree, commonly for region or
 
 ## Accessibility
 
-- The trigger is a native `button` with `aria-expanded`; name it with `label`.
+- The trigger is a native `button` with `aria-expanded`; name it with `label`, which the component combines with the current visible text (placeholder or selected path) for `aria-label` to satisfy Label in Name (WCAG 2.5.3).
 - Each panel column is `role="listbox"` and each node `role="option"` with `aria-selected` / `aria-disabled`; Enter / Space selects.
 - The clear button is a separate button with an accessible name, never nested in the trigger.
 

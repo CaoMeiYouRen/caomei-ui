@@ -48,6 +48,15 @@ export default defineConfig([
         },
     },
     {
+        // VitePress 的 "." 入口同时导出 Node 与客户端 API：节点解析器只看到
+        // dist/node/index.js，会误报客户端 composable（useData / useRoute 等）不存在；
+        // 命名导入由 docs 的 vue-tsc 类型检查兜底。
+        files: ['docs/.vitepress/theme/**/*.ts'],
+        rules: {
+            'import-x/named': 'off',
+        },
+    },
+    {
         // 测试文件：用例回调密集，豁免显式返回类型要求；
         // 断言链普遍使用统一的可选链写法（如 `el?.textContent?.trim()`），
         // 其中末段在类型上可证非空，属已接受的确定性折衷，故一并豁免冗余条件判断。

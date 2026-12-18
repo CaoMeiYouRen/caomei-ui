@@ -115,8 +115,7 @@ watch(layout, (sizes) => {
     if (!sizes) {
         return
     }
-    const same = lastEmitted !== null
-        && lastEmitted.length === sizes.length
+    const same = lastEmitted?.length === sizes.length
         && lastEmitted.every((value, index) => Math.abs(value - sizes[index]) < 0.01)
     if (!same) {
         applyLayout(sizes)

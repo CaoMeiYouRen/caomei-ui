@@ -12,7 +12,7 @@ const provinceColumn: PickerColumn = {
     ],
 }
 
-const value = ref<(string | number)[]>(['zj'])
+const value = ref<(string | number)[]>(['js'])
 </script>
 
 <template>

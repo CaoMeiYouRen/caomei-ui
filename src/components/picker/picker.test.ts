@@ -44,12 +44,33 @@ afterEach(() => {
     document.body.innerHTML = ''
 })
 
+function columnWithOptions(count: number, label = '选项'): PickerColumn {
+    return {
+        label,
+        options: Array.from({ length: count }, (_, index) => ({
+            label: `${label}${index + 1}`,
+            value: `${label}-${index + 1}`,
+        })),
+    }
+}
+
 async function settle(): Promise<void> {
     await nextTick()
     await nextTick()
 }
 
-function mountPicker(options: { columns?: PickerColumn[], initial?: (string | number)[], loop?: boolean, disabled?: boolean, readonly?: boolean, label?: string, attrs?: Record<string, string> } = {}) {
+function mountPicker(options: {
+    columns?: PickerColumn[]
+    initial?: (string | number)[]
+    loop?: boolean
+    disabled?: boolean
+    readonly?: boolean
+    label?: string
+    attrs?: Record<string, string>
+    visibleCount?: number
+    minVisibleCount?: number
+    maxVisibleCount?: number
+} = {}) {
     const model = ref<(string | number)[]>(options.initial ?? [])
     const Host = defineComponent({
         setup: () => () => h(CaomeiPicker, {
@@ -59,6 +80,9 @@ function mountPicker(options: { columns?: PickerColumn[], initial?: (string | nu
             loop: options.loop ?? false,
             disabled: options.disabled ?? false,
             readonly: options.readonly ?? false,
+            visibleCount: options.visibleCount,
+            minVisibleCount: options.minVisibleCount,
+            maxVisibleCount: options.maxVisibleCount,
             label: 'label' in options ? options.label : '地区选择',
             'onUpdate:modelValue': (value: (string | number)[]) => {
                 model.value = value
@@ -86,6 +110,97 @@ describe('CaomeiPicker 渲染与模型', () => {
         await settle()
         expect(multiple.columns()).toHaveLength(2)
         expect(multiple.optionsIn(1)).toHaveLength(2)
+    })
+
+    it('默认自动行数：最大 3 个选项时可见 3 行（列高 108px、上下各留 36px）', async () => {
+        const { columns } = mountPicker()
+        await settle()
+        const column = columns()[0].element as HTMLElement
+        expect(column.style.height).toBe('108px')
+        expect(column.style.paddingBlock).toBe('36px')
+    })
+
+    it('visibleCount 固定覆盖列高与上下留白', async () => {
+        const { columns } = mountPicker({ visibleCount: 5 })
+        await settle()
+        const column = columns()[0].element as HTMLElement
+        expect(column.style.height).toBe('180px')
+        expect(column.style.paddingBlock).toBe('72px')
+    })
+
+    it('自动行数随最大选项数扩展并在 7 行封顶', async () => {
+        const four = mountPicker({ columns: [columnWithOptions(4)] })
+        await settle()
+        const fourColumn = four.columns()[0].element as HTMLElement
+        expect(fourColumn.style.height).toBe('144px')
+        expect(fourColumn.style.paddingBlock).toBe('54px')
+
+        const eight = mountPicker({ columns: [columnWithOptions(8)] })
+        await settle()
+        const eightColumn = eight.columns()[0].element as HTMLElement
+        expect(eightColumn.style.height).toBe('252px')
+        expect(eightColumn.style.paddingBlock).toBe('108px')
+    })
+
+    it('多列按最大选项数统一自动行数', async () => {
+        const { columns } = mountPicker({ columns: [columnWithOptions(2, '短列'), columnWithOptions(9, '长列')] })
+        await settle()
+        for (const column of columns()) {
+            const element = column.element as HTMLElement
+            expect(element.style.height).toBe('252px')
+            expect(element.style.paddingBlock).toBe('108px')
+        }
+    })
+
+    it('minVisibleCount / maxVisibleCount 约束自动范围', async () => {
+        const raised = mountPicker({ columns: [columnWithOptions(3)], minVisibleCount: 5, maxVisibleCount: 7 })
+        await settle()
+        const raisedColumn = raised.columns()[0].element as HTMLElement
+        expect(raisedColumn.style.height).toBe('180px')
+        expect(raisedColumn.style.paddingBlock).toBe('72px')
+
+        const capped = mountPicker({ columns: [columnWithOptions(8)], minVisibleCount: 3, maxVisibleCount: 5 })
+        await settle()
+        const cappedColumn = capped.columns()[0].element as HTMLElement
+        expect(cappedColumn.style.height).toBe('180px')
+        expect(cappedColumn.style.paddingBlock).toBe('72px')
+    })
+
+    it('非法上下限回退默认，max 小于 min 时按 min 收口', async () => {
+        const fallback = mountPicker({ columns: [columnWithOptions(8)], minVisibleCount: 0, maxVisibleCount: Number.NaN })
+        await settle()
+        const fallbackColumn = fallback.columns()[0].element as HTMLElement
+        expect(fallbackColumn.style.height).toBe('252px')
+        expect(fallbackColumn.style.paddingBlock).toBe('108px')
+
+        const inverted = mountPicker({ columns: [columnWithOptions(2)], minVisibleCount: 5, maxVisibleCount: 4 })
+        await settle()
+        const invertedColumn = inverted.columns()[0].element as HTMLElement
+        expect(invertedColumn.style.height).toBe('180px')
+        expect(invertedColumn.style.paddingBlock).toBe('72px')
+    })
+
+    it('显式 visibleCount 优先于 minVisibleCount / maxVisibleCount', async () => {
+        const { columns } = mountPicker({
+            columns: [columnWithOptions(2)],
+            visibleCount: 4,
+            minVisibleCount: 5,
+            maxVisibleCount: 7,
+        })
+        await settle()
+        const column = columns()[0].element as HTMLElement
+        expect(column.style.height).toBe('144px')
+        expect(column.style.paddingBlock).toBe('54px')
+    })
+
+    it('显式 visibleCount 非正或非有限时按未传处理进入自动模式', async () => {
+        for (const invalid of [0, -2, Number.NaN, Number.POSITIVE_INFINITY]) {
+            const { columns } = mountPicker({ columns: [columnWithOptions(8)], visibleCount: invalid })
+            await settle()
+            const column = columns()[0].element as HTMLElement
+            expect(column.style.height, `visibleCount=${invalid} 应回退自动 7 行`).toBe('252px')
+            expect(column.style.paddingBlock).toBe('108px')
+        }
     })
 
     it('首项在模型为空时即为选中态（隐式默认不写入模型）', async () => {
@@ -238,8 +353,8 @@ describe('CaomeiPicker 滚轮步进', () => {
 
         // 末项居中时已处于 maxScrollTop：loop 必须在边界放行之前回绕
         const column = columns()[0].element
-        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 252 })
-        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 108 })
         Object.defineProperty(column, 'scrollTop', { configurable: true, writable: true, value: 72 })
 
         await columns()[0].trigger('wheel', { deltaY: 100 })
@@ -263,8 +378,8 @@ describe('CaomeiPicker 滚轮步进', () => {
         await settle()
 
         const column = columns()[0].element
-        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 252 })
-        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'scrollHeight', { configurable: true, value: 180 })
+        Object.defineProperty(column, 'clientHeight', { configurable: true, value: 108 })
         Object.defineProperty(column, 'scrollTop', { configurable: true, writable: true, value: 0 })
 
         const event = new WheelEvent('wheel', { deltaY: -100, cancelable: true })

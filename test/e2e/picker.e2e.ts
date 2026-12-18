@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { WHEEL_SCROLL_IGNORE_MS } from '../../src/components/_shared/use-wheel-column'
 import { touchDrag } from './helpers/touch'
 
 /**
@@ -41,6 +42,74 @@ test('点击选项写回对应列，其余列保持', async ({ page }) => {
     await expect(page.locator(VALUE_OUT)).toHaveText('zj,nj')
 })
 
+test('默认自动行数（最大 3 个选项）为 3 行：列高 108px 且选中项居中', async ({ page }) => {
+    const first = page.locator(COLUMNS).nth(0)
+    const box = await first.boundingBox()
+    if (!box) {
+        throw new Error('Picker 列应可见')
+    }
+    expect(box.height, '默认列高 = 36px × 3 行').toBe(ROW_HEIGHT * 3)
+
+    // 选择中间项：上下相邻项均应完整可见，且选中项与列中心对齐
+    await first.locator('.caomei-picker__option').nth(1).click()
+    await expect.poll(() => first.evaluate((element) => element.scrollTop)).toBe(ROW_HEIGHT)
+
+    const metrics = await first.evaluate((element) => {
+        const column = element.getBoundingClientRect()
+        const selectedOption = element.querySelector<HTMLElement>('.caomei-picker__option[aria-selected="true"]')
+        if (!selectedOption) {
+            throw new Error('未找到选中项')
+        }
+        const selected = selectedOption.getBoundingClientRect()
+        const visibleLabels = [...element.querySelectorAll<HTMLElement>('.caomei-picker__option')]
+            .filter((option) => {
+                const rect = option.getBoundingClientRect()
+                return rect.bottom > column.top + 0.5 && rect.top < column.bottom - 0.5
+            })
+            .map((option) => option.textContent.trim())
+        return {
+            columnCenter: column.top + column.height / 2,
+            selectedCenter: selected.top + selected.height / 2,
+            visibleLabels,
+        }
+    })
+
+    expect(Math.abs(metrics.selectedCenter - metrics.columnCenter), '选中项应位于列中心').toBeLessThanOrEqual(1)
+    expect(metrics.visibleLabels).toEqual(['浙江', '江苏', '广东'])
+})
+
+test('未传 visibleCount 时按最大选项数自动扩展并封顶 7 行', async ({ page }) => {
+    const column = page.locator('#picker-auto .caomei-picker__column')
+    const box = await column.boundingBox()
+    if (!box) {
+        throw new Error('自动行数 Picker 列应可见')
+    }
+    expect(box.height, '8 个选项自动封顶 7 行').toBe(ROW_HEIGHT * 7)
+
+    const metrics = await column.evaluate((element) => ({
+        paddingTop: getComputedStyle(element).paddingTop,
+        paddingBottom: getComputedStyle(element).paddingBottom,
+        clientHeight: element.clientHeight,
+        scrollHeight: element.scrollHeight,
+    }))
+    expect(Number.parseFloat(metrics.paddingTop), '上下各留 (7 - 1) / 2 = 3 行空白').toBe(ROW_HEIGHT * 3)
+    expect(Number.parseFloat(metrics.paddingBottom), '上下留白对称').toBe(ROW_HEIGHT * 3)
+    expect(metrics.clientHeight).toBe(ROW_HEIGHT * 7)
+    expect(metrics.scrollHeight, '8 个选项 + 上下各 3 行留白').toBe((8 + 6) * ROW_HEIGHT)
+})
+
+test('minVisibleCount / maxVisibleCount 约束自动行数', async ({ page }) => {
+    const column = page.locator('#picker-bounds .caomei-picker__column')
+    const box = await column.boundingBox()
+    if (!box) {
+        throw new Error('限定下限 Picker 列应可见')
+    }
+    expect(box.height, '3 个选项受 minVisibleCount=5 抬高到 5 行').toBe(ROW_HEIGHT * 5)
+
+    const paddingTop = await column.evaluate((element) => getComputedStyle(element).paddingTop)
+    expect(Number.parseFloat(paddingTop), '5 行上下各留 2 行空白').toBe(ROW_HEIGHT * 2)
+})
+
 test('方向键逐项移动，loop 开启时首项上移回绕到末项', async ({ page }) => {
     const first = page.locator(COLUMNS).nth(0)
     await first.focus()
@@ -57,6 +126,9 @@ test('方向键逐项移动，loop 开启时首项上移回绕到末项', async 
 
 test('滚动停止后吸附到最近项（动量收敛）', async ({ page }) => {
     const first = page.locator(COLUMNS).nth(0)
+
+    // 越过挂载期的程序化对齐忽略窗口，避免原生滚动事件被忽略
+    await page.waitForTimeout(WHEEL_SCROLL_IGNORE_MS + 50)
 
     // 滚到第 1 项与第 2 项之间：四舍五入后的最近项是第 2 项（下标 1）
     await first.evaluate((element, rowHeight) => {

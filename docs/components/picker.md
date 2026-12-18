@@ -27,13 +27,13 @@
 - **循环的边界**：`loop` 作用于**键盘、点击与滚轮步进**（首尾相接）；触摸拖动 / 自由滚动不做无限循环——无限滚动需要在首尾复制多份选项，会让 `scrollTop` 与当前项语义脱耦，故作此取舍。
 - **键盘**：每列是 `role="listbox"`、单一 Tab 停靠点；`↑` / `↓` 逐项、`PageUp` / `PageDown` 跨 5 项、`Home` / `End` 到首末项。
 - **禁用与只读**：`disabled` / `readonly` 时不响应滚动落点判定、键盘、点击与滚轮步进。
-- **行高契约**：`itemHeight`（默认 36）必须与样式行高一致（`--caomei-picker-item-height` 同步取自该 prop），否则落点判定会累积偏移。
+- **行高与可见行数**：`itemHeight` 默认 36；未传 `visibleCount` 时按**所有列中最大选项数**有界自动取行数 `clamp(最大选项数, minVisibleCount, maxVisibleCount)`（默认 3–7 行，多列共用同一行数以保证列高与选中行对齐）：0–3 个选项 → 3 行，4 → 4，5 → 5，6 → 6，7 个及以上 → 7 行。显式传入 `visibleCount` 时固定该行数（正有限数生效并优先于自动与上下限；非正或非有限值按未传处理进入自动模式；适合表单等需要稳定页面高度的场景）；`minVisibleCount` / `maxVisibleCount` 仅作用于自动模式，需为正数，非法值回退默认，`maxVisibleCount < minVisibleCount` 时按下限收口。列高 = 行高 × 实际可见行数，上下各留 `(实际可见行数 - 1) / 2` 行空白，使首末项也能居中。实际可见行数建议取奇数；取偶数（包括自动结果的 4 / 6 行）时上下留白按公式仍为 `(实际可见行数 - 1) / 2` 行（如 4 → 1.5 行），列上下缘会各露出半行相邻项，选中项仍居中。`itemHeight` 必须与样式行高一致（`--caomei-picker-item-height` 同步取自该 prop），否则落点判定会累积偏移。
 
 ## 属性
 
 | 组件 | 主要 props |
 |------|------|
-| `CaomeiPicker` | `v-model`、`columns`、`disabled`、`readonly`、`loop`、`itemHeight`、`visibleCount`、`label` |
+| `CaomeiPicker` | `v-model`、`columns`、`disabled`、`readonly`、`loop`、`itemHeight`、`visibleCount`、`minVisibleCount`、`maxVisibleCount`、`label` |
 | `CaomeiPickerColumn` | `options`、`modelValue`、`label`、`disabled`、`readonly`、`loop`、`itemHeight`、`visibleCount` |
 
 ## 样式定制

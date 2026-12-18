@@ -6,12 +6,40 @@ import type { PickerProps } from './types'
 
 defineOptions({ name: 'CaomeiPicker', inheritAttrs: false })
 
+const DEFAULT_MIN_VISIBLE_COUNT = 3
+const DEFAULT_MAX_VISIBLE_COUNT = 7
+
 const props = withDefaults(defineProps<PickerProps>(), {
     disabled: false,
     readonly: false,
     loop: false,
     itemHeight: 36,
-    visibleCount: 5,
+    minVisibleCount: DEFAULT_MIN_VISIBLE_COUNT,
+    maxVisibleCount: DEFAULT_MAX_VISIBLE_COUNT,
+})
+
+function positiveNumber(value: number | undefined, fallback: number): number {
+    return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback
+}
+
+const resolvedMinVisibleCount = computed(() => positiveNumber(props.minVisibleCount, DEFAULT_MIN_VISIBLE_COUNT))
+const resolvedMaxVisibleCount = computed(() => Math.max(
+    resolvedMinVisibleCount.value,
+    positiveNumber(props.maxVisibleCount, DEFAULT_MAX_VISIBLE_COUNT),
+))
+
+/**
+ * 实际可见行数：
+ * - 显式合法 `visibleCount` 优先并固定该值（忽略自动与上下限）；
+ * - 否则按所有列最大选项数有界自动 clamp(maxOptions, minVisibleCount, maxVisibleCount)，
+ *   多列共用同一行数以保证列高与选中行对齐。
+ */
+const resolvedVisibleCount = computed(() => {
+    if (typeof props.visibleCount === 'number' && Number.isFinite(props.visibleCount) && props.visibleCount > 0) {
+        return props.visibleCount
+    }
+    const maxOptions = props.columns.reduce((max, column) => Math.max(max, column.options.length), 0)
+    return Math.min(Math.max(maxOptions, resolvedMinVisibleCount.value), resolvedMaxVisibleCount.value)
 })
 
 /**
@@ -63,7 +91,7 @@ function onColumnUpdate(index: number, value: string | number): void {
             :readonly="readonly"
             :loop="loop"
             :item-height="itemHeight"
-            :visible-count="visibleCount"
+            :visible-count="resolvedVisibleCount"
             @update:model-value="onColumnUpdate(index, $event)"
         />
     </div>

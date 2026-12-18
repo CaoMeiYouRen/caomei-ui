@@ -271,6 +271,29 @@ const pickerColumns = [
 ]
 const pickerValue = ref<(string | number)[]>(['zj', 'hz'])
 
+/** 有界自动行数：8 个选项（自动封顶 7 行）与 minVisibleCount=5 的 3 选项列 */
+const pickerAutoColumns = [
+    {
+        label: '选项',
+        options: Array.from({ length: 8 }, (_, index) => ({
+            label: `选项 ${index + 1}`,
+            value: `opt-${index + 1}`,
+        })),
+    },
+]
+const pickerBoundsColumns = [
+    {
+        label: '城市',
+        options: [
+            { label: '杭州', value: 'hz' },
+            { label: '南京', value: 'nj' },
+            { label: '苏州', value: 'sz' },
+        ],
+    },
+]
+const pickerAutoValue = ref<(string | number)[]>(['opt-1'])
+const pickerBoundsValue = ref<(string | number)[]>(['hz'])
+
 /** 吸顶用例：内层滚动容器 + 吸顶条，记录 change 事件状态 */
 const stickyOffset = ref(8)
 const stickyState = ref('idle')
@@ -5237,6 +5260,26 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     size="lg"
                 />
             </div>
+        </section>
+        <!--
+          Picker 有界自动行数 / minVisibleCount / maxVisibleCount（追加在 `<main>` 末尾；
+          见 `test/e2e/picker.e2e.ts`）。
+        -->
+        <section id="picker-auto" class="fixture__case">
+            <CaomeiPicker
+                v-model="pickerAutoValue"
+                :columns="pickerAutoColumns"
+                label="自动行数"
+            />
+        </section>
+        <section id="picker-bounds" class="fixture__case">
+            <CaomeiPicker
+                v-model="pickerBoundsValue"
+                :columns="pickerBoundsColumns"
+                :min-visible-count="5"
+                :max-visible-count="7"
+                label="限定下限"
+            />
         </section>
     </main>
 </template>

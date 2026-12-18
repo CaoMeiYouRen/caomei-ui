@@ -50,11 +50,28 @@ export interface PickerProps {
      */
     itemHeight?: number
     /**
-     * 可视行数（建议奇数，选中项居中）
-     * @default 5
-     * @en Number of visible rows (odd numbers keep the selected row centered)
+     * 固定可见行数：正有限数生效并覆盖自动计算（优先于 minVisibleCount / maxVisibleCount）；
+     * 非正或非有限值按未传处理，进入自动模式；建议奇数
+     * （选中项居中，上下各显示 (visibleCount - 1) / 2 项；偶数上下各露出半行相邻项）
+     * @en Fixed number of visible rows; a positive finite value overrides auto sizing and
+     * min/max bounds (non-positive or non-finite values are treated as omitted and use auto mode);
+     * odd numbers recommended: the selected row is centered with (visibleCount - 1) / 2 rows
+     * above and below; even counts show half a row at each edge
      */
     visibleCount?: number
+    /**
+     * 自动可见行数下限（未传 visibleCount 时生效；非法值回退默认）
+     * @default 3
+     * @en Minimum visible rows used when visibleCount is not provided (invalid values fall back to the default)
+     */
+    minVisibleCount?: number
+    /**
+     * 自动可见行数上限（未传 visibleCount 时生效；小于下限时按下限收口，非法值回退默认）
+     * @default 7
+     * @en Maximum visible rows used when visibleCount is not provided (clamped to the minimum when
+     * smaller; invalid values fall back to the default)
+     */
+    maxVisibleCount?: number
     /**
      * 整组的可访问名
      * @en Accessible name of the whole picker

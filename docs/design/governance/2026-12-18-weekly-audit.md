@@ -54,12 +54,19 @@
 
 ## 5. Findings
 
-本轮未产生新的 releaseBlocking finding，`audit-state.json` 既有 verified 条目维持不变。发现 2 项既有（非本周引入）可访问名 follow-up，已登记 `findings.warnings` 为 `open`（`releaseBlocking: false`）：
+本轮未产生新的 releaseBlocking finding，`audit-state.json` 既有 verified 条目维持不变。发现 2 项既有（非本周引入）可访问名 follow-up，已登记 `findings.warnings` 为 `UI-W04` / `UI-W05`（`releaseBlocking: false`），并于同日修复复验后置为 `verified`（见 §5.1）：
 
-- **UI-W04（warning，follow-up）**：`docs/examples/input-number/format.vue:12-18` 的 3 个 `CaomeiInputNumber` 未设 `label` / `aria-label`，`/components/input-number` 页 axe `label` 规则报 3 处 critical；建议后续在示例中补 `label`（组件侧 `label` prop 映射 `aria-label` 的契约本身正常）。
-- **UI-W05（warning，follow-up）**：`src/components/cascader/cascader.vue` 触发器在「显式 `label` + 非空 placeholder」时输出 `aria-label`（如「所在地区」）而不含可见占位文案（「请选择省市」），`/components/cascader` 页 axe `label-content-name-mismatch` 报 1 处 serious（`#reka-popover-trigger-*`）；建议后续评估让可访问名包含可见文本或调整示例标签策略，并同步检查同族字段触发器。
+- **UI-W04（warning，verified）**：`docs/examples/input-number/format.vue:12-18` 的 3 个 `CaomeiInputNumber` 未设 `label` / `aria-label`，`/components/input-number` 页 axe `label` 规则报 3 处 critical；已在中文与英文示例中为 3 个输入补齐 `label`（映射 `aria-label`，不产生可见布局变化）。
+- **UI-W05（warning，verified）**：`src/components/cascader/cascader.vue` 触发器在「显式 `label` + 非空 placeholder」时输出 `aria-label`（如「所在地区」）而不含可见占位文案（「请选择省市」），`/components/cascader` 页 axe `label-content-name-mismatch` 报 1 处 serious（`#reka-popover-trigger-*`）；现已将 `label` 与当前可见文案（占位或已选路径）合并为 `aria-label`，满足 WCAG 2.5.3 Label in Name，并同步中英文档与单测。
 
-以上两条为文档示例 / 既有触发器的可访问名细节，不影响本轮 UI 结论，也不构成发布阻断；未在本次审计中修改源码或示例。
+### 5.1 闭环复验（同日）
+
+- 修复提交：`6fd6f56a fix(a11y): 修复 Cascader 与 InputNumber 示例可访问名`（6 文件 / +49 −7）。
+- 修复前证据：`test-results/ui-audit/2026-12-18/axe.json`（input-number `label` critical 3 处；cascader `label-content-name-mismatch` serious 1 处）。
+- 修复后证据：`test-results/ui-audit/2026-12-18/fix-verification.json` 与 `after-fix/` 截图；真实 Chromium 对 `/components/{input-number,cascader}` 及 `/en-US/...` 在 390 / 1440 × light / dark 共 16 格复跑全量 WCAG 2 A/AA + 2.1 A/AA：axe 违规 0、横向溢出 0、console error / pageerror 0。
+- 读数：Cascader 触发器 `aria-label` 为「所在地区 请选择省市」/「Region Select a region」（占位 → 前缀 + 可见文本）；InputNumber 三个分组示例输入 `aria-label` 为「分组数字」/「无分组数字」/「金额（两位小数）」。
+- 定向验证：`vitest run src/components/cascader/cascader.test.ts` 9 passed；`playwright test test/e2e/cascader-panel.e2e.ts --project=desktop` 5 passed；`lint:md:check`、`docs:check`、`typecheck`、`typecheck:docs` 通过。
+- 状态：`findings.warnings` 的 `UI-W04` / `UI-W05` 置为 `verified`（`fixedIn` / `verifiedIn` = `6fd6f56a`），未影响发布门禁阻断项。
 
 ## 6. 未覆盖边界
 

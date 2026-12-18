@@ -87,15 +87,23 @@
       },
       {
         "id": "UI-W04",
-        "status": "open",
+        "status": "verified",
         "releaseBlocking": false,
-        "record": "docs/design/governance/2026-12-18-weekly-audit.md"
+        "record": "docs/design/governance/2026-12-18-weekly-audit.md",
+        "fixedIn": "6fd6f56a",
+        "fixRecord": "docs/design/governance/2026-12-18-weekly-audit.md",
+        "verifiedIn": "6fd6f56a",
+        "verifyRecord": "docs/design/governance/2026-12-18-weekly-audit.md"
       },
       {
         "id": "UI-W05",
-        "status": "open",
+        "status": "verified",
         "releaseBlocking": false,
-        "record": "docs/design/governance/2026-12-18-weekly-audit.md"
+        "record": "docs/design/governance/2026-12-18-weekly-audit.md",
+        "fixedIn": "6fd6f56a",
+        "fixRecord": "docs/design/governance/2026-12-18-weekly-audit.md",
+        "verifiedIn": "6fd6f56a",
+        "verifyRecord": "docs/design/governance/2026-12-18-weekly-audit.md"
       }
     ]
   }

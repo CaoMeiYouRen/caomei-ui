@@ -1037,6 +1037,7 @@ const interactionDialogInput = ref('')
 
 const overlayOuterOpen = ref(false)
 const overlayInnerOpen = ref(false)
+const overlayInner2Open = ref(false)
 const overlayDrawerOpen = ref(false)
 const overlayDrawerDialogOpen = ref(false)
 const overlaySiblingMainOpen = ref(false)
@@ -2530,6 +2531,11 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           Select / DropdownMenu / Tooltip / ConfirmDialog；Drawer → Dialog。
         -->
         <section id="overlay-layers" class="fixture__case">
+            <div
+                id="overlay-global-floater"
+                class="fixture-global-floater"
+                aria-hidden="true"
+            />
             <CaomeiButton id="overlay-outer-open" @click="overlayOuterOpen = true">
                 打开外层对话框
             </CaomeiButton>
@@ -2587,7 +2593,22 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     size="sm"
                     description="关闭后回到外层。"
                 >
-                    <p>内层内容</p>
+                    <p
+                        id="overlay-inner-content"
+                        class="overlay-inner-content"
+                        @click="overlayInner2Open = true"
+                    >
+                        内层内容
+                    </p>
+                    <CaomeiDialog
+                        v-model:open="overlayInner2Open"
+                        class="overlay-inner2-dialog"
+                        title="第三层对话框"
+                        size="sm"
+                        description="验证三层嵌套层级。"
+                    >
+                        <p>第三层内容</p>
+                    </CaomeiDialog>
                 </CaomeiDialog>
             </CaomeiDialog>
 
@@ -5807,6 +5828,21 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.overlay-inner-content {
+    cursor: pointer;
+}
+
+.fixture-global-floater {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: var(--caomei-z-global);
 }
 
 .virtual-grouped-header {

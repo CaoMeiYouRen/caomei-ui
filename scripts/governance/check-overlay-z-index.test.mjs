@@ -31,6 +31,7 @@ const TIERS = new Map([
     ['dropdown', 1050],
     ['tooltip', 1060],
     ['toast', 1100],
+    ['global', 2000],
 ])
 
 /** 构造一个组件样式条目（路径按 `src/components/<dir>/<file>` 形态，供钩子名一致性判定） */
@@ -62,6 +63,7 @@ describe('check-overlay-z-index 仓库不变量', () => {
         // `sticky` 与 `tooltip` 档均已落地消费点，必须移出预留面（T7 反向校验）
         expect(RESERVED_TIERS.has('sticky')).toBe(false)
         expect(RESERVED_TIERS.has('tooltip')).toBe(false)
+        expect(RESERVED_TIERS.has('global')).toBe(true)
         expect(HOOK_NAME_EXCEPTIONS.get('src/components/image/image.vue')).toBe('--caomei-image-preview-z-index')
     })
 
@@ -108,6 +110,11 @@ describe('check-overlay-z-index 档位解析', () => {
 describe('check-overlay-z-index 档位表守卫（T1）', () => {
     it('反例：浮层档位被调到模态之下', () => {
         const issues = findTierOrderIssues(new Map([...TIERS, ['dropdown', 1000]]))
+        expect(issues.some((issue) => issue.includes('[tier-order]'))).toBe(true)
+    })
+
+    it('反例：预留档位 global 被降到 toast 及以下', () => {
+        const issues = findTierOrderIssues(new Map([...TIERS, ['global', 1100]]))
         expect(issues.some((issue) => issue.includes('[tier-order]'))).toBe(true)
     })
 
@@ -286,6 +293,17 @@ describe('check-overlay-z-index 受检面守卫（T7）', () => {
             floatingDeclarations: 9,
             consumedTiers: new Set(['sticky']),
             reservedTiers: new Set(['sticky']),
+        })
+        expect(issues[0]).toContain('[reserved-tier-consumed]')
+    })
+
+    it('反例：global 预留档位被组件消费', () => {
+        const issues = findScopeIssues({
+            files: 99,
+            rules: 999,
+            floatingDeclarations: 9,
+            consumedTiers: new Set(['global']),
+            reservedTiers: new Set(['global']),
         })
         expect(issues[0]).toContain('[reserved-tier-consumed]')
     })

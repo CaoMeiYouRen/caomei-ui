@@ -73,6 +73,7 @@ Besides the controlled `open`, you can pass a trigger element via the `trigger` 
 Without an explicit `zIndex`, layers are assigned by **open order**: a later-opened Dialog / Drawer / ConfirmDialog gets higher content and overlay layers than an earlier one, and its mask dims the parent — regardless of template order. Anchored overlays inside the outer dialog (Select / DropdownMenu / Tooltip and so on) follow their owning dialog, but stay below the new layer's overlay, so they are dimmed and blocked with the parent.
 
 `zIndex` is an advanced override: use an integer only to pin an instance to a specific level (or step outside the automatic order); the content takes that value and the overlay takes `zIndex - 1`. When several modals are open on first render / SSR, layers follow client mount order.
+App-level persistent floating widgets (theme toggle, language switcher, etc.) are not part of the modal stack: automatic layers 2 / 3 use content levels `1101` / `1201`, which cover global widgets placed at literal `1100` / `1200`. For floating widgets that must stay above modals within cumulative layer numbers ≤9, use the `--caomei-z-global` tier (`2000`, see [Design spec §2.5](/design/design-spec); cumulative boundary in §2.5).
 
 
 

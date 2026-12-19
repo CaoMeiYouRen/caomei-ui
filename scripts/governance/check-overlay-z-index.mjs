@@ -11,7 +11,7 @@
  *
  * 检查项：
  * 1. 档位表自证（T1）：`src/styles/theme.css` 的 `--caomei-z-*` 数值必须满足
- *    `overlay < modal < dropdown < tooltip < toast`，且全部在册（防把浮层档位调到模态之下）；
+ *    `overlay < modal < dropdown < tooltip < toast < global`，且全部在册（防把浮层档位调到模态之下）；
  * 2. 遮罩专用（T2）：`--caomei-z-overlay` 只允许用于 `__overlay` 选择器（遮罩）；
  * 3. 模态内容在册（T3）：`--caomei-z-modal` 只允许用于登记的模态内容选择器；
  * 4. 浮层面板高于模态（T4）：`dropdown` / `tooltip` / `toast` 档位的数值必须大于 `modal`；
@@ -21,7 +21,7 @@
  *    存在该类的 `--<修饰符>` 变体（如 `ColorPicker` 的 `--inline`），则报错——`z-index` 对
  *    flex item 同样生效，静态形态被抬到模态之上即视觉缺陷（`ColorPicker` 的原始形态）；
  * 7. 抗静默收窄（T7）：受检文件 / 规则 / 浮层声明条目数不得低于下界；预留档位表当前为空，
- *    已有消费点的档位必须移出该表，反例由单测注入 `reservedTiers` 验证
+ *    已有消费点的档位必须移出该表（当前预留档位为 `global`，供下游应用级全局浮层使用），反例由单测注入 `reservedTiers` 验证
  *    （有消费点时自动移出预留面）；
  * 8. E2E 面板清单联动（T10）：`src` 中声明锚定浮层档位的组件集合，必须与 E2E 受检清单
  *    （`test/e2e/fixtures/overlay-panels.json`）逐一对应——新增 portal 浮层组件而未补 E2E
@@ -43,7 +43,7 @@ const THEME_FILE = join(REPO_ROOT, 'src', 'styles', 'theme.css')
 const PANEL_CASES_FILE = join(REPO_ROOT, 'test', 'e2e', 'fixtures', 'overlay-panels.json')
 
 /** 档位自证顺序（严格递增）；`raise` / `pinned*` 为局部层叠 token，不参与浮层顺序。 */
-export const FLOATING_TIER_ORDER = ['overlay', 'modal', 'dropdown', 'tooltip', 'toast']
+export const FLOATING_TIER_ORDER = ['overlay', 'modal', 'dropdown', 'tooltip', 'toast', 'global']
 
 /** 全部在册的浮层 token（缺一即视为档位表被删项）。 */
 export const KNOWN_TIERS = [...FLOATING_TIER_ORDER]
@@ -66,8 +66,8 @@ export const HOOK_NAME_EXCEPTIONS = new Map([
     ['src/components/image/image.vue', '--caomei-image-preview-z-index'],
 ])
 
-/** 无消费点的预留档位（有消费点时必须移出本表，否则 T7 判「预留档位已有消费点」）。 */
-export const RESERVED_TIERS = new Set()
+/** 无消费点的预留档位（有消费点时必须移出本表，否则 T7 判「预留档位已有消费点」）。`global` 供下游应用级全局浮层消费，组件库内不声明消费点。 */
+export const RESERVED_TIERS = new Set(['global'])
 
 /**
  * 声明浮层档位但**不是锚定浮层面板**的组件（不参与 E2E 面板清单联动，T10）。
@@ -389,7 +389,7 @@ export function findScopeIssues(counts) {
     if (counts.floatingDeclarations < MIN_FLOATING_DECLARATIONS) {
         issues.push(`[scan-scope-narrowed] 浮层档位声明 ${counts.floatingDeclarations} < 下界 ${MIN_FLOATING_DECLARATIONS}`)
     }
-    // 预留档位可由调用方注入（单测用它验证反例；运行时用模块常量，当前为空集）
+    // 预留档位可由调用方注入（单测用它验证反例；运行时用模块常量，当前含 `global`）
     for (const tier of counts.reservedTiers ?? RESERVED_TIERS) {
         if (counts.consumedTiers.has(tier)) {
             issues.push(`[reserved-tier-consumed] --caomei-z-${tier} 已登记为预留档位但出现消费点，请同步 RESERVED_TIERS 与设计规范 §2.5`)

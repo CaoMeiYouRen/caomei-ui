@@ -8,7 +8,8 @@ import { expect, test, type Page } from '@playwright/test'
  * 2. 外层 Dialog 内 Select / DropdownMenu / Tooltip 自动高于外层内容；
  * 3. Dialog 内 ConfirmDialog 自动高于外层；
  * 4. Drawer 内 Dialog 自动高于 Drawer；
- * 5. 并列 Dialog 按打开顺序分层，与模板声明顺序无关。
+ * 5. 并列 Dialog 按打开顺序分层，与模板声明顺序无关；
+ * 6. 三层嵌套自动模态仍按打开顺序分层，应用级全局浮层（`--caomei-z-global`）保持在最内层之上。
  *
  * 只断言相对高低，不写死层号（层号随打开历史单调递增）。
  */
@@ -99,6 +100,23 @@ test.describe('浮层自动层级', () => {
         expect(previewZ, '后打开的预览应高于先打开的主弹窗').toBeGreaterThan(mainZ)
         expect(previewOverlayZ, '预览遮罩应高于主弹窗内容').toBeGreaterThan(mainZ)
         expect(previewOverlayZ, '遮罩应紧贴内容下方').toBe(previewZ - 1)
+    })
+
+    test('三层嵌套自动模态与全局浮层档位', async ({ page }) => {
+        await openOuter(page)
+        await page.click('#overlay-inner-open')
+        await expect(page.locator('.caomei-dialog__content')).toHaveCount(2)
+        await page.click('#overlay-inner-content')
+        await expect(page.locator('.caomei-dialog__content')).toHaveCount(3)
+
+        const contentZ = await page.locator('.caomei-dialog__content').evaluateAll((elements) => elements.map((element) => Number(getComputedStyle(element).zIndex)))
+        expect(contentZ[1], '第二层应高于第一层').toBeGreaterThan(contentZ[0])
+        expect(contentZ[2], '第三层应高于第二层').toBeGreaterThan(contentZ[1])
+
+        const floaterZ = await zIndex(page, '#overlay-global-floater')
+        const globalToken = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--caomei-z-global').trim())
+        expect(floaterZ, '全局浮层取 --caomei-z-global 档位').toBe(Number(globalToken))
+        expect(floaterZ, '全局浮层应高于三层自动模态').toBeGreaterThan(contentZ[2])
     })
 
     test('Drawer 内 Dialog 自动高于 Drawer', async ({ page }) => {

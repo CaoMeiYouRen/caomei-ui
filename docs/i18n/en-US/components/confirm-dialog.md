@@ -122,6 +122,7 @@ The dialog width is based on CSS variables and kept low-specificity for easy ove
 ```
 
 When a confirmation opens inside another dialog, it automatically sits above the parent by open order; no manual setting is needed. Use the request-level `zIndex` only to pin a level (integer; the provider's `zIndex` acts as the default): the content takes that value and the overlay takes `zIndex - 1`.
+App-level persistent floating widgets (theme toggle, language switcher, etc.) are not part of the modal stack: automatic layers 2 / 3 use content levels `1101` / `1201`, which cover global widgets placed at literal `1100` / `1200`. For floating widgets that must stay above modals within cumulative layer numbers ≤9, use the `--caomei-z-global` tier (`2000`, see [Design spec §2.5](/design/design-spec); cumulative boundary in §2.5).
 
 ## Migration from PrimeVue
 

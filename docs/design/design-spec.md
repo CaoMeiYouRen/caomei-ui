@@ -123,9 +123,12 @@
 | `--caomei-z-dropdown` | `1050` | 锚定浮层面板（DropdownMenu / Popover / DatePicker / Select / MultiSelect / AutoComplete / ColorPicker 的 portal 面板） |
 | `--caomei-z-tooltip` | `1060` | 工具提示面板（Tooltip）；高于 `dropdown` 档，使提示浮于其它锚定面板之上 |
 | `--caomei-z-toast` | `1100` | Toast 视口 / Image 预览遮罩 |
+| `--caomei-z-global` | `2000` | 全局浮层（应用级常驻主题开关 / 语言切换器等）；位于累计层号 ≤9 的模态自动堆栈之上（层 9 内容 1801、锚定浮层最高 `tour` 1870、Toast 派生 1900）；组件库内无消费点，`check:overlay-z-index` 以预留档位校验 |
 
 - 浮层组件保留 `--caomei-<comp>-z-index` 覆盖钩子，未覆盖时回退到上表 token（如 `var(--caomei-popover-z-index, var(--caomei-z-dropdown))`）。
 - 模态组件（Dialog / Drawer / ConfirmDialog）默认按**打开顺序**自动分层：后打开的模态高于先打开的，遮罩压暗父层；与模板声明顺序无关（首屏 / SSR 同时打开时按客户端挂载顺序）。实例级 `zIndex`（须为整数）是高级覆盖：内容层取该值、遮罩层取 `zIndex - 1`，经 `--caomei-<comp>-z-index` / `--caomei-<comp>-overlay-z-index` 内联写入；未设置时由层级内核写入自动层。
+- 全局浮层（应用级常驻的主题开关 / 语言切换器等）不参与模态自动堆栈：自动第 2 / 3 层内容为 `1101` / `1201`，会盖住按 `1100` / `1200` 字面量放置的全局浮层。累计层号 ≤9 内需要位于模态之上的全局浮层应使用 `--caomei-z-global`（`2000`，累计边界见下条）；下游把手动弹窗层级补丁（如 `dialog-layers.ts`）退役前，先把全局浮层迁到该档位并按需重采视觉基线。
+- **`--caomei-z-global` 边界**：模态层号单调递增且不复用（按累计打开次数计，非并发嵌套深度）。累计层号 ≤9 时内容最高 `1801`（锚定 `tour` `1870`）、Toast 派生 `1900`，低于 `2000`；累计第 10 次打开的模态内容 `1901`、Toast `2000`（与 global 持平），第 11 次起超出 `2000`。层号回收 / 更高预算作为后续专项登记在 [Backlog](../plan/backlog.md)。
 - 锚定浮层面板（`--caomei-z-dropdown`）档位**必须高于模态内容**：面板经 portal 挂到 `body`，与模态内容同处根层叠上下文，档位低于模态时在 Dialog / Drawer 内打开的面板会被模态卡片盖住。该不变量由 `check:overlay-z-index` 守卫（`governance:check` 链内），真实渲染由 `test/e2e/overlay-stacking.e2e.ts` 守卫。
 - 页面内的**静态**面板形态（如 `ColorPicker` 的 `inline`）不参与浮层层叠、不声明 `z-index`：`z-index` 对 flex item 同样生效，沿用浮层档位会被抬到模态内容之上。
 - Image 放大内容取 `calc(var(--caomei-image-preview-z-index, var(--caomei-z-toast)) + 1)`。

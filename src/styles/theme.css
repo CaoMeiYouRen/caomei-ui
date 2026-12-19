@@ -133,13 +133,19 @@
     --caomei-z-pinned: 2;
     --caomei-z-pinned-header: 3;
 
-    /* 浮层层级：全局统一，替代 z-index 字面量（sticky 由 BackTop / Tabbar 等常驻浮出件消费） */
+    /*
+     * 浮层层级：全局统一，替代 z-index 字面量（sticky 由 BackTop / Tabbar 等常驻浮出件消费）。
+     * `--caomei-z-global` 供应用级常驻全局浮层（主题开关 / 语言切换器等）使用：位于累计层号 ≤9 的
+     * 模态自动堆栈之上（层 9 内容 1801、锚定浮层最高 tour 1870、Toast 派生 1900；层 10 内容 1901 /
+     * Toast 2000 与 global 持平，再递增即超出）；层号单调递增不复用，累计打开次数边界见设计规范 §2.5。
+     */
     --caomei-z-sticky: 10;
     --caomei-z-overlay: 1000;
     --caomei-z-modal: 1001;
     --caomei-z-dropdown: 1050;
     --caomei-z-tooltip: 1060;
     --caomei-z-toast: 1100;
+    --caomei-z-global: 2000;
 
     /*
      * 组件钩子的集中默认值：与组件内 `var(…, 回退)` 逐项等价，只作「默认值一处可查」的声明，不改变取值。

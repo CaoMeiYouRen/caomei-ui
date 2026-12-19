@@ -55,6 +55,7 @@ The `#header` slot replaces the content of the title area while the close button
 ## Nested layers and stacking
 
 When a Dialog / Drawer / ConfirmDialog opens from a drawer, the later-opened modal layers itself above the drawer and dims it automatically; anchored overlays inside the drawer follow the drawer but stay below the new layer's overlay. Use an explicit `zIndex` only to pin a level (content takes that value, the overlay takes `zIndex - 1`).
+App-level persistent floating widgets (theme toggle, language switcher, etc.) are not part of the modal stack: automatic layers 2 / 3 use content levels `1101` / `1201`, which cover global widgets placed at literal `1100` / `1200`. For floating widgets that must stay above modals within cumulative layer numbers ≤9, use the `--caomei-z-global` tier (`2000`, see [Design spec §2.5](/design/design-spec); cumulative boundary in §2.5).
 
 
 

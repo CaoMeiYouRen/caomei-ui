@@ -195,6 +195,7 @@ pnpm release:manual announce  --version=1.0.0-rc.1 --yes
 - **下游验证（清单 + 回归）**：先产出消费方可见变化清单——`pnpm check:consumer-impact --baseline=<上一发布 tag 的源码树> --current=.`（基线可由 `git archive <tag> src tsconfig.json` 抽取，脚本导出 `extractSourceTreeFromGit`；清单 JSON 含组件、props（含默认值）、events、slots、`--caomei-*` 变量与 `caomei-*` 类名的增删与变更，`--fail-on-breaking` 可在删除 / required 收紧时返回非零）；再据清单选择回归面：`typecheck` + `build` 只证明构建兼容，**涉及 DOM 结构、默认样式、默认行为或交互时序时，须在至少一个具备该能力的下游执行关键流或视觉回归**（能力矩阵见 §10「关键流 / 视觉回归覆盖」），无法覆盖的项须在本版发布记录中写明未覆盖项与风险。
 - **`1.5.0` 下游复验读数（2026-11-29 run `46225224941`）**：`momei` 关键流与视觉回归 success；`dependfix` / `caomei-auth` 的 `typecheck` + `build` success；`caomei-auth` 视觉回归受其 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 未含 `1.5.0` 影响，内部重装被拒，按**未覆盖 + 风险**登记。`1.4.0` 临时写法回收清单（路径 + 建议改法）见[治理记录](../design/governance/2026-11-30-phase47-m4-2-downstream-reverification.md) §2。
 - **反馈回流**：下游在升级中报告的问题须在 [Backlog](../plan/backlog.md) 或治理记录留痕；[待办事项](../plan/todo.md) 的「等待外部反馈」指针随反馈到达更新，不得以「下游未反馈」替代取证。
+- **升级反馈回流（1.8.0 实测，2026-12-20）**：下游升级完成后按「下游 / 版本与提交 / 适配动作 / 视觉基线处置 / 待下游后续动作」五列写入治理记录，范式见 [Phase 66 M5 记录](../design/governance/2026-12-20-phase66-m5-downstream.md) §1。1.8.0 四家下游（`caomei-auth` / `momei` / `dependfix` / `caomei-todo`）均已升级 `1.8.0`；`momei` 的 3 张视觉基线失配已由下游重采，`caomei-auth` 全局浮层迁 `--caomei-z-global` 后退役 `dialog-layers.ts` 为后续动作。
 
 ## 11. 相关文档
 

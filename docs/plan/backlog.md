@@ -41,6 +41,7 @@
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 可由 `InputNumber` + 系统键盘、固定定位 `Button` 承接。**触发条件 = 用户改判或明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；**触发条件 = 下游无障碍审计提出** | 2 | 1 | 延后 |
 | 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 触摸拖拽） | Phase 42 M2 仅模拟 | **等待外部条件**：需设备或真机反馈；本仓不设自研自动化 | 3 | 2 | 延后 |
+| `Select` / `DatePicker` 面板软键盘重定位 | [2026-12-20 Phase 66 M4 记录](../design/governance/2026-12-20-phase66-m4-mobile.md) | 面板不订阅 `visualViewport`，模拟键盘收缩后仍按布局视口定位；输入框由浏览器滚动。**触发条件 = 真机反馈或页面级证据** | 2 | 2 | 延后 |
 | 全屏 Dialog 配方 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5 / backlog B10；2026-12-12 扫描 | 下游用页面 / `Drawer`；组件不自动全屏。**判定 = 文档配方，不单独立项**；触发条件 = 出现必须全屏 Dialog 的页面级需求 | 2 | 1 | 延后 |
 
 ### 1.6 基建与治理候选

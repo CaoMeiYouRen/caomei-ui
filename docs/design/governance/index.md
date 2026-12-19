@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-20-phase66-m4-mobile.md](./2026-12-20-phase66-m4-mobile.md)：**Phase 66 M4 移动端体验巩固**。模拟软键盘取证（Drawer 已适配；输入 / Select / DatePicker 面板按布局视口定位，缺口入 Backlog）；命中区 / 触摸密度 / Rating E2E 17 passed；中英文移动端指南同步
 - [2026-12-20-phase66-m3-rating-half-target.md](./2026-12-20-phase66-m3-rating-half-target.md)：**Phase 66 M3-3 Rating 半星指针目标合规**。半星改为每星单 24×24 指针目标 + 指针 x 取 0.5 / 1，保留 10 个 step 级 radio 语义；间距与整星共用反推公式；补命中区几何与交互 E2E 及中英文档
 - [2026-12-20-phase66-m3-library-gap-inventory.md](./2026-12-20-phase66-m3-library-gap-inventory.md)：**Phase 66 M3 成熟组件库查漏盘点**。11 行行为矩阵（DataTable / Form / DatePicker / Select 族 / Menu / Rating 对照 8 库；未取证格标 `—` 并逐库枚举）；分级缺口 G1 ~ G6，M3-4 实现 `DataTable` `tableStyle`（下游 `momei` 深度选择器证据）；M3-3 Rating 半星指针目标合规另见对应记录；DatePicker 禁用日期为纯对齐入 Backlog 延后
 - [2026-12-20-phase66-m2-overlay-layers.md](./2026-12-20-phase66-m2-overlay-layers.md)：**Phase 66 M2 全局浮层层级**。取证 `caomei-auth` 自动第 2/3 层遮蔽全局浮层与 `dialog-layers.ts` 退役条件；新增 `--caomei-z-global: 2000` 预留档位（档位序 / 预留校验）；补三层嵌套 + 全局浮层 E2E；同步设计规范与三类模态组件中英文档

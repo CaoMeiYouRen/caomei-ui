@@ -176,6 +176,7 @@
 
 - 地址栏收起 / 展开的差异统一交给 `dvh`（Drawer / Dialog / Toast / 图片预览已内置 `dvh` 回退）；**软键盘**收缩的是 visual viewport，底部 `CaomeiDrawer` 会订阅它并把可视高度与底部内缩写入 `--caomei-visual-viewport-height` / `--caomei-visual-viewport-bottom-inset`，使面板与提交按钮上移到键盘之上（模拟视口覆盖，真机见 Backlog）。
 - 页面高度用 `min-height: 100dvh` 而不是 `100vh`；输入框聚焦时浏览器自行滚动到可见区，不要再用手写 `scrollIntoView` 抢占。
+- 输入 / `Select` / `DatePicker` 面板当前**不订阅** `visualViewport`：挂载有 `CaomeiDrawer` 的页面由共享 tracker 把 `--caomei-visual-viewport-height` 更新为收缩后的可视高（未挂载 Drawer 的页面不安装该 tracker），但锚定面板仍按布局视口定位（`keyboard-occlusion.e2e.ts` 边界用例锁定）；该键盘遮挡适配缺口登记在 [Backlog §1.5](../plan/backlog.md)，触发条件 = 真机反馈或页面级证据。
 - 输入框字号保持 ≥16px（`data-density="touch"` 已把 `--caomei-font-size-md` 提到 16px）可避免 iOS 聚焦缩放。
 
 ### 五条下限判据
@@ -202,7 +203,7 @@
 - **P0 已实现（1.1.0）**：六类清除 / 关闭按钮（TagsInput / MultiSelect / AutoComplete / Password / Tag / Message，含值片删除）的命中区扩到 **≥24×24**，**按钮视觉盒不变**；多行值片的行距 +2px 以保证相邻命中区不重叠。下限可用 `--caomei-hit-target-min` 调整，但调大时须保证相邻目标的轴距不小于该值，并同时覆盖三个多值字段的 `row-gap`。
 - **P1 已实现（2026-11-10，Phase 30 M4-1）**：表单控件盒的 17 个目标（Checkbox 2 / RadioButton 6 / Switch 2 / Slider 3 / ColorPicker 滑柄 4）同样扩到 **≥24×24**，视觉盒不变（Checkbox 18、RadioButton 高 18、Switch 40×22、Slider 18、ColorPicker 18 边框盒）；同一交互族的相邻目标需保持轴距 ≥24。口径见[响应式设计 §4](../design/responsive.md) 断言 7 与[交付记录](../design/governance/2026-11-10-phase30-m4-1-hit-target-p1.md)。
 - **P2 已实现（2026-11-12，Phase 31 M4-1）**：行高受限目标（Breadcrumb 链接 / DataTable 排序 / Select 清除）同样扩到 **≥24×24**，视觉盒不变；普通 Input 的内联输入行由控件盒填满外壳内容高，其余多值字段的锚点本就承接点击聚焦。口径见[响应式设计 §4](../design/responsive.md) 断言 7 与[交付记录](../design/governance/2026-11-12-phase31-m4-1-touch-target-p2.md)。
-- **给你的建议**：面向手指操作的触摸密集区（表单、工具栏、列表项操作），可在使用层用容器 `padding` 或包装元素扩大可点区域；P0（1.1.0）、P1（Phase 30）与 P2（Phase 31）均已在库内交付；使用层仍可按需扩大包装元素。
+- **给你的建议**：面向手指操作的触摸密集区（表单、工具栏、列表项操作），可在使用层用容器 `padding` 或包装元素扩大可点区域；P0（1.1.0）、P1（Phase 30）与 P2（Phase 31）均已在库内交付；`Rating` 整星与半星（Phase 66 M3-3）也已满足 24×24；使用层仍可按需扩大包装元素。
 
 ## 设备预览
 

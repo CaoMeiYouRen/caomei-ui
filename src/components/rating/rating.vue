@@ -32,7 +32,7 @@ const items = computed(() => Array.from({ length: Math.max(1, Math.floor(props.m
 /** 分值网格：`0.5` 步进或整星 */
 const grid = computed(() => (props.step === 0.5 ? 0.5 : 1))
 
-/** 默认整星步进：每星一个目标，可安全扩展 24px 命中区；半星由 step 级指示器承接（见已知边界） */
+/** 整星步进：每星一个目标，可安全扩展 24px 命中区；半星改为每星一个指针目标（指针 x 取半星） */
 const isWholeStar = computed(() => grid.value === 1)
 
 const rootClass = computed(() => [
@@ -40,6 +40,7 @@ const rootClass = computed(() => [
     `caomei-rating--${props.size}`,
     {
         'caomei-rating--whole': isWholeStar.value,
+        'caomei-rating--half': !isWholeStar.value,
         'caomei-rating--readonly': props.readonly,
         'caomei-rating--disabled': props.disabled,
     },
@@ -88,6 +89,48 @@ function resetHover(): void {
     hovered.value = null
 }
 
+/** 半星模式：由指针在单星内的水平位置决定左半 / 右半 */
+function pointerValue(item: number, event: MouseEvent): number | null {
+    const target = event.currentTarget
+    if (!(target instanceof HTMLElement)) {
+        return null
+    }
+    const rect = target.getBoundingClientRect()
+    if (rect.width <= 0) {
+        return null
+    }
+    const ratio = (event.clientX - rect.left) / rect.width
+    return item - 1 + (ratio < 0.5 ? 0.5 : 1)
+}
+
+/**
+ * 半星模式的指针点击：每星只有一个 24px 指针目标，按指针 x 取 0.5 / 1。
+ * 键盘触发的 click（detail === 0）交还 primitive 的 step 级 radio 处理，保留读屏 / 方向键语义。
+ */
+function onItemClick(item: number, event: MouseEvent): void {
+    if (isWholeStar.value || inactive.value || event.detail === 0) {
+        return
+    }
+    const value = pointerValue(item, event)
+    if (value === null) {
+        return
+    }
+    event.preventDefault()
+    event.stopPropagation()
+    model.value = value
+    hovered.value = null
+}
+
+function onItemMove(item: number, event: MouseEvent): void {
+    if (isWholeStar.value || inactive.value) {
+        return
+    }
+    const value = pointerValue(item, event)
+    if (value !== null) {
+        hovered.value = value
+    }
+}
+
 // 运行期切到只读 / 禁用时清掉残留的悬停预览
 watch(inactive, (value) => {
     if (value) {
@@ -134,6 +177,9 @@ function stepLabel(step: number): string {
             :key="item"
             :item="item"
             class="caomei-rating__item"
+            :class="{'caomei-hit-target': !isWholeStar}"
+            @click.capture="onItemClick(item, $event)"
+            @mousemove="onItemMove(item, $event)"
         >
             <template #default="{steps}">
                 <!-- 空星底：始终可见，不参与交互与可访问树 -->
@@ -173,10 +219,10 @@ function stepLabel(step: number): string {
 }
 
 /*
- * 整星步进：默认间距按命中区反推（图标 + 间距留 1px 余量补足 24px 中心距，且不低于既有 space-1）；
- * 半星步进保持 `--caomei-space-1`，待单星单目标改造时再处理命中区。
+ * 整星与半星都按命中区反推默认间距：图标 + 间距留 1px 余量补足 24px 中心距，且不低于既有 space-1；
+ * 半星每星一个 24px 指针目标（指针 x 取半星），因此与整星共用同一间距公式。
  */
-.caomei-rating--whole {
+.caomei-rating {
     gap: var(--caomei-rating-gap, max(var(--caomei-space-1), calc(var(--caomei-hit-target-min, 24px) - var(--caomei-rating-icon-size) + 1px)));
 }
 
@@ -245,8 +291,9 @@ function stepLabel(step: number): string {
     overflow: visible;
 }
 
-/* 只有「不超过当前分值的最右一格」着色，半星即该格被裁到 50% 宽 */
+/* 只有「不超过当前分值的最右一格」着色，半星即该格被裁到 50% 宽；悬停预览时也强制可见 */
 .caomei-rating__step[data-painted] {
+    opacity: 1;
     color: var(--caomei-rating-fill-color, var(--caomei-color-primary-text));
 }
 

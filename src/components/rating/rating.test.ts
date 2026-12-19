@@ -45,15 +45,19 @@ describe('CaomeiRating', () => {
         wrapper.unmount()
     })
 
-    it('默认整星步进接入 24px 命中区原语，半星保持独立指示器', async () => {
+    it('整星步进与半星模式都接入 24px 命中区原语', async () => {
         const whole = mount(CaomeiRating, { props: { modelValue: 0 }, attachTo: document.body })
         await nextTick()
 
         expect(whole.get('.caomei-rating').classes()).toContain('caomei-rating--whole')
+        expect(whole.get('.caomei-rating').classes()).not.toContain('caomei-rating--half')
         const wholeSteps = whole.findAll('.caomei-rating__step')
         expect(wholeSteps).toHaveLength(5)
         for (const step of wholeSteps) {
             expect(step.classes()).toContain('caomei-hit-target')
+        }
+        for (const item of whole.findAll('.caomei-rating__item')) {
+            expect(item.classes()).not.toContain('caomei-hit-target')
         }
         whole.unmount()
 
@@ -61,10 +65,16 @@ describe('CaomeiRating', () => {
         await nextTick()
 
         expect(half.get('.caomei-rating').classes()).not.toContain('caomei-rating--whole')
+        expect(half.get('.caomei-rating').classes()).toContain('caomei-rating--half')
         const halfSteps = half.findAll('.caomei-rating__step')
         expect(halfSteps).toHaveLength(10)
         for (const step of halfSteps) {
             expect(step.classes()).not.toContain('caomei-hit-target')
+        }
+        const halfItems = half.findAll('.caomei-rating__item')
+        expect(halfItems).toHaveLength(5)
+        for (const item of halfItems) {
+            expect(item.classes()).toContain('caomei-hit-target')
         }
         half.unmount()
     })
@@ -99,6 +109,28 @@ describe('CaomeiRating', () => {
         expect(fresh.emitted('update:modelValue')?.at(-1)).toEqual([1])
 
         fresh.unmount()
+    })
+
+    it('半星：只读 / 禁用态不可交互，指针点击按 detail 判别', async () => {
+        const readonly = mount(CaomeiRating, { props: { modelValue: 2.5, step: 0.5, readonly: true }, attachTo: document.body })
+        await nextTick()
+        expect(readonly.get('.caomei-rating').classes()).toContain('caomei-rating--half')
+        for (const radio of readonly.findAll('[role="radio"]')) {
+            expect(radio.attributes('disabled')).toBeDefined()
+            expect(radio.attributes('tabindex')).toBe('-1')
+        }
+        const readItem = readonly.findAll('.caomei-rating__item')[3]
+        await readItem.trigger('click', { detail: 1, clientX: 0 })
+        await nextTick()
+        expect(readonly.emitted('update:modelValue')).toBeUndefined()
+        readonly.unmount()
+
+        const disabled = mount(CaomeiRating, { props: { modelValue: 2.5, step: 0.5, disabled: true }, attachTo: document.body })
+        await nextTick()
+        await disabled.findAll('.caomei-rating__item')[3].trigger('click', { detail: 1, clientX: 0 })
+        await nextTick()
+        expect(disabled.emitted('update:modelValue')).toBeUndefined()
+        disabled.unmount()
     })
 
     it('readonly 时不可交互且标注 aria-readonly', async () => {

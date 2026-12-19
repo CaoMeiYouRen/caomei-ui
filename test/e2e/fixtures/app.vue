@@ -5281,6 +5281,46 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                     size="lg"
                 />
             </div>
+            <div class="rating-sizes-half">
+                <CaomeiRating
+                    :model-value="3"
+                    :step="0.5"
+                    label="半星小号评分"
+                    size="sm"
+                />
+                <CaomeiRating
+                    :model-value="3"
+                    :step="0.5"
+                    label="半星中号评分"
+                    size="md"
+                />
+                <CaomeiRating
+                    :model-value="3"
+                    :step="0.5"
+                    label="半星大号评分"
+                    size="lg"
+                />
+                <div data-density="touch">
+                    <CaomeiRating
+                        :model-value="3"
+                        :step="0.5"
+                        label="触摸半星小号评分"
+                        size="sm"
+                    />
+                    <CaomeiRating
+                        :model-value="3"
+                        :step="0.5"
+                        label="触摸半星中号评分"
+                        size="md"
+                    />
+                    <CaomeiRating
+                        :model-value="3"
+                        :step="0.5"
+                        label="触摸半星大号评分"
+                        size="lg"
+                    />
+                </div>
+            </div>
         </section>
         <!--
           Picker 有界自动行数 / minVisibleCount / maxVisibleCount（追加在 `<main>` 末尾；
@@ -5407,6 +5447,7 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 /* Rating 尺寸档几何用例：逐档纵向排开，避免相邻实例的 24px 命中区互相覆盖 */
 #rating-sizes,
+#rating-sizes .rating-sizes-half,
 #rating-sizes [data-density='touch'] {
     display: flex;
     flex-direction: column;

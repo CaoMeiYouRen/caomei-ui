@@ -4,7 +4,7 @@ import { expectHitTargetGeometry } from './helpers/hit-target'
 /**
  * Rating（常驻，三视口矩阵）：点击 / 键盘 / 只读 / 半星。
  *
- * 半星用真实坐标点击：第 4 颗星的左 1/4 处应落到 3.5（左半切片），整星点位落到 4。
+ * 半星每星一个 24px 指针目标，指针 x 决定 0.5 / 1；step 级 radio 仍保留（10 个）承接键盘 / 读屏。
  * 只读态只断言「不可交互」：step 全部 disabled 且点击不改变选中项。
  */
 test.describe('Rating', () => {
@@ -49,6 +49,25 @@ test.describe('Rating', () => {
             )
             expect(count, `Rating ${key} 应受检 5 个整星目标`).toBe(5)
         }
+
+        const halfCases = [
+            { key: 'half-sm', label: 'half sm', iconSize: 14, selector: '#rating-sizes .rating-sizes-half > .caomei-rating--sm' },
+            { key: 'half-md', label: 'half md', iconSize: 16, selector: '#rating-sizes .rating-sizes-half > .caomei-rating--md' },
+            { key: 'half-lg', label: 'half lg', iconSize: 24, selector: '#rating-sizes .rating-sizes-half > .caomei-rating--lg' },
+            { key: 'touch-half-sm', label: 'touch half sm', iconSize: 16, selector: '#rating-sizes .rating-sizes-half [data-density="touch"] .caomei-rating--sm' },
+            { key: 'touch-half-md', label: 'touch half md', iconSize: 18, selector: '#rating-sizes .rating-sizes-half [data-density="touch"] .caomei-rating--md' },
+            { key: 'touch-half-lg', label: 'touch half lg', iconSize: 27, selector: '#rating-sizes .rating-sizes-half [data-density="touch"] .caomei-rating--lg' },
+        ] as const
+
+        for (const { key, label, iconSize, selector } of halfCases) {
+            const count = await expectHitTargetGeometry(
+                page,
+                `${selector} .caomei-rating__item.caomei-hit-target`,
+                `Rating ${label} 半星`,
+                Math.max(24, iconSize),
+            )
+            expect(count, `Rating ${key} 应受检 5 个半星目标`).toBe(5)
+        }
     })
 
     test('只读态不可交互', async ({ page }) => {
@@ -75,8 +94,11 @@ test.describe('Rating', () => {
         await page.goto('/')
         const rating = page.locator('#rating-half .caomei-rating')
         await expect(rating).toBeVisible()
-        // 整星间距反推只作用于 step=1；半星保持既有 --caomei-space-1（md 为 4px）
-        expect(await rating.evaluate((element) => getComputedStyle(element).gap)).toBe('4px')
+        // 半星与整星共用 24px 目标间距反推（md：16px 图标 + 9px = 25px 中心距）
+        expect(await rating.evaluate((element) => getComputedStyle(element).gap)).toBe('9px')
+        // 每星一个 24px 指针目标，step 级 radio 仍为 10 个（键盘 / 读屏语义不变）
+        await expect(rating.locator('.caomei-rating__item.caomei-hit-target')).toHaveCount(5)
+        await expect(rating.locator('[role="radio"]')).toHaveCount(10)
 
         const fourth = rating.locator('.caomei-rating__item').nth(3)
         await fourth.scrollIntoViewIfNeeded()
@@ -85,6 +107,10 @@ test.describe('Rating', () => {
         if (!box) {
             return
         }
+
+        // 悬停左半预览半星（不点击）
+        await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2)
+        await expect(rating.locator('.caomei-rating__step[data-painted]').last()).toHaveAttribute('aria-label', '3.5')
 
         // 左半切片（x = 25% 处）
         await page.mouse.click(box.x + box.width * 0.25, box.y + box.height / 2)
@@ -101,5 +127,13 @@ test.describe('Rating', () => {
         // 整星点位（同一颗星的右半）
         await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2)
         await expect(page.locator('#rating-half-value')).toHaveText('4')
+
+        // 键盘仍按 0.5 步进：聚焦当前 radio 后按右方向键前进一格
+        const checked = rating.locator('[role="radio"][aria-checked="true"]')
+        await checked.focus()
+        await page.keyboard.down('ArrowRight')
+        await page.waitForTimeout(80)
+        await page.keyboard.up('ArrowRight')
+        await expect(page.locator('#rating-half-value')).toHaveText('4.5')
     })
 })

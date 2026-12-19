@@ -6,7 +6,7 @@
 
 **当前无进行中阶段。**
 
-`latest` = `1.7.0`；下一阶段方向与发布窗口待用户裁定，输入见[第五十二轮范围评估](../design/governance/2026-12-13-next-stage-scope-evaluation-52.md)（推荐窗口 2026-12-19 / 20）；发布执行须窗口当天明确授权。
+`latest` = `1.8.0`（2026-12-19 发布，见[发布执行记录](../design/governance/2026-12-19-release-1.8.0.md)）；下一阶段方向待用户裁定，输入见[第五十三轮范围评估](../design/governance/2026-12-19-next-stage-scope-evaluation-53.md)。
 
 ## 未完成项指针
 

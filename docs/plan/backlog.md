@@ -75,6 +75,8 @@
 | `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 升级记录（工作区，未提交）：同环境 23 / 29 张截图逐像素一致，3 处差异分别归因于 `Select` 落点修复（主题设置下移 8px）、`Paginator` 区间文案与关闭按钮抗锯齿；剩余 `Avatar` `xlarge` / `DataTable` `manualSorting` / `selectionColumnWidth` / 列 `minWidth` / 表级插槽待下游接线。`Avatar` 根 attrs 透传已由上游 `avatar.test.ts` 证明，momei 旧 Fragment 结论可能针对其包装层，待下游核实。本仓只读 | 3 | 2 | 延后 |
 | `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；2026-12-12 正在升级 1.7.0（工作区，未提交），已新增 `utils/web/dialog-layers.ts` 用实例级 `zIndex` 管理二级弹窗 / 确认框（1003 / 1005）；`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
 | `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 Phase 63，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
+| 样式钩子覆盖契约（`FormItem` 节奏 / message gap、`MultiSelect` max-width） | 1.8.0 下游反馈 F1 / F2（[第五十三轮范围评估](../design/governance/2026-12-19-next-stage-scope-evaluation-53.md) §1.2）：`caomei-auth` `FormItem` 纵向节奏钩子与 message gap 覆盖问题；`momei` `MultiSelect` 宽度覆盖失效（源码与文档已有 `--caomei-multi-select-max-width`，待复核覆盖落点 / 作用域） | 4 | 3 | 排期 |
+| 全局浮层层级与 `dialog` 自动堆栈遮蔽 | 1.8.0 下游反馈 F3（同上）：`caomei-auth` `dialog` 自动层级盖住 ThemeToggle / 语言切换器等全局浮层；`dialog-layers.ts` 退役待统一审计 | 4 | 3 | 排期 |
 
 ### 1.9 图标体系候选
 

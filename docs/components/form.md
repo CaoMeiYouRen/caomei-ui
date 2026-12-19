@@ -171,6 +171,8 @@
 
 迁移前使用「统一 gap + 消息负 margin」的下游，可改为分别设置 `--caomei-form-item-label-gap` 与 `--caomei-form-item-message-gap`，不再需要负 margin；标签 / 消息行高改由行高钩子控制。
 
+> **1.8.0+ 覆盖注意**：在同一或更高特异性且后声明时，叠加在 `.caomei-form-item__error` / `__hint` 上的选择器级 `margin-top` 负值会直接覆盖组件的新 `margin` 声明（`margin-top` 取负值，不再与 `gap` 相加），造成错误态字段高度偏移；请改用 `--caomei-form-item-message-gap`。分组钩子与历史钩子均在组件元素处求值，可挂在任意祖先子树。
+
 <demo
     vue="../examples/form/rhythm.vue"
     ssg="true"

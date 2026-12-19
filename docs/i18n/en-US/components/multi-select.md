@@ -93,6 +93,8 @@ On touch devices, set `data-density="touch"` on an ancestor to enlarge control h
 }
 ```
 
+> Width cap override: when `--caomei-multi-select-max-width` is unset, the component falls back to `--caomei-select-max-width` (resolved at the element). Overriding `--caomei-select-max-width` on an ancestor (e.g. `none` / `100%`) moves both `Select` and `MultiSelect`; to change only MultiSelect, set `--caomei-multi-select-max-width`, which takes precedence.
+
 ## Migration from PrimeVue
 
 | PrimeVue | This component |

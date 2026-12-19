@@ -144,9 +144,10 @@
     /*
      * 组件钩子的集中默认值：与组件内 `var(…, 回退)` 逐项等价，只作「默认值一处可查」的声明，不改变取值。
      * 这些派生值在**声明处**求值（见文件头）：主题 / 密度挂在子树而非本元素时，需在子树同层一并重设。
-     * 两个钩子有意不在此声明（登记例外，见 docs/design/theming.md §4.2）：
+     * 三个钩子有意不在此声明（登记例外，见 docs/design/theming.md §4.2）：
      * - `--caomei-card-bg`：默认值随变体不同（outlined / elevated 为 `bg`，filled 为 `bg-elevated`），单一根值会改掉 filled；
-     * - `--caomei-date-picker-max-width`：默认按尺寸档位在组件内给出（12 / 15 / 18 / 13 / 18rem），根值会压平各档。
+     * - `--caomei-date-picker-max-width`：默认按尺寸档位在组件内给出（12 / 15 / 18 / 13 / 18rem），根值会压平各档；
+     * - `--caomei-multi-select-max-width`：默认回退 `--caomei-select-max-width`，根声明会在根元素处求值并向下继承，祖先覆盖 `--caomei-select-max-width` 无法再带动它。
      */
     --caomei-card-border: var(--caomei-color-border);
     --caomei-card-radius: var(--caomei-radius-lg);
@@ -154,7 +155,6 @@
     --caomei-data-table-border: var(--caomei-color-border);
     --caomei-data-table-head-bg: var(--caomei-color-bg-elevated);
     --caomei-data-table-pagination-justify: flex-end;
-    --caomei-multi-select-max-width: var(--caomei-select-max-width);
     --caomei-avatar-bg: var(--caomei-color-bg-elevated);
     --caomei-avatar-color: var(--caomei-color-text-muted);
     --caomei-button-wrap-line-height: 1.25;
@@ -166,7 +166,8 @@
  * - **与预设 / 明暗正交**：只覆盖尺寸类 token，不改变颜色，不随视口自动切换；
  * - **可挂在任意祖先元素**：token 继承，作用域即该子树（未设置时逐值等同默认）；
  * - 宽度上限只放开 `input-number` 与 `select` 两类默认上限（`MultiSelect` / `AutoComplete` /
- *   `DatePicker` / `TimePicker` 沿用回退链）；`Input` / `Textarea` 本就不设上限。
+ *   `DatePicker` / `TimePicker` 沿用回退链，故 `MultiSelect` 跟随 `--caomei-select-max-width` 一并放开）；
+ *   `Input` / `Textarea` 本就不设上限。
  */
 [data-density='touch'] {
     --caomei-control-height-sm: 36px;
@@ -177,9 +178,6 @@
     --caomei-font-size-lg: 18px;
     --caomei-input-number-max-width: none;
     --caomei-select-max-width: none;
-
-    /* 派生钩子须随 `--caomei-select-max-width` 在同层重算：根上的声明不会跟随子树密度重设 */
-    --caomei-multi-select-max-width: var(--caomei-select-max-width);
 }
 
 /**

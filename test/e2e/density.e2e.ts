@@ -119,4 +119,36 @@ test.describe('触摸密度轴', () => {
         expect(restored.inputNumberMaxWidth).toBe(DEFAULT_METRICS.inputNumberMaxWidth)
         expect(restored.selectMaxWidth).toBe(DEFAULT_METRICS.selectMaxWidth)
     })
+
+    test('MultiSelect 上限跟随祖先 --caomei-select-max-width（含触摸密度轴）', async ({ page }) => {
+        await page.goto('/')
+        const wrapper = page.locator('#hit-multi')
+        const field = page.locator('#hit-multi .caomei-multi-select')
+
+        expect(await styleOf(field, 'max-width')).toBe(DEFAULT_METRICS.selectMaxWidth)
+
+        // 祖先覆盖 select 上限：MultiSelect 经组件回退链在消费处求值，应一并跟随
+        await wrapper.evaluate((element) => {
+            (element as HTMLElement).style.setProperty('--caomei-select-max-width', '100%')
+        })
+        await expect.poll(() => styleOf(field, 'max-width')).toBe('100%')
+        const wrapperWidth = await wrapper.evaluate((element) => (element as HTMLElement).clientWidth)
+        const fieldWidth = await field.evaluate((element) => (element as HTMLElement).getBoundingClientRect().width)
+        expect(fieldWidth).toBe(wrapperWidth)
+
+        // 直接覆盖组件钩子仍然优先生效
+        await wrapper.evaluate((element) => {
+            ;(element as HTMLElement).style.setProperty('--caomei-multi-select-max-width', '12rem')
+        })
+        await expect.poll(() => styleOf(field, 'max-width')).toBe('192px')
+
+        // 触摸密度轴挂在祖先：select 上限放开，无独立覆盖时 MultiSelect 跟随为 none
+        await wrapper.evaluate((element) => {
+            const style = (element as HTMLElement).style
+            style.removeProperty('--caomei-multi-select-max-width')
+            style.removeProperty('--caomei-select-max-width')
+            element.setAttribute('data-density', 'touch')
+        })
+        await expect.poll(() => styleOf(field, 'max-width')).toBe('none')
+    })
 })

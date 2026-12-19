@@ -113,3 +113,53 @@ test.describe('内建校验', () => {
         await expect(page.locator('#form-builtin .caomei-form-item__error')).toHaveCount(0)
     })
 })
+
+/**
+ * 纵向节奏覆盖契约：分组钩子 / 历史钩子均在子树内生效。
+ *
+ * 回归背景：下游在 1.8.0 前用「统一 gap + 选择器级负 margin」回拉消息间距；1.8.0 拆出
+ * `--caomei-form-item-label-gap` / `--caomei-form-item-message-gap` 后，旧负 margin 直接覆盖组件
+ * `margin` 简写中的 `margin-top`，导致错误态高度偏移。此处锁定回退链与子树覆盖语义。
+ */
+test.describe('纵向节奏覆盖契约', () => {
+    test('祖先设置历史钩子与分组钩子可分别控制标签 / 消息间距', async ({ page }) => {
+        await page.goto('/')
+        const form = page.locator('#form .fixture-form')
+        const item = page.locator('#form .caomei-form-item').first()
+        const label = item.locator('.caomei-form-item__label')
+        const hint = item.locator('.caomei-form-item__hint')
+        const margins = async () => ({
+            labelBottom: await label.evaluate((element) => getComputedStyle(element).marginBottom),
+            hintTop: await hint.evaluate((element) => getComputedStyle(element).marginTop),
+        })
+
+        expect(await margins()).toEqual({ labelBottom: '4px', hintTop: '4px' })
+
+        await form.evaluate((element) => {
+            ;(element as HTMLElement).style.setProperty('--caomei-form-item-gap', '10px')
+        })
+        await expect.poll(async () => (await margins()).labelBottom).toBe('10px')
+        expect((await margins()).hintTop).toBe('10px')
+
+        await form.evaluate((element) => {
+            ;(element as HTMLElement).style.setProperty('--caomei-form-item-message-gap', '3px')
+        })
+        await expect.poll(async () => (await margins()).hintTop).toBe('3px')
+        expect((await margins()).labelBottom).toBe('10px')
+
+        await form.evaluate((element) => {
+            ;(element as HTMLElement).style.setProperty('--caomei-form-item-label-gap', '2px')
+        })
+        await expect.poll(async () => (await margins()).labelBottom).toBe('2px')
+        expect((await margins()).hintTop).toBe('3px')
+
+        await form.evaluate((element) => {
+            const style = (element as HTMLElement).style
+            style.removeProperty('--caomei-form-item-gap')
+            style.removeProperty('--caomei-form-item-label-gap')
+            style.removeProperty('--caomei-form-item-message-gap')
+        })
+        await expect.poll(async () => (await margins()).labelBottom).toBe('4px')
+        expect((await margins()).hintTop).toBe('4px')
+    })
+})

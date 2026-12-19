@@ -171,6 +171,8 @@ The vertical rhythm is split by segment: label → control uses `--caomei-form-i
 
 Downstream code that used a single gap plus a negative message margin can switch to the two grouped gaps and drop the negative margin; label / message line heights move to the line-height hooks.
 
+> **Override note for 1.8.0+**: at equal or higher specificity and later declaration order, a selector-level negative `margin-top` on `.caomei-form-item__error` / `__hint` overrides the component's new `margin` declaration (the negative `margin-top` wins instead of adding to `gap`), shifting the height of invalid fields; use `--caomei-form-item-message-gap` instead. Grouped and legacy hooks resolve on the component element, so they can be set on any ancestor subtree.
+
 <demo
     vue="../examples/form/rhythm.vue"
     ssg="true"

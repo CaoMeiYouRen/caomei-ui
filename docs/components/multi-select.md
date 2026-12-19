@@ -93,6 +93,8 @@
 }
 ```
 
+> 上限覆盖：`--caomei-multi-select-max-width` 未设置时在组件内回退 `--caomei-select-max-width`（在消费处求值）。在祖先上覆盖 `--caomei-select-max-width`（如 `none` / `100%`）会同时带动 `Select` 与 `MultiSelect`；只需调整多选时设置 `--caomei-multi-select-max-width`，优先级更高。
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | 本组件 |

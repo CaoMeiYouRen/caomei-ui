@@ -6,6 +6,7 @@
 
 ## 版本
 
+- [1.8.0](./1.8.0)：浮层默认堆栈（自动分层，`zIndex` 降为高级覆盖）、`Collapsible` 内建指示箭头、`VirtualList` 分组与粘性组头、`ActionSheet` 多档高度、`Picker` 有界自动可见行数（3–7 行 + `minVisibleCount` / `maxVisibleCount`）、`InputNumber` 步进按钮宽度动态与数值区变化、`TimePicker` wheel 字段宽度对齐、中性焦点表达、`TreeVirtualizer` 条目 `li`→`div` 与 `disabled` 语义、`Descriptions` 窄容器退纵向、`Cascader` 面板收缩与列宽变量、24px 命中区与列表标记修复，以及 `Button` / `Input` / `Select` / `Card` / `Form` 样式钩子（[升级指南](./1.8.0-upgrade)）。
 - [1.7.0](./1.7.0)：管理端骨架三件（`PageHeader` / `NotificationPanel` / `LanguageSwitcher`）、`DataTable` 服务端排序与表级插槽 / 选择列宽度 / 列最小宽、`Avatar` `xlarge` 与图片 attrs、模态实例级 `zIndex`、`Select` `class` / `style` 落点变更、`Paginator` 区间文案、`Toolbar` 换行、`Drawer` 软键盘、`Image` 预览旋转 / 缩放、焦点环 token 与 `Form` 标签聚焦（[升级指南](./1.7.0-upgrade)）。
 - [1.6.0](./1.6.0)：11 个新组件（`Collapsible` / `Combobox` / 移动端手势四件 / `PinchZoom` / `SearchBar` / `List` / `NoticeBar` / `VirtualList`）、可选 peer 内核注入、`DatePicker` 月 / 年粒度、17 语、8 处默认边框对比度、`Password` / `Combobox` 命中区与间距、`Button` 行高与文档站 landmark（[升级指南](./1.6.0-upgrade)）。
 - [1.5.0](./1.5.0)：20 个新组件（含 Editable / TagGroup / TreeVirtualizer / Picker / Sticky）、`qrcode` 改为直接依赖（未使用即被摇树）+ `check:qrcode-treeshake` 门禁、非模态浮层首击穿透、`Cascader` 面板几何修复、`DataTable` 行高与表单提交语义等升级注意。

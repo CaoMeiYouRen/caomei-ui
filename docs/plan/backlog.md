@@ -11,7 +11,6 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
-| Rating 半星指针目标合规 | [2026-12-15 Rating 目标尺寸修复记录](../design/governance/2026-12-15-rating-target-size.md) | `step=0.5` 时每星两个独立 step 指示器（`md` 半星按钮约 8px 宽），不满足 WCAG 2.5.8 的 24×24；8 库中 5 库为单星单目标 + 指针 x 定位（WCAG 2.5.8 Note 1；Vuetify 裁半仍 24px、Arco 12px 半区、PrimeVue 无半星）。需改交互、键盘 / 读屏测试，非纯 CSS。**触发条件 = 用户决策或下游无障碍审计提出** | 3 | 2 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -40,7 +39,6 @@
 | `SwipeNavigate`（跨页滑动） | 同上 | 只保留契约，三仓无页面级用法。**触发条件 = 跨页左右切换且 `Tabs` / 路由无法满足手势连续性** | 3 | 2 | 延后 |
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 可由 `InputNumber` + 系统键盘、固定定位 `Button` 承接。**触发条件 = 用户改判或明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；**触发条件 = 下游无障碍审计提出** | 2 | 1 | 延后 |
-| 软键盘遮挡的输入 / 选择器 / 日期面板取证 | Phase 59 M3-2 交付面 | 最小验收已覆盖底部 Drawer；输入 / Select / DatePicker 面板未单独取证，真机未执行。**触发条件 = 真机反馈或页面级证据**；依据见 Phase 59 M3-2 R1 与 RG-PS12 | 2 | 2 | 延后 |
 | 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 触摸拖拽） | Phase 42 M2 仅模拟 | **等待外部条件**：需设备或真机反馈；本仓不设自研自动化 | 3 | 2 | 延后 |
 | 全屏 Dialog 配方 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5 / backlog B10；2026-12-12 扫描 | 下游用页面 / `Drawer`；组件不自动全屏。**判定 = 文档配方，不单独立项**；触发条件 = 出现必须全屏 Dialog 的页面级需求 | 2 | 1 | 延后 |
 
@@ -75,8 +73,6 @@
 | `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 升级记录（工作区，未提交）：同环境 23 / 29 张截图逐像素一致，3 处差异分别归因于 `Select` 落点修复（主题设置下移 8px）、`Paginator` 区间文案与关闭按钮抗锯齿；剩余 `Avatar` `xlarge` / `DataTable` `manualSorting` / `selectionColumnWidth` / 列 `minWidth` / 表级插槽待下游接线。`Avatar` 根 attrs 透传已由上游 `avatar.test.ts` 证明，momei 旧 Fragment 结论可能针对其包装层，待下游核实。本仓只读 | 3 | 2 | 延后 |
 | `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；2026-12-12 正在升级 1.7.0（工作区，未提交），已新增 `utils/web/dialog-layers.ts` 用实例级 `zIndex` 管理二级弹窗 / 确认框（1003 / 1005）；`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
 | `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 Phase 63，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
-| 样式钩子覆盖契约（`FormItem` 节奏 / message gap、`MultiSelect` max-width） | 1.8.0 下游反馈 F1 / F2（[第五十三轮范围评估](../design/governance/2026-12-19-next-stage-scope-evaluation-53.md) §1.2）：`caomei-auth` `FormItem` 纵向节奏钩子与 message gap 覆盖问题；`momei` `MultiSelect` 宽度覆盖失效（源码与文档已有 `--caomei-multi-select-max-width`，待复核覆盖落点 / 作用域） | 4 | 3 | 排期 |
-| 全局浮层层级与 `dialog` 自动堆栈遮蔽 | 1.8.0 下游反馈 F3（同上）：`caomei-auth` `dialog` 自动层级盖住 ThemeToggle / 语言切换器等全局浮层；`dialog-layers.ts` 退役待统一审计 | 4 | 3 | 排期 |
 
 ### 1.9 图标体系候选
 

@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-20-phase66-registration.md](./2026-12-20-phase66-registration.md)：**Phase 66 登记批次**。用户裁定 **C1 + C2 + C3 + C4（C5 不纳入）**；5 条主线 / 15 条原子条目（M1 样式钩子覆盖契约 / M2 全局浮层层级 / M3 对照成熟组件库查漏补缺 / M4 移动端体验巩固 / M5 下游联动机制与 1.8.0 护航收口）；本阶段不发布
 - [2026-12-19-next-stage-scope-evaluation-53.md](./2026-12-19-next-stage-scope-evaluation-53.md)：**第五十三轮范围评估（下一阶段候选规划）**。1.8.0 发布后基线快照 + 下游升级反馈 F1 ~ F4；候选 C1 ~ C5（下游反馈收口 / 对照成熟库查漏补缺 / 移动端体验 / 下游联动 / RTL），推荐 C1 + C4；待用户裁定 D1 ~ D5，不登记阶段
 - [2026-12-19-release-1.8.0.md](./2026-12-19-release-1.8.0.md)：**`1.8.0` 发布执行记录**。Release workflow、tag / npm `latest` / GitHub Release 事实；下游只读复验（`dependfix` / `caomei-auth` success，`momei` 仅视觉基线失配）；未覆盖边界与复跑命令
 - [2026-12-18-weekly-audit.md](./2026-12-18-weekly-audit.md)：**周审计（UI `standard` 定向 + 安全专项）**，基线 `4df3dc6d` → `9eef7f6d`。真实 Chromium 定向矩阵覆盖中性焦点、浮层自动层级、InputNumber / Picker / TimePicker / Tree / VirtualList 等本周 UI 面，无 blocker，结论 Pass（`standard` 范围）；记录 2 项既有可访问名 follow-up 并同日修复复验为 `verified`（`6fd6f56a`）；安全告警查询与 npm audit 无阻断；`lastUiAudit` / `lastSecurityAudit` 更新为 `2026-12-18` / `pass`，`nextAudit` = `2026-12-25`；未更新 `lastReleaseUiAudit`。

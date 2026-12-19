@@ -23,6 +23,8 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-20-phase66-m3-rating-half-target.md](./2026-12-20-phase66-m3-rating-half-target.md)：**Phase 66 M3-3 Rating 半星指针目标合规**。半星改为每星单 24×24 指针目标 + 指针 x 取 0.5 / 1，保留 10 个 step 级 radio 语义；间距与整星共用反推公式；补命中区几何与交互 E2E 及中英文档
+- [2026-12-20-phase66-m3-library-gap-inventory.md](./2026-12-20-phase66-m3-library-gap-inventory.md)：**Phase 66 M3 成熟组件库查漏盘点**。11 行行为矩阵（DataTable / Form / DatePicker / Select 族 / Menu / Rating 对照 8 库；未取证格标 `—` 并逐库枚举）；分级缺口 G1 ~ G6，M3-4 实现 `DataTable` `tableStyle`（下游 `momei` 深度选择器证据）；M3-3 Rating 半星指针目标合规另见对应记录；DatePicker 禁用日期为纯对齐入 Backlog 延后
 - [2026-12-20-phase66-m2-overlay-layers.md](./2026-12-20-phase66-m2-overlay-layers.md)：**Phase 66 M2 全局浮层层级**。取证 `caomei-auth` 自动第 2/3 层遮蔽全局浮层与 `dialog-layers.ts` 退役条件；新增 `--caomei-z-global: 2000` 预留档位（档位序 / 预留校验）；补三层嵌套 + 全局浮层 E2E；同步设计规范与三类模态组件中英文档
 - [2026-12-20-phase66-m1-style-hooks.md](./2026-12-20-phase66-m1-style-hooks.md)：**Phase 66 M1 样式钩子覆盖契约**。1.8.0 下游 F1 / F2 只读取证；移除 `--caomei-multi-select-max-width` 根 / 触摸密度派生声明并保留组件回退链；补 FormItem 子树覆盖与 MultiSelect 上限 E2E 契约；同步 theming §4.2 与 form / multi-select 中英文档
 - [2026-12-20-phase66-registration.md](./2026-12-20-phase66-registration.md)：**Phase 66 登记批次**。用户裁定 **C1 + C2 + C3 + C4（C5 不纳入）**；5 条主线 / 15 条原子条目（M1 样式钩子覆盖契约 / M2 全局浮层层级 / M3 对照成熟组件库查漏补缺 / M4 移动端体验巩固 / M5 下游联动机制与 1.8.0 护航收口）；本阶段不发布

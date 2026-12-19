@@ -240,6 +240,13 @@ export interface DataTableProps<T> {
      */
     caption?: string
     /**
+     * 内层 `<table>` 元素的内联样式（如 `{ minWidth: '80rem' }` 或 `'min-width: 80rem'`）；
+     * 存在冻结列时组件自动计算的 `min-width` 会被此处同名声明覆盖
+     * @en Inline style for the inner `<table>` element (such as `{ minWidth: '80rem' }` or `'min-width: 80rem'`);
+     * when frozen columns auto-compute a `min-width`, a same-name declaration here overrides it
+     */
+    tableStyle?: string | CSSProperties
+    /**
      * 行悬浮高亮，默认 true
      * @en Row hover highlight, defaults to true
      */

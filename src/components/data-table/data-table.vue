@@ -1338,7 +1338,7 @@ function setPageSize(rows: number): void {
         </div>
         <table
             class="caomei-data-table__table"
-            :style="tableMinWidth ? {minWidth: tableMinWidth} : undefined"
+            :style="[tableMinWidth ? {minWidth: tableMinWidth} : undefined, tableStyle]"
         >
             <caption v-if="caption" class="caomei-data-table__caption">
                 {{ caption }}

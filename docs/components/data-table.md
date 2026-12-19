@@ -322,6 +322,7 @@
 - `hoverable` 控制行悬浮高亮（默认开启）。
 - `striped` 开启斑马纹行。
 - `caption` 渲染表格标题，供无障碍使用。
+- `tableStyle` 设置内层 `<table>` 的内联样式（如 `{ minWidth: '80rem' }`），无需以深度选择器命中 `.caomei-data-table__table`；与冻结列自动 `min-width` 同名时以本 prop 为准。
 
 <demo
     vue="../examples/data-table/striped.vue"

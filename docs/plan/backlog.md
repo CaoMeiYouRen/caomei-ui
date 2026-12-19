@@ -11,6 +11,7 @@
 | 候选 | 来源 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
+| `DatePicker` 禁用日期（`disabledDates`） | [2026-12-20 Phase 66 M3 盘点](../design/governance/2026-12-20-phase66-m3-library-gap-inventory.md) | 纯对齐候选：PrimeVue 有 `disabledDates` / `disabledDays`，本仓未实现；下游 4 仓 9 文件 13 处 DatePicker 未见禁用日期调用。**触发条件 = 下游提出禁用日期需求** | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 

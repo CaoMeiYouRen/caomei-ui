@@ -322,6 +322,7 @@ When `data` is empty an empty state is rendered, with default text from the curr
 - `hoverable` controls row hover highlight (enabled by default).
 - `striped` enables striped rows.
 - `caption` renders a table caption for accessibility.
+- `tableStyle` sets inline style on the inner `<table>` (e.g. `{ minWidth: '80rem' }`) without targeting `.caomei-data-table__table` through a deep selector; when it shares a property name with the auto-computed frozen-column `min-width`, this prop wins.
 
 <demo
     vue="../examples/data-table/striped.vue"

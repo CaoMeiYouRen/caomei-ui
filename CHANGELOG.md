@@ -1,5 +1,93 @@
 # caomei-ui
 
+## 1.8.0 主要改动
+
+- **浮层默认堆栈**：`Dialog` / `Drawer` / `ConfirmDialog` 按打开顺序自动分层（并列 Dialog 也生效）；锚定浮层从触发层派生；`Toast` / `Image` 位于顶层。显式 `zIndex` 降为高级覆盖。
+- **`Collapsible`**：默认外观改为内建 `ChevronDown` 指示箭头 + 底部分隔线 + 触发器内边距 / 字重 500；新增 `.caomei-collapsible__title` 包裹层。
+- **`VirtualList`**：支持分组与粘性组头（`groups` / `groupHeaderHeight` / `stickyGroupHeaders` 与 `#group-header` 插槽）。
+- **`ActionSheet`**：支持多档高度（`size` / `height`）。
+- **`Picker`**：默认可见行数由固定 5 改为有界自动——未传 `visibleCount` 时按所有列最大选项数取 `clamp(最大选项数, minVisibleCount, maxVisibleCount)`（默认 3–7 行）；新增 `minVisibleCount`（默认 3）/ `maxVisibleCount`（默认 7），显式 `visibleCount` 仍优先。
+- **样式覆盖钩子**：`Button` / `Input` / `Select` 新增表面状态覆盖钩子；`Card` 新增 filled 专属背景钩子 `--caomei-card-filled-bg`；`Form` / `FormItem` 拆分纵向节奏钩子；新增浮层组件级圆角 / 阴影钩子（如 `--caomei-dialog-radius` / `--caomei-dialog-shadow`）；已披露的组件钩子默认值集中声明。
+- **`Cascader`**：面板宽度随列内容收缩、消除悬停死区；列宽可经 `--caomei-cascader-column-min-width` / `--caomei-cascader-column-max-width` 调整。
+- **`InputNumber`**：步进按钮收窄并随可用宽度动态调整（`clamp(24px, 14%, min(控件高度, 44px))`）。
+- **焦点表达**：文本录入控件改用中性焦点（边框加深 + 中性微光）；`TimePicker` / `TimeInput` 段位为浅底 + 2px 中性下划线；`Editable` 默认边界改为控件边界色；外发光型组件统一消费中性的 `--caomei-focus-glow`。
+- **命中区与列表**：Toast / Dialog / Drawer / Popover 关闭按钮与 `Rating` 默认整星步进扩到 24px 命中区；`Tree` / `TreeVirtualizer` 展开箭头改为只展开、不改变选中；`NavigationMenu` 面板对齐激活触发器并修复列表布局；`BreadcrumbItem` / `MenuItem` / `SubMenu` / `TimelineItem` 补 `list-style: none`。
+- **细节修复**：`Alert` / `Message` 图标与标题首行垂直居中；`Calendar` / `DatePicker` 日期悬停底色改用 `bg-hover`；`Descriptions` 窄容器条目退为纵向；`TreeVirtualizer` 条目由 `li` 改为 `div` 并补悬停底色与 `disabled` 语义。
+- 本版不含新的运行时依赖；无 `BREAKING`（`check:consumer-impact`：breaking 0）。
+
+## 升级指南
+
+从 `1.7.0` 升级前请阅读 [1.8.0 升级指南](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/release-notes/1.8.0-upgrade.md)，重点关注：
+
+- 浮层默认堆叠：可移除下游手动层级补丁（如 caomei-auth 的 `dialog-layers.ts`）。
+- `Collapsible` 默认外观变化与 `#trigger` 插槽范围收窄。
+- `Picker` 默认可见行数改为自动（3–7 行）：需稳定高度时显式传 `visibleCount`。
+- `Descriptions` 须放在有确定宽度的块级容器中（窄容器条目退为纵向）。
+- `InputNumber` 步进按钮宽度与 `TimePicker` wheel 字段宽度（含秒约 `11.5rem`，相对 1.7.0 约 +6px）的视觉变化。
+
+## 已知限制
+
+- 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 拖拽 / 捏合）仍无设备证据。
+- `Rating` 半星步进的星间距保持现状，命中区合规待后续改造。
+- 分组列表 / 虚拟列表的能力提升不替代下游自建上传字段等既有页面逻辑，采用由下游在升级窗口决定。
+
+# [1.8.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.7.0...v1.8.0) (2026-12-19)
+
+
+### ⚡ 性能优化
+
+* **ci:** 周回归 E2E 按 project 分片并行 ([1374599](https://github.com/CaoMeiYouRen/caomei-ui/commit/1374599))
+* **release:** 预检单测只跑一次 ([49186c3](https://github.com/CaoMeiYouRen/caomei-ui/commit/49186c3))
+
+
+### ✨ 新功能
+
+* **action-sheet:** 支持多档高度 ([d182183](https://github.com/CaoMeiYouRen/caomei-ui/commit/d182183))
+* **button:** 新增表面状态覆盖钩子 ([747e8c4](https://github.com/CaoMeiYouRen/caomei-ui/commit/747e8c4))
+* **card:** 新增 filled 独立背景钩子 ([dcfab63](https://github.com/CaoMeiYouRen/caomei-ui/commit/dcfab63))
+* **collapsible:** 内建指示箭头与标题容器并修正收起动效 ([66e3287](https://github.com/CaoMeiYouRen/caomei-ui/commit/66e3287))
+* **form:** 拆分 FormItem 纵向节奏钩子 ([460d29c](https://github.com/CaoMeiYouRen/caomei-ui/commit/460d29c))
+* **governance:** 新增 E2E CI 登记守卫 ([0b11c5a](https://github.com/CaoMeiYouRen/caomei-ui/commit/0b11c5a))
+* **input:** 新增表面状态覆盖钩子 ([edd3a27](https://github.com/CaoMeiYouRen/caomei-ui/commit/edd3a27))
+* **overlay:** 导航与提示浮层接入层级 ([5319bb7](https://github.com/CaoMeiYouRen/caomei-ui/commit/5319bb7))
+* **overlay:** 新增浮层层级内核并接入模态 ([22dadea](https://github.com/CaoMeiYouRen/caomei-ui/commit/22dadea))
+* **overlay:** 新增浮层视觉 token 钩子 ([131219f](https://github.com/CaoMeiYouRen/caomei-ui/commit/131219f))
+* **overlay:** 特殊层抬升并补嵌套演示 ([2d0a612](https://github.com/CaoMeiYouRen/caomei-ui/commit/2d0a612))
+* **picker:** 支持有界自动可见行数 ([657dc0d](https://github.com/CaoMeiYouRen/caomei-ui/commit/657dc0d))
+* **select:** 新增表面状态覆盖钩子 ([cc370be](https://github.com/CaoMeiYouRen/caomei-ui/commit/cc370be))
+* **select:** 表单锚定浮层接入自动层级 ([5aa39cd](https://github.com/CaoMeiYouRen/caomei-ui/commit/5aa39cd))
+* **theme:** 集中声明已披露组件钩子默认值 ([508c110](https://github.com/CaoMeiYouRen/caomei-ui/commit/508c110))
+* **virtual-list:** 支持分组与粘性头 ([e63ef56](https://github.com/CaoMeiYouRen/caomei-ui/commit/e63ef56))
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 修复 Cascader 与 InputNumber 示例可访问名 ([6fd6f56](https://github.com/CaoMeiYouRen/caomei-ui/commit/6fd6f56))
+* **a11y:** 关闭按钮命中区补足 24px ([5b5ab0f](https://github.com/CaoMeiYouRen/caomei-ui/commit/5b5ab0f))
+* **calendar:** 日期悬停底色改用 bg-hover ([f4e640c](https://github.com/CaoMeiYouRen/caomei-ui/commit/f4e640c))
+* **cascader:** 面板随列内容收缩并消除悬停死区 ([180d206](https://github.com/CaoMeiYouRen/caomei-ui/commit/180d206))
+* **ci:** 修复 eslint-config-cmyr 2.4.0 升级后的 lint 失败 ([#144](https://github.com/CaoMeiYouRen/caomei-ui/issues/144)) ([9eef7f6](https://github.com/CaoMeiYouRen/caomei-ui/commit/9eef7f6))
+* **descriptions:** 窄容器条目退为纵向避免文字重叠 ([47a602c](https://github.com/CaoMeiYouRen/caomei-ui/commit/47a602c))
+* **docs:** 补强 VitePress 2 语言链路守卫与测试环境 ([6ceee95](https://github.com/CaoMeiYouRen/caomei-ui/commit/6ceee95))
+* **file-upload:** 移除按钮接入 24px 命中区 ([3ebfa68](https://github.com/CaoMeiYouRen/caomei-ui/commit/3ebfa68))
+* **focus:** 字段壳与原生输入统一中性焦点 ([08d08f4](https://github.com/CaoMeiYouRen/caomei-ui/commit/08d08f4))
+* **focus:** 字段壳与原生输入统一消费外发光 token ([1e568c6](https://github.com/CaoMeiYouRen/caomei-ui/commit/1e568c6))
+* **focus:** 文本录入控件改用中性焦点 ([159e7c8](https://github.com/CaoMeiYouRen/caomei-ui/commit/159e7c8))
+* **focus:** 文本录入控件改用外发光与段位内描边 ([7567b39](https://github.com/CaoMeiYouRen/caomei-ui/commit/7567b39))
+* **governance:** 逐字符剥离列表标记守卫注释 ([bc31265](https://github.com/CaoMeiYouRen/caomei-ui/commit/bc31265))
+* **input-number:** 收窄步进按钮并让位数值区 ([2340dcf](https://github.com/CaoMeiYouRen/caomei-ui/commit/2340dcf))
+* **input-number:** 步进按钮宽度随可用宽度动态调整 ([c1e0eee](https://github.com/CaoMeiYouRen/caomei-ui/commit/c1e0eee))
+* **list:** 组件 li 自证列表标记复位 ([b4be669](https://github.com/CaoMeiYouRen/caomei-ui/commit/b4be669))
+* **message:** 图标与标题首行垂直居中 ([bfc9188](https://github.com/CaoMeiYouRen/caomei-ui/commit/bfc9188))
+* **navigation-menu:** 面板对齐激活触发器并修复列表布局 ([73b9cdd](https://github.com/CaoMeiYouRen/caomei-ui/commit/73b9cdd))
+* **rating:** 默认整星命中区扩到 24px ([c18c98c](https://github.com/CaoMeiYouRen/caomei-ui/commit/c18c98c))
+* **scripts:** 生成器区分文档与发布差分 ([4b79463](https://github.com/CaoMeiYouRen/caomei-ui/commit/4b79463))
+* **test:** 固定测试环境 NODE_ENV 为 test ([9ec9b56](https://github.com/CaoMeiYouRen/caomei-ui/commit/9ec9b56))
+* **time-picker:** 滚轮面板与字段等宽并对齐时分秒 ([90fc264](https://github.com/CaoMeiYouRen/caomei-ui/commit/90fc264))
+* **time-picker:** 统一滚轮两种模式的字段宽度 ([7d2452b](https://github.com/CaoMeiYouRen/caomei-ui/commit/7d2452b))
+* **tree-virtualizer:** 移除默认列表圆点并补悬停反馈 ([47f962b](https://github.com/CaoMeiYouRen/caomei-ui/commit/47f962b))
+* **tree:** 展开箭头只展开不选中并扩大命中区 ([1c4dc5f](https://github.com/CaoMeiYouRen/caomei-ui/commit/1c4dc5f))
+
 ## 1.7.0 主要改动
 
 - 新增管理端骨架组件：`PageHeader`、`NotificationPanel`、`LanguageSwitcher`。

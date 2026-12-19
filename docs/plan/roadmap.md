@@ -7,7 +7,7 @@
 ## 1. 现状与背景
 
 - 技术栈：Vite + Vue 3 + TypeScript，单仓库单包；组件库构建用 tsdown。
-- 当前状态：当前版本 `1.7.0`。
+- 当前状态：当前版本 `1.8.0`。
 - 发布状态：最近一次发布的版本、时间、产物校验与下游复验结果以 [Phase 56 归档批次](../design/governance/2026-12-05-phase56-archive.md) §2 为准（本节不写版本与日期字面量，避免滞后于实际发布）。
 - 阶段进度：**当前无进行中阶段**。Phase 65 组件能力补强与收口已于 2026-12-13 完成并归档（4 条主线 / 7 条原子条目，交付 7 / 7；不发布），见 [Phase 65 归档批次](../design/governance/2026-12-13-phase65-archive.md)。`latest` = `1.7.0`；下一阶段方向待用户裁定，输入见 [第五十二轮范围评估](../design/governance/2026-12-13-next-stage-scope-evaluation-52.md)。发布仅在窗口日 / 特别授权且用户明确授权时考虑。
 - 更早阶段 Phase 53 已完成并归档（2026-12-04；6 条主线 / 17 条原子条目），归档见 [Phase 53 归档批次](../design/governance/2026-12-04-phase53-archive.md)，范围与验收口径见 [Phase 53 登记批次](../design/governance/2026-12-03-phase53-registration.md)。**Phase 52 已完成并归档**（2026-12-03；移动端第三批取证、国际化与宽屏评估、测试稳定与文档收口；6 条主线 / 10 条原子条目），归档见 [Phase 52 归档批次](../design/governance/2026-12-03-phase52-archive.md)。

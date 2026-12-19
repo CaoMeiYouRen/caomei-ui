@@ -40,7 +40,7 @@ import { CaomeiButton } from 'caomei-ui'
 - Node.js >= 22; pnpm is preferred.
 - Vue 3.5+ is a peer dependency and must be installed by your project; see [Versioning & Compatibility](./docs/guide/version-policy.md).
 
-> Current version is `1.7.0`; the style entry is `caomei-ui/theme.css`.
+> Current version is `1.8.0`; the style entry is `caomei-ui/theme.css`.
 - Optional peers for the rich-text editor and chart components are documented on their component pages; a missing peer never blocks the build.
 
 ## Features

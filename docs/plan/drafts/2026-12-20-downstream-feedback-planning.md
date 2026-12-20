@@ -1,6 +1,7 @@
 # 2026-12-20 下游反馈与后续规划候选（caomei-ui）
 
 > **性质**：调研与规划草案（`docs/plan/drafts/`），**不构成阶段登记或实现授权**；不写阶段编号、不标「进行中」。
+> **后续汇总**：七家下游统一问题清单与新增候选 N7~N14 见 [2026-12-20 七家下游反馈汇总与后续规划](./2026-12-20-downstream-feedback-consolidated.md)。
 > **依据**：[规划规范](../../standards/planning.md) §3（先评估 → 候选 → 用户决策）、[Phase 66 归档批次](../../design/governance/2026-12-20-phase66-archive.md)、[Phase 66 M5 下游状态](../../design/governance/2026-12-20-phase66-m5-downstream.md)、afdian-linker B 类核实任务 `tsk_c174145d` 的只读核实结论（2026-12-20，正文见本文件 §2.2）。
 > **边界**：本轮只调研与规划；不改运行代码、不安装依赖、不改外部仓库/配置、不 push；新增候选只登记 `docs/plan/`（draft + backlog），`todo.md` 当前阶段保持「无进行中阶段」。
 

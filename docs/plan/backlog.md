@@ -16,6 +16,11 @@
 | `Switch` `loading` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N2**：afdian 1 处 `v-switch :loading`，本地可用 disabled+spinner 绕过；低优先，待多仓确认 | 2 | 1 | 延后 |
 | `Textarea` / `Input` 计数字样（`showCount`） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N3**：afdian 1 处 `v-textarea counter`；原生 `maxlength` 已透传，缺计数显示；低优先，a11y 播报策略待定 | 2 | 1 | 延后 |
 | `ProgressSpinner` 任意数值 / CSS 长度 `size` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N4**：afdian 6 处 64 / 128；现有 `--caomei-progress-spinner-size/-stroke` 文档化覆盖（需作用于组件根）；先补文档示例，可选扩展 size 类型 | 2 | 1 | 延后 |
+| `DataTable` `setPageSize` 重复触发 `page` 事件 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N7**：`caomei-auth` 以 `rowsIntent` 绕过；`setPageSize` 主动 `emitPage` 后父级回写 `rows` 触发 watch 再发 `page`（`data-table.vue:1288-1323`） | 4 | 3 | 排期 |
+| `DataTable` 受控 `selection` 刷新/跨页映射 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N9**：受控选择按对象身份匹配（`data-table.vue:416-430`），刷新需父级按 `rowKey` 重映射（dependfix 已局部绕过）；先文档 recipe，可选 API 另评估 | 3 | 2 | 延后 |
+| `Dialog` 提交中防关闭与 `maximizable`/全屏 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N10**：默认 `closable/closeOnOverlay/closeOnEsc` 为 true，无 `busy` 防关闭（local-super-agent）；`maximizable` 未实现（rss 1 处，`dialog.md:116`）；先文档 recipe/可选 prop | 2 | 1 | 延后 |
+| `Toast` 去重/更新 API 与响应式避让 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N11**：`useToast` 无 `dedupeKey/update`，固定 6 档 position 无自动避让（local-super-agent 390px 遮挡发送按钮以 CSS 绕过）；可选 `dedupeKey`/`update(id, patch)` + 文档 recipe | 2 | 1 | 延后 |
+| `reduced-motion` 加载指示 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N13**：`button.vue:517-519` 在 reduced-motion 下 spinner `animation: none`（有 `aria-busy`，静态缺口环）；补充非运动忙碌表达/文档 | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -31,6 +36,7 @@
 |------|------|------|:-:|:-:|:-:|
 | 语言矩阵 - 长期 | 用户需求 | 二期后是否继续扩容，按下游语言需求逐项判定，不追头部 43 ~ 72 门。**触发条件 = 出现新的下游语言需求** | 2 | 1 | 延后 |
 | RTL（阿拉伯语）支持 | 用户需求；[Phase 52 复核](../design/governance/2026-12-03-phase52-m4-2-rtl-boundary-review.md) | 2026-11-18 裁定不随二期批量落地，须单独立项；`dir` 未贯通、物理方向属性 97 行 / 37 文件、无 RTL E2E / 视觉基线，立项估 15–25 文件。**触发条件 = RTL 专项立项或 RTL 语种下游需求** | 3 | 1 | 延后 |
+| `registerLocale` 运行期注册响应式 | **新候选 N12**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)） | momei 反馈非响应式；`registerLocale` 只写 `caomeiLocales`，已建 provider 不重算（`locale.md:239` 已声明为契约） | 3 | 2 | 延后 |
 
 ### 1.5 移动端与响应式候选
 
@@ -59,6 +65,8 @@
 | 第三方 wrapper 渲染样式通用冒烟 | 组件把 class 透传给 Reka 等 primitive 外层 wrapper 时，`<style scoped>` 可能静默不命中。已发生 2 起：Cascader（popper 包裹层，`1d8921ec`）、NavigationMenu（primitive 外包层，`73b9cdd5`）；TreeVirtualizer（`47f962be`）属 primitive 默认 `li` 标记泄漏，不计入本候选。当前以命名空间非 scoped 块 + 组件级 E2E 兜底；通用 computed-style 装置需评估成本与误报面。**触发条件 = 出现第三起 scoped 未命中或用户明确要求**；依据 [UI 反馈复盘](../design/governance/2026-12-14-ui-feedback-retrospective.md) | 3 | 2 | 延后 |
 | Vuetify 迁移指南（中英） | **新候选 N5**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：`docs/guide` 仅 `primevue-migration.md`；afdian 仍用 Vuetify ^4.3.5 且评估迁移；覆盖 12/24 栅格、utility 类、Form rules→validate、组件映射与陷阱 | 2 | 1 | 延后 |
 | Downstream Compat 扩面与反馈回收机制 | **新候选 N6**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：矩阵仅覆盖 `dependfix` / `caomei-auth` / `momei`，`caomei-todo` 未接入；先只读确认公开仓库/命令与未覆盖边界，再登记接入 | 3 | 2 | 延后 |
+| 主题/样式覆盖契约与稳定钩子 | **新候选 N8**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：5 家反馈（caomei-auth/momei/dependfix/caomei-todo/local-super-agent）——未分层 CSS 与 `@layer`、暗色 `html:root.dark` 双重覆盖、内部 BEM 非稳定面；文档先行（覆盖顺序/根作用域/不切 `@layer`），按需补 hook | 4 | 2 | 排期 |
+| 迁移/升级与组件页文档补齐 | **新候选 N14**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：PrimeVue 指南/组件页（DataTable、Password、Select/MultiSelect、Button/Avatar、Dialog/Toast、Chart、宽度上限表、i18n loader、Node>=22、1.7.0 包无 CHANGELOG 说明）；与 N5 Vuetify 指南交叉 | 2 | 1 | 延后 |
 | 浮层自动层号回收 / 全局档位预算 | [2026-12-20 Phase 66 M2 记录](../design/governance/2026-12-20-phase66-m2-overlay-layers.md)：层号单调递增不复用，累计第 10 次打开的模态内容 1901 / Toast 2000 与 `--caomei-z-global` 持平、第 11 次起超出。**触发条件 = 下游退役 `dialog-layers` 或单会话累计打开接近 10 次模态** | 2 | 1 | 延后 |
 | `semantic-release` 26 beta 插件转正跟踪 | 实际生效 `commit-analyzer` 14-beta / `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。**触发条件 = 两插件 stable 或发布窗口要求去 beta**；复算主判据 `npm view @semantic-release/commit-analyzer dist-tags --json` 与 `npm view @semantic-release/release-notes-generator dist-tags --json`（辅证 `semantic-release --dry-run`）。**2026-12-09 复核**：`commit-analyzer` beta `14.0.0-beta.5` / `latest` 13.0.1，`release-notes-generator` beta `15.0.0-beta.4` / `latest` 14.1.1，仍无 stable → 维持延后（[M3-2 记录](../design/governance/2026-12-09-phase60-m3-2-governance-writeback.md) §3） | 2 | 2 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | 检测点 = 周级 e2e `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后重冻结视觉基线并留痕 | 3 | 2 | 延后 |

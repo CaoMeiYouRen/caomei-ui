@@ -41,6 +41,18 @@ const MERGIFY_OK = `pull_request_rules:
     actions:
       merge:
         method: rebase
+
+  - name: automatic merge for dependfix bot pull requests
+    conditions:
+      - base = master
+      - -draft
+      - author~=^(.+?\\+)?dependfix\\[bot\\]$
+      - label!=duplicate
+      - -files~=^release\\.config\\.js$
+      - -files~=^\\.github/workflows/release\\.yml$
+    actions:
+      merge:
+        method: rebase
 `
 
 describe('splitEcosystems', () => {
@@ -153,13 +165,32 @@ describe('checkMergify', () => {
     it('缺排除条件时失败', () => {
         const text = `${MERGIFY_OK.replace(/^ {6}- -files.*$/gm, '').trimEnd()}\n`
         const problems = checkMergify(text)
-        expect(problems).toHaveLength(MERGIFY_FILE_EXCLUSIONS.length)
+        expect(problems).toHaveLength(MERGIFY_FILE_EXCLUSIONS.length * 2)
         expect(problems.join('\n')).toContain('release')
+    })
+
+    it('缺少 dependfix 自动合并规则时失败', () => {
+        const text = MERGIFY_OK.slice(0, MERGIFY_OK.indexOf('  - name: automatic merge for dependfix'))
+        expect(checkMergify(text).join('\n')).toContain('未找到 dependfix 自动合并规则')
+    })
+
+    it('dependfix 规则缺少必需条件或 merge.method 非 rebase 时失败', () => {
+        const noDraft = checkMergify(MERGIFY_OK.replace('      - -draft\n', ''))
+        expect(noDraft.join('\n')).toContain('缺少条件')
+
+        const wrongAuthor = checkMergify(MERGIFY_OK.replace(/author~=.*dependfix.*$/m, 'author = dependfix[bot]'))
+        expect(wrongAuthor.join('\n')).toContain('缺少条件')
+
+        const wrongLabel = checkMergify(MERGIFY_OK.replace('label!=duplicate', 'label=dependencies'))
+        expect(wrongLabel.join('\n')).toContain('缺少条件')
+
+        const squash = checkMergify(MERGIFY_OK.replaceAll('method: rebase', 'method: squash'))
+        expect(squash.join('\n')).toContain('merge.method 须为 rebase')
     })
 
     it('条件被注释停用时失败（注释不算生效）', () => {
         const text = MERGIFY_OK.replace(/^ {6}- -files/gm, '      # - -files')
-        expect(checkMergify(text).length).toBe(MERGIFY_FILE_EXCLUSIONS.length)
+        expect(checkMergify(text).length).toBe(MERGIFY_FILE_EXCLUSIONS.length * 2)
     })
 
     it('新增一条无排除条件的 dependabot 合并规则时失败', () => {
@@ -171,7 +202,7 @@ describe('checkMergify', () => {
         method: squash
 `
         const problems = checkMergify(text)
-        expect(problems.join('\n')).toContain('第 2 条')
+        expect(problems.join('\n')).toContain('第 3 条 dependabot')
     })
 })
 
@@ -185,8 +216,9 @@ describe('splitMergeRules', () => {
         type: REQUEST_REVIEWS
 `
         const blocks = splitMergeRules(text)
-        expect(blocks).toHaveLength(1)
+        expect(blocks).toHaveLength(2)
         expect(blocks[0]).toContain('automatic merge')
+        expect(blocks[1]).toContain('dependfix')
     })
 })
 
@@ -311,6 +343,23 @@ describe('checkMergifyJobSync：fail-closed 边界', () => {
             '      - check-success = Visual # 视觉回归门禁',
         )
         expect(checkMergifyJobSync(withComment, TEST_WORKFLOW)).toEqual([])
+    })
+
+    it('dependfix 规则 check-success 缺 job 时按 dependfix 前缀报错', () => {
+        const withDependfix = `${MERGIFY_WITH_CHECKS}
+  - name: dependfix merge
+    conditions:
+      - base = master
+      - author~=^(.+?\\+)?dependfix\\[bot\\]$
+      - check-success = Quality
+    actions:
+      merge:
+        method: rebase
+`
+        expect(checkMergifyJobSync(withDependfix, TEST_WORKFLOW)).toEqual([
+            '第 2 条 dependfix 合并规则：Test 工作流的 job「Test & Build」未进入自动合并条件（条件须与 Test CI 项目一致）',
+            '第 2 条 dependfix 合并规则：Test 工作流的 job「Visual」未进入自动合并条件（条件须与 Test CI 项目一致）',
+        ])
     })
 })
 

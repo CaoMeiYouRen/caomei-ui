@@ -7,10 +7,11 @@
  * 1. `.github/dependabot.yml` 的每个 package-ecosystem 条目必须声明 `allow.update-types`，
  *    且只含 `version-update:semver-patch` / `version-update:semver-minor`；
  *    出现 `version-update:semver-major` 即失败（大版本应转人工，不得进入自动合并路径）。
- * 2. `.github/mergify.yml` 必须排除 `release.config.js` 与 `.github/workflows/release.yml`，
- *    避免发布链路配置被自动合并改写。
- * 3. `.github/mergify.yml` 的 `check-success` 条件须与 `.github/workflows/test.yml` 的 job name
- *    集合**双向一致**（Test 新增 / 改名 job 未同步条件即失败），避免依赖升级绕过某些 CI 项目
+ * 2. `.github/mergify.yml` 的 dependabot / dependfix 自动合并规则都必须排除 `release.config.js` 与
+ *    `.github/workflows/release.yml`，避免发布链路配置被自动合并改写；dependfix 规则还须具备
+ *    `author~=^(.+?\+)?dependfix\[bot\]$`、`base = master`、`-draft`、`label!=duplicate` 与 `merge.method: rebase`。
+ * 3. `.github/mergify.yml` 的 dependabot 与 dependfix 规则的 `check-success` 条件须与 `.github/workflows/test.yml`
+ *    的 job name 集合**双向一致**（Test 新增 / 改名 job 未同步条件即失败），避免依赖升级绕过某些 CI 项目
  *    ——典型是视觉回归（`Visual`）：Playwright / Chromium 升级会改变栅格化结果。
  *
  * 受检面下界：ecosystem 条目数低于 `MIN_ECOSYSTEMS` 时失败，避免「配置被删 ⇒ 零命中通过」。
@@ -45,6 +46,39 @@ export const MERGIFY_FILE_EXCLUSIONS = [
     '-files~=^release\\.config\\.js$',
     '-files~=^\\.github/workflows/release\\.yml$',
 ]
+
+/** dependfix 规则的必需条件（按去空白后的条件行匹配）。 */
+export const DEPENDFIX_REQUIRED_CONDITIONS = [
+    /^author~=\^\(\.\+\?\\\+\)\?dependfix\\\[bot\\\]\$$/u,
+    /^base\s*=\s*master$/u,
+    /^-draft$/u,
+    /^label\s*!=\s*duplicate$/u,
+]
+
+/** 识别自动合并规则种类：dependabot / dependfix / 其它返回 null。 */
+export function autoMergeRuleKind(block) {
+    if (/dependabot(?:\\\[|\[)bot/u.test(block)) {
+        return 'dependabot'
+    }
+    if (/dependfix(?:\\\[|\[)bot/u.test(block)) {
+        return 'dependfix'
+    }
+    return null
+}
+
+/** 取出规则块内的条件行（去列表前缀与首尾空白）。 */
+function conditionLines(block) {
+    return block
+        .split(/\r?\n/)
+        .filter((line) => /^\s*-\s/.test(line))
+        .map((line) => line.replace(/^\s*-\s*/, '').trim())
+}
+
+/** 解析合并方法：未声明返回 null。 */
+function mergeMethodOf(block) {
+    const match = /^\s*method:\s*([A-Za-z]+)\s*$/mu.exec(block)
+    return match ? match[1].toLowerCase() : null
+}
 
 /**
  * 按 `- package-ecosystem:` 把 dependabot.yml 切成条目块。
@@ -230,7 +264,8 @@ export function extractWorkflowJobNames(text) {
  * @returns {string[]} 问题清单（空数组表示通过）
  */
 export function checkMergifyJobSync(mergifyText, workflowText) {
-    const rules = splitMergeRules(mergifyText).filter((block) => block.includes('dependabot[bot]'))
+    const allRules = splitMergeRules(mergifyText)
+    const rules = allRules.filter((block) => autoMergeRuleKind(block) !== null)
     if (rules.length === 0) {
         return ['mergify.yml 未找到 dependabot 自动合并规则（策略已失效，需人工确认）']
     }
@@ -240,7 +275,8 @@ export function checkMergifyJobSync(mergifyText, workflowText) {
     }
     const problems = []
     rules.forEach((rule, index) => {
-        const prefix = rules.length > 1 ? `第 ${index + 1} 条 dependabot 合并规则：` : ''
+        const kind = autoMergeRuleKind(rule) ?? 'dependabot'
+        const prefix = rules.length > 1 ? `第 ${index + 1} 条 ${kind} 合并规则：` : ''
         // 条件值取到行尾注释之前（仅当 `#` 前有空白），避免注释被当成 check 名；
         // 代价是 check 名内部含 ` #` 的极端写法会被截断，本仓 job name 不含该形态。
         const required = [...rule.matchAll(/check-success\s*=\s*([^\n]+)/gu)].map((match) =>
@@ -266,15 +302,33 @@ export function checkMergifyJobSync(mergifyText, workflowText) {
  * @returns {string[]} 问题清单（空数组表示通过）
  */
 export function checkMergify(text) {
-    const autoMergeRules = splitMergeRules(text).filter((block) => block.includes('dependabot[bot]'))
-    if (autoMergeRules.length === 0) {
-        return ['mergify.yml 未找到 dependabot 自动合并规则（策略已失效，需人工确认）']
-    }
+    const allRules = splitMergeRules(text)
+    const autoMergeRules = allRules.filter((block) => autoMergeRuleKind(block) !== null)
+    const dependabotRules = autoMergeRules.filter((block) => autoMergeRuleKind(block) === 'dependabot')
+    const dependfixRules = autoMergeRules.filter((block) => autoMergeRuleKind(block) === 'dependfix')
     const problems = []
+    if (dependabotRules.length === 0) {
+        problems.push('mergify.yml 未找到 dependabot 自动合并规则（策略已失效，需人工确认）')
+    }
+    if (dependfixRules.length === 0) {
+        problems.push('mergify.yml 未找到 dependfix 自动合并规则（策略已失效，需人工确认）')
+    }
     autoMergeRules.forEach((block, index) => {
+        const kind = autoMergeRuleKind(block)
         for (const rule of MERGIFY_FILE_EXCLUSIONS) {
             if (!block.includes(rule)) {
-                problems.push(`mergify.yml 第 ${index + 1} 条 dependabot 合并规则缺少条件 ${rule}`)
+                problems.push(`mergify.yml 第 ${index + 1} 条 ${kind} 合并规则缺少条件 ${rule}`)
+            }
+        }
+        if (kind === 'dependfix') {
+            const lines = conditionLines(block)
+            for (const condition of DEPENDFIX_REQUIRED_CONDITIONS) {
+                if (!lines.some((line) => condition.test(line))) {
+                    problems.push(`mergify.yml 第 ${index + 1} 条 dependfix 合并规则缺少条件 ${condition.source}`)
+                }
+            }
+            if (mergeMethodOf(block) !== 'rebase') {
+                problems.push(`mergify.yml 第 ${index + 1} 条 dependfix 合并规则的 merge.method 须为 rebase`)
             }
         }
     })
@@ -301,7 +355,7 @@ export function checkRepo(repoRoot = REPO_ROOT) {
 function main() {
     const problems = checkRepo(process.argv[2] ?? REPO_ROOT)
     if (problems.length === 0) {
-        console.info('[check-dependabot-policy] OK：依赖升级仅 patch / minor 进入自动合并，发布链路配置已排除')
+        console.info('[check-dependabot-policy] OK：依赖升级仅 patch / minor 进入自动合并，dependabot / dependfix 规则与 Test 工作流一致，发布链路配置已排除')
         return 0
     }
     console.error('[check-dependabot-policy] 发现策略与配置不一致：')

@@ -28,19 +28,21 @@ pull_request_rules:
       merge:
         method: rebase
 
+  # dependfix[bot] 漏洞修复 PR：与 Dependabot 相同的全量 Test 检查 + 发布链路排除；
+  # 条件与 `check:dependabot-policy` 双向对账，不要求额外 approval / comment。
   - name: automatic merge for dependfix bot pull requests
     conditions:
-      - base=master
+      - base = master
       - -draft
       - author~=^(.+?\+)?dependfix\[bot\]$
       - label!=duplicate
-      - check-success=Quality
-      - check-success=Test & Build
-      - check-success=Interactive E2E (overlay)
-      - check-success=Interactive E2E (form)
-      - check-success=Interactive E2E (data-display)
-      - check-success=Visual
-      - check-success=Cross-browser
+      - check-success = Quality
+      - check-success = Test & Build
+      - check-success = Interactive E2E (overlay)
+      - check-success = Interactive E2E (form)
+      - check-success = Interactive E2E (data-display)
+      - check-success = Visual
+      - check-success = Cross-browser
       - -files~=^release\.config\.js$
       - -files~=^\.github/workflows/release\.yml$
     actions:

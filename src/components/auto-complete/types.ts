@@ -73,6 +73,11 @@ export interface AutoCompleteProps extends FieldProps, FieldIdentityProps {
      */
     options?: AutoCompleteOptionInput[]
     /**
+     * 是否必填；向外层输入框输出 `aria-required`，并在提供 `name` 时作用于隐藏表单控件以触发原生表单校验
+     * @en Whether it is required; exposes `aria-required` on the input and, when `name` is provided, targets the hidden form control to trigger native form validation
+     */
+    required?: boolean
+    /**
      * 是否多选；多选时 `v-model` 为 `string[]`，单选为 `string`
      * @en Whether multiple; `v-model` is `string[]` when multiple and `string` when single
      */

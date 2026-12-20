@@ -46,10 +46,22 @@ const props = withDefaults(defineProps<SelectProps<T>>(), {
     size: 'md',
     disabled: false,
     invalid: false,
+    required: false,
     bodyLock: false,
     showClear: false,
     allowEmptyValue: false,
 })
+
+/** 开启空值选项后表单值由隐藏输入承载，原生 `required` 校验不再生效，开发期提示改用提交前校验 */
+function warnRequiredWithHiddenInputs(): void {
+    if (props.allowEmptyValue && props.required && props.name) {
+        warnDev(
+            '[CaomeiSelect] 开启 allowEmptyValue 后表单值由隐藏输入提交，原生 required 校验不生效；请在提交前自行校验。',
+        )
+    }
+}
+
+warnRequiredWithHiddenInputs()
 
 defineSlots<{
     /**
@@ -284,6 +296,7 @@ useOpenStateIsolation(contentRef, () => [], () => open.value)
         :model-value="panelModel"
         :disabled="disabled"
         :name="panelName"
+        :required="required"
         @update:model-value="onModelUpdate"
     >
         <!-- 开启 allowEmptyValue 时由本组件提交表单值，避免内部 token 外泄 -->

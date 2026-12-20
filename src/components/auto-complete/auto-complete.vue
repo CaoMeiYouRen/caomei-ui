@@ -49,6 +49,7 @@ const props = withDefaults(defineProps<AutoCompleteProps>(), {
     size: 'md',
     disabled: false,
     invalid: false,
+    required: false,
     bodyLock: false,
     loading: false,
     debounce: 300,
@@ -57,6 +58,17 @@ const props = withDefaults(defineProps<AutoCompleteProps>(), {
     strict: false,
     allowEmptyValue: false,
 })
+
+/** 开启空值选项后表单值由隐藏输入承载，原生 `required` 校验不再生效，开发期提示改用提交前校验 */
+function warnRequiredWithHiddenInputs(): void {
+    if (props.allowEmptyValue && props.required && props.name) {
+        warnDev(
+            '[CaomeiAutoComplete] 开启 allowEmptyValue 后表单值由隐藏输入提交，原生 required 校验不生效；请在提交前自行校验。',
+        )
+    }
+}
+
+warnRequiredWithHiddenInputs()
 
 const emit = defineEmits<AutoCompleteEmits>()
 
@@ -500,6 +512,7 @@ watch(normalizedOptions, () => {
         :multiple="multiple"
         :disabled="disabled"
         :name="panelName"
+        :required="required"
         :ignore-filter="ignoreFilter"
         :open-on-click="true"
         :open-on-focus="true"
@@ -554,6 +567,7 @@ watch(normalizedOptions, () => {
                 :placeholder="inputPlaceholder"
                 :disabled="disabled"
                 :aria-invalid="invalid || undefined"
+                :aria-required="required || undefined"
                 :display-value="displayValue"
                 @input="onInput"
                 @keydown.enter="onEnter"

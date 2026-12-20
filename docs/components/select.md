@@ -89,11 +89,17 @@
     ssg="true"
 />
 
+## 必填
+
+`required` 开启必填语义：触发器输出 `aria-required="true"`（缺省时 Reka 输出 `aria-required="false"`），并在提供 `name` 时作用于隐藏原生 `select`，触发浏览器原生表单校验。配合 `FormItem` 时，直接把插槽作用域的 `required` 与 `aria-*` 绑定到本组件即可。
+
+开启 `allowEmptyValue` 且同时提供 `required` 与 `name` 时，表单值改由隐藏 `input` 提交，原生 `required` 校验不再生效（开发期会有提示），请在提交前自行校验。
+
 ## 无障碍
 
 - 基于 Reka UI 的原生 ARIA 语义，支持键盘导航（方向键 / Enter / Esc / 首字母跳转）。
 - `label` 用于无可见标签时提供可访问名，映射为 `aria-label`。
-- `invalid` 时输出 `aria-invalid="true"`。
+- `required` 为真时触发器输出 `aria-required="true"`；`invalid` 时输出 `aria-invalid="true"`。
 - `#option` 自定义内容请保留可读文本：Reka 以选项文本快照支撑首字母跳转，仅渲染图标会使该跳转退化（触发器显示文本始终取自 `optionLabel`，不受插槽内容影响）。
 - `#value` 自定义内容请包含可读文本：若返回空 / 仅图标，需确保触发器仍有可读的 `aria-label`（组件内已在有 `label` prop 时自动回填）。
 
@@ -132,6 +138,7 @@
 | `option-label` / `option-value` | `optionLabel` / `optionValue`（字段名或取值函数，支持 `a.b` 点号路径；解析结果非 `string` / `number` 的选项不渲染） |
 | `optionDisabled` | 选项对象的 `disabled` 字段 |
 | `showClear` | `showClear`（清除后模型置 `null`、焦点交回触发器） |
+| `required` | `required`（触发器 `aria-required`；提供 `name` 时作用于隐藏原生 `select`） |
 | `fluid` | 删除：默认带 `20rem` 上限；需要真正全宽时把 `--caomei-select-max-width` 覆盖为 `none`（可用组件的内联 `style`，落字段外层） |
 | `inputId` | `id`；`aria-label` → `label` |
 | `size`（`small` / `large`） | `size`（`sm` / `lg`） |

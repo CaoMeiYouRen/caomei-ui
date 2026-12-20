@@ -89,11 +89,17 @@ On touch devices, set `data-density="touch"` on an ancestor to enlarge control h
     ssg="true"
 />
 
+## Required
+
+`required` enables required semantics: the trigger outputs `aria-required="true"` (Reka outputs `aria-required="false"` by default), and when `name` is provided it targets the hidden native `select` to trigger native form validation. With `FormItem`, bind the slot scope's `required` and `aria-*` keys directly onto this component.
+
+With `allowEmptyValue` together with `required` and `name`, the form value is submitted by hidden `input` elements, so native `required` validation no longer applies (a development warning is emitted); validate before submit yourself.
+
 ## Accessibility
 
 - Built on Reka UI's native ARIA semantics, with keyboard navigation (arrow keys / Enter / Esc / type-ahead).
 - `label` provides an accessible name when there is no visible label and maps to `aria-label`.
-- When `invalid`, it outputs `aria-invalid="true"`.
+- When `required` is true the trigger outputs `aria-required="true"`; when `invalid`, it outputs `aria-invalid="true"`.
 - Keep readable text inside custom `#option` content: Reka relies on a snapshot of the option text for type-ahead, so icon-only content degrades that jump (the trigger label always comes from `optionLabel` and is unaffected by slot content).
 - Custom `#value` content should include readable text: if it returns empty / icon-only, ensure the trigger still has a readable `aria-label` (the component auto-fills from `label` prop when present).
 
@@ -132,6 +138,7 @@ No events besides `update:modelValue`; the option list is passed in a controlled
 | `option-label` / `option-value` | `optionLabel` / `optionValue` (field name or accessor function; `a.b` dotted paths supported; options whose resolved value is not a `string` / `number` are not rendered) |
 | `optionDisabled` | The `disabled` field on the option object |
 | `showClear` | `showClear` (clears the model to `null` and returns focus to the trigger) |
+| `required` | `required` (trigger `aria-required`; targets the hidden native `select` when `name` is provided) |
 | `fluid` | Drop it: a `20rem` cap applies by default; set `--caomei-select-max-width` to `none` for true full width (the component's inline `style` lands on the field wrapper) |
 | `inputId` | `id`; `aria-label` → `label` |
 | `size` (`small` / `large`) | `size` (`sm` / `lg`) |

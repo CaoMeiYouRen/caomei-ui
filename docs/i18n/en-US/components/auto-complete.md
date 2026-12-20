@@ -52,6 +52,7 @@ Enable `multiple` to select several values; `v-model` becomes `string[]`, select
 
 - Reka Combobox gives the input `role="combobox"` and `aria-autocomplete`, and associates the panel via `aria-expanded` / `aria-controls`.
 - Use `label` for an accessible name when there is no visible label; `id` lands on the inner input for an external `<label for>`.
+- When `required` is true the input outputs `aria-required="true"`, and with `name` it targets the hidden form control to trigger native validation; with `allowEmptyValue` the form value is submitted by hidden `input` elements, so native `required` no longer applies (development warning) — validate before submit yourself.
 - The empty state and the open trigger use localized text (`autoComplete.empty` / `autoComplete.open`), overridable via `emptyLabel` / `openLabel`.
 - Disabled suggestions output `data-disabled` and cannot be selected.
 
@@ -90,6 +91,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | `showClear` | `clearable` (clears the model and emits `clear`) |
 | `delay` | `debounce` (waits this many ms after typing stops before emitting `complete`; local filtering itself is immediate and can be turned off with `ignoreFilter`) |
 | `minLength` | `ignoreFilter`: this library filters locally while typing by default; pass `ignoreFilter` to filter yourself |
+| `required` | `required` (input `aria-required`; targets the hidden form control when `name` is provided) |
 | `inputId` | `id`; `aria-label` → `label` |
 | `size` (`small` / `large`) | `size` (`sm` / `lg`) |
 | — | `loading`, `emptyLabel` and `bodyLock` are new here |

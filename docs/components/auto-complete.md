@@ -52,6 +52,7 @@
 
 - 输入框由 Reka Combobox 提供 `role="combobox"` 与 `aria-autocomplete`，并通过 `aria-expanded` / `aria-controls` 关联面板。
 - 无可见标签时用 `label` 提供可访问名；`id` 落在内层输入框上，便于外部 `<label for>` 关联。
+- `required` 为真时输入框输出 `aria-required="true"`，并在提供 `name` 时作用于隐藏表单控件触发原生校验；开启 `allowEmptyValue` 后表单值由隐藏 `input` 提交，原生 `required` 不再生效（开发期提示），请在提交前自行校验。
 - 空态与展开触发器分别使用本地化文案（`autoComplete.empty` / `autoComplete.open`），可通过 `emptyLabel` / `openLabel` 覆盖。
 - 禁用建议项输出 `data-disabled`，不可被选中。
 
@@ -90,6 +91,7 @@
 | `showClear` | `clearable`（清除后模型置空并抛 `clear` 事件） |
 | `delay` | `debounce`（输入停顿该毫秒数后才触发 `complete` 事件；本地过滤本身即时进行，可用 `ignoreFilter` 关闭） |
 | `minLength` | `ignoreFilter`：本库默认在输入时本地过滤，传 `ignoreFilter` 由使用方自行处理过滤 |
+| `required` | `required`（输入框 `aria-required`；提供 `name` 时作用于隐藏表单控件） |
 | `inputId` | `id`；`aria-label` → `label` |
 | `size`（`small` / `large`） | `size`（`sm` / `lg`） |
 | 无 | `loading`、`emptyLabel`、`bodyLock` 为本库新增 |

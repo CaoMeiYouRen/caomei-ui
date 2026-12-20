@@ -64,6 +64,11 @@ export interface SelectProps<T extends object = SelectOption> extends FieldProps
      */
     optionValue?: OptionFieldAccessor<T, OptionValue>
     /**
+     * 是否必填；向外层触发器输出 `aria-required`，并在提供 `name` 时作用于原生隐藏 select 以触发原生表单校验
+     * @en Whether it is required; exposes `aria-required` on the trigger and, when `name` is provided, targets the hidden native select to trigger native form validation
+     */
+    required?: boolean
+    /**
      * 展开时是否锁定页面滚动（映射自 Reka SelectContent 的 `bodyLock`）；默认 false，避免滚动条消失引起布局跳动
      * @en Whether to lock page scroll when expanded (mapped from Reka SelectContent's `bodyLock`); defaults to false to avoid layout shift from the disappearing scrollbar
      */

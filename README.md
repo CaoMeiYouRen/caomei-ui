@@ -40,7 +40,7 @@ import { CaomeiButton } from 'caomei-ui'
 - Node.js >= 22；包管理器优先 pnpm。
 - Vue 3.5+ 是 peer 依赖，需在项目中自行安装；版本与兼容策略见[版本与兼容策略](./docs/guide/version-policy.md)。
 
-> 当前版本：`1.8.0`；当前最新版本为 `1.8.0`；样式入口 `caomei-ui/theme.css`。
+> 当前版本：`1.9.0`；当前最新版本为 `1.9.0`；样式入口 `caomei-ui/theme.css`。
 - 富文本、图表等组件的可选 peer 见对应组件页；未安装不会阻塞构建。
 
 ## 特性

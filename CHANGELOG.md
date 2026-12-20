@@ -1,5 +1,51 @@
 # caomei-ui
 
+## 1.9.0 主要改动
+
+- **Select / AutoComplete 必填语义**：新增 `required`（默认 `false`），触发器 / 输入框输出 `aria-required="true"`，提供 `name` 时作用于隐藏原生表单控件触发原生校验；`allowEmptyValue` 下开发期提示原生校验不生效；`FormItem` 插槽的 `required` 可直接绑定。
+- **Dialog 最大化**：新增 `maximizable` / `maximizeLabel` / `restoreLabel`；头部最大化 / 还原按钮，全屏铺满并叠加 `--caomei-safe-area-*` 安全区，最大化时暂停 `breakpoints`，关闭 / 关闭 prop 恢复默认尺寸；新增 `maximize` / `unmaximize` 事件、17 语 `dialog.maximize` / `dialog.restore` 文案与内建图标。
+- **语言运行期注册响应**：`registerLocale()` 后已创建的 provider 自动重算文案与语言码；`LanguageSwitcher` 默认候选列表随注册刷新。
+- **MultiSelect 宽度上限修复**：移除 `--caomei-multi-select-max-width` 的根 / 触摸密度派生声明，祖先覆盖 `--caomei-select-max-width` 可直接带动 MultiSelect（1.8.0 上需同时覆盖两个变量）。
+- **全局浮层档位**：新增 `--caomei-z-global: 2000` 预留档位，供应用级常驻浮层位于自动模态堆栈之上；累计层号复用边界见设计规范。
+- **DataTable `tableStyle`**：新增 `tableStyle` prop 绑定内层 `<table>`，便于覆盖表级样式（替代深层选择器）。
+- **Rating 半星命中区**：半星模式改为每星单一 24×24 指针目标，按指针 x 取 0.5 / 1，并保留 step 级 radio 供键盘 / 读屏；间距与整星共用 24px 反推公式。
+- **迁移与组件文档**：新增中英 Vuetify 迁移指南与导航；PrimeVue 迁移页补充迁移前置与 1.8.0 注意（`required`、`null` 哨兵、宽度上限、FormItem 间距、DataTable 列 API、Toast / Confirm、i18n 注册时机、Node `>=22`、`@lucide/vue` 直接依赖）；1.8.0 升级指南补下游迁移核对；Select / AutoComplete / Form / Dialog / Locale 组件页中英同步。
+- 本版不含新的运行时依赖；无破坏性 API 变更（新增能力均为附加式，未发现删除 / 重命名 / required 收紧）。
+
+## 升级指南
+
+从 `1.8.0` 升级前请阅读 [1.9.0 升级指南](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/release-notes/1.9.0-upgrade.md)，重点关注：
+
+- `Select` / `AutoComplete` `required` 默认关闭，按需开启；`allowEmptyValue` 下原生校验不生效，需提交前校验。
+- `Dialog` `maximizable` 默认关闭；头部新增 `.caomei-dialog__actions` 包裹层（DOM 属非冻结面，若依赖直接子选择器请复核）。
+- `registerLocale()` 支持运行期更新已创建 provider 与 `LanguageSwitcher` 默认候选；仍建议渲染前 `await` 注册。
+- MultiSelect 宽度上限根声明已移除，1.8.0 上添加的 `--caomei-multi-select-max-width` 冗余覆盖可按需移除。
+- 新增 `--caomei-z-global`、DataTable `tableStyle`、Rating 半星 24px 目标；涉及视觉基线的下游请按升级指南复核。
+
+## 已知限制
+
+- 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 拖拽 / 捏合）仍无设备证据。
+- `dialog.maximize` / `dialog.restore` 的 15 个按需语种文案按既有风格补写，待母语复核；`en-US` / `zh-CN` 为源文案。
+- `Select` 不渲染 `null` / `undefined` 选项值；「全部 / 未分类」请使用 `''` + `allowEmptyValue` 并在 API 边界转换为 `null`。
+- 其它待评估候选（N2/N3/N4/N6/N7/N8/N9/N10 `busy`/N11/N13/N14 余项）仍在 [Backlog](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/plan/backlog.md) 跟踪。
+
+# [1.9.0](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.8.0...v1.9.0) (2026-12-20)
+
+
+### ✨ 新功能
+
+* **data-table:** 新增 tableStyle 并补 M3 盘点与缺口分级 ([38fe7d2](https://github.com/CaoMeiYouRen/caomei-ui/commit/38fe7d2))
+* **dialog:** 支持最大化与还原 ([5df068e](https://github.com/CaoMeiYouRen/caomei-ui/commit/5df068e))
+* **locale:** 支持运行期注册更新语言 ([495cc41](https://github.com/CaoMeiYouRen/caomei-ui/commit/495cc41))
+* **overlay:** 新增全局浮层档位并补三层嵌套层级契约 ([29a206b](https://github.com/CaoMeiYouRen/caomei-ui/commit/29a206b))
+* **rating:** 半星改为单星单目标 24px 命中区 ([20493fa](https://github.com/CaoMeiYouRen/caomei-ui/commit/20493fa))
+* **select:** 支持 Select 与 AutoComplete 必填语义 ([e5d8cbf](https://github.com/CaoMeiYouRen/caomei-ui/commit/e5d8cbf))
+
+
+### 🐛 Bug 修复
+
+* **theme:** 修正派生钩子根声明并锁定样式钩子覆盖契约 ([8edd4f7](https://github.com/CaoMeiYouRen/caomei-ui/commit/8edd4f7))
+
 ## 1.8.0 主要改动
 
 - **浮层默认堆栈**：`Dialog` / `Drawer` / `ConfirmDialog` 按打开顺序自动分层（并列 Dialog 也生效）；锚定浮层从触发层派生；`Toast` / `Image` 位于顶层。显式 `zIndex` 降为高级覆盖。

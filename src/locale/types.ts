@@ -97,6 +97,8 @@ export interface CaomeiLocaleMessages {
     dialog: {
         label: string
         close: string
+        maximize: string
+        restore: string
     }
     drawer: {
         label: string

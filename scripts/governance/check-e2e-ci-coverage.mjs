@@ -72,6 +72,7 @@ export const WEEKLY_ONLY_SPECS = [
     'keyboard-occlusion.e2e.ts',
     'list-notice-bar.e2e.ts',
     'menu-navigation.e2e.ts',
+    'migration-features.e2e.ts',
     'mobile-perf.e2e.ts',
     'mobile-shell.e2e.ts',
     'motion-acceptance.e2e.ts',

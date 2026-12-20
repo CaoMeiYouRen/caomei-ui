@@ -71,6 +71,8 @@ const zhTW: CaomeiLocaleMessages = {
     dialog: {
         label: '對話框',
         close: '關閉',
+        maximize: '最大化',
+        restore: '還原',
     },
     drawer: {
         label: '抽屜',

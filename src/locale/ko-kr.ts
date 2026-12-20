@@ -71,6 +71,8 @@ const koKR: CaomeiLocaleMessages = {
     dialog: {
         label: '대화 상자',
         close: '닫기',
+        maximize: '최대화',
+        restore: '원래 크기로',
     },
     drawer: {
         label: '드로어',

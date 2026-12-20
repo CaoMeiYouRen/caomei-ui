@@ -71,6 +71,8 @@ const viVN: CaomeiLocaleMessages = {
     dialog: {
         label: 'Hộp thoại',
         close: 'Đóng',
+        maximize: 'Phóng to',
+        restore: 'Khôi phục',
     },
     drawer: {
         label: 'Ngăn kéo',

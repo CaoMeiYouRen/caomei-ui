@@ -71,6 +71,8 @@ const ptBR: CaomeiLocaleMessages = {
     dialog: {
         label: 'Diálogo',
         close: 'Fechar',
+        maximize: 'Maximizar',
+        restore: 'Restaurar',
     },
     drawer: {
         label: 'Painel lateral',

@@ -22,7 +22,7 @@ Switch the size with `size`; supports `sm` / `md` / `lg` (max width 360 / 480 / 
 
 ## Header and close event
 
-With `showHeader="false"` the whole header (title area and close button) is not rendered, which suits fully custom overlays; `title` is then kept only as a visually hidden accessible name. The close button goes away with the header, so provide your own close path (or keep the overlay / Esc close). The `hide` event fires when the dialog goes from open to closed — the overlay, Esc, the close button and an external controlled change all count.
+With `showHeader="false"` the whole header (title area and action buttons: close / maximize) is not rendered, which suits fully custom overlays; `title` is then kept only as a visually hidden accessible name. The close button goes away with the header, so provide your own close path (or keep the overlay / Esc close). The `hide` event fires when the dialog goes from open to closed — the overlay, Esc, the close button and an external controlled change all count.
 
 <demo
     vue="../examples/dialog/headerless.vue"
@@ -37,6 +37,16 @@ With `showHeader="false"` the whole header (title area and close button) is not 
     vue="../examples/dialog/breakpoints.vue"
     ssg="true"
 />
+
+## Maximize
+
+When `maximizable` is true, the header shows a maximize / restore button that toggles between the default size and a full-viewport state: the maximized panel fills the viewport with square corners, adds `--caomei-safe-area-*` safe-area padding and temporarily ignores the `breakpoints` width rules; closing and reopening, or setting `maximizable` to `false`, restores the default size. The accessible labels default to the built-in "Maximize" / "Restore" text and can be overridden with `maximizeLabel` / `restoreLabel`; `maximize` / `unmaximize` fire only on button toggles, not on silent resets by closing or turning off the prop. With `showHeader="false"` the header is not rendered, so the button is hidden with it.
+
+```vue
+<CaomeiDialog v-model:open="visible" title="Article detail" maximizable>
+    <!-- content -->
+</CaomeiDialog>
+```
 
 ## Behavior options
 
@@ -97,7 +107,7 @@ Without an explicit `zIndex`, a dialog layers itself automatically: a dialog ope
 
 - On narrow screens (≤640px) the width narrows to `calc(100vw - 2 × space-4)`; tablets keep `min(90vw, 480px)` (the `size` step). The footer wraps when the buttons do not fit.
 - Use `breakpoints` to switch widths per viewport (see Behaviour options above). The component never listens to the viewport and never turns full screen by itself.
-- **Known limits**: a full-screen dialog is the consumer's job — override `width: 100vw`, `max-height: 100dvh`, `border-radius: 0` and handle the safe area; the overlay and scroll lock work the same on narrow screens.
+- For user-toggleable fullscreen pass `maximizable`; for an always-fullscreen or custom layout you can still override `width: 100vw`, `max-height: 100dvh`, `border-radius: 0` and handle the safe area; the overlay and scroll lock work the same on narrow screens.
 
 ## Migration from PrimeVue
 
@@ -107,13 +117,14 @@ Without an explicit `zIndex`, a dialog layers itself automatically: a dialog ope
 | `header` | `title` (**optional**: when omitted, the built-in "Dialog" text becomes a visually hidden accessible name) |
 | `show-header` | `showHeader` (also defaults to `true`; `false` hides the whole header) |
 | `breakpoints` | `breakpoints` (keys are viewport max-widths, values are panel widths; the narrowest match wins) |
+| `maximizable` | `maximizable` (header maximize / restore button; emits `maximize` / `unmaximize`) |
 | `@hide` | `hide` (there is no leave animation here, so the contract is "`open` goes from true to false") |
 | `dismissable-mask` / `close-on-escape` | `closeOnOverlay` / `closeOnEsc` |
 | `block-scroll` | Not exposed: `modal="true"` already locks page scroll (stricter than PrimeVue's default) |
 
 **Intentional differences**: the breakpoint rules live in a `<style>` element inside the panel and rely on source-order tie-breaking (downstream needs higher specificity or `!important` to override); they also require the consumer's CSP `style-src` to allow inline styles. See [Design spec §7](/design/design-spec) for the rest.
 
-**Not implemented / not exposed**: `maximizable` / `draggable` / `position` / `appendTo`, and lifecycle events such as `show` / `after-hide`.
+**Not implemented / not exposed**: `draggable` / `position` / `appendTo`, and lifecycle events such as `show` / `after-hide`.
 
 > For the workflow and shared pitfalls see [Migration from PrimeVue](/en-US/guide/primevue-migration).
 

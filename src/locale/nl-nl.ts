@@ -71,6 +71,8 @@ const nlNL: CaomeiLocaleMessages = {
     dialog: {
         label: 'Dialoogvenster',
         close: 'Sluiten',
+        maximize: 'Maximaliseren',
+        restore: 'Herstellen',
     },
     drawer: {
         label: 'Zijpaneel',

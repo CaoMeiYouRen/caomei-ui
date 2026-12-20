@@ -71,6 +71,8 @@ const deDE: CaomeiLocaleMessages = {
     dialog: {
         label: 'Dialog',
         close: 'Schließen',
+        maximize: 'Maximieren',
+        restore: 'Wiederherstellen',
     },
     drawer: {
         label: 'Seitenleiste',

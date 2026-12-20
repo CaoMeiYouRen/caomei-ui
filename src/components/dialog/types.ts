@@ -37,6 +37,24 @@ export interface DialogProps {
      */
     closeLabel?: string
     /**
+     * 是否在头部显示最大化 / 还原按钮；点击切换全屏铺满态（圆角归零、占满视口、叠加安全区），关闭或关闭该 prop 后恢复默认尺寸。
+     * `maximize` / `unmaximize` 仅在按钮切换时抛出，关闭 / 关闭 prop 的静默复位不抛事件。
+     * @en Whether to show a maximize / restore button in the header; clicking toggles a full-viewport state
+     * (square corners, fills the viewport, adds safe-area padding); closing the dialog or turning off this prop
+     * restores the default size. `maximize` / `unmaximize` fire only on button toggles, not on silent resets.
+     */
+    maximizable?: boolean
+    /**
+     * 最大化按钮的可访问名与提示；默认取当前语言的「最大化」文案
+     * @en Accessible label and tooltip of the maximize button; defaults to the current locale's "Maximize" text
+     */
+    maximizeLabel?: string
+    /**
+     * 还原按钮的可访问名与提示；默认取当前语言的「还原」文案
+     * @en Accessible label and tooltip of the restore button; defaults to the current locale's "Restore" text
+     */
+    restoreLabel?: string
+    /**
      * 点击遮罩是否关闭
      * @en Whether clicking the overlay closes the dialog
      */
@@ -52,9 +70,9 @@ export interface DialogProps {
      */
     modal?: boolean
     /**
-     * 是否渲染头部（标题区域与关闭按钮）；为 `false` 时头部整体不渲染，标题转为不可见可访问名
+     * 是否渲染头部（标题区域与操作按钮：关闭 / 最大化）；为 `false` 时头部整体不渲染，标题转为不可见可访问名
      * @default true
-     * @en Whether to render the header (title area and close button); when `false` the whole header is not rendered and the title becomes a visually hidden accessible name
+     * @en Whether to render the header (title area and action buttons: close / maximize); when `false` the whole header is not rendered and the title becomes a visually hidden accessible name
      */
     showHeader?: boolean
     /**

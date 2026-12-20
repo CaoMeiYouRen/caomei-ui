@@ -71,6 +71,8 @@ const ruRU: CaomeiLocaleMessages = {
     dialog: {
         label: 'Диалог',
         close: 'Закрыть',
+        maximize: 'Развернуть',
+        restore: 'Восстановить',
     },
     drawer: {
         label: 'Боковая панель',

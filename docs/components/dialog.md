@@ -22,7 +22,7 @@
 
 ## 头部与关闭事件
 
-`showHeader="false"` 时头部（标题区域与关闭按钮）整体不渲染，适合完全自定义内容的浮层；此时 `title` 仅作为不可见可访问名保留。关闭按钮随头部一并移除，需自行提供关闭入口（或保留遮罩 / Esc 关闭）。`hide` 事件在对话框由打开转为关闭时触发——遮罩、Esc、关闭按钮与外部受控置假均计入。
+`showHeader="false"` 时头部（标题区域与操作按钮：关闭 / 最大化）整体不渲染，适合完全自定义内容的浮层；此时 `title` 仅作为不可见可访问名保留。关闭按钮随头部一并移除，需自行提供关闭入口（或保留遮罩 / Esc 关闭）。`hide` 事件在对话框由打开转为关闭时触发——遮罩、Esc、关闭按钮与外部受控置假均计入。
 
 <demo
     vue="../examples/dialog/headerless.vue"
@@ -37,6 +37,16 @@
     vue="../examples/dialog/breakpoints.vue"
     ssg="true"
 />
+
+## 最大化
+
+`maximizable` 为真时头部显示最大化 / 还原按钮，点击在默认尺寸与全屏铺满态之间切换：全屏态铺满视口、圆角归零，内边距叠加 `--caomei-safe-area-*` 安全区，并暂时不应用 `breakpoints` 宽度规则；关闭后重新打开或把 `maximizable` 置为 `false` 都会恢复默认尺寸。按钮可访问名默认取内建「最大化」/「还原」文案，可用 `maximizeLabel` / `restoreLabel` 覆盖；`maximize` / `unmaximize` 仅在按钮切换时抛出，关闭 / 关闭 prop 的静默复位不抛事件。`showHeader="false"` 时头部不渲染，最大化按钮随头部一并隐藏。
+
+```vue
+<CaomeiDialog v-model:open="visible" title="文章详情" maximizable>
+    <!-- 内容 -->
+</CaomeiDialog>
+```
 
 ## 行为选项
 
@@ -97,7 +107,7 @@
 
 - 窄屏（≤640px）宽度按 `calc(100vw - 2 × space-4)` 内收；平板沿用 `min(90vw, 480px)`（`size` 档位内收）。页脚按钮放不下时换行。
 - 需要按视口改宽度时用 `breakpoints`，语义见上文「行为选项」；组件不监听视口，也不自动转全屏。
-- **已知边界**：全屏对话框由使用方实现——覆盖 `width: 100vw`、`max-height: 100dvh`、`border-radius: 0` 并处理安全区；遮罩与滚动锁在窄屏同样生效。
+- 需要全屏能力时传 `maximizable`，由用户按钮切换最大化 / 还原；若需要始终全屏或自定义铺满样式，仍可由使用方覆盖 `width: 100vw`、`max-height: 100dvh`、`border-radius: 0` 并处理安全区；遮罩与滚动锁在窄屏同样生效。
 
 ## 从 PrimeVue 迁移
 
@@ -107,13 +117,14 @@
 | `header` | `title`（**可选**：缺省时以内建「对话框」文案作为不可见可访问名） |
 | `show-header` | `showHeader`（默认同为 `true`；为 `false` 时头部整体不渲染） |
 | `breakpoints` | `breakpoints`（键为视口最大宽度、值为面板宽度；命中多个时最窄档优先） |
+| `maximizable` | `maximizable`（头部最大化 / 还原按钮；切换时抛 `maximize` / `unmaximize`） |
 | `@hide` | `hide`（本组件无出场动画，契约为「`open` 由真转假」） |
 | `dismissable-mask` / `close-on-escape` | `closeOnOverlay` / `closeOnEsc` |
 | `block-scroll` | 未暴露：`modal="true"` 已锁定页面滚动（比 PrimeVue 默认更严格） |
 
 **已知差异（有意）**：断点规则写在面板自身的 `<style>` 上、依赖源序 tie-break（下游需以更高特异性或 `!important` 覆盖），且要求消费方 CSP `style-src` 允许内联样式；其余有意差异见[设计规范 §7](../design/design-spec.md)。
 
-**未实现 / 未暴露**：`maximizable` / `draggable` / `position` / `appendTo`，以及 `show` / `after-hide` 等生命周期事件。
+**未实现 / 未暴露**：`draggable` / `position` / `appendTo`，以及 `show` / `after-hide` 等生命周期事件。
 
 > 迁移流程与通用陷阱见[从 PrimeVue 迁移](../guide/primevue-migration.md)。
 

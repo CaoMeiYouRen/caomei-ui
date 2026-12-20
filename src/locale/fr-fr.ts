@@ -71,6 +71,8 @@ const frFR: CaomeiLocaleMessages = {
     dialog: {
         label: 'Boîte de dialogue',
         close: 'Fermer',
+        maximize: 'Agrandir',
+        restore: 'Restaurer',
     },
     drawer: {
         label: 'Panneau latéral',

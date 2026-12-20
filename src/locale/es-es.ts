@@ -71,6 +71,8 @@ const esES: CaomeiLocaleMessages = {
     dialog: {
         label: 'Diálogo',
         close: 'Cerrar',
+        maximize: 'Maximizar',
+        restore: 'Restaurar',
     },
     drawer: {
         label: 'Panel lateral',

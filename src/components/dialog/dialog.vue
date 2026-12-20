@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from 'reka-ui'
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import { useModalLayer } from '../../_shared/overlay-layer'
@@ -29,6 +29,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
     description: '',
     size: 'md',
     closable: true,
+    maximizable: false,
     closeOnOverlay: true,
     closeOnEsc: true,
     modal: true,
@@ -37,14 +38,31 @@ const props = withDefaults(defineProps<DialogProps>(), {
 
 const open = defineModel<boolean>('open', { default: false })
 
-const emit = defineEmits<{ hide: [] }>()
+const emit = defineEmits<{
+    hide: []
+    maximize: [event: MouseEvent]
+    unmaximize: [event: MouseEvent]
+}>()
+
+const maximized = ref(false)
+const isMaximized = computed(() => props.maximizable && maximized.value)
 
 // PrimeVue 的 `hide` 在面板开始收起时触发；本组件无出场动画，等价契约为「open 由真转假」
 // （含遮罩 / Esc / 关闭按钮 / 外部受控置假）。`watch` 默认 `flush: 'pre'`：同一 tick 内先置真再置假
 // 无中间渲染，不产生 `hide`；emit 不回写 `open`，外部受控置假不会回环。
 watch(open, (value, previous) => {
+    if (!value) {
+        // 关闭后恢复默认尺寸，避免下次打开仍停留在全屏态
+        maximized.value = false
+    }
     if (previous && !value) {
         emit('hide')
+    }
+})
+
+watch(() => props.maximizable, (enabled) => {
+    if (!enabled) {
+        maximized.value = false
     }
 })
 
@@ -56,10 +74,15 @@ defineSlots<{
 
 const locale = useLocale()
 const closeLabel = computed(() => props.closeLabel ?? locale.value.dialog.close)
+const maximizeLabel = computed(() => props.maximizeLabel ?? locale.value.dialog.maximize)
+const restoreLabel = computed(() => props.restoreLabel ?? locale.value.dialog.restore)
 // 始终渲染 DialogTitle 以满足 Reka 的可访问名要求；title 缺省时回退内建文案并转为视觉隐藏
 const accessibleTitle = computed(() => props.title || locale.value.dialog.label)
 
-const contentClass = computed(() => `caomei-dialog__content--${props.size}`)
+const contentClass = computed(() => [
+    `caomei-dialog__content--${props.size}`,
+    { 'caomei-dialog__content--maximized': isMaximized.value },
+])
 
 // 实例级层级：显式 `zIndex` 优先；未设置时自动申请模态层，并与嵌套模态形成父子层级
 const { styles: zIndexStyles } = useModalLayer({
@@ -75,7 +98,8 @@ const { styles: zIndexStyles } = useModalLayer({
 const breakpointId = createDialogBreakpointId()
 const breakpointEntries = computed(() => parseDialogBreakpoints(props.breakpoints))
 const breakpointCss = computed(() => {
-    if (!breakpointEntries.value.length) {
+    // 最大化态铺满视口，不再应用断点宽度，避免内联媒体查询覆盖全屏尺寸
+    if (!breakpointEntries.value.length || isMaximized.value) {
         return ''
     }
     return buildDialogBreakpointCss(
@@ -83,6 +107,15 @@ const breakpointCss = computed(() => {
         breakpointEntries.value,
     )
 })
+
+function toggleMaximize(event: MouseEvent): void {
+    maximized.value = !maximized.value
+    if (maximized.value) {
+        emit('maximize', event)
+    } else {
+        emit('unmaximize', event)
+    }
+}
 
 function onPointerDownOutside(event: Event): void {
     if (!props.closeOnOverlay) {
@@ -113,7 +146,7 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
                 class="caomei-dialog__content"
                 :style="zIndexStyles.content"
                 :class="contentClass"
-                :data-caomei-dialog-breakpoint="breakpointEntries.length ? breakpointId : undefined"
+                :data-caomei-dialog-breakpoint="breakpointEntries.length && !isMaximized ? breakpointId : undefined"
                 :aria-modal="modal ? 'true' : undefined"
                 @escape-key-down="onEscapeKeyDown"
                 @pointer-down-outside="onPointerDownOutside"
@@ -136,18 +169,38 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
                             {{ description }}
                         </DialogDescription>
                     </div>
-                    <CaomeiIconTooltip
-                        v-if="closable"
-                        :content="closeLabel"
-                        ignore-non-keyboard-focus
+                    <div
+                        v-if="maximizable || closable"
+                        class="caomei-dialog__actions"
                     >
-                        <DialogClose
-                            class="caomei-dialog__close caomei-hit-target"
-                            :aria-label="closeLabel"
+                        <CaomeiIconTooltip
+                            v-if="maximizable"
+                            :content="isMaximized ? restoreLabel : maximizeLabel"
+                            ignore-non-keyboard-focus
                         >
-                            <CaomeiIcon :icon="icons.dismiss" />
-                        </DialogClose>
-                    </CaomeiIconTooltip>
+                            <button
+                                type="button"
+                                class="caomei-dialog__maximize caomei-hit-target"
+                                :aria-label="isMaximized ? restoreLabel : maximizeLabel"
+                                :aria-pressed="isMaximized"
+                                @click="toggleMaximize"
+                            >
+                                <CaomeiIcon :icon="isMaximized ? icons.restore : icons.maximize" />
+                            </button>
+                        </CaomeiIconTooltip>
+                        <CaomeiIconTooltip
+                            v-if="closable"
+                            :content="closeLabel"
+                            ignore-non-keyboard-focus
+                        >
+                            <DialogClose
+                                class="caomei-dialog__close caomei-hit-target"
+                                :aria-label="closeLabel"
+                            >
+                                <CaomeiIcon :icon="icons.dismiss" />
+                            </DialogClose>
+                        </CaomeiIconTooltip>
+                    </div>
                 </div>
                 <DialogTitle
                     v-else
@@ -284,6 +337,13 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
     gap: var(--caomei-space-2);
 }
 
+.caomei-dialog__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--caomei-space-1);
+}
+
+.caomei-dialog__maximize,
 .caomei-dialog__close {
     display: inline-flex;
     flex-shrink: 0;
@@ -295,13 +355,37 @@ function onEscapeKeyDown(event: KeyboardEvent): void {
     cursor: pointer;
 }
 
+.caomei-dialog__maximize:hover,
 .caomei-dialog__close:hover {
     color: var(--caomei-color-text);
 }
 
+.caomei-dialog__maximize:focus-visible,
 .caomei-dialog__close:focus-visible {
     outline: var(--caomei-focus-ring-width) var(--caomei-focus-ring-style) var(--caomei-focus-ring-color);
     outline-offset: var(--caomei-focus-ring-offset, 1px);
+}
+
+.caomei-dialog__content.caomei-dialog__content--maximized {
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    padding:
+        calc(var(--caomei-space-4) + var(--caomei-safe-area-top, 0px))
+        calc(var(--caomei-space-4) + var(--caomei-safe-area-right, 0px))
+        calc(var(--caomei-space-4) + var(--caomei-safe-area-bottom, 0px))
+        calc(var(--caomei-space-4) + var(--caomei-safe-area-left, 0px));
+    border-radius: 0;
+    transform: none;
+}
+
+@supports (height: 100dvh) {
+    .caomei-dialog__content.caomei-dialog__content--maximized {
+        height: 100dvh;
+    }
 }
 
 /*

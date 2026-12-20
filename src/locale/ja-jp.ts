@@ -71,6 +71,8 @@ const jaJP: CaomeiLocaleMessages = {
     dialog: {
         label: 'ダイアログ',
         close: '閉じる',
+        maximize: '最大化',
+        restore: '元に戻す',
     },
     drawer: {
         label: 'ドロワー',

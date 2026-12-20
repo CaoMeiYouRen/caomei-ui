@@ -71,6 +71,8 @@ const idID: CaomeiLocaleMessages = {
     dialog: {
         label: 'Dialog',
         close: 'Tutup',
+        maximize: 'Perbesar',
+        restore: 'Pulihkan',
     },
     drawer: {
         label: 'Laci',

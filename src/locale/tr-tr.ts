@@ -71,6 +71,8 @@ const trTR: CaomeiLocaleMessages = {
     dialog: {
         label: 'İletişim kutusu',
         close: 'Kapat',
+        maximize: 'Büyüt',
+        restore: 'Geri yükle',
     },
     drawer: {
         label: 'Yan panel',

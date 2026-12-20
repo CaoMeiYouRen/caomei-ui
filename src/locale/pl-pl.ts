@@ -71,6 +71,8 @@ const plPL: CaomeiLocaleMessages = {
     dialog: {
         label: 'Okno dialogowe',
         close: 'Zamknij',
+        maximize: 'Maksymalizuj',
+        restore: 'Przywróć',
     },
     drawer: {
         label: 'Panel boczny',

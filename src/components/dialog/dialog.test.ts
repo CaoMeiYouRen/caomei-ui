@@ -271,6 +271,149 @@ describe('CaomeiDialog', () => {
         expect(wrapper.emitted('hide')).toEqual([[]])
     })
 
+    it('maximizable 为 false 时不渲染最大化按钮', async () => {
+        mountTracked(CaomeiDialog, { props: { title: '标题', open: true } })
+        await nextTick()
+
+        expect(document.querySelector('.caomei-dialog__maximize')).toBeNull()
+    })
+
+    it('maximizable 时点击最大化 / 还原切换全屏态并抛出事件', async () => {
+        const wrapper = mountTracked(CaomeiDialog, {
+            props: { title: '标题', open: true, maximizable: true },
+        })
+        await nextTick()
+
+        const content = getDialog() as HTMLElement
+        const button = document.querySelector('.caomei-dialog__maximize') as HTMLButtonElement
+        expect(button.getAttribute('aria-label')).toBe('最大化')
+        expect(button.getAttribute('aria-pressed')).toBe('false')
+        expect(content.classList.contains('caomei-dialog__content--maximized')).toBe(false)
+
+        button.click()
+        await nextTick()
+        expect(content.classList.contains('caomei-dialog__content--maximized')).toBe(true)
+        expect(button.getAttribute('aria-label')).toBe('还原')
+        expect(button.getAttribute('aria-pressed')).toBe('true')
+        expect(wrapper.emitted('maximize')).toHaveLength(1)
+
+        button.click()
+        await nextTick()
+        expect(content.classList.contains('caomei-dialog__content--maximized')).toBe(false)
+        expect(button.getAttribute('aria-label')).toBe('最大化')
+        expect(button.getAttribute('aria-pressed')).toBe('false')
+        expect(wrapper.emitted('unmaximize')).toHaveLength(1)
+    })
+
+    it('最大化按钮支持自定义可访问名', async () => {
+        mountTracked(CaomeiDialog, {
+            props: {
+                title: '标题',
+                open: true,
+                maximizable: true,
+                maximizeLabel: '全屏显示',
+                restoreLabel: '退出全屏',
+            },
+        })
+        await nextTick()
+
+        const button = document.querySelector('.caomei-dialog__maximize') as HTMLButtonElement
+        expect(button.getAttribute('aria-label')).toBe('全屏显示')
+        button.click()
+        await nextTick()
+        expect(button.getAttribute('aria-label')).toBe('退出全屏')
+    })
+
+    it('最大化按钮使用注入 locale 的文案', async () => {
+        mountTracked(CaomeiDialog, {
+            props: { title: 'Title', open: true, maximizable: true },
+            global: {
+                provide: { [caomeiLocaleKey]: computed(() => caomeiLocales['en-US']) },
+            },
+        })
+        await nextTick()
+        expect(document.querySelector('.caomei-dialog__maximize')?.getAttribute('aria-label')).toBe('Maximize')
+    })
+
+    it('关闭后重新打开恢复默认尺寸（不保留最大化态）', async () => {
+        const wrapper = mountTracked(CaomeiDialog, {
+            props: { title: '标题', open: true, maximizable: true },
+        })
+        await nextTick()
+        ;(document.querySelector('.caomei-dialog__maximize') as HTMLElement).click()
+        await nextTick()
+        expect(getDialog()?.classList.contains('caomei-dialog__content--maximized')).toBe(true)
+
+        await wrapper.setProps({ open: false })
+        await nextTick()
+        await wrapper.setProps({ open: true })
+        await nextTick()
+        expect(getDialog()?.classList.contains('caomei-dialog__content--maximized')).toBe(false)
+        expect(document.querySelector('.caomei-dialog__maximize')?.getAttribute('aria-label')).toBe('最大化')
+    })
+
+    it('maximizable 由 true 改为 false 时复位最大化态', async () => {
+        const wrapper = mountTracked(CaomeiDialog, {
+            props: { title: '标题', open: true, maximizable: true },
+        })
+        await nextTick()
+        ;(document.querySelector('.caomei-dialog__maximize') as HTMLElement).click()
+        await nextTick()
+        expect(getDialog()?.classList.contains('caomei-dialog__content--maximized')).toBe(true)
+
+        await wrapper.setProps({ maximizable: false })
+        await nextTick()
+        expect(getDialog()?.classList.contains('caomei-dialog__content--maximized')).toBe(false)
+        expect(document.querySelector('.caomei-dialog__maximize')).toBeNull()
+    })
+
+    it('showHeader=false 时最大化按钮随头部隐藏', async () => {
+        mountTracked(CaomeiDialog, {
+            props: { title: '标题', open: true, maximizable: true, showHeader: false },
+        })
+        await nextTick()
+
+        expect(document.querySelector('.caomei-dialog__header')).toBeNull()
+        expect(document.querySelector('.caomei-dialog__maximize')).toBeNull()
+    })
+
+    it('maximize / unmaximize 事件载荷为触发点击的 MouseEvent', async () => {
+        const wrapper = mountTracked(CaomeiDialog, {
+            props: { title: '标题', open: true, maximizable: true },
+        })
+        await nextTick()
+
+        const button = document.querySelector('.caomei-dialog__maximize') as HTMLButtonElement
+        button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await nextTick()
+        button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await nextTick()
+
+        expect(wrapper.emitted('maximize')?.[0]?.[0]).toBeInstanceOf(MouseEvent)
+        expect(wrapper.emitted('unmaximize')?.[0]?.[0]).toBeInstanceOf(MouseEvent)
+    })
+
+    it('最大化态下暂不应用 breakpoints 宽度规则', async () => {
+        mountTracked(CaomeiDialog, {
+            props: {
+                title: '标题',
+                open: true,
+                maximizable: true,
+                breakpoints: { '640px': '100vw' },
+            },
+        })
+        await nextTick()
+        const dialog = getDialog() as HTMLElement
+        expect(dialog.hasAttribute('data-caomei-dialog-breakpoint')).toBe(true)
+        ;(document.querySelector('.caomei-dialog__maximize') as HTMLElement).click()
+        await nextTick()
+        expect(dialog.hasAttribute('data-caomei-dialog-breakpoint')).toBe(false)
+        expect(dialog.querySelector('style')).toBeNull()
+        ;(document.querySelector('.caomei-dialog__maximize') as HTMLElement).click()
+        await nextTick()
+        expect(dialog.hasAttribute('data-caomei-dialog-breakpoint')).toBe(true)
+    })
+
     it('未提供 breakpoints 时不注入断点样式', async () => {
         mountTracked(CaomeiDialog, { props: { title: '标题', open: true } })
         await nextTick()

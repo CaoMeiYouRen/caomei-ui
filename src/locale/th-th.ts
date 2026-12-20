@@ -71,6 +71,8 @@ const thTH: CaomeiLocaleMessages = {
     dialog: {
         label: 'กล่องโต้ตอบ',
         close: 'ปิด',
+        maximize: 'ขยายเต็มจอ',
+        restore: 'คืนค่าขนาด',
     },
     drawer: {
         label: 'แผงด้านข้าง',

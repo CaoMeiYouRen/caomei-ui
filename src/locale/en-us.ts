@@ -71,6 +71,8 @@ const enUS: CaomeiLocaleMessages = {
     dialog: {
         label: 'Dialog',
         close: 'Close',
+        maximize: 'Maximize',
+        restore: 'Restore',
     },
     drawer: {
         label: 'Drawer',

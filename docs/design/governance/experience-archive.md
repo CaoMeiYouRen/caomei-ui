@@ -594,3 +594,19 @@
 - [2026-11-22] [fact] **Reka 的 `FieldControl asChild` 只登记子组件根元素**：`getElement()` 只认 `INPUT` / `TEXTAREA` / `SELECT`，包在根为 `div` 的字段组件上时 `validate` 首参恒为 `undefined`、`getValues()` 只剩 `undefined` 键，`focusFirstInvalid()` 聚焦不可聚焦的包装层；`validate` 返回错误文案（`string | string[]`）而非布尔，返回 `false` 会被归一化为「无错误」（探针假阴性）。评估「用 Reka Field 承接表单校验」时必须先测值读取与聚焦落点，而不是只看 aria 落点。
 - [2026-11-22] [fact] **破坏性提交守卫必须按发布链 parser 的 note 形态识别**：`conventional-commits-parser` 6.x / 7.x 对 `BREAKING CHANGE` 的大小写、前导空白与 `*` / `|` 前缀识别不同；只匹配行首大写 `BREAKING CHANGE:` 会漏放，而 `Fixes: the …` 这类 prose 不能被当成 footer。守卫取并集并以「parser 可抽取形态 ↔ 守卫判定」测试锁定。
 - [2026-11-24] [process] **阶段归档前先把未完成项移出阶段**：归档块只承载已交付条目，`todo-archive` 不充当工作队列；做法 = 用户裁定后把未完成条目移入 `backlog.md` 的「已决策待窗口」过渡态，再按剩余条目重算主线 / 条目与对账式，并同批改 `roadmap` / 登记批次（原值标为「执行期末（归档前）时点值」）。
+
+
+## 2026-12-20 Phase 66 归档蒸馏
+
+活跃 10 条（compress 0 / remove 0 / keep 0 / migrate 10）；10 条全部迁入本段（6 条既有活跃 + 4 条 Phase 66 新增），`.session/wisdom.md` 活跃段只保留指针摘要。
+
+- [2026-12-12] [fact] **组件钩子默认值不能盲目集中到 `:root`**：`var()` 在声明处求值，根声明会让子树主题 / 密度切换不再派生；变体相关默认（如 Card filled 的 `bg-elevated`）与尺寸档位默认（DatePicker 宽度）必须留组件内，集中声明前先逐组件核对回退链。
+- [2026-12-12] [process] **`capture:styles` 新增采样是三处同步**：夹具 `data-cap`、采样定义、`declaredKeys` 预算（`DECLARED_KEY_BUDGET`）；只加前两者会让预算断言失败，只加后者会静默收窄受检面。
+- [2026-12-12] [fact] **Reka 组件的模板 `ref` 拿到的是组件实例**，不能在 `onMounted` 里直接 `querySelector`；用 `getCurrentInstance()?.vnode.el` 取根 DOM 再查询（虚拟列表分组实现踩坑）。
+- [2026-12-12] [process] **可选 prop 的运行时默认必须显式 `withDefaults`**：类型上 `items?` 可省略不代表运行时是 `[]`，分组模式首次 E2E 因 `props.items.length` 整页崩溃；公共类型放宽时同步补默认与单测。
+- [2026-12-12] [fact] **固定满视口浮层的 Playwright 元素截图包含其下遮罩与页面背景**；截图前需先满足内容判别力前置（如图片 `naturalWidth > 0`），否则基线只剩工具条。
+- [2026-12-18] [process] **18:00 待办推进与周审计同刻触发会互斥**：周审计的占用检查无 60 秒宽限，看到待办推进会话 busy 即跳过；两者同分启动时周审计容易空转，需错开调度或给占用检查加宽限。
+- [2026-12-20] [fact] **会随祖先 token 联动的派生钩子不得集中声明到 `:root`**：`--caomei-multi-select-max-width: var(--caomei-select-max-width)` 在根求值并锁死 20rem，祖先覆盖 `--caomei-select-max-width` 无法带动 MultiSelect；移除根 / 触摸密度声明、保留组件回退链才能在消费处求值。
+- [2026-12-20] [fact] **模态自动层号单调递增不复用，全局浮层档位有预算**：第 n 层内容 `1001+(n-1)*100`、Toast `1000+n*100`；`--caomei-z-global: 2000` 仅覆盖累计层号 ≤9（层 9 内容 1801 / tour 1870 / Toast 1900），层 10 内容 1901 / Toast 2000 持平、第 11 次起超出。
+- [2026-12-20] [process] **共享 E2E 夹具的截图目标内不可新增可见元素**：`.overlay-inner-dialog` 增加按钮使高度 140→176px 导致 light / dark 视觉基线失败；改为点击既有 `<p>` 触发或追加到 section 末尾，不借机重采基线。
+- [2026-12-20] [fact] **假 `visualViewport` 不触发真实键盘 / 焦点滚动，且共享 tracker 由已挂载 `CaomeiDrawer` 安装**：无 Drawer 页面 `--caomei-visual-viewport-height` 不更新；相关模拟断言须写明夹具常驻 Drawer 前提，真机项仍留 Backlog。

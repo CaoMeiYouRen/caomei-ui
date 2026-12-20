@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-20-phase66-archive.md](./2026-12-20-phase66-archive.md)：**Phase 66 归档批次**。15 / 15 全部交付（M1 样式钩子、M2 全局浮层、M3 查漏与 Rating / DataTable、M4 移动端、M5 下游联动）；全量测试 / 门禁 / 独立 Review Gate 终态 Pass；第 71 轮长期任务门槛复核与 Wisdom 10 条迁移；不发布、下一阶段待用户裁定
 - [2026-12-20-phase66-m5-downstream.md](./2026-12-20-phase66-m5-downstream.md)：**Phase 66 M5 下游状态与 verify:release 复核**。四家下游均已升级 1.8.0（含基线重采与适配提交）；Compat run 3 张 momei 基线已由下游重采；`verify:release` 与发布外置门禁边界复核；发布指南 §10.1 补升级反馈回流范式
 - [2026-12-20-phase66-m4-mobile.md](./2026-12-20-phase66-m4-mobile.md)：**Phase 66 M4 移动端体验巩固**。模拟软键盘取证（Drawer 已适配；输入 / Select / DatePicker 面板按布局视口定位，缺口入 Backlog）；命中区 / 触摸密度 / Rating E2E 17 passed；中英文移动端指南同步
 - [2026-12-20-phase66-m3-rating-half-target.md](./2026-12-20-phase66-m3-rating-half-target.md)：**Phase 66 M3-3 Rating 半星指针目标合规**。半星改为每星单 24×24 指针目标 + 指针 x 取 0.5 / 1，保留 10 个 step 级 radio 语义；间距与整星共用反推公式；补命中区几何与交互 E2E 及中英文档

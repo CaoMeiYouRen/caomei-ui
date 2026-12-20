@@ -30,7 +30,7 @@ import {
 | --- | --- | --- |
 | `caomeiLocales` | `Partial<Record<CaomeiLocale, CaomeiLocaleMessages>>` | **已注册**语言表：初值 = `PRE_REGISTERED_LOCALES`，其余语言经 `registerLocale` 扩展 |
 | `PRE_REGISTERED_LOCALES` | `readonly ['zh-CN', 'en-US']`（`as const` 窄元组） | 随包根**预注册**的语言（无需注册即可用） |
-| `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | 注册一门内建语言的文案（须在 `provideLocale` 之前调用，见「按需引入语言」） |
+| `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | 注册一门内建语言的文案（可在 provider 之前或之后调用，见「按需引入语言」） |
 | `defaultLocale` | `CaomeiLocale` | 默认语言，当前为 `'zh-CN'` |
 | `defaultLocaleMessages` | `CaomeiLocaleMessages` | 默认语言的完整文案对象 |
 | `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR' \| 'it-IT' \| 'nl-NL' \| 'pl-PL' \| 'tr-TR' \| 'vi-VN' \| 'th-TH' \| 'id-ID'` | 内建语言标识（**不等于已注册**：除 `zh-CN` / `en-US` 外均须按需引入并注册） |
@@ -62,7 +62,7 @@ import {
 | `confirm` | `confirm` `cancel` | ConfirmDialog |
 | `dataView` | `empty` | DataView / Empty |
 | `datePicker` | `label` `range` `rangeStart` `rangeEnd` `time` `hour` `minute` `second` `prevYear` `nextYear` | DatePicker |
-| `dialog` | `label` `close` | Dialog |
+| `dialog` | `label` `close` `maximize` `restore` | Dialog |
 | `drawer` | `label` `close` | Drawer |
 | `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
@@ -130,25 +130,25 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | 语言标识 | 本地名称 | 分发形态 | 键覆盖 | 复核状态 |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | 预注册 | 146 / 146 | 基准 |
-| `en-US` | English | 预注册 | 146 / 146 | 未单独复核 |
-| `zh-TW` | 繁體中文 | 子路径 | 146 / 146 | 已复核 |
-| `ja-JP` | 日本語 | 子路径 | 146 / 146 | 已复核 |
-| `ko-KR` | 한국어 | 子路径 | 146 / 146 | 已复核 |
-| `es-ES` | Español | 子路径 | 146 / 146 | 未复核 |
-| `fr-FR` | Français | 子路径 | 146 / 146 | 未复核 |
-| `de-DE` | Deutsch | 子路径 | 146 / 146 | 未复核 |
-| `ru-RU` | Русский | 子路径 | 146 / 146 | 未复核 |
-| `pt-BR` | Português (Brasil) | 子路径 | 146 / 146 | 未复核 |
-| `it-IT` | Italiano | 子路径 | 146 / 146 | 未复核 |
-| `nl-NL` | Nederlands | 子路径 | 146 / 146 | 未复核 |
-| `pl-PL` | Polski | 子路径 | 146 / 146 | 未复核 |
-| `tr-TR` | Türkçe | 子路径 | 146 / 146 | 未复核 |
-| `vi-VN` | Tiếng Việt | 子路径 | 146 / 146 | 未复核 |
-| `th-TH` | ไทย | 子路径 | 146 / 146 | 未复核 |
-| `id-ID` | Bahasa Indonesia | 子路径 | 146 / 146 | 未复核 |
+| `zh-CN` | 简体中文 | 预注册 | 148 / 148 | 基准 |
+| `en-US` | English | 预注册 | 148 / 148 | 未单独复核 |
+| `zh-TW` | 繁體中文 | 子路径 | 148 / 148 | 已复核 |
+| `ja-JP` | 日本語 | 子路径 | 148 / 148 | 已复核 |
+| `ko-KR` | 한국어 | 子路径 | 148 / 148 | 已复核 |
+| `es-ES` | Español | 子路径 | 148 / 148 | 未复核 |
+| `fr-FR` | Français | 子路径 | 148 / 148 | 未复核 |
+| `de-DE` | Deutsch | 子路径 | 148 / 148 | 未复核 |
+| `ru-RU` | Русский | 子路径 | 148 / 148 | 未复核 |
+| `pt-BR` | Português (Brasil) | 子路径 | 148 / 148 | 未复核 |
+| `it-IT` | Italiano | 子路径 | 148 / 148 | 未复核 |
+| `nl-NL` | Nederlands | 子路径 | 148 / 148 | 未复核 |
+| `pl-PL` | Polski | 子路径 | 148 / 148 | 未复核 |
+| `tr-TR` | Türkçe | 子路径 | 148 / 148 | 未复核 |
+| `vi-VN` | Tiếng Việt | 子路径 | 148 / 148 | 未复核 |
+| `th-TH` | ไทย | 子路径 | 148 / 148 | 未复核 |
+| `id-ID` | Bahasa Indonesia | 子路径 | 148 / 148 | 未复核 |
 
-> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 7 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。2026-12-09 新增 `image` 的 `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar` 四键；2026-12-10 新增 `rotateLeft` / `rotateRight` 两键（`zh-CN` / `en-US` 为源文案，其余 15 语按既有风格补写、待母语复核）。
+> 键覆盖由 `pnpm check:locale-keys` 复算，不手写估计。复核状态只反映母语文档记录：`基准` 为简体中文源文案；`已复核` 有译文复核记录（`zh-TW` / `ja-JP` / `ko-KR`，Phase 10）；`未复核` 尚无母语审校记录（`en-US` 未单独复核，二期 7 语见 [KL-7](../design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations.md)）。未复核不等于缺键，只表示没有母语审校背书。2026-12-09 新增 `image` 的 `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar` 四键；2026-12-10 新增 `rotateLeft` / `rotateRight` 两键（`zh-CN` / `en-US` 为源文案，其余 15 语按既有风格补写、待母语复核）。2026-12-20 新增 `dialog` 的 `maximize` / `restore` 两键（`zh-CN` / `en-US` 为源文案，其余 15 语按既有风格补写、待母语复核）。
 
 ## 按需引入语言
 
@@ -236,7 +236,7 @@ export default defineNuxtPlugin(() => {
 
 ### 时序与回退
 
-- **先注册、后提供**：`registerLocale()` 须在 `provideLocale()` / `<CaomeiConfigProvider>` 之前调用；已创建的 provider **不会**因后续注册而重算，异步注册请先 `await` 注册完成再渲染 provider。
+- **注册时机**：推荐在 `provideLocale()` / `<CaomeiConfigProvider>` 之前调用 `registerLocale()`（避免首帧回落与未注册告警）；注册表更新会递增内部响应式版本号，已创建的 provider 也会在后续注册或重复注册更新文案时自动重算。异步按需加载仍建议 `await` 注册完成再渲染，减少首帧闪烁。
 - **未注册即使用**：`locale` 指向未注册语言时**回落 `zh-CN`**（不抛错），并输出一条**非生产环境告警**，提示应引入的子路径与注册写法（`NODE_ENV === 'production'` 时静默；浏览器生产包中因 `globalThis.process` 无法被静态替换，告警代码仍会保留在产物内）。
 - **类型不等于可用**：`CaomeiLocale` 表示「本库随包提供文案的语言」，把 `locale` 设为未注册的按需语言不会报类型错误，但运行期仍走上面的回落路径。
 

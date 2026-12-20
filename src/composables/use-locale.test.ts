@@ -226,14 +226,58 @@ describe('registerLocale 时序契约', () => {
         expect(mount(ProviderProbe, { props: { locale: 'ja-JP' } }).text()).toBe('クリア')
     })
 
-    it('先 provider 后注册不回溯生效（时序约束已在文档声明）', async () => {
-        const wrapper = mount(ProviderProbe, { props: { locale: 'ja-JP' } })
-        expect(wrapper.text()).toBe('清除')
+    it('先 provider 后注册会响应式生效（文案与语言标识）', async () => {
+        const BothProbe = defineComponent({
+            name: 'LocaleBothProbe',
+            setup() {
+                provideLocale({ locale: 'ja-JP' })
+                return () => h('div', [h(CodeProbe), h(Probe)])
+            },
+        })
+        const wrapper = mount(BothProbe)
+        expect(wrapper.text()).toContain('zh-CN')
+        expect(wrapper.text()).toContain('清除')
 
         withOnDemandLocales(['ja-JP'])
         await nextTick()
-        // 注册表为非响应式对象：已完成解析的 provider 不因后续注册而重算。
-        expect(wrapper.text()).toBe('清除')
+        // 内部响应式版本号变化：后续注册触发已创建 provider 的文案与语言码重算。
+        expect(wrapper.text()).toContain('ja-JP')
+        expect(wrapper.text()).toContain('クリア')
+    })
+
+    it('多个 provider 使用不同语言时晚注册互不串扰', async () => {
+        const Root = defineComponent({
+            setup: () => () => h('div', [
+                h(ProviderProbe, { locale: 'en-US' }),
+                h(ProviderProbe, { locale: 'ja-JP' }),
+            ]),
+        })
+        const wrapper = mount(Root)
+        expect(wrapper.findAll('span').map((node) => node.text())).toEqual(['Clear', '清除'])
+
+        withOnDemandLocales(['ja-JP'])
+        await nextTick()
+        expect(wrapper.findAll('span').map((node) => node.text())).toEqual(['Clear', 'クリア'])
+    })
+
+    it('SSR 按请求隔离：注册按需语言不改变其它请求的预注册语言渲染', async () => {
+        withOnDemandLocales(['ja-JP'])
+        const [jaHtml, zhHtml] = await Promise.all([
+            renderToString(h(CaomeiConfigProvider, { locale: 'ja-JP' }, { default: () => h(Probe) })),
+            renderToString(h(CaomeiConfigProvider, { locale: 'zh-CN' }, { default: () => h(Probe) })),
+        ])
+        expect(jaHtml).toContain('クリア')
+        expect(zhHtml).toContain('清除')
+    })
+
+    it('重复注册同语言会更新已创建 provider 的文案', async () => {
+        withOnDemandLocales(['ja-JP'])
+        const wrapper = mount(ProviderProbe, { props: { locale: 'ja-JP' } })
+        expect(wrapper.text()).toBe('クリア')
+
+        registerLocale('ja-JP', { ...ON_DEMAND_LOCALES['ja-JP'], input: { clear: 'クリア更新' } })
+        await nextTick()
+        expect(wrapper.text()).toBe('クリア更新')
     })
 
     it('provider 语言后续切换仍按注册表解析', async () => {

@@ -30,7 +30,7 @@ import {
 | --- | --- | --- |
 | `caomeiLocales` | `Partial<Record<CaomeiLocale, CaomeiLocaleMessages>>` | **Registered** message table: initial value = `PRE_REGISTERED_LOCALES`; other locales are added via `registerLocale` |
 | `PRE_REGISTERED_LOCALES` | `readonly ['zh-CN', 'en-US']` (`as const` tuple) | Locales registered with the package root (usable without registration) |
-| `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | Registers one built-in locale's messages (call before `provideLocale`; see "On-demand locales") |
+| `registerLocale` | `(code: CaomeiLocale, messages: CaomeiLocaleMessages) => void` | Registers one built-in locale's messages (call before or after `provideLocale`; see "On-demand locales") |
 | `defaultLocale` | `CaomeiLocale` | Default locale, currently `'zh-CN'` |
 | `defaultLocaleMessages` | `CaomeiLocaleMessages` | Full message object of the default locale |
 | `CaomeiLocale` | `'zh-CN' \| 'en-US' \| 'zh-TW' \| 'ja-JP' \| 'ko-KR' \| 'es-ES' \| 'fr-FR' \| 'de-DE' \| 'ru-RU' \| 'pt-BR' \| 'it-IT' \| 'nl-NL' \| 'pl-PL' \| 'tr-TR' \| 'vi-VN' \| 'th-TH' \| 'id-ID'` | Built-in locale id (**not** the same as "registered": every locale except `zh-CN` / `en-US` must be imported and registered) |
@@ -62,7 +62,7 @@ import {
 | `confirm` | `confirm` `cancel` | ConfirmDialog |
 | `dataView` | `empty` | DataView / Empty |
 | `datePicker` | `label` `range` `rangeStart` `rangeEnd` `time` `hour` `minute` `second` `prevYear` `nextYear` | DatePicker |
-| `dialog` | `label` `close` | Dialog |
+| `dialog` | `label` `close` `maximize` `restore` | Dialog |
 | `drawer` | `label` `close` | Drawer |
 | `dragSort` | `moveUp` `moveDown` `moved` | DragSort |
 | `fileUpload` | `choose` `prompt` `noFileChosen` `fileChosen` `sizeExceeded` `remove` | FileUpload |
@@ -130,25 +130,25 @@ import { CaomeiConfigProvider } from 'caomei-ui'
 
 | Locale | Native name | Distribution | Key coverage | Review status |
 | --- | --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Pre-registered | 146 / 146 | Source |
-| `en-US` | English | Pre-registered | 146 / 146 | Not separately reviewed |
-| `zh-TW` | 繁體中文 | Subpath | 146 / 146 | Reviewed |
-| `ja-JP` | 日本語 | Subpath | 146 / 146 | Reviewed |
-| `ko-KR` | 한국어 | Subpath | 146 / 146 | Reviewed |
-| `es-ES` | Español | Subpath | 146 / 146 | Not reviewed |
-| `fr-FR` | Français | Subpath | 146 / 146 | Not reviewed |
-| `de-DE` | Deutsch | Subpath | 146 / 146 | Not reviewed |
-| `ru-RU` | Русский | Subpath | 146 / 146 | Not reviewed |
-| `pt-BR` | Português (Brasil) | Subpath | 146 / 146 | Not reviewed |
-| `it-IT` | Italiano | Subpath | 146 / 146 | Not reviewed |
-| `nl-NL` | Nederlands | Subpath | 146 / 146 | Not reviewed |
-| `pl-PL` | Polski | Subpath | 146 / 146 | Not reviewed |
-| `tr-TR` | Türkçe | Subpath | 146 / 146 | Not reviewed |
-| `vi-VN` | Tiếng Việt | Subpath | 146 / 146 | Not reviewed |
-| `th-TH` | ไทย | Subpath | 146 / 146 | Not reviewed |
-| `id-ID` | Bahasa Indonesia | Subpath | 146 / 146 | Not reviewed |
+| `zh-CN` | 简体中文 | Pre-registered | 148 / 148 | Source |
+| `en-US` | English | Pre-registered | 148 / 148 | Not separately reviewed |
+| `zh-TW` | 繁體中文 | Subpath | 148 / 148 | Reviewed |
+| `ja-JP` | 日本語 | Subpath | 148 / 148 | Reviewed |
+| `ko-KR` | 한국어 | Subpath | 148 / 148 | Reviewed |
+| `es-ES` | Español | Subpath | 148 / 148 | Not reviewed |
+| `fr-FR` | Français | Subpath | 148 / 148 | Not reviewed |
+| `de-DE` | Deutsch | Subpath | 148 / 148 | Not reviewed |
+| `ru-RU` | Русский | Subpath | 148 / 148 | Not reviewed |
+| `pt-BR` | Português (Brasil) | Subpath | 148 / 148 | Not reviewed |
+| `it-IT` | Italiano | Subpath | 148 / 148 | Not reviewed |
+| `nl-NL` | Nederlands | Subpath | 148 / 148 | Not reviewed |
+| `pl-PL` | Polski | Subpath | 148 / 148 | Not reviewed |
+| `tr-TR` | Türkçe | Subpath | 148 / 148 | Not reviewed |
+| `vi-VN` | Tiếng Việt | Subpath | 148 / 148 | Not reviewed |
+| `th-TH` | ไทย | Subpath | 148 / 148 | Not reviewed |
+| `id-ID` | Bahasa Indonesia | Subpath | 148 / 148 | Not reviewed |
 
-> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off. On 2026-12-09 `image` gained `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar`; on 2026-12-10 it gained `rotateLeft` / `rotateRight` (zh-CN / en-US are the source text; the other 15 locales are drafted in house style and await native review).
+> Key coverage is recomputed by `pnpm check:locale-keys` and is not hand-estimated. Review status reflects the native-language record only: `Source` is the simplified Chinese source; `Reviewed` has a translation review record (`zh-TW` / `ja-JP` / `ko-KR`, Phase 10); `Not reviewed` has no native review record (`en-US` was not separately reviewed; the phase-two seven locales are covered by [KL-7](/design/governance/2026-10-31-phase26-g4-rollback-and-known-limitations)). Not reviewed does not mean keys are missing; it means there is no native review sign-off. On 2026-12-09 `image` gained `zoomIn` / `zoomOut` / `resetZoom` / `zoomToolbar`; on 2026-12-10 it gained `rotateLeft` / `rotateRight` (zh-CN / en-US are the source text; the other 15 locales are drafted in house style and await native review). On 2026-12-20 `dialog` gained `maximize` / `restore` (zh-CN / en-US are the source text; the other 15 locales are drafted in house style and await native review).
 
 ## On-demand locales
 
@@ -236,7 +236,7 @@ export default defineNuxtPlugin(() => {
 
 ### Ordering and fallback
 
-- **Register first, provide second**: call `registerLocale()` before `provideLocale()` / `<CaomeiConfigProvider>`. An already-created provider does **not** recompute after a later registration, so `await` the registration before rendering the provider when loading lazily.
+- **Registration timing**: calling `registerLocale()` before `provideLocale()` / `<CaomeiConfigProvider>` is recommended (it avoids a first-frame fallback and the unregistered warning). Registry updates bump an internal reactive version, so an already-created provider also recomputes when a locale is registered later or re-registered with updated messages. When loading lazily, `await` the registration before rendering to avoid a first-frame flash.
 - **Using an unregistered locale**: the locale falls back to `zh-CN` (no throw) and a **non-production warning** points to the subpath to import and the registration call (`NODE_ENV === 'production'` silences it; browser production bundles keep the warning code because `globalThis.process` cannot be statically replaced).
 - **Type is not availability**: `CaomeiLocale` lists the locales the package ships messages for. Passing an unregistered on-demand locale type-checks fine but still follows the fallback path above.
 

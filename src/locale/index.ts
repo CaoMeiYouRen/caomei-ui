@@ -1,3 +1,4 @@
+import { localeRegistryVersion } from '../_shared/locale-registry'
 import enUS from './en-us'
 import zhCN from './zh-cn'
 import type { CaomeiLocaleMessages } from './types'
@@ -50,14 +51,15 @@ export const caomeiLocales: Partial<Record<CaomeiLocale, CaomeiLocaleMessages>> 
 /**
  * 注册一门内建语言的文案（幂等；同标识重复注册以最后一次为准）。
  *
- * **须在 `provideLocale` / `<CaomeiConfigProvider>` 之前调用**：provider 侧的文案为
- * `computed`，不会因后续注册而重算；异步场景（`await import(...)`）须先注册再挂载 provider。
+ * 运行期注册或更新会触发已创建 provider 的文案重算；仍建议在渲染前完成注册（避免首帧回落与
+ * 未注册告警，异步场景可 `await import(...)` 后再注册）。
  *
  * @param code 语言标识（本库内建语言之一）
  * @param messages 该语言的完整文案对象（来自 `caomei-ui/locale/<code>` 子路径）
  */
 export function registerLocale(code: CaomeiLocale, messages: CaomeiLocaleMessages): void {
     caomeiLocales[code] = messages
+    localeRegistryVersion.value += 1
 }
 
 /** 默认语言（亦是基准语种：文案键集合与占位符的比对基准）。 */

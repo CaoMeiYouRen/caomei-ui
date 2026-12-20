@@ -1,9 +1,15 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
+import { caomeiLocales, registerLocale } from '../../locale'
+import jaJP from '../../locale/ja-jp'
 import { CaomeiLanguageSwitcher } from './index'
 
 enableAutoUnmount(afterEach)
+
+afterEach(() => {
+    delete caomeiLocales['ja-JP']
+})
 
 function mountSwitcher(props: Record<string, unknown> = {}) {
     return mount(CaomeiLanguageSwitcher, { props })
@@ -39,6 +45,16 @@ describe('CaomeiLanguageSwitcher', () => {
             'American English',
             '日本語 (日本)',
         ])
+    })
+
+    it('运行期注册语言后默认候选列表响应式更新', async () => {
+        const wrapper = mountSwitcher({ modelValue: 'zh-CN' })
+        await open(wrapper)
+        expect(options()).toHaveLength(2)
+
+        registerLocale('ja-JP', jaJP)
+        await nextTick()
+        expect(options()).toHaveLength(3)
     })
 
     it('非受控点击选项更新展示并发出事件', async () => {

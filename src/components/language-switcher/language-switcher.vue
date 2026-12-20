@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useLocaleCode } from '../../composables/use-locale'
+import { localeRegistryVersion } from '../../_shared/locale-registry'
 import { CaomeiIcon, useInternalIcons } from '../../icons'
 import { caomeiLocales, type CaomeiLocale } from '../../locale'
 import { CaomeiButton } from '../button'
@@ -49,7 +50,13 @@ function displayName(code: CaomeiLocale): string {
     }
 }
 
-const codes = computed<CaomeiLocale[]>(() => props.locales ?? (Object.keys(caomeiLocales) as CaomeiLocale[]))
+const codes = computed<CaomeiLocale[]>(() => {
+    if (props.locales) {
+        return props.locales
+    }
+    // 读取注册表版本号：运行期 registerLocale 后刷新默认候选列表
+    return localeRegistryVersion.value >= 0 ? (Object.keys(caomeiLocales) as CaomeiLocale[]) : []
+})
 const options = computed<LanguageSwitcherOption[]>(() =>
     codes.value.map((code) => ({ code, label: displayName(code) })),
 )

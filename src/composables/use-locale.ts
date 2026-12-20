@@ -16,6 +16,7 @@ import {
     type CaomeiLocaleMessages,
 } from '../locale'
 import { warnDev } from '../_shared/dev-warn'
+import { localeRegistryVersion } from '../_shared/locale-registry'
 
 /** `provideLocale` / `<CaomeiConfigProvider>` 的选项。 */
 export interface ProvideLocaleOptions {
@@ -50,13 +51,15 @@ const fallbackLocaleCode: ComputedRef<CaomeiLocale> = computed(() => defaultLoca
  * 内部工具：仅供 `provideLocale` / 测试使用，不在包根导出面内。
  */
 export function resolveLocaleCode(locale?: CaomeiLocale): CaomeiLocale {
-    if (locale && Object.prototype.hasOwnProperty.call(caomeiLocales, locale) && caomeiLocales[locale]) {
-        return locale
-    }
     if (locale) {
+        // 排除原型链键（如 constructor / toString）；运行期注册由版本号追踪
+        const registered = caomeiLocales[locale]
+        if (registered && Object.prototype.hasOwnProperty.call(caomeiLocales, locale)) {
+            return locale
+        }
         warnDev(
             `[caomei-ui] 语言 '${locale}' 未注册，已回落默认语言 '${defaultLocale}'。`
-            + `内建语言需按需引入并注册（须在 provideLocale 之前）：`
+            + `内建语言需按需引入并注册：`
             + `import messages from 'caomei-ui/locale/${locale.toLowerCase()}'; registerLocale('${locale}', messages)。`,
         )
     }
@@ -102,6 +105,7 @@ export function resolveLocaleMessages(
  * 向下提供组件内建文案与语言标识，在应用根部调用一次（或使用 `<CaomeiConfigProvider>`）。
  *
  * `locale` / `messages` 可为 ref / getter，运行时变化会自动传播到消费组件；
+ * 运行期 `registerLocale` 也会触发已创建 provider 重算（仍建议渲染前完成注册以避免首帧回落）。
  * 每个 Provider 实例持有独立上下文，不会在 SSR 下跨请求串扰。
  */
 export function provideLocale(
@@ -109,10 +113,16 @@ export function provideLocale(
 ): ComputedRef<CaomeiLocaleMessages> {
     // 语言标识只解析一次：两个注入值共用同一 `computed`，
     // 避免同一次解析触发两条未注册告警（同时消费 `useLocale` 与 `useLocaleCode` 的组件会各读一次）。
-    const code = computed(() => resolveLocaleCode(toValue(options.locale)))
-    const messages = computed(() =>
-        mergeLocaleMessages(caomeiLocales[code.value] ?? defaultLocaleMessages, toValue(options.messages)),
-    )
+    // 读取注册表版本号并在结果中带回，使运行期注册 / 更新能触发已创建 provider 重算。
+    const resolved = computed(() => ({
+        code: resolveLocaleCode(toValue(options.locale)),
+        version: localeRegistryVersion.value,
+    }))
+    const code = computed(() => resolved.value.code)
+    const messages = computed(() => mergeLocaleMessages(
+        caomeiLocales[resolved.value.code] ?? defaultLocaleMessages,
+        toValue(options.messages),
+    ))
     provide(caomeiLocaleKey, messages)
     provide(caomeiLocaleCodeKey, code)
     return messages

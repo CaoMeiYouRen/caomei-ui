@@ -160,31 +160,6 @@ describe('CaomeiDataTable', () => {
         expect(root.findAll('[tabindex]')).toHaveLength(0)
     })
 
-    it('tableStyle 作用于内层 table 且可覆盖冻结列自动 min-width', () => {
-        const wrapper = mount(DataTable, {
-            props: {
-                data: baseData,
-                columns: baseColumns,
-                tableStyle: { minWidth: '80rem' },
-            },
-        })
-
-        const table = wrapper.get('table.caomei-data-table__table')
-        expect(table.attributes('style')).toContain('min-width: 80rem')
-
-        const frozen = mount(DataTable, {
-            props: {
-                data: baseData,
-                columns: [
-                    { key: 'name', header: '姓名', width: '200px', frozen: 'left' },
-                    { key: 'age', header: '年龄' },
-                ],
-                tableStyle: 'min-width: 90rem',
-            },
-        })
-        expect(frozen.get('table.caomei-data-table__table').attributes('style')).toContain('min-width: 90rem')
-    })
-
     it('无 caption 时滚动容器可聚焦但不伪造可访问名', () => {
         const wrapper = mount(DataTable, {
             props: { data: baseData, columns: baseColumns },

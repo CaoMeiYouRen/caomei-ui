@@ -36,6 +36,20 @@
 
 > 表格类、选择器、表单控件的逐条差异（排序模型、`lazy`、`rowKey`、宽度上限、`@update:*` 回写等）写在 [DataTable](../components/data-table.md)、[Select](../components/select.md)、[DatePicker](../components/date-picker.md) 等组件页的迁移节，本页不再重复。
 
+## 迁移前置与 1.8.0 注意
+
+- **运行环境**：`caomei-ui` 的 `engines` 要求 Node `>=22`（见 [安装与依赖](./installation.md)）；先升级 Node 再接入。
+- **图标依赖**：图标组件由 `@lucide/vue` 提供，需要在消费方 `package.json` 中**直接声明**该依赖（见 [图标](../components/icons.md)），不要依赖传递安装。
+- **Select / AutoComplete 必填**：两者均支持 `required`（触发器 / 输入框输出 `aria-required="true"`；提供 `name` 时触发原生表单校验；**主干 / 下一版本新增，1.8.0 未包含**，在 1.8.0 上请使用 FormItem 视觉必填 + 提交前校验）。`FormItem` 不自动注入语义，请把插槽作用域的 `required` 显式绑定到控件。
+- **Select 的「全部 / 未分类」选项**：PrimeVue 允许 `null` 选项值；本库不渲染 `null` / `undefined` 选项值。请改用 `''` 哨兵 + `allowEmptyValue`（模型未选择为 `null`），在 API 边界把 `''` 映射回 `null`；示例见 [Select](../components/select.md)。
+- **MultiSelect 宽度上限（1.8.0 过渡）**：`1.8.0` 在 `:root` 声明了 `--caomei-multi-select-max-width`，只覆盖 `--caomei-select-max-width` 不会生效；在 `1.8.0` 上请同时覆盖两个变量（或等下一次发布，该根声明已在主干移除）。
+- **FormItem 纵向间距**：`1.8.0` 拆分为 `--caomei-form-item-label-gap` 与 `--caomei-form-item-message-gap`，旧的「统一 gap + 消息负 margin」配方请改为分别设置两个变量（见 [Form](../components/form.md) 与 [1.8.0 升级指南](/release-notes/1.8.0-upgrade)）。
+- **Dialog 层级与最大化**：`1.8.0` 起模态浮层按打开顺序自动分层；`--caomei-z-global` 档位（`2000`）与 `Dialog` 的 `maximizable`（头部最大化 / 还原按钮，抛出 `maximize` / `unmaximize`）为**主干 / 下一版本新增，1.8.0 未包含**；在 1.8.0 上全局常驻浮层请保留手动层级补丁或提高实例 `zIndex`，最大化使用自定义全屏按钮 / CSS 配方过渡。
+- **DataTable 列 API**：本库没有 `<Column>` 子组件与 `size` prop；列用 `columns` 定义或 `#cell-{key}` 插槽，按钮密度用 token。`lazy` 需显式 `rowKey`，分页 `page` 为 1 基，`first` 需换算为 `page = Math.floor(first / rows) + 1`；`selection` 受控数组按对象身份匹配，刷新后按 `rowKey` 重映射。
+- **Toast / Confirm**：改为在应用根部放 `CaomeiToastProvider`，通过 `useToast()` 的 `show` / `info` 等命令式调用；`ConfirmDialog` 用 `useConfirm()` 的 Promise 风格（见 [Toast](../components/toast.md)、[ConfirmDialog](../components/confirm-dialog.md)）。
+- **i18n 注册**：`zh-CN` / `en-US` 预注册；其余 15 门语言经 `caomei-ui/locale/<code>` 按需引入并调用 `registerLocale()`。推荐在 `<CaomeiConfigProvider>` 渲染前 `await` 注册（避免首帧回落与未注册告警）；运行期注册更新已创建 provider 为主的**主干 / 下一版本新增**（1.8.0 仍需 provider 前注册）。15 语 loader 示例见 [内建文案与语言](../components/locale.md)。
+- **Vuetify 项目**：见 [从 Vuetify 迁移](./vuetify-migration.md)（栅格、utility 类、Form rules 与组件映射要点）。
+
 ## 迁移后自检
 
 - [ ] `v-model:*`、事件名与载荷已按 §7 / 组件页改完，类型检查通过。

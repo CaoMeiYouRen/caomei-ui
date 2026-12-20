@@ -36,6 +36,20 @@ A bridge carries contracts only (props / events / types), never visual parity; k
 
 > Table, selector and form-control details (sort model, `lazy`, `rowKey`, width caps, `@update:*` write-back) live in the migration sections of [DataTable](../components/data-table.md), [Select](../components/select.md), [DatePicker](../components/date-picker.md) and friends.
 
+## Prerequisites and 1.8.0 notes
+
+- **Runtime**: `caomei-ui` requires Node `>=22` in `engines` (see [Installation & dependencies](./installation.md)); upgrade Node before migrating.
+- **Icon dependency**: icon components come from `@lucide/vue`; declare it **directly** in the consumer `package.json` (see [Icons](../components/icons.md)) instead of relying on a transitive install.
+- **Select / AutoComplete required**: both accept `required` (the trigger / input outputs `aria-required="true"`, and with `name` it triggers native form validation; **added on main / next release, not in 1.8.0** — on 1.8.0 use the FormItem required mark plus submit-time validation). `FormItem` does not inject semantics automatically; bind its slot-scope `required` to the control explicitly.
+- **Select "All / Uncategorized" options**: PrimeVue allows `null` option values; this library does not render `null` / `undefined` option values. Use the `''` sentinel with `allowEmptyValue` (the unselected model is `null`) and map `''` back to `null` at the API boundary; see [Select](../components/select.md).
+- **MultiSelect width cap (1.8.0 transition)**: `1.8.0` declares `--caomei-multi-select-max-width` on `:root`, so overriding only `--caomei-select-max-width` has no effect; on `1.8.0` override both variables (or wait for the next release — the root declaration has been removed on main).
+- **FormItem vertical rhythm**: `1.8.0` splits spacing into `--caomei-form-item-label-gap` and `--caomei-form-item-message-gap`; replace the old "single gap + negative message margin" recipe with the two variables (see [Form](../components/form.md) and the [1.8.0 upgrade guide](/release-notes/1.8.0-upgrade), Chinese).
+- **Dialog layers and maximize**: since `1.8.0` modal overlays layer automatically by open order; the `--caomei-z-global` tier (`2000`) and `Dialog` `maximizable` (a header maximize / restore button emitting `maximize` / `unmaximize`) are **added on main / next release, not in 1.8.0** — on 1.8.0 keep manual layer patches or raise an instance `zIndex`, and use a custom fullscreen button / CSS recipe for maximize.
+- **DataTable column API**: this library has no `<Column>` child component or `size` prop; define columns with `columns` or use `#cell-{key}` slots, and adjust density with tokens. Pass an explicit `rowKey` under `lazy`, `page` is 1-based (`first` converts via `page = Math.floor(first / rows) + 1`), and the controlled `selection` array matches by object identity — remap by `rowKey` after a refresh.
+- **Toast / Confirm**: place `CaomeiToastProvider` at the app root and call `useToast().show` / `info` etc.; `ConfirmDialog` uses the Promise-style `useConfirm()` (see [Toast](../components/toast.md), [ConfirmDialog](../components/confirm-dialog.md)).
+- **i18n registration**: `zh-CN` / `en-US` are pre-registered; the other 15 locales are loaded on demand from `caomei-ui/locale/<code>` and registered with `registerLocale()`. Prefer `await`-ing registration before rendering `<CaomeiConfigProvider>` (avoids a first-frame fallback and the unregistered warning); updating already-created providers after runtime registration is **added on main / next release, not in 1.8.0** (1.8.0 still requires registration before the provider). See the 15-locale loader example in [Built-in copy and locale](../components/locale.md).
+- **Vuetify projects**: see [Migration from Vuetify](./vuetify-migration.md) (grid, utility classes, Form rules and component mapping).
+
 ## Post-migration checklist
 
 - [ ] `v-model:*`, event names and payloads follow §7 / component pages; type check passes.

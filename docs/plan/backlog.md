@@ -12,6 +12,10 @@
 |------|------|------|:-:|:-:|:-:|
 | Rating 半星以外的评分形态 | Phase 35 M3-1 记录 §2 | 当前只做整星 / 半星、无自定义图标集。**触发条件** = 出现半星以外形态（十分制 / 心形图标集）；表单集成已登记 Phase 37 M4 | 2 | 1 | 延后 |
 | `DatePicker` 禁用日期（`disabledDates`） | [2026-12-20 Phase 66 M3 盘点](../design/governance/2026-12-20-phase66-m3-library-gap-inventory.md) | 纯对齐候选：PrimeVue 有 `disabledDates` / `disabledDays`，本仓未实现；下游 4 仓 9 文件 13 处 DatePicker 未见禁用日期调用。**触发条件 = 下游提出禁用日期需求** | 2 | 1 | 延后 |
+| `Select` / `AutoComplete` 必填语义（`required` / `aria-required`） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N1**：`Select` 无 `required` prop 且 Reka `SelectTrigger` 覆盖 `aria-required`（与 `caomei-auth` UI-03 同根因）；`AutoComplete` 同缺（新增发现）；下游 `caomei-auth` / `afdian-linker` 真实需求 | 4 | 3 | 排期 |
+| `Switch` `loading` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N2**：afdian 1 处 `v-switch :loading`，本地可用 disabled+spinner 绕过；低优先，待多仓确认 | 2 | 1 | 延后 |
+| `Textarea` / `Input` 计数字样（`showCount`） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N3**：afdian 1 处 `v-textarea counter`；原生 `maxlength` 已透传，缺计数显示；低优先，a11y 播报策略待定 | 2 | 1 | 延后 |
+| `ProgressSpinner` 任意数值 / CSS 长度 `size` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N4**：afdian 6 处 64 / 128；现有 `--caomei-progress-spinner-size/-stroke` 文档化覆盖（需作用于组件根）；先补文档示例，可选扩展 size 类型 | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -53,6 +57,8 @@
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 现行守卫整文件 fail-closed，无法区分图片源与合法外链。**触发条件 = 出现合法非图片外链用例**；复算 `pnpm docs:check:demo-external-images` | 2 | 1 | 延后 |
 | 第三方 wrapper 渲染样式通用冒烟 | 组件把 class 透传给 Reka 等 primitive 外层 wrapper 时，`<style scoped>` 可能静默不命中。已发生 2 起：Cascader（popper 包裹层，`1d8921ec`）、NavigationMenu（primitive 外包层，`73b9cdd5`）；TreeVirtualizer（`47f962be`）属 primitive 默认 `li` 标记泄漏，不计入本候选。当前以命名空间非 scoped 块 + 组件级 E2E 兜底；通用 computed-style 装置需评估成本与误报面。**触发条件 = 出现第三起 scoped 未命中或用户明确要求**；依据 [UI 反馈复盘](../design/governance/2026-12-14-ui-feedback-retrospective.md) | 3 | 2 | 延后 |
+| Vuetify 迁移指南（中英） | **新候选 N5**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：`docs/guide` 仅 `primevue-migration.md`；afdian 仍用 Vuetify ^4.3.5 且评估迁移；覆盖 12/24 栅格、utility 类、Form rules→validate、组件映射与陷阱 | 2 | 1 | 延后 |
+| Downstream Compat 扩面与反馈回收机制 | **新候选 N6**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：矩阵仅覆盖 `dependfix` / `caomei-auth` / `momei`，`caomei-todo` 未接入；先只读确认公开仓库/命令与未覆盖边界，再登记接入 | 3 | 2 | 延后 |
 | 浮层自动层号回收 / 全局档位预算 | [2026-12-20 Phase 66 M2 记录](../design/governance/2026-12-20-phase66-m2-overlay-layers.md)：层号单调递增不复用，累计第 10 次打开的模态内容 1901 / Toast 2000 与 `--caomei-z-global` 持平、第 11 次起超出。**触发条件 = 下游退役 `dialog-layers` 或单会话累计打开接近 10 次模态** | 2 | 1 | 延后 |
 | `semantic-release` 26 beta 插件转正跟踪 | 实际生效 `commit-analyzer` 14-beta / `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。**触发条件 = 两插件 stable 或发布窗口要求去 beta**；复算主判据 `npm view @semantic-release/commit-analyzer dist-tags --json` 与 `npm view @semantic-release/release-notes-generator dist-tags --json`（辅证 `semantic-release --dry-run`）。**2026-12-09 复核**：`commit-analyzer` beta `14.0.0-beta.5` / `latest` 13.0.1，`release-notes-generator` beta `15.0.0-beta.4` / `latest` 14.1.1，仍无 stable → 维持延后（[M3-2 记录](../design/governance/2026-12-09-phase60-m3-2-governance-writeback.md) §3） | 2 | 2 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | 检测点 = 周级 e2e `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后重冻结视觉基线并留痕 | 3 | 2 | 延后 |

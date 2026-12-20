@@ -6,6 +6,7 @@
 
 ## 版本
 
+- [1.9.0](./1.9.0)：`Select` / `AutoComplete` 必填语义、`Dialog` 最大化与 17 语文案、`registerLocale` 运行期响应、MultiSelect 宽度上限修复、`--caomei-z-global`、DataTable `tableStyle`、Rating 半星 24px 目标，以及 Vuetify / PrimeVue 迁移文档（[升级指南](./1.9.0-upgrade)）。
 - [1.8.0](./1.8.0)：浮层默认堆栈（自动分层，`zIndex` 降为高级覆盖）、`Collapsible` 内建指示箭头、`VirtualList` 分组与粘性组头、`ActionSheet` 多档高度、`Picker` 有界自动可见行数（3–7 行 + `minVisibleCount` / `maxVisibleCount`）、`InputNumber` 步进按钮宽度动态与数值区变化、`TimePicker` wheel 字段宽度对齐、中性焦点表达、`TreeVirtualizer` 条目 `li`→`div` 与 `disabled` 语义、`Descriptions` 窄容器退纵向、`Cascader` 面板收缩与列宽变量、24px 命中区与列表标记修复，以及 `Button` / `Input` / `Select` / `Card` / `Form` 样式钩子（[升级指南](./1.8.0-upgrade)）。
 - [1.7.0](./1.7.0)：管理端骨架三件（`PageHeader` / `NotificationPanel` / `LanguageSwitcher`）、`DataTable` 服务端排序与表级插槽 / 选择列宽度 / 列最小宽、`Avatar` `xlarge` 与图片 attrs、模态实例级 `zIndex`、`Select` `class` / `style` 落点变更、`Paginator` 区间文案、`Toolbar` 换行、`Drawer` 软键盘、`Image` 预览旋转 / 缩放、焦点环 token 与 `Form` 标签聚焦（[升级指南](./1.7.0-upgrade)）。
 - [1.6.0](./1.6.0)：11 个新组件（`Collapsible` / `Combobox` / 移动端手势四件 / `PinchZoom` / `SearchBar` / `List` / `NoticeBar` / `VirtualList`）、可选 peer 内核注入、`DatePicker` 月 / 年粒度、17 语、8 处默认边框对比度、`Password` / `Combobox` 命中区与间距、`Button` 行高与文档站 landmark（[升级指南](./1.6.0-upgrade)）。

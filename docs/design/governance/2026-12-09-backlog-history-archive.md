@@ -32,3 +32,4 @@
 - 2026-11-25：评分口径由单轴改为重要 × 紧急双轴（[双轴评估](./2026-11-25-backlog-priority-dual-axis.md)）。
 - 2026-12-09：按用户要求精简 `backlog.md`，只保留最终候选与结论；本文件承接历史决策链。
 - 2026-12-20 下游迁移护航：N1（Select/AutoComplete `required`）、N5（Vuetify 迁移指南）、N12（`registerLocale` 运行期响应式）交付并移出候选池；N10 收窄为「Dialog 提交中防关闭（`busy`）」，`maximizable` 已交付。
+- 2026-12-20 依赖升级：`semantic-release-cmyr-config` 1.1.2 + `conventional-changelog-cmyr-config` 3.1.3 原生识别 `type(scope)!:` 并纳入 BREAKING CHANGES / major 判定，满足 `!` 补丁撤回条件；已删除 `generate-changelog` 本地 `headerPattern` 覆盖并补回归用例，候选行移出 §1.6。

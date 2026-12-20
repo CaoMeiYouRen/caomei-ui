@@ -114,8 +114,8 @@ export async function generateChangelog({ version, date, root } = {}) {
     const preset = await withRepoCwd(repoRoot, createPreset)
     preset.parser = {
         ...preset.parser,
-        // 预置 headerPattern 不含 `!`，会把 `type(scope)!: …` 的 BREAKING CHANGE 提交整条丢弃；补 `!?`。
-        headerPattern: /^(\w*)(?:\((.*)\))?!?: (.*)$/u,
+        // `conventional-changelog-cmyr-config` 3.1.3 起 headerPattern 原生识别 `!` 并补充
+        // breaking note，不再需要覆盖 headerPattern；此处仅保留本仓的 issue 引用关闭补丁：
         // 本仓提交正文常含 Vue 插槽名（如 `#option`）与十六进制色值（如 `#60a5fa`），
         // conventional-changelog 会用 hosted-git-info（GitHub）的 issuePrefixes 兜底，把它们
         // 误判为 issue 引用并生成失效链接；本仓未使用仓库 issue，故给出永不命中的前缀以关闭

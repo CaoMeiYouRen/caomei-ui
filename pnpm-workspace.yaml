@@ -78,3 +78,6 @@ minimumReleaseAgeExclude:
   - tar@8.0.5
   # commitizen 6.0.0 为新发布，冷却期内显式排除（M3-2 主动升级）
   - commitizen@6.0.0
+  # 2026-12-20 新发布（preset 3.1.3 识别 ! 破坏性提交 / 共享配置 1.1.2 依赖升级），冷却期内显式排除
+  - conventional-changelog-cmyr-config@3.1.3
+  - semantic-release-cmyr-config@1.1.2

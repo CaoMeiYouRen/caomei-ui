@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import createPreset from 'conventional-changelog-cmyr-config'
 import { generateChangelog, parseArgs, readPackageField, stripEmptyUnreleasedSection, validateOptions } from './generate-changelog.mjs'
 
 const tempDirs = []
@@ -105,6 +106,32 @@ describe('generate-changelog', () => {
         expect(content).not.toContain('closes')
         // 同上：夹具构建 + changelog 生成共用 git 子进程，显式放宽超时
     }, 30_000)
+
+    it('仅 header 带 ! 的 feat! / refactor(scope)! 提交不被丢弃且进入 BREAKING CHANGES', async () => {
+        const root = createGitFixture()
+        const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe' })
+        git('commit', '--quiet', '--allow-empty', '-m', 'feat!: 调整公开接口')
+        git('commit', '--quiet', '--allow-empty', '-m', 'refactor(core)!: 重命名内部协议')
+        const content = await generateChangelog({ version: '0.1.0', date: '2026-09-19', root })
+
+        expect(content).toContain('# 0.1.0 (2026-09-19)')
+        expect(content).toContain('### ✨ 新功能')
+        expect(content).toContain('调整公开接口')
+        expect(content).toContain('重命名内部协议')
+        const breakingSection = content.split('### 💥 BREAKING CHANGES')[1] ?? ''
+        expect(breakingSection).toContain('调整公开接口')
+        expect(breakingSection).toContain('重命名内部协议')
+    }, 30_000)
+
+    it('header 中 ! 的破坏性提交被判为 major 版本', async () => {
+        const preset = await createPreset()
+        expect(preset.whatBump([
+            { header: 'feat!: 调整公开接口', notes: [] },
+        ]).level).toBe(0)
+        expect(preset.whatBump([
+            { header: 'refactor(core)!: 重命名内部协议', notes: [] },
+        ]).level).toBe(0)
+    })
 
     it('语言取自目标仓库根的 package.json，而不是调用方 cwd', async () => {
         const root = createGitFixture({ language: 'en' })

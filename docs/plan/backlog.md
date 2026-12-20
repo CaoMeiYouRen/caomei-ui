@@ -15,11 +15,11 @@
 | `Switch` `loading` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N2**：afdian 1 处 `v-switch :loading`，本地可用 disabled+spinner 绕过；低优先，待多仓确认 | 2 | 1 | 延后 |
 | `Textarea` / `Input` 计数字样（`showCount`） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N3**：afdian 1 处 `v-textarea counter`；原生 `maxlength` 已透传，缺计数显示；低优先，a11y 播报策略待定 | 2 | 1 | 延后 |
 | `ProgressSpinner` 任意数值 / CSS 长度 `size` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N4**：afdian 6 处 64 / 128；现有 `--caomei-progress-spinner-size/-stroke` 文档化覆盖（需作用于组件根）；先补文档示例，可选扩展 size 类型 | 2 | 1 | 延后 |
-| `DataTable` `setPageSize` 重复触发 `page` 事件 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N7**：`caomei-auth` 以 `rowsIntent` 绕过；`setPageSize` 主动 `emitPage` 后父级回写 `rows` 触发 watch 再发 `page`（`data-table.vue:1288-1323`） | 4 | 3 | 排期 |
-| `DataTable` 受控 `selection` 刷新/跨页映射 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N9**：受控选择按对象身份匹配（`data-table.vue:416-430`），刷新需父级按 `rowKey` 重映射（dependfix 已局部绕过）；先文档 recipe，可选 API 另评估 | 3 | 2 | 延后 |
-| `Dialog` 提交中防关闭（`busy`） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N10**：默认 `closable/closeOnOverlay/closeOnEsc` 为 true，提交中防误关闭需本地绑定（local-super-agent 以本地绑定绕过）；待确认 `busy` prop 或文档 recipe | 2 | 1 | 延后 |
-| `Toast` 去重/更新 API 与响应式避让 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N11**：`useToast` 无 `dedupeKey/update`，固定 6 档 position 无自动避让（local-super-agent 390px 遮挡发送按钮以 CSS 绕过）；可选 `dedupeKey`/`update(id, patch)` + 文档 recipe | 2 | 1 | 延后 |
-| `reduced-motion` 加载指示 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N13**：`button.vue:517-519` 在 reduced-motion 下 spinner `animation: none`（有 `aria-busy`，静态缺口环）；补充非运动忙碌表达/文档 | 2 | 1 | 延后 |
+| `DataTable` `setPageSize` 重复触发 `page` 事件 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N7**：`caomei-auth` 以 `rowsIntent` 绕过；`setPageSize` 主动 `emitPage` 后父级回写 `rows` 触发 watch 再发 `page`（`data-table.vue:1288-1323`）；**2026-12-21 复核**：1.9.0 未包含，仍为唯一确认行为缺陷，下一阶段首选（[规划草案](drafts/2026-12-21-next-stage-planning.md)） | 4 | 3 | 排期 |
+| `DataTable` 受控 `selection` 刷新/跨页映射 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N9**：受控选择按对象身份匹配（`data-table.vue:416-430`），刷新需父级按 `rowKey` 重映射（dependfix 已局部绕过）；先文档 recipe，可选 API 另评估；**2026-12-21 复核**：1.9.0 `tableStyle` 不解决对象身份匹配，文档 recipe 先行 | 3 | 2 | 延后 |
+| `Dialog` 提交中防关闭（`busy`） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N10**：默认 `closable/closeOnOverlay/closeOnEsc` 为 true，提交中防误关闭需本地绑定；**2026-12-21 复核**：1.9.0 已交付 `maximizable`，仅 `busy`/防关闭留存（local-super-agent 以本地 `submitting` + 按钮 disabled/loading 约束）；先文档 recipe，可选 `busy` prop 待确认 | 2 | 1 | 延后 |
+| `Toast` 去重/更新 API 与响应式避让 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N11**：`useToast` 无 `dedupeKey/update`，固定 6 档 position 无自动避让（local-super-agent 390px 遮挡发送按钮以 CSS 绕过）；可选 `dedupeKey`/`update(id, patch)` + 文档 recipe；**2026-12-21 复核**：1.9.0 未包含，local-super-agent 控制台已用 300ms 同文案去重 + ≤900px 左上定位 CSS 绕行 | 2 | 1 | 延后 |
+| `reduced-motion` 加载指示 | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N13**：`button.vue:517-519` 在 reduced-motion 下 spinner `animation: none`（有 `aria-busy`，静态缺口环）；补充非运动忙碌表达/文档；**2026-12-21 复核**：1.9.0 未变，dependfix 反馈仍开放 | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -49,8 +49,7 @@
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 可由 `InputNumber` + 系统键盘、固定定位 `Button` 承接。**触发条件 = 用户改判或明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；**触发条件 = 下游无障碍审计提出** | 2 | 1 | 延后 |
 | 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 触摸拖拽） | Phase 42 M2 仅模拟 | **等待外部条件**：需设备或真机反馈；本仓不设自研自动化 | 3 | 2 | 延后 |
-| `Select` / `DatePicker` 面板软键盘重定位 | [2026-12-20 Phase 66 M4 记录](../design/governance/2026-12-20-phase66-m4-mobile.md) | 面板不订阅 `visualViewport`，模拟键盘收缩后仍按布局视口定位；输入框由浏览器滚动。**触发条件 = 真机反馈或页面级证据** | 2 | 2 | 延后 |
-| 全屏 Dialog 配方 | `caomei-todo` `docs/design/06-caomei-ui-reevaluation.md` §5 / backlog B10；2026-12-12 扫描 | 下游用页面 / `Drawer`；组件不自动全屏。**判定 = 文档配方，不单独立项**；触发条件 = 出现必须全屏 Dialog 的页面级需求 | 2 | 1 | 延后 |
+| `Select` / `DatePicker` 面板软键盘重定位 | [2026-12-20 Phase 66 M4 记录](../design/governance/2026-12-20-phase66-m4-mobile.md) | 面板不订阅 `visualViewport`，模拟键盘收缩后仍按布局视口定位；输入框由浏览器滚动。**触发条件 = 真机反馈或页面级证据**；2026-12-21 复核仍为条件项（下一步是否用模拟证据触发见 [规划草案](drafts/2026-12-21-next-stage-planning.md) D2） | 2 | 2 | 延后 |
 
 ### 1.6 基建与治理候选
 
@@ -61,9 +60,9 @@
 | Storybook 组件工坊 | 暂不启用 | 2 | 1 | 延后 |
 | 文档站示例外链守卫漏判面扩展 | 现行守卫整文件 fail-closed，无法区分图片源与合法外链。**触发条件 = 出现合法非图片外链用例**；复算 `pnpm docs:check:demo-external-images` | 2 | 1 | 延后 |
 | 第三方 wrapper 渲染样式通用冒烟 | 组件把 class 透传给 Reka 等 primitive 外层 wrapper 时，`<style scoped>` 可能静默不命中。已发生 2 起：Cascader（popper 包裹层，`1d8921ec`）、NavigationMenu（primitive 外包层，`73b9cdd5`）；TreeVirtualizer（`47f962be`）属 primitive 默认 `li` 标记泄漏，不计入本候选。当前以命名空间非 scoped 块 + 组件级 E2E 兜底；通用 computed-style 装置需评估成本与误报面。**触发条件 = 出现第三起 scoped 未命中或用户明确要求**；依据 [UI 反馈复盘](../design/governance/2026-12-14-ui-feedback-retrospective.md) | 3 | 2 | 延后 |
-| Downstream Compat 扩面与反馈回收机制 | **新候选 N6**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：矩阵仅覆盖 `dependfix` / `caomei-auth` / `momei`，`caomei-todo` 未接入；先只读确认公开仓库/命令与未覆盖边界，再登记接入 | 3 | 2 | 延后 |
-| 主题/样式覆盖契约与稳定钩子 | **新候选 N8**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：5 家反馈（caomei-auth/momei/dependfix/caomei-todo/local-super-agent）——未分层 CSS 与 `@layer`、暗色 `html:root.dark` 双重覆盖、内部 BEM 非稳定面；文档先行（覆盖顺序/根作用域/不切 `@layer`），按需补 hook | 4 | 2 | 排期 |
-| 迁移/升级与组件页文档补齐 | **新候选 N14**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：DataTable/Password/Toast 等组件页细项、宽度上限表、15 语 loader、1.7.0 包 CHANGELOG 说明 | 2 | 1 | 延后 |
+| Downstream Compat 扩面与反馈回收机制 | **新候选 N6**（[2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md)）：矩阵仅覆盖 `dependfix` / `caomei-auth` / `momei`，`caomei-todo` 未接入；先只读确认公开仓库/命令与未覆盖边界，再登记接入；**2026-12-21 复核**：1.9.0 发布兼容三家 success，`caomei-todo` 仍未接入 | 3 | 2 | 延后 |
+| 主题/样式覆盖契约与稳定钩子 | **新候选 N8**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：5 家反馈（caomei-auth/momei/dependfix/caomei-todo/local-super-agent）——未分层 CSS 与 `@layer`、暗色 `html:root.dark` 双重覆盖、内部 BEM 非稳定面；文档先行（覆盖顺序/根作用域/不切 `@layer`），按需补 hook；**2026-12-21 复核**：1.9.0 未改变覆盖契约，仍开放，下一阶段推荐文档先行 | 4 | 2 | 排期 |
+| 迁移/升级与组件页文档补齐 | **新候选 N14**（[2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md)）：DataTable/Password/Toast 等组件页细项、宽度上限表、15 语 loader、1.7.0 包 CHANGELOG 说明；**2026-12-21 复核**：Vuetify 指南与 PrimeVue 迁移前置已随 1.9.0 交付，剩余 DataTable/Password/Toast/宽度表/15 语 loader/1.7 包 CHANGELOG | 2 | 1 | 延后 |
 | 浮层自动层号回收 / 全局档位预算 | [2026-12-20 Phase 66 M2 记录](../design/governance/2026-12-20-phase66-m2-overlay-layers.md)：层号单调递增不复用，累计第 10 次打开的模态内容 1901 / Toast 2000 与 `--caomei-z-global` 持平、第 11 次起超出。**触发条件 = 下游退役 `dialog-layers` 或单会话累计打开接近 10 次模态** | 2 | 1 | 延后 |
 | `semantic-release` 26 beta 插件转正跟踪 | 实际生效 `commit-analyzer` 14-beta / `release-notes-generator` 15-beta（发布插件已钉 13.2.0）。**触发条件 = 两插件 stable 或发布窗口要求去 beta**；复算主判据 `npm view @semantic-release/commit-analyzer dist-tags --json` 与 `npm view @semantic-release/release-notes-generator dist-tags --json`（辅证 `semantic-release --dry-run`）。**2026-12-09 复核**：`commit-analyzer` beta `14.0.0-beta.5` / `latest` 13.0.1，`release-notes-generator` beta `15.0.0-beta.4` / `latest` 14.1.1，仍无 stable → 维持延后（[M3-2 记录](../design/governance/2026-12-09-phase60-m3-2-governance-writeback.md) §3） | 2 | 2 | 延后 |
 | CI 运行器镜像迁移检测（`ubuntu-26.04`） | 检测点 = 周级 e2e `Set up job` 的 `Image:` 出现 `ubuntu-26.04`；命中后重冻结视觉基线并留痕 | 3 | 2 | 延后 |
@@ -83,9 +82,12 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。2026-12-10 复核：`Select` `class` / `style` 已由上游 `bd9da8ca` 落地，下游文档待 1.7.0 后更新；`Avatar` / `DataTable` / 模态 `zIndex` 待 1.7.0 接线。2026-12-12 1.7.0 升级记录（工作区，未提交）：同环境 23 / 29 张截图逐像素一致，3 处差异分别归因于 `Select` 落点修复（主题设置下移 8px）、`Paginator` 区间文案与关闭按钮抗锯齿；剩余 `Avatar` `xlarge` / `DataTable` `manualSorting` / `selectionColumnWidth` / 列 `minWidth` / 表级插槽待下游接线。`Avatar` 根 attrs 透传已由上游 `avatar.test.ts` 证明，momei 旧 Fragment 结论可能针对其包装层，待下游核实。本仓只读 | 3 | 2 | 延后 |
-| `caomei-auth` 升级跟进 | 1.6.0 已升级并回收 Button 行高 workaround；2026-12-12 正在升级 1.7.0（工作区，未提交），已新增 `utils/web/dialog-layers.ts` 用实例级 `zIndex` 管理二级弹窗 / 确认框（1003 / 1005）；`manualSorting` 已可用，可由下游移除中性 accessor；`FormItem` 必填 / label 语义为上游有意取舍；17 语言对齐为下游候选。本仓只读 | 3 | 2 | 延后 |
-| `caomei-todo` 文档口径与组合缺口 | 2026-12-12 扫描：`ActionSheet` 多档 / 分组虚拟列表已登记 Phase 63，全屏 Dialog 留 §1.5 配方；原「手势上游非目标」文档待下游更新，本仓不代改 | 2 | 1 | 延后 |
+| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。**2026-12-21 只读快照**：HEAD `f4600ee1`，`^1.8.0`（lockfile `1.8.0`），尚未升 1.9.0；升级后可移除 `link-governance.scss` 的 `--caomei-multi-select-max-width: 100%` 冗余覆盖（1.9.0 已修根声明），并可用 `DataTable.tableStyle` 替代内层 table 深选择器；`zIndex: 1003` 等显式覆盖暂留；页面级反馈 / 可选 peer `kernel` 待输入。本仓只读 | 3 | 2 | 延后 |
+| `caomei-auth` 升级跟进 | **2026-12-21 只读快照**：提交基线 HEAD `f074d2f8`（1.8.0），工作区正在升级 1.9.0（未提交，6 文件改动）：`CaomeiSelect` 改 `:required` / `:name` / `:invalid` 接线、删除单独 `aria-required` 透传并补单测；UI-03 上游已由 1.9.0 解决，待提交后 DOM/axe 复验；FormItem message-gap 已在 1.8.0 修复；`dialog-layers.ts` 按 2026-12-20 契约暂保留显式 1003/1005，迁 `--caomei-z-global` 后再退役；1.9.0 发布兼容 typecheck/build success；本仓只读 | 3 | 2 | 延后 |
+| `caomei-todo` 文档口径与组合缺口 | **2026-12-21 只读快照**：HEAD `3fbdb84`，`^1.8.0`（lockfile `1.8.0`），未升 1.9.0；1.8.0 视觉回归/嵌套浮层已通过；`B41` hydration mismatch 属下游问题（下游 backlog），theme CSS 404 待 1.9.0 复测并补 dev server/证据；全屏 Dialog 配方已由 1.9.0 `maximizable` 承接；未接入 Downstream Compat；本仓只读 | 2 | 1 | 延后 |
+| `afdian-linker` 1.9.0 迁移护航 | **2026-12-21 只读快照**：阶段 0 已落档（方案 B 渐进迁移），阶段 1 工作区正在接入 `caomei-ui ^1.9.0` + `@lucide/vue` + Node `>=22`（未提交）；1.9.0 已覆盖 Select `required` / Vuetify 指南（N1/N5），剩余低优先 N2 Switch loading / N3 Textarea counter / N4 ProgressSpinner size（先补文档示例）；本仓只读 | 3 | 2 | 延后 |
+| `rss-impact-next` 1.9.0 迁移前置 | **2026-12-21 只读快照**：四阶段实施方案已更新到 caomei-ui 1.9.0，尚未安装/实施（Node `>=20` 待升 `>=22`）；计划直接使用 Select `required` / Dialog `maximizable` / registerLocale 运行期响应 / DataTable `tableStyle` / MultiSelect 宽度修复；剩余主要为 N14/N9 文档 recipe，无新 API 缺口；本仓只读 | 3 | 2 | 延后 |
+| `local-super-agent` 下游确认与升级 | **2026-12-21 只读快照**：HEAD `21a5e46`，`^1.7.0`（lockfile `1.7.0`），未做 1.8/1.9 升级评估；控制台请求错误 toast 已用本地 300ms 去重 + ≤900px 左上 CSS 绕行（N11 实证），Dialog 用本地 `submitting` 约束（N10）；是否作为正式下游/纳入兼容面待确认；本仓只读 | 2 | 1 | 延后 |
 
 ### 1.9 图标体系候选
 

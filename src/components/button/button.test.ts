@@ -359,6 +359,11 @@ describe('CaomeiButton', () => {
 
         // 减动效分支仍在（关闭过渡，但保留状态差异）
         expect(source).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.caomei-button \{[\s\S]*?transition: none;/u)
+        // 减动效下加载指示改为静态虚线环 + 中心点，不再只留缺口环
+        expect(source).toMatch(
+            /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.caomei-button__spinner \{[\s\S]*?position: relative;[\s\S]*?border-style: dashed;[\s\S]*?border-color: currentcolor;[\s\S]*?animation: none;/u,
+        )
+        expect(source).toMatch(/\.caomei-button__spinner::after \{[\s\S]*?content: '';[\s\S]*?background: currentcolor;/u)
     })
 })
 

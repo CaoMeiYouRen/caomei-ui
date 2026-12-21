@@ -85,7 +85,7 @@ Derivation rules:
 - solid variants (`primary`) mix toward the neutral solid token (`--caomei-color-neutral-solid`) to darken, leaving the foreground color unchanged; the `tone="neutral"` solid is that same anchor, so it uses `--caomei-color-text` instead;
 - text-style variants (`secondary` / `ghost`) mix their text toward `--caomei-color-text` (darker in light mode, lighter in dark mode) and tint the background from the same source at a low ratio; without `tone` the text already is `--caomei-color-text`, so the text stays the same (the `secondary` border color still changes);
 - `disabled` (including the automatic disable while `loading`) does not take part in state feedback; `:focus-visible` only adds the outline and does not change state colors;
-- the transition lasts 150ms; `prefers-reduced-motion: reduce` disables it while the state difference still applies.
+- the transition lasts 150ms; `prefers-reduced-motion: reduce` disables it while the state difference still applies, and the `loading` indicator stops rotating and becomes a static dashed ring with a center dot (keeping `aria-busy` and disabled semantics).
 
 Under the **default preset (`minimal`)**, the derived direction keeps text/background contrast at or above the WCAG AA body threshold (≥ 4.5:1) across all three states (default / hover / active). Brand presets' pre-existing three-state contrast gaps were fixed by G1-F on 2026-10-28 (tone text now uses the `-text` role); all three states are asserted by the preset matrix.
 

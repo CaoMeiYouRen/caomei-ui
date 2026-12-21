@@ -85,7 +85,7 @@
 - 实底变体（`primary`）向中性深色 token（`--caomei-color-neutral-solid`）混合加深，前景色不变；`tone="neutral"` 的实底与该锚点同值，改用 `--caomei-color-text` 作锚点；
 - 文字型变体（`secondary` / `ghost`）把文字向 `--caomei-color-text` 混合（亮色更深、暗色更浅），底色按同一来源低比例着色；未设置 `tone` 时文字色本身就是 `--caomei-color-text`，两态文字色不变（`secondary` 另有边框色变化）；
 - `disabled`（含自动禁用的 `loading`）不参与状态反馈；`:focus-visible` 只叠加描边，不改动状态色；
-- 过渡时长 150ms；`prefers-reduced-motion: reduce` 下关闭过渡，状态差异仍然生效。
+- 过渡时长 150ms；`prefers-reduced-motion: reduce` 下关闭过渡，状态差异仍然生效；`loading` 指示停止旋转，改为静态虚线环 + 中心点（仍保留 `aria-busy` 与禁用语义）。
 
 在**默认预设（`minimal`）**下，派生方向保证三态（默认 / hover / active）的文字与背景对比度不低于 WCAG AA 正文阈值（≥ 4.5:1）。品牌预设的既有三态对比度缺口已于 2026-10-28 的 G1-F 修复（tone 文本改用 `-text` 角色），当前三态均按预设矩阵断言。
 

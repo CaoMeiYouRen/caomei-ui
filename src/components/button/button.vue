@@ -514,8 +514,24 @@ function onClick(event: MouseEvent): void {
         transition: none;
     }
 
+    /* 减动效下不旋转，改用静态虚线环 + 中心点表达加载，避免只剩缺口环被误读为装饰 */
     .caomei-button__spinner {
+        position: relative;
+        border-style: dashed;
+        border-color: currentcolor;
         animation: none;
+    }
+
+    .caomei-button__spinner::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.25em;
+        height: 0.25em;
+        border-radius: 50%;
+        background: currentcolor;
+        transform: translate(-50%, -50%);
     }
 }
 

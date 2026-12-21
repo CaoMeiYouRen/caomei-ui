@@ -247,6 +247,49 @@ test.describe('Button 状态反馈', () => {
         ).toBe(true)
     })
 
+    test('prefers-reduced-motion 下加载指示改为静态虚线环 + 中心点，普通模式仍旋转', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto('/')
+        const spinner = page.locator('[data-wrap-case="wrap-loading"] .caomei-button__spinner')
+        await expect(spinner).toBeVisible()
+
+        const styles = await spinner.evaluate((element) => {
+            const style = getComputedStyle(element)
+            const dot = getComputedStyle(element, '::after')
+            return {
+                animationName: style.animationName,
+                borderTopStyle: style.borderTopStyle,
+                borderTopColor: style.borderTopColor,
+                dotWidth: dot.width,
+                dotHeight: dot.height,
+                dotBackground: dot.backgroundColor,
+                buttonBusy: element.closest('button')?.getAttribute('aria-busy'),
+            }
+        })
+
+        expect(styles.animationName).toBe('none')
+        expect(styles.borderTopStyle).toBe('dashed')
+        expect(styles.borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+        expect(styles.dotWidth).not.toBe('0px')
+        expect(styles.dotHeight).not.toBe('0px')
+        expect(styles.dotBackground).not.toBe('rgba(0, 0, 0, 0)')
+        expect(styles.buttonBusy).toBe('true')
+
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        const normalStyles = await spinner.evaluate((element) => {
+            const style = getComputedStyle(element)
+            const dot = getComputedStyle(element, '::after')
+            return {
+                animationName: style.animationName,
+                borderTopStyle: style.borderTopStyle,
+                dotContent: dot.content,
+            }
+        })
+        expect(normalStyles.animationName).toContain('caomei-button-spin')
+        expect(normalStyles.borderTopStyle).toBe('solid')
+        expect(normalStyles.dotContent).toBe('none')
+    })
+
     test('表面覆盖钩子直接生效', async ({ page }) => {
         await page.goto('/')
         const target = '#button-surface-hook-secondary'

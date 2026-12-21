@@ -31,12 +31,12 @@
 | `v-chip` | [`CaomeiTag`](../components/tag.md) | `color` → `tone` |
 | `v-text-field` | [`CaomeiInput`](../components/input.md) / [`CaomeiInputNumber`](../components/input-number.md) | Input 的 `prepend` / `append` → `#prefix` / `#suffix` 插槽（InputNumber 不支持前后缀插槽）；校验态用 `invalid` |
 | `v-textarea` | [`CaomeiTextarea`](../components/textarea.md) | 原生 `maxlength` 可透传，无内建 `counter` 文案 |
-| `v-select` | [`CaomeiSelect`](../components/select.md) | `required`（主干 / 下一版本；1.8.0 需提交前校验）；`null` 选项请改用 `''` + `allowEmptyValue`（见下） |
+| `v-select` | [`CaomeiSelect`](../components/select.md) | `required` 自 1.9.0 起可用（1.8.0 需提交前校验）；`null` 选项请改用 `''` + `allowEmptyValue`（见下） |
 | `v-autocomplete` | [`CaomeiAutoComplete`](../components/auto-complete.md) / [`CaomeiCombobox`](../components/combobox.md) | 允许自由文本用 AutoComplete；仅允许选项值用 Combobox |
 | `v-switch` | [`CaomeiSwitch`](../components/switch.md) | `inset` 等外观差异按 token 调整 |
 | `v-checkbox` / `v-checkbox-group` / `v-radio-group` | [`CaomeiCheckbox`](../components/checkbox.md) / [`CaomeiCheckboxGroup`](../components/checkbox-group.md) / [`CaomeiRadioGroup`](../components/radio-group.md) | 组型控件用 `required` prop + `aria-labelledby` |
 | `v-form` + `rules` | [`CaomeiForm`](../components/form.md) + `validate` 函数（可与 Zod 组合） | 本库**不提供 rules DSL**；`required` 仅渲染星号，需显式绑定到控件 |
-| `v-dialog` | [`CaomeiDialog`](../components/dialog.md) | `v-model:visible` → `v-model:open`；自动分层；`maximizable` 为主干 / 下一版本（1.8.0 用全屏 CSS 配方） |
+| `v-dialog` | [`CaomeiDialog`](../components/dialog.md) | `v-model:visible` → `v-model:open`；自动分层；`maximizable` 自 1.9.0 起可用（1.8.0 用全屏 CSS 配方） |
 | `v-menu` | [`CaomeiDropdownMenu`](../components/dropdown-menu.md) | 声明式触发器，不再 `ref.toggle()` |
 | `v-snackbar` | [`CaomeiToast`](../components/toast.md) | 根部放 `CaomeiToastProvider`，用 `useToast()` 命令式调用 |
 | `v-data-table` | [`CaomeiDataTable`](../components/data-table.md) | 没有 `v-data-table` 的 `headers` / `items` 命名与 `<Column>` 子组件；用 `columns` 与 `#cell-{key}` |
@@ -62,7 +62,7 @@
 - **必填与原生校验**：`CaomeiSelect` / `CaomeiAutoComplete` 的 `required` 会输出 `aria-required` 并在提供 `name` 时触发原生校验；`allowEmptyValue` 开启后表单值由隐藏 `input` 提交，原生 `required` 不生效，需在提交前自行校验。
 - **图标与视觉基线**：MDI 图标换成 Lucide 后图标形状与默认尺寸会变，依赖像素断言的视觉基线需重采。
 - **主题与暗色**：覆盖 token 优先写在 `html:root` / `html:root.dark`（或与预设同元素），不要把覆盖规则放进 `@layer`；详见[下游样式覆盖指引](./overriding-styles.md)。
-- **宽度上限**：Select / MultiSelect / AutoComplete 默认 `20rem` 上限；需要撑满列时在字段外层覆盖 `--caomei-select-max-width: none`（MultiSelect 在 1.8.0 需同时覆盖 `--caomei-multi-select-max-width`，见 [PrimeVue 迁移说明](./primevue-migration.md)）。
+- **宽度上限**：Select / MultiSelect / AutoComplete 默认 `20rem` 上限；需要撑满列时在字段外层覆盖 `--caomei-select-max-width: none`（1.9.0 起可直接带动 MultiSelect；1.8.0 需同时覆盖 `--caomei-multi-select-max-width`，见 [PrimeVue 迁移说明](./primevue-migration.md)）。
 - **暗色 / 密度 / i18n**：按需启用；`data-density="touch"` 控制触控密度，主题预设与暗色必须挂在同一元素（见[主题与样式设计](../design/theming.md)）。
 
 > 逐组件差异请以各组件页的「从 PrimeVue 迁移 / 无障碍 / 移动端」与[设计规范 §7](../design/design-spec.md)为准；本页不重复完整 API 表。

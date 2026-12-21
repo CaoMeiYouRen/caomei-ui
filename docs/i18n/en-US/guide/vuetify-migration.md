@@ -31,12 +31,12 @@ This page gives the migration path and main differences for Vuetify 4 projects m
 | `v-chip` | [`CaomeiTag`](../components/tag.md) | `color` → `tone` |
 | `v-text-field` | [`CaomeiInput`](../components/input.md) / [`CaomeiInputNumber`](../components/input-number.md) | Input `prepend` / `append` → `#prefix` / `#suffix` slots (InputNumber has no prefix/suffix slots); validation state uses `invalid` |
 | `v-textarea` | [`CaomeiTextarea`](../components/textarea.md) | Native `maxlength` passes through; no built-in `counter` copy |
-| `v-select` | [`CaomeiSelect`](../components/select.md) | `required` (main / next release; on 1.8.0 validate before submit); for `null` option values use `''` + `allowEmptyValue` (see below) |
+| `v-select` | [`CaomeiSelect`](../components/select.md) | `required` available since 1.9.0 (on 1.8.0 validate before submit); for `null` option values use `''` + `allowEmptyValue` (see below) |
 | `v-autocomplete` | [`CaomeiAutoComplete`](../components/auto-complete.md) / [`CaomeiCombobox`](../components/combobox.md) | AutoComplete allows free text; Combobox restricts values to options |
 | `v-switch` | [`CaomeiSwitch`](../components/switch.md) | Adjust visual differences such as `inset` with tokens |
 | `v-checkbox` / `v-checkbox-group` / `v-radio-group` | [`CaomeiCheckbox`](../components/checkbox.md) / [`CaomeiCheckboxGroup`](../components/checkbox-group.md) / [`CaomeiRadioGroup`](../components/radio-group.md) | Group controls use the `required` prop + `aria-labelledby` |
 | `v-form` + `rules` | [`CaomeiForm`](../components/form.md) + `validate` functions (combinable with Zod) | No rules DSL; `required` renders an asterisk only and must be bound to the control |
-| `v-dialog` | [`CaomeiDialog`](../components/dialog.md) | `v-model:visible` → `v-model:open`; automatic layering; `maximizable` is on main / next release (use a fullscreen CSS recipe on 1.8.0) |
+| `v-dialog` | [`CaomeiDialog`](../components/dialog.md) | `v-model:visible` → `v-model:open`; automatic layering; `maximizable` available since 1.9.0 (use a fullscreen CSS recipe on 1.8.0) |
 | `v-menu` | [`CaomeiDropdownMenu`](../components/dropdown-menu.md) | Declarative triggers; no `ref.toggle()` |
 | `v-snackbar` | [`CaomeiToast`](../components/toast.md) | Place `CaomeiToastProvider` at the root and call `useToast()` |
 | `v-data-table` | [`CaomeiDataTable`](../components/data-table.md) | No `v-data-table` `headers` / `items` naming or `<Column>` child; use `columns` and `#cell-{key}` |
@@ -62,7 +62,7 @@ This page gives the migration path and main differences for Vuetify 4 projects m
 - **Required and native validation**: `CaomeiSelect` / `CaomeiAutoComplete` `required` exposes `aria-required` and triggers native validation when `name` is provided; with `allowEmptyValue` the form value is submitted by hidden `input` elements, so native `required` no longer applies — validate before submit.
 - **Icons and visual baselines**: swapping MDI for Lucide changes icon shapes and default sizes; visual baselines with pixel assertions must be recaptured.
 - **Theming and dark mode**: write token overrides on `html:root` / `html:root.dark` (or the same element as the preset), never inside `@layer`; see [Overriding styles](./overriding-styles.md).
-- **Width caps**: Select / MultiSelect / AutoComplete default to a `20rem` cap; to fill a column override `--caomei-select-max-width: none` on the field wrapper (on 1.8.0, MultiSelect also needs `--caomei-multi-select-max-width`; see the PrimeVue migration page).
+- **Width caps**: Select / MultiSelect / AutoComplete default to a `20rem` cap; to fill a column override `--caomei-select-max-width: none` on the field wrapper (since 1.9.0 this also drives MultiSelect; on 1.8.0 also override `--caomei-multi-select-max-width`; see the PrimeVue migration page).
 - **Dark mode / density / i18n**: enable as needed; `data-density="touch"` controls touch density, and the preset and dark mode must be mounted on the same element (see [Theming and styles](/design/theming)).
 
 > For per-component differences, follow each component page ("Migration from PrimeVue / Accessibility / Mobile") and [Design spec §7](/design/design-spec); this page does not duplicate the full API tables.

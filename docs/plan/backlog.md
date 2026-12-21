@@ -77,12 +77,12 @@
 
 | 候选 | 说明 | 重要 | 紧急 | 建议 |
 |------|------|:-:|:-:|:-:|
-| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。**2026-12-21 只读快照**：HEAD `f4600ee1`，`^1.8.0`（lockfile `1.8.0`），尚未升 1.9.0；升级后可移除 `link-governance.scss` 的 `--caomei-multi-select-max-width: 100%` 冗余覆盖（1.9.0 已修根声明），并可用 `DataTable.tableStyle` 替代内层 table 深选择器；`zIndex: 1003` 等显式覆盖暂留；页面级反馈 / 可选 peer `kernel` 待输入。本仓只读 | 3 | 2 | 延后 |
-| `caomei-auth` 升级跟进 | **2026-12-21 只读快照**：提交基线 HEAD `f074d2f8`（1.8.0），工作区正在升级 1.9.0（未提交，6 文件改动）：`CaomeiSelect` 改 `:required` / `:name` / `:invalid` 接线、删除单独 `aria-required` 透传并补单测；UI-03 上游已由 1.9.0 解决，待提交后 DOM/axe 复验；FormItem message-gap 已在 1.8.0 修复；`dialog-layers.ts` 按 2026-12-20 契约暂保留显式 1003/1005，迁 `--caomei-z-global` 后再退役；1.9.0 发布兼容 typecheck/build success；本仓只读 | 3 | 2 | 延后 |
-| `caomei-todo` 文档口径与组合缺口 | **2026-12-21 只读快照**：HEAD `3fbdb84`，`^1.8.0`（lockfile `1.8.0`），未升 1.9.0；1.8.0 视觉回归/嵌套浮层已通过；`B41` hydration mismatch 属下游问题（下游 backlog），theme CSS 404 待 1.9.0 复测并补 dev server/证据；全屏 Dialog 配方已由 1.9.0 `maximizable` 承接；未接入 Downstream Compat；本仓只读 | 2 | 1 | 延后 |
-| `afdian-linker` 1.9.0 迁移护航 | **2026-12-21 只读快照**：阶段 0 已落档（方案 B 渐进迁移），阶段 1 工作区正在接入 `caomei-ui ^1.9.0` + `@lucide/vue` + Node `>=22`（未提交）；1.9.0 已覆盖 Select `required` / Vuetify 指南（N1/N5），剩余低优先 N2 Switch loading / N3 Textarea counter 与 N4 可选 size API（N4 文档示例由 Phase 67 M2-2 承接）；本仓只读 | 3 | 2 | 延后 |
-| `rss-impact-next` 1.9.0 迁移前置 | **2026-12-21 只读快照**：四阶段实施方案已更新到 caomei-ui 1.9.0，尚未安装/实施（Node `>=20` 待升 `>=22`）；计划直接使用 Select `required` / Dialog `maximizable` / registerLocale 运行期响应 / DataTable `tableStyle` / MultiSelect 宽度修复；剩余主要为 Phase 67 M2 文档 recipe（受控 selection / 迁移前置），无新 API 缺口；本仓只读 | 3 | 2 | 延后 |
-| `local-super-agent` 下游确认与升级 | **2026-12-21 只读快照**：HEAD `21a5e46`，`^1.7.0`（lockfile `1.7.0`），未做 1.8/1.9 升级评估；控制台请求错误 toast 已用本地 300ms 去重 + ≤900px 左上 CSS 绕行（N11 实证），Dialog 用本地 `submitting` 约束（N10）；是否作为正式下游/纳入兼容面待确认；本仓只读 | 2 | 1 | 延后 |
+| `momei` 页面级反馈与可选 peer `kernel` | 执行主体在 momei；迁移已执行，页面级反馈与 peer 补齐待外部输入。**2026-12-22 只读回收**：HEAD `254b654a`，`^1.8.0`（lockfile `1.8.0`），尚未升 1.9.0；升级后可移除 `link-governance.scss` 的 `--caomei-multi-select-max-width: 100%` 冗余覆盖（1.9.0 已修根声明），并可用 `DataTable.tableStyle` 替代内层 table 深选择器；`zIndex: 1003` 等显式覆盖暂留；页面级反馈 / 可选 peer `kernel` 待输入。本仓只读 | 3 | 2 | 延后 |
+| `caomei-auth` 升级跟进 | **2026-12-22 只读回收**：已升级 `1.9.0`（HEAD `06858a6b`，提交 `7271b20b` / `05be2bcb`）：UI-03 用 `CaomeiSelect :required` / `:name` / `:invalid` 修复并通过真实浏览器复测；550 条视觉基线全部通过、未更新基线；`dialog-layers.ts` 按 2026-12-20 契约保留显式 1003/1005，迁 `--caomei-z-global` 后再评估退役；MultiSelect 1.8 workaround 可保留但已可移除。本仓只读 | 3 | 2 | 延后 |
+| `caomei-todo` 文档口径与组合缺口 | **2026-12-22 只读回收**：HEAD `d9aa33f`，`^1.8.0`（lockfile `1.8.0`），未升 1.9.0；1.8.0 视觉回归/嵌套浮层已通过；`B41` hydration mismatch 属下游问题（下游 backlog），theme CSS 404 待 1.9.0 复测并补 dev server/证据；全屏 Dialog 配方已由 1.9.0 `maximizable` 承接；M3-1 已登记 Downstream Compat（仅 typecheck + build，关键流/视觉未覆盖）。本仓只读 | 2 | 1 | 延后 |
+| `afdian-linker` 1.9.0 迁移护航 | **2026-12-22 只读回收**：已升级 `^1.9.0`（lock `1.9.0`，HEAD `3c0d6e7`）并完成方案 B 迁移 S0–S6：全量页面/布局迁至 caomei-ui，Vuetify 与 PrimeVue 依赖/配置/DOM 引用清零；视觉基线重采并连续两次 18/18 PASS；暗色/i18n 后置；剩余低优先 N2/N3 与 N4 可选 size API；未接入 Downstream Compat。本仓只读 | 3 | 2 | 延后 |
+| `rss-impact-next` 1.9.0 迁移前置 | **2026-12-22 只读回收**：已锁定 `caomei-ui 1.9.0`（lock `1.9.0`，HEAD `2661cfc`）并完成阶段 1（S1.0–S1.4），移除 PrimeVue；Playwright + axe 通过；阶段 2「Hook 与自定义查询」规划中；无新上游缺陷；未接入 Downstream Compat。本仓只读 | 3 | 2 | 延后 |
+| `local-super-agent` 下游确认与升级 | **2026-12-22 只读回收**：HEAD `ea51ccc`，`^1.7.0`（lockfile `1.7.0`），工作区 14 项未提交改动为其它任务进行中（只读快照）；未做 1.8/1.9 升级评估；控制台请求错误 toast 仍用本地 300ms 去重 + ≤900px 左上 CSS 绕行（N11 实证），Dialog 用本地 `submitting` 约束（N10）；正式下游身份/兼容面待确认。本仓只读 | 2 | 1 | 延后 |
 
 ### 1.9 图标体系候选
 

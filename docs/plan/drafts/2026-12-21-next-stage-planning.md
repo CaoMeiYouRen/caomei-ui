@@ -19,30 +19,30 @@
 | 当前阶段 | **无进行中阶段**；Phase 66 已归档（15 / 15） | `docs/plan/todo.md`、[Phase 66 归档](../../design/governance/2026-12-20-phase66-archive.md) |
 | 规划载体 | `todo.md` 无当前阶段；`backlog.md` 候选池含 N2–N4 / N6–N11 / N13–N14 与既有条件项；`roadmap.md` 当前版本 1.9.0 | `docs/plan/{todo,backlog,roadmap}.md` |
 
-### 1.2 七家下游最新只读快照（2026-12-21）
+### 1.2 七家下游最新只读快照（2026-12-22 回收更新）
 
-> 下游工作区可能正在被其它任务修改；「工作区有改动」仅代表 2026-12-21 逐仓只读核对时点（非同一秒读取），不代表已提交/已验收；后续变化以各仓最新状态为准、不回改本快照。
+> 下游状态随各自任务推进变化；本表为 2026-12-22 M3-2 只读回收快照（各仓 HEAD / 锁文件 / 迁移记录；未修改下游）。旧 2026-12-21 快照保留在 git 历史与本阶段 M3-2 记录中，未提交的下游工作区不构成验收。
 
 | 项目 | caomei-ui 版本 / 锁文件 | 最近提交与工作区 | 1.9.0 相关最新反馈 / 动作 | 证据 |
 | :--- | :--- | :--- | :--- | :--- |
-| `caomei-auth` | `package.json` 工作区已改为 `1.9.0`，lockfile 已解析 `caomei-ui@1.9.0`（**升级中，未提交**）；已提交基线 HEAD 仍为 `1.8.0` 状态 | HEAD `f074d2f8`（2026-12-20）；工作区 6 个改动，含 `create-application-dialog.vue` / `create-provider-dialog.vue` / `form-item-a11y.spec.ts` | 正在做 1.9.0 升级适配：`CaomeiSelect` 改用 `:required="field.required"` / `:name="field.name"` / `:invalid="field.invalid"`，不再单独透传 `aria-required`；单元守卫增加「Select 必填缺少 required/name 接线」断言；UI-03 上游已由 1.9.0 解决，**待提交后 DOM/视觉复验**；FormItem message-gap 已在 1.8.0 修复；`dialog-layers.ts` 仍按显式层级契约保留 | 下游 `git status`、`git diff`、`package.json:95`、`pnpm-lock.yaml:4463`、`docs/plan/backlog.md:136` |
-| `momei` | `^1.8.0`（lockfile 仍解析 `1.8.0`） | HEAD `f4600ee1`（2026-12-20）；工作区干净 | 尚未升级 1.9.0；1.9.0 已修复其 1.8.0 MultiSelect max-width 根声明问题，升级后可移除 `link-governance.scss` 的 `--caomei-multi-select-max-width: 100%` 冗余覆盖；1.9.0 `DataTable.tableStyle` 可替代 `pages/admin/posts/index.vue` 对 `.caomei-data-table__table` 的深层选择器；`zIndex: 1003` 等显式覆盖暂保留；页面级反馈 / 可选 peer `kernel` 仍待外部输入 | 下游 `package.json:144`、`pnpm-lock.yaml:5351`、`momei/docs/design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md` §4；`docs/plan/backlog-long-term.md` |
-| `dependfix` | `apps/platform/package.json` 精确 `1.8.0`（lockfile `1.8.0`） | HEAD `beb88a65`（2026-12-20，依赖升级）；工作区干净 | 无新增缺陷反馈；1.9.0 发布自动 Downstream Compat 三家成功（含本仓 typecheck/build）；无 e2e / 视觉脚本，兼容检查判别力仍有限；reduced-motion 加载指示反馈（N13）仍开放 | 下游 `apps/platform/package.json:54`、`pnpm-lock.yaml:4401`；1.9.0 Downstream Compat `50643853386` |
-| `caomei-todo` | `^1.8.0`（lockfile `1.8.0`） | HEAD `3fbdb84`（2026-12-21）；工作区干净 | 未升级 1.9.0；`B41` 设置页非 auto 主题整页 hydration mismatch 属下游问题（下游 backlog 已登记）；1.7/1.8 开发模式 theme CSS 404 尚无上游复现证据，待 1.9.0 复测并补 dev server/网络证据；仍**未接入** Downstream Compat 矩阵 | 下游 `package.json:57`、`pnpm-lock.yaml:3824`、`docs/plan/backlog.md`（B41/上游反馈）、`docs/audits/2026-12-19-ui-caomei-ui-1.8.md` |
-| `afdian-linker` | **未提交工作区**已引入 `caomei-ui: ^1.9.0`、`@lucide/vue: ^1.94.0`，`engines.node` 升 `>=22`（阶段 1 接入中，未提交） | HEAD `12ba104`（2026-12-21，迁移前视觉基线）；工作区 7 项改动（`app.vue` / `nuxt.config.ts` / `package.json` / lockfile / workspace / `modules/` / coexistence 单测） | 用户已采纳方案 B 渐进迁移（阶段 0 落档）；1.9.0 已覆盖其原始高优先项 Select `required` 与 Vuetify 迁移指南（N1/N5 完成）；剩余低优先 N2 Switch loading（1 处）、N3 Textarea counter（1 处）、N4 ProgressSpinner size（6 处；现有 CSS 变量可覆盖，先补文档示例）；阶段 1 依赖/模块/主题正在接入，尚无新上游缺陷反馈 | 下游 `package.json` diff、`git status`、`docs/plan/2026-12-20-caomei-ui-migration-plan.md` §1–§3 |
-| `rss-impact-next` | 未安装 caomei-ui；`engines.node >=20`（计划升 `>=22`） | HEAD `d5c2e6f`（2026-12-20）；工作区干净 | 2026-12-20 已把四阶段实施方案更新到 `caomei-ui@1.9.0`（阶段 1：S1.0 预检与 1.9.0 基座 → S1.4 PrimeVue 清理），尚未安装/实施；计划直接使用 1.9.0 `Select.required`、`Dialog.maximizable`、`registerLocale` 运行期响应、`DataTable.tableStyle` 与 MultiSelect 宽度修复；仍需文档 recipe（DataTable 受控 selection、Toast/Confirm、Select `''` 哨兵），无新 API 缺口 | 下游 `docs/plan/drafts/2026-12-20-caomei-ui-1.9.0-four-stage-implementation-plan.md` §0/§1/§3、`artifacts/review-gate/2026-12-20-caomei-ui-1.9.0-implementation-plan.md` |
-| `local-super-agent` | `^1.7.0`（lockfile `1.7.0`） | HEAD `21a5e46`（2026-12-21）；工作区干净 | 仍是 1.7.0，未做 1.8/1.9 升级评估；控制台请求错误提示已落本地 `createErrorToastPresenter`（300ms 同文案去重 + 队列）与 `.console-toasts` ≤900px 左上定位 CSS 绕过，直接证明 N11 Toast dedupe/响应式仍缺；5 个业务 Dialog 用 `submitting` 状态约束按钮，但 Dialog 无 `busy` 防关闭能力（N10）；是否作为正式下游/纳入兼容面仍待确认 | 下游 `package.json:32`、`pnpm-lock.yaml:2308`、`app/utils/error-toast.ts`、`app/composables/use-console-error-toast.ts`、`app/assets/css/main.css:95-112`、`docs/plan/todo.md:59` |
+| `caomei-auth` | `1.9.0`（精确；lock `1.9.0`） | HEAD `06858a6b`（2026-12-21）；工作区干净 | **已完成 1.9.0 升级**（`7271b20b` / `05be2bcb`）：UI-03 改用 `CaomeiSelect :required/:name/:invalid` 并通过真实浏览器复测；550 条视觉基线全部通过、未更新基线；Dialog 未启用 `maximizable`，`registerLocale` 仍渲染前静态注册；保留 `dialog-layers.ts` 显式层级与可选 MultiSelect workaround | 下游 `docs/design/governance/2026-12-21-caomei-ui-1.9.0-upgrade.md`、`package.json:95` |
+| `momei` | `^1.8.0`（lock `1.8.0`） | HEAD `254b654a`（2026-12-21）；工作区干净 | 尚未升级 1.9.0；1.8.0 MultiSelect 宽度 workaround 仍在；无新增上游缺陷；升级后可移除 workaround 并评估 `DataTable.tableStyle` 替代深选择器 | 下游 `package.json:144`、`pnpm-lock.yaml:5351`、`docs/design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md` |
+| `dependfix` | `apps/platform` 精确 `1.8.0`（lock `1.8.0`） | HEAD `b16d52c5`（2026-12-21）；工作区干净 | 仍 1.8.0；无新增缺陷反馈；1.9.0 发布 Downstream Compat typecheck/build success；无 e2e / 视觉脚本；N13 已由 Phase 67 M1-2 修复（`beb4415e`，在 1.9.0 之后、待后续版本发布） | 下游 `apps/platform/package.json:54`、`pnpm-lock.yaml:4421`；1.9.0 兼容 run `50643853386` |
+| `caomei-todo` | `^1.8.0`（lock `1.8.0`） | HEAD `d9aa33f`（2026-12-21）；工作区干净 | 未升级 1.9.0；公开（master / pnpm 11 / Node >=22）；M3-1 已登记 Downstream Compat（仅 `typecheck` + `build`；关键流/视觉按未覆盖登记）；`B41` hydration 属下游问题，theme CSS 404 待复测 | 下游 `package.json:57`、`pnpm-lock.yaml:3824`、`docs/plan/backlog.md`；本阶段 M3-1 记录 |
+| `afdian-linker` | `^1.9.0`（lock `1.9.0`） | HEAD `3c0d6e7`（2026-12-21）；工作区干净 | **已完成方案 B 迁移 S0–S6**：1.9.0 基座、登录/认证/应用壳/后台页全量迁移，Vuetify 与 PrimeVue 依赖/配置/DOM 引用清零；视觉基线全量重采并连续两次 18/18 PASS；无新上游缺陷；暗色/i18n 后置 | 下游 `docs/plan/2026-12-20-caomei-ui-migration-plan.md` §13、`docs/plan/todo.md`、`package.json:37` |
+| `rss-impact-next` | `1.9.0`（精确；lock `1.9.0`） | HEAD `2661cfc`（2026-12-21）；工作区干净 | **已完成 1.9.0 阶段 1（S1.0–S1.4）并移除 PrimeVue**：基座/主题/应用壳/登录注册/i18n/三态主题/feeds/categories/articles/工作台/代理/个人中心完成，Playwright + axe 通过；阶段 2 规划中；无新上游缺陷 | 下游 `docs/plan/todo.md`（S1.0–S1.4）、`docs/plan/drafts/2026-12-21-phase2-hook-custom-query-implementation-plan.md`、`package.json:41` |
+| `local-super-agent` | `^1.7.0`（lock `1.7.0`） | HEAD `ea51ccc`（2026-12-22）；工作区 14 项未提交改动为其它任务进行中（只读快照） | 仍 1.7.0，未做 1.8/1.9 升级评估；控制台 Toast 300ms 本地去重 + ≤900px 左上 CSS workaround 仍为 N11 证据；Dialog 用本地 `submitting` 约束；正式下游身份/兼容面待确认 | 下游 `package.json:34`、`app/utils/error-toast.ts`、`app/assets/css/main.css:95-112`、`docs/plan/todo.md:59` |
 
 ### 1.3 1.9.0 已交付能力与反馈覆盖
 
-- **N1 / U01 / U03**：`Select` / `AutoComplete` 新增 `required`，`aria-required="true"` 与隐藏原生控件 `required` / 原生校验联动；`FormItem` 插槽 `required` 可直接绑定。`caomei-auth` 正在按此 API 改造。
+- **N1 / U01 / U03**：`Select` / `AutoComplete` 新增 `required`，`aria-required="true"` 与隐藏原生控件 `required` / 原生校验联动；`FormItem` 插槽 `required` 可直接绑定。`caomei-auth` 已升级 1.9.0 并按此 API 修复 UI-03（已复测）。
 - **N10 部分 / U19**：`Dialog` 新增 `maximizable` / `maximizeLabel` / `restoreLabel`、最大化/还原按钮、17 语 `dialog.maximize` / `dialog.restore`、`maximize` / `unmaximize` 事件；全屏铺满视口并叠安全区，最大化暂停 `breakpoints`，关闭后恢复默认尺寸。**`busy` / 提交中防关闭仍未实现**。
 - **N12 / U15**：`registerLocale()` 运行期注册/更新后会驱动已创建 provider 文案与语言码重算；`LanguageSwitcher` 默认候选随注册刷新。静态 15 语 loader 示例仍属 N14。
 - **U07**：移除 `--caomei-multi-select-max-width` 根 / 触摸密度派生声明，祖先覆盖 `--caomei-select-max-width` 可驱动 MultiSelect；`momei` 升级后可移除旧 workaround。
 - **U13**：新增 `--caomei-z-global: 2000` 全局浮层预留档位；`caomei-auth` 的 `dialog-layers.ts` 退役仍需下游另行决策。
 - **U10 部分**：`DataTable` 新增 `tableStyle` 绑定内层 `<table>`，替代深层选择器；受控 `selection` 刷新/跨页映射仍待 N9 文档 recipe。
 - **其他**：`Rating` 半星单星 24px 指针目标、Vuetify 迁移指南（中英，N5）、PrimeVue 迁移页「迁移前置与 1.8.0 注意」、1.9.0 升级指南与发布说明均已发布。
-- **未包含**：N2（Switch loading）、N3（Textarea/Input showCount）、N4（ProgressSpinner size 代码/文档示例）、N6（Compat 扩面）、N7（DataTable setPageSize 双 page）、N8（主题/样式覆盖契约）、N9（DataTable 受控 selection 文档/API）、N10 的 `busy`、N11（Toast dedupe/update 与响应式）、N13（reduced-motion 加载指示）、N14 剩余文档。
+- **1.9.0 未包含（Phase 67 已补修 / 待后续版本发布）**：N2（Switch loading）、N3（Textarea/Input showCount）、N4（ProgressSpinner size 代码/文档示例）、N6（Compat 扩面）、N7（DataTable setPageSize 双 page，Phase 67 M1-1 已修 `9747cf5b`）、N8（主题/样式覆盖契约，Phase 67 M2-1 已完成文档）、N9（DataTable 受控 selection 文档/API，Phase 67 M2-3 已完成文档）、N10 的 `busy`（Phase 67 M2-4 已完成文档 recipe）、N11（Toast dedupe/update 与响应式，Phase 67 M2-4 已完成文档 recipe）、N13（reduced-motion 加载指示，Phase 67 M1-2 已修 `beb4415e`）、N14 剩余文档（Phase 67 M2-2/M2-4 已交付）。
 
 ## 2. 下游反馈逐项复核（U01–U26）
 
@@ -50,9 +50,9 @@
 
 | 编号 | 主题 | 1.9.0 / 最新状态 | 归类 | 后续落点 / 优先级 |
 | :-: | :--- | :--- | :--- | :--- |
-| U01 | Select 必填语义 | **1.9.0 已解决**（`required` + `aria-required` + 隐藏控件校验）；`caomei-auth` 工作区正在改 `:required`/`:name`，待提交与 DOM 复验 | 已解决（N1） | 下游升级后复验，无上游代码动作 |
+| U01 | Select 必填语义 | **1.9.0 已解决**（`required` + `aria-required` + 隐藏控件校验）；`caomei-auth` 已完成 1.9.0 升级（`7271b20b`/`05be2bcb`）并通过真实浏览器复测 | 已解决（N1） | 已复验，无上游代码动作 |
 | U02 | DataTable `setPageSize` 双 `page` | **仍需上游**；1.9.0 未包含；`caomei-auth` 仍以 `rowsIntent` 绕过（`data-table.vue:1288-1323`） | 缺陷（N7） | **N7（4/3 排期）**，下一阶段首选修复 |
-| U03 | Select/AutoComplete 表单 a11y | **1.9.0 已解决**（随 N1）；`caomei-auth` 单测已加入 `required`/`name` 守卫；FormItem 插槽保持 | 已解决（N1） | 下游升级后核对 DOM/axe |
+| U03 | Select/AutoComplete 表单 a11y | **1.9.0 已解决**（随 N1）；`caomei-auth` 已完成 1.9.0 升级，单测 `required`/`name` 守卫与真实浏览器复测通过；FormItem 插槽保持 | 已解决（N1） | 已复验，无上游代码动作 |
 | U04 | 主题 token 覆盖与特异性 | **仍需文档/契约**；1.9.0 未改 `theme.css` 分层；5 家反馈仍开放 | 文档/契约（N8） | **N8（4/2 排期）**，文档先行（暗色双份 / `html:root` / 内部类非稳定面） |
 | U05 | 暗色/主题对比度 | 非上游缺陷（自定义品牌色由消费方负责）；`overriding-styles.md` 已有部分说明；仍缺集中 recipe | 文档/工程前置 | N8 文档；不新增默认对比度 token |
 | U06 | 未分层 CSS / 加载顺序 | 设计选择未变；仍需「token > 根 class > `:deep`；不放 `@layer`；`!important` 登记」集中说明 | 文档/工程前置 | N8 文档 |
@@ -64,12 +64,12 @@
 | U12 | Button label / Fragment / Avatar | 设计契约已文档化；仍属文档提示项，不改 API | 文档/设计 | **N14 文档** |
 | U13 | DataTable 自动分层 / 全局浮层 | **1.9.0 已提供 `--caomei-z-global`**；`caomei-auth` 按契约暂保留显式 1003/1005，未来迁全局浮层后再退役 `dialog-layers.ts` | 已决 + 下游动作 | 下游后续迁移；不重开上游 |
 | U14 | FormItem gap 拆分 | 已在 1.8.0 文档化并由 `caomei-auth` 用 `--caomei-form-item-message-gap: 0.25rem` 修复；rss 方案已注明 | 已解决/文档 | 不重开；升级指南保留 |
-| U15 | i18n 注册与静态 loader | **部分解决**：1.9.0 `registerLocale` 运行期响应已交付；15 语静态 loader 示例仍缺；caomei-auth 已用静态 loader | 部分解决（运行期已解决 + N14 文档） | 下游升级后验证；N14 补 loader 示例 |
+| U15 | i18n 注册与静态 loader | **部分解决**：1.9.0 `registerLocale` 运行期响应已交付；15 语静态 loader 示例仍缺；`caomei-auth` 已升级 1.9.0 并保持静态 loader，`rss-impact-next` 已完成阶段 1 接入 | 部分解决（运行期已解决 + N14 文档） | `caomei-auth`/rss 已接入；N14 补 loader 示例（M2-2 已覆盖链接） |
 | U16 | Chart kernel 注入 | 设计/文档已说明（可选 peer + `kernel` 注入）；无新反馈 | 设计/文档 | N14 迁移提示；不新增 |
 | U17 | Password label a11y | 文档缺口仍开放：外层 `<label>` 与 `label` prop 叠加说明 | 文档/低优先 | **N14 文档** |
 | U18 | Toast 响应式/去重/更新 | **仍需上游**；1.9.0 未包含；`local-super-agent` 已用 300ms 本地去重 + ≤900px 左上 CSS 绕过 | 缺 API/文档（N11） | **N11（2/1 延后）**：先文档 recipe，API 待多仓确认 |
 | U19 | Dialog 防关闭/最大化 | **部分解决**：1.9.0 已交付 `maximizable`；`busy`/提交中防关闭仍未实现，local-super-agent / rss 以本地 `submitting` + 按钮 disabled/loading 处理 | 缺 API/本地变通（N10） | **N10（2/1 延后）**：先文档 recipe（绑定 closable/overlay/esc），可选 `busy` |
-| U20 | reduced-motion 加载指示 | **仍需上游**；1.9.0 未改 Button spinner；`dependfix` 反馈仍开放 | 低优先 a11y/UX（N13） | **N13（2/1 延后）**，可作小修 |
+| U20 | reduced-motion 加载指示 | **Phase 67 M1-2 已修复**（提交 `beb4415e`，在 1.9.0 之后、待后续版本发布）；1.9.0 本身未包含；`dependfix` 仍 1.8.0，升级后复验 | 低优先 a11y/UX（已修待发布） | 后续版本发布后下游验证 |
 | U21 | 字段行盒/尺寸/低优先视觉 | 多为既有设计/props/文档；`Paginator #report` 实际已有（旧反馈失实） | 设计/文档 | N14 统一说明；不新增 |
 | U22 | 主题/密度/暗色需求 | afdian 暗色/i18n 后置；dependfix 需双份覆盖；local-super-agent 仍在 1.7.0，待升级评估 | 工程前置 | N8 文档；local-super-agent 1.8/1.9 升级评估 |
 | U23 | 开发模式 theme CSS 404 / B41 hydration | 无上游证据；B41 属 caomei-todo 下游 hydration 问题；CSS 404 待 1.9.0 复测；既有 `dev 形态 hydration 守护` 候选仍在 | 下游/待复测 | caomei-todo 升级后复测；不新增上游候选 |
@@ -77,7 +77,7 @@
 | U25 | Node >=22 / 工具链 / 包体 | 工程前置：afdian/rss 方案已纳入 Node >=22 与 `@lucide/vue`；1.7.0 npm 包无 CHANGELOG 迁说明仍为文档提示 | 工程/文档 | N14 迁移前置清单；下游按自仓升级 |
 | U26 | 重复 / 已解决 / 不建议上游 | Vuetify 指南与 PrimeVue 迁移前置已随 1.9.0 交付（N5 完成）；`Select null` / `rules` 维持 Backlog §3；`@layer` 维持既有不切换裁定（N8 / 1.9.0 升级说明）；`fluid` / 44px 默认放大分别维持 `docs/design/design-spec.md` §7 与 `docs/design/responsive.md` §3/§4 既有口径 | 已解决/不立项 | N5 关闭；逐项按对应来源维持，不重开 |
 
-**小结**：已由 1.9.0 / Phase 66 解决或部分解决：**U01、U03、U07、U13、U14、U15、U19（maximizable）、U26（Vuetify/PrimeVue 迁移）**；仍需上游处理：**U02（N7）、U04/U05/U06/U24（N8）、U10（N9）、U18（N11）、U19 的 `busy`（N10）、U20（N13）、U08/U09/U11/U12/U16/U17/U21/U25（N14 文档/工程）、U22（N8 文档 + local-super-agent 升级评估）**；应由下游适配或待复测：`caomei-auth` 1.9.0 升级（进行中）、`momei` 1.9.0 升级后移除旧宽度 workaround、`caomei-todo` 复测 B41/theme CSS、`local-super-agent` 1.8/1.9 升级评估、`afdian-linker`/`rss-impact-next` 迁移切片；U23 按既有条件跟踪。
+**小结（2026-12-22 回收更新）**：已由 1.9.0 / Phase 66 解决或部分解决：**U01、U03、U07、U13、U14、U15、U19（maximizable）、U26（Vuetify/PrimeVue 迁移）**；仍需上游处理：**U02（N7）、U04/U05/U06/U24（N8）、U10（N9）、U18（N11）、U19 的 `busy`（N10）、U08/U09/U11/U12/U16/U17/U21/U25（N14 文档/工程）、U22（N8 文档 + local-super-agent 升级评估）**（其中 N7/N8/N9/N10/N11/N14 文档部分已由 Phase 67 M1/M2 交付，待后续版本发布）；**U20（N13）已由 Phase 67 M1-2 修复（`beb4415e`，1.9.0 之后、待发布）**；下游状态：`caomei-auth` 已完成 1.9.0 升级与 UI-03 复测、`afdian-linker` 已完成 S0–S6 迁移、`rss-impact-next` 已完成阶段 1；`momei`/`dependfix`/`caomei-todo` 仍 1.8.0，`local-super-agent` 仍 1.7.0 且身份待确认；`caomei-todo` 复测 B41/theme CSS；U23 按既有条件跟踪。
 
 ## 3. 下一阶段候选方案
 
@@ -155,7 +155,7 @@
 
 - **范围膨胀**：N14 文档跨组件多文件；按主题拆 2–4 批（每批 ≤10 文件 / 新增 <800 行），超出拆条目。
 - **API 过度设计**：N10/N11/N9 先文档 recipe，仅当至少 2 家下游或用户明确要求再升 API；API 变更需独立设计与 Review Gate。
-- **下游外部风险**：caomei-auth 1.9.0 工作区、afdian 阶段 1 等仍在变化，本草案只读快照不是验收结论；回收时记录 SHA/日期，避免把未提交当已交付。
+- **下游外部风险**：下游状态随时间变化（2026-12-22 回收见 §1.2 与 [M3-2 记录](../../design/governance/2026-12-21-phase67-m3-2-downstream-1.9.0-feedback.md)）；未提交工作区（如 `local-super-agent` 其它任务）仅作时点快照、不构成验收；回收时记录 SHA/日期，避免把未提交当已交付。
 - **移动真机限制**：无设备，不承诺 iOS `dvh`/惯性/OTP 等真机项；M4-2 仅在用户认可模拟证据触发后推进。
 - **回滚**：每切片独立中文 Conventional Commit；代码小修可单提交 revert；文档批可独立回滚；不把 1.9.0 已发布能力回退。
 - **不包含**：RTL、真机自动化、Vuetify/PrimeVue 全量兼容、`@layer` 切换、`fluid`、44px 默认控件放大、N2/N3/N4 代码（除非方案 C 获授权）。
@@ -174,7 +174,7 @@
 
 ## 4. 反馈回收与后续维护
 
-- **1.9.0 下游升级回收清单**（只读）：`caomei-auth` 提交 1.9.0 适配并复验 Select 必填 DOM/axe；`momei` 升级后删除 `--caomei-multi-select-max-width` 冗余覆盖并评估 `tableStyle` 替换；`caomei-todo` 升级后复测 theme CSS 404/B41；`afdian-linker` 阶段 1 接入完成后回填依赖/主题/视觉结果；`rss-impact-next` S1.0 接入后回填；`local-super-agent` 确认下游身份与 1.8/1.9 升级评估；`dependfix` 保持 Compat/视觉边界登记。
+- **下游升级回收状态（2026-12-22，只读）**：`caomei-auth` 已完成 1.9.0 升级与 UI-03 复测 / 550 视觉通过；`afdian-linker` 已完成 S0–S6 迁移收口（Vuetify/PrimeVue 移除、18/18 视觉通过）；`rss-impact-next` 已完成阶段 1（S1.0–S1.4，PrimeVue 移除）；`momei`、`dependfix`、`caomei-todo` 仍 1.8.0（升级待窗口；`caomei-todo` 已纳入兼容矩阵）；`local-super-agent` 仍 1.7.0 且正式下游身份待确认；详见 [M3-2 记录](../../design/governance/2026-12-21-phase67-m3-2-downstream-1.9.0-feedback.md)。
 - **维护规则**：每次下游升级或新反馈只更新本草案状态表与 `docs/plan/backlog.md`（必要时）；不将下游 workaround 直接升格为上游 API；沿用发布指南 §10.1 的「下游 / 版本与提交 / 适配动作 / 视觉基线处置 / 待下游后续动作」五列范式。
 - **Backlog 同步**：本轮在 `docs/plan/backlog.md` 更新未解决反馈状态与优先级说明，补充下游协同行；已由 1.9.0 解决的 N1/N5/N12/全屏 Dialog 配方不再保留候选（历史移出记录归档）。
 

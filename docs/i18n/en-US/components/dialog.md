@@ -59,6 +59,48 @@ When `maximizable` is true, the header shows a maximize / restore button that to
 
 When part of the content scrolls, the title and close button stay fixed at the top and the body scrolls independently.
 
+### Prevent closing while submitting (recipe)
+
+The component does not provide a built-in `busy` / `submitting` prop; drive the close switches and the submit button from your own `submitting` state:
+
+```vue
+<script setup lang="ts">
+const open = ref(false)
+const submitting = ref(false)
+
+// save is the business save function (placeholder; replace with the real request)
+async function submit() {
+    if (submitting.value) return
+    submitting.value = true
+    try {
+        await save()
+        open.value = false
+    } finally {
+        submitting.value = false
+    }
+}
+</script>
+
+<template>
+    <CaomeiDialog
+        v-model:open="open"
+        title="Edit project"
+        :closable="!submitting"
+        :close-on-overlay="!submitting"
+        :close-on-esc="!submitting"
+    >
+        <!-- form -->
+        <template #footer>
+            <CaomeiButton :loading="submitting" :disabled="submitting" @click="submit">
+                Submit
+            </CaomeiButton>
+        </template>
+    </CaomeiDialog>
+</template>
+```
+
+Binding `closable` / `closeOnOverlay` / `closeOnEsc` to `!submitting` blocks closing via the close button, overlay or Esc while submitting; `loading` / `disabled` on the submit button prevents duplicate submissions. To keep the close button visible while blocking only overlay and Esc, bind just the latter two. There is no `busy` prop today; that API candidate remains in [Backlog §1.1](/plan/backlog) pending multi-downstream confirmation.
+
 ## Trigger slot
 
 Besides the controlled `open`, you can pass a trigger element via the `trigger` slot (Reka `as-child`):

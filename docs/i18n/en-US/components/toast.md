@@ -66,6 +66,27 @@ Use the `info` / `success` / `warning` / `danger` shortcuts to set a semantic to
     ssg="true"
 />
 
+## Deduplicating repeated toasts (recipe)
+
+`useToast` provides no built-in `dedupeKey` / `update`; keep short-lived state in the caller (for example, show the same error at most once per 300 ms), and manage existing toasts with `dismiss(id)` / `clear()`:
+
+```ts
+const toast = useToast()
+const recent = new Map<string, number>()
+
+function notifyError(message: string): string | undefined {
+    const now = Date.now()
+    for (const [key, shownAt] of recent) {
+        if (now - shownAt >= 300) recent.delete(key)
+    }
+    if (recent.has(message)) return undefined
+    recent.set(message, now)
+    return toast.danger({ title: 'Request failed', description: message, duration: 6000 })
+}
+```
+
+To update the same toast, keep the returned `id`, call `toast.dismiss(id)` and show a new one (there is no built-in `update`); the `dedupeKey` / `update` API candidate remains in [Backlog §1.1](/plan/backlog) pending multi-downstream confirmation.
+
 ## Actions and duration
 
 Common config object options:
@@ -156,6 +177,35 @@ Toast styles are based on CSS variables and kept low-specificity for easy overri
 - At 320 / 390 / 768 the same: the container is `position: fixed` with width `min(24rem, 100% − 2 × offset)`, narrowing to the viewport on small screens (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
 - Its max height is `100vh − 2 × offset`, switching to `100dvh` minus the safe areas under `@supports (height: 100dvh)` so the address bar does not make it jump; the body scrolls inside the container when it overflows.
 - Known boundary: the three widths were not measured individually.
+
+### Adjusting the dock position on narrow screens (recipe)
+
+A fixed `position` does not automatically avoid a bottom input area or floating action button; to move toasts to the top-left on mobile, add an app class to the Provider (the class lands on the toast viewport), override the offset / width inside a media query, and reuse the safe-area tokens plus `column-reverse` to keep the top-docked stacking order:
+
+```vue
+<CaomeiToastProvider class="app-toasts">
+    <!-- app -->
+</CaomeiToastProvider>
+```
+
+```css
+@media (max-width: 900px) {
+    .app-toasts {
+        --caomei-toast-offset: 12px;
+    }
+
+    .app-toasts.caomei-toast-viewport--bottom-right {
+        --caomei-toast-width: min(20rem, calc(100vw - 84px)); /* 84px reserves the right-side controls plus left offset; adjust per page */
+        top: calc(var(--caomei-toast-offset, 12px) + var(--caomei-safe-area-top, 0px));
+        right: auto;
+        bottom: auto;
+        left: calc(var(--caomei-toast-offset, 12px) + var(--caomei-safe-area-left, 0px));
+        flex-direction: column-reverse;
+    }
+}
+```
+
+This changes only the viewport landing position and width without altering the `position` option semantics; if toasts must always avoid a fixed area, choose a non-overlapping `position` (such as `top-left` / `top-center`) or use a nested Provider to override the position for that region.
 
 ## Migration from PrimeVue
 

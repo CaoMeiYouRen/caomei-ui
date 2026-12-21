@@ -59,6 +59,48 @@
 
 部分内容可滚动时，标题与关闭按钮固定在对话框顶部，正文区域独立滚动。
 
+### 提交中防止误关闭（recipe）
+
+组件不提供内建 `busy` / `submitting` prop；由使用方的 `submitting` 状态同时约束关闭开关与提交按钮：
+
+```vue
+<script setup lang="ts">
+const open = ref(false)
+const submitting = ref(false)
+
+// save 为业务保存函数（示例占位，实际使用时替换为真实请求）
+async function submit() {
+    if (submitting.value) return
+    submitting.value = true
+    try {
+        await save()
+        open.value = false
+    } finally {
+        submitting.value = false
+    }
+}
+</script>
+
+<template>
+    <CaomeiDialog
+        v-model:open="open"
+        title="编辑项目"
+        :closable="!submitting"
+        :close-on-overlay="!submitting"
+        :close-on-esc="!submitting"
+    >
+        <!-- 表单 -->
+        <template #footer>
+            <CaomeiButton :loading="submitting" :disabled="submitting" @click="submit">
+                提交
+            </CaomeiButton>
+        </template>
+    </CaomeiDialog>
+</template>
+```
+
+`closable` / `closeOnOverlay` / `closeOnEsc` 同时绑定 `!submitting`，可阻止提交中通过关闭按钮、遮罩或 Esc 误关；提交按钮用 `loading` / `disabled` 防止重复提交。若需提交中保留关闭按钮、只禁用遮罩与 Esc，可仅绑定后两项。组件当前不新增 `busy` prop；该 API 候选仍在 [Backlog §1.1](../plan/backlog.md) 等待多仓确认。
+
 ## 触发插槽
 
 除受控 `open` 外，也可通过 `trigger` 插槽传入触发元素（Reka `as-child`）：

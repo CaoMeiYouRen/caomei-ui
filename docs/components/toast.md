@@ -66,6 +66,27 @@ function save(): void {
     ssg="true"
 />
 
+## 重复提示去重（recipe）
+
+`useToast` 不提供内建 `dedupeKey` / `update`；需要短时去重时在调用侧保留状态（例如同一错误 300ms 内只显示一次），已有提示仍用 `dismiss(id)` / `clear()` 管理：
+
+```ts
+const toast = useToast()
+const recent = new Map<string, number>()
+
+function notifyError(message: string): string | undefined {
+    const now = Date.now()
+    for (const [key, shownAt] of recent) {
+        if (now - shownAt >= 300) recent.delete(key)
+    }
+    if (recent.has(message)) return undefined
+    recent.set(message, now)
+    return toast.danger({ title: '操作失败', description: message, duration: 6000 })
+}
+```
+
+需要更新同一条提示时，可保存返回的 `id`，先 `toast.dismiss(id)` 再重新 `show`（没有内建 `update`）；`dedupeKey` / `update` API 仍在 [Backlog §1.1](../plan/backlog.md) 等待多仓确认。
+
 ## 操作与时长
 
 配置对象的常用选项：
@@ -156,6 +177,35 @@ toast.clear()
 - 320 / 390 / 768 三档一致：容器 `position: fixed`，宽度 `min(24rem, 100% − 2 × offset)`，窄屏按视口内收（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
 - 高度上限 `100vh − 2 × offset`，`@supports (height: 100dvh)` 时改用 `100dvh` 并扣除安全区，地址栏收展不跳动；正文溢出在容器内滚动。
 - 已知边界：三档未单独实测。
+
+### 窄屏调整停靠位置（recipe）
+
+固定 `position` 不自动避让页面底部输入区或悬浮操作按钮；需要移动端改用左上等位置时，在 Provider 上挂应用类（类名落到提示视口），按断点覆盖偏移 / 宽度，并复用安全区 token 与 `column-reverse` 以保持顶部落点的堆叠顺序：
+
+```vue
+<CaomeiToastProvider class="app-toasts">
+    <!-- app -->
+</CaomeiToastProvider>
+```
+
+```css
+@media (max-width: 900px) {
+    .app-toasts {
+        --caomei-toast-offset: 12px;
+    }
+
+    .app-toasts.caomei-toast-viewport--bottom-right {
+        --caomei-toast-width: min(20rem, calc(100vw - 84px)); /* 84px 为右侧操作区与左偏移预留，按页面调整 */
+        top: calc(var(--caomei-toast-offset, 12px) + var(--caomei-safe-area-top, 0px));
+        right: auto;
+        bottom: auto;
+        left: calc(var(--caomei-toast-offset, 12px) + var(--caomei-safe-area-left, 0px));
+        flex-direction: column-reverse;
+    }
+}
+```
+
+该写法只调整视口落点与宽度，不改变 `position` 档位语义；若需所有场景都避开某个固定区域，建议在应用层选择不会重叠的 `position`（如 `top-left` / `top-center`），或使用嵌套 Provider 为局部区域覆盖位置。
 
 ## 从 PrimeVue 迁移
 

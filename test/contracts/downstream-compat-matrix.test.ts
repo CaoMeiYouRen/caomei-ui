@@ -61,7 +61,7 @@ const entries = parseMatrixEntries(workflow)
 describe('Downstream Compat 工作流契约', () => {
     it('解析到全部受检下游（受检面不为空）', () => {
         expect(entries.map((entry) => entry.name)).toEqual(
-            expect.arrayContaining(['dependfix', 'caomei-auth', 'momei']),
+            expect.arrayContaining(['dependfix', 'caomei-auth', 'momei', 'caomei-todo']),
         )
     })
 

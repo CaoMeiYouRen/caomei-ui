@@ -117,10 +117,14 @@ const options = [
 
 <style scoped>
 .validation-page {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    min-height: 100vh;
     padding: 24px;
+    background: var(--caomei-color-bg);
+    color: var(--caomei-color-text);
 }
 
 .dialog-filler {

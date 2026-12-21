@@ -32,5 +32,5 @@
 
 ## 4. 提交与载体
 
-- 提交：`待本轮提交后由收口进度提交回填`
+- 提交：`b1f7dd6d docs(governance): 回收 1.9.0 下游升级反馈并同步规划状态`
 - 同步：`docs/design/governance/index.md`、`docs/plan/drafts/2026-12-21-next-stage-planning.md`、`docs/plan/backlog.md`、`docs/guide/release.md`、`docs/i18n/en-US/guide/release.md`、`docs/plan/todo.md`

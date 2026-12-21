@@ -51,5 +51,5 @@
 
 ## 6. 提交与载体
 
-- 提交：待提交
+- 提交：`c94aaea6 ci(release): 将 caomei-todo 纳入下游兼容矩阵`
 - 同步：`docs/design/governance/index.md`；`docs/plan/todo.md` 统一回填（M3-1 已交付）

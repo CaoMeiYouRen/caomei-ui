@@ -46,5 +46,5 @@
 
 ## 6. 提交与载体
 
-- 提交：待本轮提交后回填
-- 同步：`docs/design/governance/index.md`、`docs/plan/todo.md`（M4 1/1 已闭环、M4-1 已交付，最终收口回填哈希）
+- 提交：`ad4b4b56 test(e2e): 记录 Phase 67 M4-1 移动端体验回归`
+- 同步：`docs/design/governance/index.md`、`docs/plan/todo.md`（M4 1/1 已闭环、M4-1 已交付）

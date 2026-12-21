@@ -62,6 +62,25 @@
 }
 ```
 
+任意尺寸（对应 PrimeVue 经 `style` 传宽高）：`size` 档位选择器以 `:where()` 在**组件元素自身**声明 `--caomei-progress-spinner-size`，因此尺寸覆盖必须写在组件根类 / 组件元素自身（`class` 或内联 `style`）；写在祖先（含 `html:root`）会被元素自身的档位值盖过：
+
+```css
+/* 组件根类 / 元素自身：跨档位统一为 48px */
+.caomei-progress-spinner {
+    --caomei-progress-spinner-size: 48px;
+    --caomei-progress-spinner-stroke: 4px;
+}
+```
+
+```vue
+<CaomeiProgressSpinner
+    label="加载中"
+    style="--caomei-progress-spinner-size: 48px"
+/>
+```
+
+> `strokeWidth` prop 以内联同名变量实现，优先于 `--caomei-progress-spinner-stroke`；覆盖尺寸后如需等比例线宽，请同时调整 `strokeWidth` 或 `--caomei-progress-spinner-stroke`。
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | 本组件 |

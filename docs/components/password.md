@@ -51,6 +51,7 @@
 
 - 切换按钮为 `type="button"`，带 `aria-label`（随状态切换）与 `aria-pressed` 表达当前是否已显示明文；`disabled` 时同步禁用。
 - 其余无障碍行为（`label` / `invalid` / `aria-describedby` 透传等）继承自 [Input](./input.md)。
+- 可访问名来源二选一：用 `label` prop（继承 Input，映射为 `aria-label`）或外层可见 `<label for="id">` 配合 `id` 且不传 `label`；不要把外层 `<label>` 文本与 `label` prop / `aria-label` 同时作为名称来源，以免名称重复或不一致。
 - `type` 由组件内部管理（`password` / `text`），外部传入的 `type` 会被忽略以避免误关闭掩码；如需固定类型请使用 [Input](./input.md)。
 - 事件 `focus` / `blur` / `change` / `enter` / `clear` 与 `focus()` / `blur()` 方法透传，可用于表单校验。
 

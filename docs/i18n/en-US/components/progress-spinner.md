@@ -62,6 +62,25 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 }
 ```
 
+Arbitrary sizes (matching PrimeVue's width/height via `style`): the `size` tier selectors declare `--caomei-progress-spinner-size` **on the component element itself** through `:where()`, so a size override must be written on the component root class / element itself (`class` or inline `style`); a declaration on an ancestor (including `html:root`) is overridden by the element-level tier value:
+
+```css
+/* Component root class / element itself: a single 48px size across tiers */
+.caomei-progress-spinner {
+    --caomei-progress-spinner-size: 48px;
+    --caomei-progress-spinner-stroke: 4px;
+}
+```
+
+```vue
+<CaomeiProgressSpinner
+    label="Loading"
+    style="--caomei-progress-spinner-size: 48px"
+/>
+```
+
+> The `strokeWidth` prop is applied as an inline variable and takes precedence over `--caomei-progress-spinner-stroke`; when overriding the size and you want a proportional stroke, adjust `strokeWidth` or `--caomei-progress-spinner-stroke` too.
+
 ## Migration from PrimeVue
 
 | PrimeVue | This component |

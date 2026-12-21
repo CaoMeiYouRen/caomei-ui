@@ -72,6 +72,8 @@ Colors come from the global semantic tokens: soft / outline / simple **text** us
 }
 ```
 
+> The built-in icon wrapper `.caomei-message__icon` aligns 1em icons with the first title line (`margin-top: 0.25em`); when a custom `#icon` is not 1em, handle alignment (such as `margin-top` / `align-self`) inside the slot instead of relying on that margin.
+
 ## Migration from PrimeVue
 
 | PrimeVue | This component |

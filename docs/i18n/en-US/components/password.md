@@ -51,6 +51,7 @@ The toggle button uses built-in localized labels ("Show password" / "Hide passwo
 
 - The toggle button is `type="button"` with an `aria-label` (which follows the state) and `aria-pressed` expressing whether the plain text is currently shown; it is disabled together with the field when `disabled`.
 - All other accessibility behavior (`label` / `invalid` / `aria-describedby` forwarding and so on) is inherited from [Input](/en-US/components/input).
+- Pick one accessible-name source: either the `label` prop (inherited from Input, mapped to `aria-label`) or a visible outer `<label for="id">` paired with `id` and no `label`; do not use an outer `<label>` text together with the `label` prop / `aria-label` as name sources, to avoid duplicated or inconsistent names.
 - `type` is managed internally (`password` / `text`); an externally passed `type` is ignored to avoid accidentally turning off the mask. Use [Input](/en-US/components/input) when a fixed type is needed.
 - Events `focus` / `blur` / `change` / `enter` / `clear` and the `focus()` / `blur()` methods are forwarded, usable for form validation.
 

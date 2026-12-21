@@ -72,6 +72,8 @@
 }
 ```
 
+> 内建图标容器 `.caomei-message__icon` 按 1em 图标与标题首行居中对齐（`margin-top: 0.25em`）；自定义 `#icon` 尺寸不是 1em 时，请在插槽内容内自行设置对齐（如 `margin-top` / `align-self`），不要依赖内建边距。
+
 ## 从 PrimeVue 迁移
 
 | PrimeVue | 本组件 |

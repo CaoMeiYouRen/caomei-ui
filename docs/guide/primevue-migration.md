@@ -51,7 +51,7 @@
 - **主题与样式覆盖**：全局 token 覆盖写在 `html:root`（按明暗写双份），组件优先用 token；未分层与 `@layer`、token > 根类 > `:deep` 与 `!important` 登记见[下游样式覆盖指引](./overriding-styles.md)。
 - **Password 外层标签**：`CaomeiPassword` 继承 Input 的 `label`（映射为 `aria-label`）；不要把外层 `<label>` 文本与 `label` prop / `aria-label` 同时作为可访问名来源——用外层可见标签时配 `id` 且不传 `label`，否则仅用 `label` prop（见 [Password 无障碍](../components/password.md#无障碍)）。
 - **Message / Button / Avatar 提示**：Message 的 `#icon` 插槽按 1em 图标设计（内建对齐 `margin-top: 0.25em`），自定义尺寸非 1em 时在插槽内自行对齐；Button 的 `label` 仅映射可访问名、不渲染可见文本，启用 `tooltip` 时根为多根，样式覆盖用祖先 + `:deep()`；Avatar 尺寸档与 PrimeVue 不一一对应，48px 等非内置档用 `--caomei-avatar-size` 覆盖（见各组件页）。
-- **ProgressSpinner 任意尺寸**：PrimeVue 经 `style` 传宽高；本库按 `size` 档位（`sm` / `md` / `lg` = 16 / 24 / 32px）或覆盖 `--caomei-progress-spinner-size`（写在组件根类 / 作用域，示例见 [ProgressSpinner](../components/progress-spinner.md)）。
+- **ProgressSpinner 任意尺寸**：PrimeVue 经 `style` 传宽高；本库按 `size` 档位（`sm` / `md` / `lg` = 16 / 24 / 32px）或覆盖 `--caomei-progress-spinner-size`（写在组件根类 / 元素自身，示例见 [ProgressSpinner](../components/progress-spinner.md)）。
 - **npm 包内容**：`package.json#files` 仅声明 `dist/` 与 `THIRD-PARTY-LICENSES`（npm 打包仍会自动包含 `package.json`、`README`、`LICENSE` 等元文件），不包含 `CHANGELOG.md` 或迁移说明；版本变更与升级注意以仓库 [CHANGELOG](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/CHANGELOG.md)、GitHub Release 与文档站 release-notes 为准（`1.7.0` 及更早的 npm 包同样适用）。
 - **Vuetify 项目**：见 [从 Vuetify 迁移](./vuetify-migration.md)（栅格、utility 类、Form rules 与组件映射要点）。
 

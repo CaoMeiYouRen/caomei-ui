@@ -204,6 +204,7 @@ jobs:
           test/e2e/data-table-column-sizing.e2e.ts
           test/e2e/data-table-header-height.e2e.ts
           test/e2e/data-table-keyboard-scroll.e2e.ts
+          test/e2e/data-table-pagination.e2e.ts
           test/e2e/data-table-resize.e2e.ts
           test/e2e/data-table-scroll.e2e.ts
           test/e2e/data-table-select-all-scope.e2e.ts

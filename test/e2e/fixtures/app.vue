@@ -8,6 +8,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import 'vue-echarts/style.css'
 import type { EditorKernel } from '@/components/rich-text-editor'
+import type { DataTablePageEvent } from '@/components/data-table'
 import {
     CaomeiAccordion,
     CaomeiAccordionItem,
@@ -1172,6 +1173,22 @@ function onActionSheetSelect(value: unknown): void {
 }
 
 const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72'%3E%3Crect width='96' height='72' rx='8' fill='%23e2e8f0'/%3E%3C/svg%3E`
+
+/**
+ * DataTable 分页切换每页条数（见 `test/e2e/data-table-pagination.e2e.ts`）：
+ * 父级 v-model:rows 回写不应导致同一轮切换重复触发 page 事件。
+ */
+const dataTablePaginationRows = ref(2)
+const dataTablePaginationPages = ref<string[]>([])
+const dataTablePaginationData = Array.from({ length: 13 }, (_, index) => ({ name: `P${index + 1}`, age: index + 1 }))
+const dataTablePaginationColumns = [
+    { key: 'name', header: '名称' },
+    { key: 'age', header: '年龄' },
+]
+
+function onDataTablePaginationPage(event: DataTablePageEvent): void {
+    dataTablePaginationPages.value = [...dataTablePaginationPages.value, `${event.page}/${event.rows}/${event.first}/${event.pageCount}`]
+}
 </script>
 
 <template>
@@ -5341,6 +5358,23 @@ const EMPTY_IMAGE = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
                 :max-visible-count="7"
                 label="限定下限"
             />
+        </section>
+        <!--
+          DataTable 分页切换每页条数（追加在 `<main>` 末尾；见 `test/e2e/data-table-pagination.e2e.ts`）。
+        -->
+        <section id="data-table-pagination" class="fixture__case">
+            <CaomeiDataTable
+                id="data-table-pagination-table"
+                v-model:rows="dataTablePaginationRows"
+                :data="dataTablePaginationData"
+                :columns="dataTablePaginationColumns"
+                caption="分页每页条数回写"
+                paginator
+                :rows-per-page-options="[2, 5]"
+                @page="onDataTablePaginationPage"
+            />
+            <output id="data-table-pagination-pages">{{ dataTablePaginationPages.join('|') }}</output>
+            <output id="data-table-pagination-rows">{{ dataTablePaginationRows }}</output>
         </section>
     </main>
 </template>

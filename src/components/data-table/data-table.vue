@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends object">
 import { FlexRender, useTable, type ColumnDef, type ColumnPinningState, type PaginationState, type Row, type RowSelectionState, type SortingState, type Updater } from '@tanstack/vue-table'
-import { computed, h, onBeforeUnmount, ref, toRaw, useId, useSlots, watch, type CSSProperties, type VNodeChild } from 'vue'
+import { computed, h, nextTick, onBeforeUnmount, ref, toRaw, useId, useSlots, watch, type CSSProperties, type VNodeChild } from 'vue'
 import { warnDev } from '../../_shared/dev-warn'
 import { useInternalIcons } from '../../icons'
 import { useLocale } from '../../composables/use-locale'
@@ -1285,20 +1285,42 @@ watch(effectivePageSize, (size) => {
     }
 })
 
-watch([(): number => props.rows, (): number | undefined => props.totalRecords], () => {
-    if ((!props.paginator && !props.lazy) || isPageControlled.value) {
-        return
-    }
-    // 取内部当前页大小而非 `props.rows`：用户经每页条数选择器改过大小后，
-    // `totalRecords` 变化不得把选择静默重置回默认值（显式改 `props.rows` 由上方 watch 同步）
-    const size = internalPagination.value.pageSize
-    const maxIndex = Math.max(0, Math.ceil(totalRows.value / Math.max(size, 1)) - 1)
-    internalPagination.value = {
-        pageIndex: Math.min(internalPagination.value.pageIndex, maxIndex),
-        pageSize: size,
-    }
-    emitPage(internalPagination.value)
-})
+/**
+ * 非受控分页下 `setPageSize` 已主动 `emitPage` 并把内部页大小更新为目标值；
+ * 父级 `v-model:rows` 回写同值 `rows` 时，下方 watch 需识别为同源回声并跳过第二次 `emitPage`。
+ * 若父级未回写而后续 `totalRecords` 变化，仍按内部当前页大小正常发出分页事件。
+ */
+let pendingRowsEcho: { from: number, to: number } | undefined
+
+watch(
+    [(): number => props.rows, (): number | undefined => props.totalRecords],
+    ([rows, totalRecords], [previousRows, previousTotalRecords]) => {
+        if ((!props.paginator && !props.lazy) || isPageControlled.value) {
+            return
+        }
+        if (pendingRowsEcho) {
+            const rowsChanged = rows !== previousRows
+            const totalChanged = totalRecords !== previousTotalRecords
+            const isSameSourceEcho = rowsChanged
+                && !totalChanged
+                && previousRows === pendingRowsEcho.from
+                && rows === pendingRowsEcho.to
+            pendingRowsEcho = undefined
+            if (isSameSourceEcho) {
+                return
+            }
+        }
+        // 取内部当前页大小而非 `props.rows`：用户经每页条数选择器改过大小后，
+        // `totalRecords` 变化不得把选择静默重置回默认值（显式改 `props.rows` 由上方 watch 同步）
+        const size = internalPagination.value.pageSize
+        const maxIndex = Math.max(0, Math.ceil(totalRows.value / Math.max(size, 1)) - 1)
+        internalPagination.value = {
+            pageIndex: Math.min(internalPagination.value.pageIndex, maxIndex),
+            pageSize: size,
+        }
+        emitPage(internalPagination.value)
+    },
+)
 
 function goToPage(page: number): void {
     table.setPageIndex(Math.max(page - 1, 0))
@@ -1317,6 +1339,13 @@ function setPageSize(rows: number): void {
     const pageIndex = Math.floor(first / Math.max(rows, 1))
     if (!isPageControlled.value) {
         internalPagination.value = { pageIndex, pageSize: rows }
+        pendingRowsEcho = { from: props.rows, to: rows }
+        // 父级 v-model 回写会在同一轮更新中到达；未回写时清除标志，避免后续外部 rows 变更被误判为回声
+        void nextTick(() => {
+            if (pendingRowsEcho?.to === rows) {
+                pendingRowsEcho = undefined
+            }
+        })
     }
     emit('update:rows', rows)
     emitPage({ pageIndex, pageSize: rows })

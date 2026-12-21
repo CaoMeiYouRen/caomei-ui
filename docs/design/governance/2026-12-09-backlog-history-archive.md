@@ -33,4 +33,5 @@
 - 2026-12-09：按用户要求精简 `backlog.md`，只保留最终候选与结论；本文件承接历史决策链。
 - 2026-12-20 下游迁移护航：N1（Select/AutoComplete `required`）、N5（Vuetify 迁移指南）、N12（`registerLocale` 运行期响应式）交付并移出候选池；N10 收窄为「Dialog 提交中防关闭（`busy`）」，`maximizable` 已交付。
 - 2026-12-20 依赖升级：`semantic-release-cmyr-config` 1.1.2 + `conventional-changelog-cmyr-config` 3.1.3 原生识别 `type(scope)!:` 并纳入 BREAKING CHANGES / major 判定，满足 `!` 补丁撤回条件；已删除 `generate-changelog` 本地 `headerPattern` 覆盖并补回归用例，候选行移出 §1.6。
-- 2026-12-21 1.9.0 发布后复核：N1（Select/AutoComplete `required`）、N5（Vuetify 迁移指南）、N12（`registerLocale` 运行期响应）与 Dialog `maximizable` 已随 1.9.0 交付并发布；全屏 Dialog 配方候选移出 §1.5；N2–N4、N6、N7、N8、N9、N10（`busy`）、N11、N13、N14 仍未解决，最新反馈与下一阶段方案见 [2026-12-21 下一阶段规划草案](../../plan/drafts/2026-12-21-next-stage-planning.md)。
+- 2026-12-21 1.9.0 发布后复核：N1（Select/AutoComplete `required`）、N5（Vuetify 迁移指南）、N12（`registerLocale` 运行期响应）与 Dialog `maximizable` 已随 1.9.0 交付并发布；全屏 Dialog 配方候选移出 §1.5；最新反馈与下一阶段方案见 [2026-12-21 下一阶段规划草案](../../plan/drafts/2026-12-21-next-stage-planning.md)。
+- 2026-12-21 登记 Phase 67（方案 A，D1–D5 按推荐值执行，见 [Phase 67 登记批次](./2026-12-21-phase67-registration.md)）：N6/N7/N8/N9（文档）/N13/N14 与 N4 文档、N10/N11 文档 recipe 进入阶段并移出候选池；N9 可选 API、N4 可选 size API、N10 `busy` prop、N11 `dedupeKey`/`update` API 继续在 Backlog 收窄跟踪；N2/N3 等其余候选维持。

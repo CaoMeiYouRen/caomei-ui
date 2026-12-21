@@ -167,6 +167,62 @@
     ssg="true"
 />
 
+### 受控 selection 跨刷新 / 分页 / 筛选重映射（recipe）
+
+默认契约不变：受控 `selection` 按**对象身份**（`toRaw`）匹配当前 `data`；刷新或筛选返回新对象数组后，父级需按 `rowKey` 把已选 key 重映射到新对象，否则这些行会显示为未选中。本库不新增按 key 匹配的 API，下面的配方由父级完成重映射：
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { CaomeiDataTable } from 'caomei-ui'
+import type { DataTableColumn } from 'caomei-ui'
+
+interface Order {
+    id: string
+    name: string
+}
+
+const columns: DataTableColumn<Order>[] = [
+    { key: 'name', header: '名称' },
+]
+
+const rows = ref<Order[]>([])
+const selection = ref<Order[]>([])
+const selectedKeys = ref<string[]>([])
+
+function onSelectionChange(next: Order[] | Order | null) {
+    const nextRows = Array.isArray(next) ? next : next ? [next] : []
+    selection.value = nextRows
+    selectedKeys.value = nextRows.map((row) => row.id)
+}
+
+/** 客户端整表刷新 / 筛选拿到新对象数组后调用：按稳定 key 重映射，丢弃已不存在的行 */
+function remapSelection(nextRows: Order[]) {
+    const byId = new Map(nextRows.map((row) => [row.id, row]))
+    const next = selectedKeys.value
+        .map((id) => byId.get(id))
+        .filter((row): row is Order => Boolean(row))
+    selection.value = next
+    selectedKeys.value = next.map((row) => row.id)
+}
+</script>
+
+<template>
+    <CaomeiDataTable
+        :data="rows"
+        :columns="columns"
+        row-key="id"
+        selection-mode="multiple"
+        :selection="selection"
+        @update:selection="onSelectionChange"
+    />
+</template>
+```
+
+- **客户端分页**：`data` 是完整数据集，翻页不改变对象引用；刷新 / 筛选后调用 `remapSelection(nextRows)` 即可（`nextRows` 须为完整数据集）。
+- **`lazy`（服务端分页）**：`data` 仅当前页，受控 `selection` 只映射当前页行，默认 `update:selection` 也只含当前页行（`selectAllScope="all"` 为例外：抛出当前页 + 其它页保留项的合并结果，并按可解析的 `rowKey` 对当前页对象与其它页同 key 保留项去重）。**不要**把仅含当前页的 `nextRows` 直接传给 `remapSelection`（会丢弃其它页已选 key）；需先按 `rowKey` 合并 / 保留其它页已选行，再把当前页的旧对象替换为新对象。
+- **回写时替换引用**：`selection` / 其它受控数组均为浅响应，回写时请替换数组引用，不要原地 `push` / `splice`。
+
 ## 表头 / 表尾插槽
 
 表格容器内提供 `#header`（表格上方）与 `#footer`（表格下方）两个落点，用于放标题、工具栏或汇总信息；它们位于横向滚动容器内，宽度等于滚动可视区（不随表格内容宽度延伸），横向滚动后右侧可能留白。未提供插槽时不渲染对应容器，DOM 与不传插槽时一致。

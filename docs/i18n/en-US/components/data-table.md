@@ -167,6 +167,62 @@ Under `lazy`, pass an explicit `rowKey` (the default page-local index cannot ide
     ssg="true"
 />
 
+### Controlled selection remapping across refresh / pagination / filtering (recipe)
+
+The default contract is unchanged: controlled `selection` matches the current `data` by **object identity** (`toRaw`); after a refresh or filter returns new object arrays, the parent must remap the selected keys to the new objects by `rowKey`, otherwise those rows appear unselected. This library adds no key-matching API — the recipe below does the remapping in the parent:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { CaomeiDataTable } from 'caomei-ui'
+import type { DataTableColumn } from 'caomei-ui'
+
+interface Order {
+    id: string
+    name: string
+}
+
+const columns: DataTableColumn<Order>[] = [
+    { key: 'name', header: 'Name' },
+]
+
+const rows = ref<Order[]>([])
+const selection = ref<Order[]>([])
+const selectedKeys = ref<string[]>([])
+
+function onSelectionChange(next: Order[] | Order | null) {
+    const nextRows = Array.isArray(next) ? next : next ? [next] : []
+    selection.value = nextRows
+    selectedKeys.value = nextRows.map((row) => row.id)
+}
+
+/** Call after a client-side whole-dataset refresh / filter returns new object arrays: remap by stable key, dropping removed rows */
+function remapSelection(nextRows: Order[]) {
+    const byId = new Map(nextRows.map((row) => [row.id, row]))
+    const next = selectedKeys.value
+        .map((id) => byId.get(id))
+        .filter((row): row is Order => Boolean(row))
+    selection.value = next
+    selectedKeys.value = next.map((row) => row.id)
+}
+</script>
+
+<template>
+    <CaomeiDataTable
+        :data="rows"
+        :columns="columns"
+        row-key="id"
+        selection-mode="multiple"
+        :selection="selection"
+        @update:selection="onSelectionChange"
+    />
+</template>
+```
+
+- **Client-side pagination**: `data` is the full dataset and page changes keep object references; after a refresh / filter call `remapSelection(nextRows)` (`nextRows` must be the full dataset).
+- **`lazy` (server-side pagination)**: `data` holds only the current page; controlled `selection` maps only current-page rows, and the default `update:selection` also contains only current-page rows (`selectAllScope="all"` is the exception: it emits the union of the current page and the kept rows from other pages, de-duplicating current-page objects against kept same-key objects by resolvable `rowKey`). **Do not** pass page-only `nextRows` straight to `remapSelection` (it would drop other pages' selected keys); first merge / keep the other pages' selected rows by `rowKey`, then replace same-key old objects with the current page's new objects.
+- **Replace the reference on write-back**: `selection` and the other controlled arrays are shallowly reactive; replace the array reference on write-back instead of mutating it in place with `push` / `splice`.
+
 ## Header / footer slots
 
 The table container exposes a `#header` spot above the table and a `#footer` spot below it, for a title, toolbar or summary; both sit inside the horizontal scroll container and span its visible width (they do not extend with the table content, so space can remain on the right after horizontal scrolling). When a slot is not provided its container is not rendered, so the DOM matches a table without slots.

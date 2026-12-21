@@ -41,5 +41,5 @@
 
 ## 6. 提交与载体
 
-- 提交：待提交（`docs(components): 补充 Dialog 提交态与 Toast 去重/移动定位 recipe`）
+- 提交：`b8b2dcbd docs(components): 补充 Dialog 提交态与 Toast 去重及移动定位 recipe`
 - 同步 `docs/plan/todo.md`、`docs/design/governance/index.md`、`.session`（gitignored）

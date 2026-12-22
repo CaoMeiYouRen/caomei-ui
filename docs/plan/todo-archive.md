@@ -2,7 +2,7 @@
 
 本文档归档已完成阶段的原子条目与验收结论。当前阶段完成后，从 [todo.md](./todo.md) 迁入此处。
 
-> **载体口径（2026-12-09 起）**：本文件**只保留归档索引**（Phase 0 ~ Phase 66，逐阶段摘要 + 深度归档链接）与归档格式说明；所有阶段的完整归档块统一存放于[深度归档](./archive/)，主窗口不再承载正文。迁移与压缩日志见[深度归档索引](./archive/index.md)。阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存迁出的原始正文。
+> **载体口径（2026-12-09 起）**：本文件**只保留归档索引**（Phase 0 ~ Phase 67，逐阶段摘要 + 深度归档链接）与归档格式说明；所有阶段的完整归档块统一存放于[深度归档](./archive/)，主窗口不再承载正文。迁移与压缩日志见[深度归档索引](./archive/index.md)。阶段交付的权威记录仍是各阶段治理记录（见[治理索引](../design/governance/index.md)），深度归档只保存迁出的原始正文。
 
 ## 归档格式
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 归档索引（Phase 0 ~ Phase 66）
+## 归档索引（Phase 0 ~ Phase 67）
 
 > 完整归档块见「深度归档」列；阶段交付摘要如下（每行一行，细节以深度归档与治理记录为准）。
 
@@ -95,5 +95,6 @@
 | Phase 64 | 2026-12-13 | 文档前门与浮层层级专项：README / 首页 / getting-started / 导航、组件页合同与文档门禁、浮层自动分层（模态 / 锚定 / 特殊层）、嵌套演示与回归门禁；交付 12 / 12，不发布 | [phase-64](./archive/todo-archive-phases-64.md) |
 | Phase 65 | 2026-12-13 | 组件能力补强与收口：单行上传评估（维持留下游）、Card filled 独立钩子、浮层注释纠偏、Release 单测去重、E2E CI 登记守卫、issue #123 关闭；交付 7 / 7，不发布 | [phase-65](./archive/todo-archive-phases-65.md) |
 | Phase 66 | 2026-12-20 | 下游反馈收口、组件查漏与移动端巩固（C1 + C2 + C3 + C4）：1.8.0 样式钩子覆盖契约、全局浮层档位 `--caomei-z-global`、11 行 × 8 库盘点与 `Rating` 半星合规 / `DataTable` `tableStyle`、移动端软键盘面板取证与命中区回归、1.8.0 四家下游状态与 `verify:release` 复核；交付 15 / 15，不发布 | [phase-66](./archive/todo-archive-phases-66.md) |
+| Phase 67 | 2026-12-21 ~ 12-22 | 下游反馈收口、样式契约与移动体验巩固：N7 DataTable `setPageSize` 修复、N13 Button 减动效加载指示、N8 样式覆盖契约、N14/N4 迁移与组件文档、N9/N10/N11 recipe、Downstream Compat 纳入 `caomei-todo`、1.9.0 七家下游反馈回收、移动端真实浏览器 / axe 回归；交付 9 / 9，不发布 | [phase-67](./archive/todo-archive-phases-67.md) |
 
 ---

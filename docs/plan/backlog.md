@@ -14,10 +14,10 @@
 | `DatePicker` 禁用日期（`disabledDates`） | [2026-12-20 Phase 66 M3 盘点](../design/governance/2026-12-20-phase66-m3-library-gap-inventory.md) | 纯对齐候选：PrimeVue 有 `disabledDates` / `disabledDays`，本仓未实现；下游 4 仓 9 文件 13 处 DatePicker 未见禁用日期调用。**触发条件 = 下游提出禁用日期需求** | 2 | 1 | 延后 |
 | `Switch` `loading` | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N2**：afdian 1 处 `v-switch :loading`，本地可用 disabled+spinner 绕过；低优先，待多仓确认 | 2 | 1 | 延后 |
 | `Textarea` / `Input` 计数字样（`showCount`） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N3**：afdian 1 处 `v-textarea counter`；原生 `maxlength` 已透传，缺计数显示；低优先，a11y 播报策略待定 | 2 | 1 | 延后 |
-| `ProgressSpinner` 任意数值 / CSS 长度 `size`（可选 API；文档示例由 Phase 67 M2-2 承接） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N4**：afdian 6 处 64 / 128；现有 `--caomei-progress-spinner-size/-stroke` 文档化覆盖（需作用于组件根）；文档示例进入 [Phase 67 登记批次](../design/governance/2026-12-21-phase67-registration.md) M2-2；可选扩展 size 类型仍待多仓确认 | 2 | 1 | 延后 |
-| `DataTable` 受控 selection 可选 API（`selectionKey` / helper；文档 recipe 由 Phase 67 M2-3 承接） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N9 的 API 部分**：受控选择默认按对象身份匹配（`data-table.vue:416-430`），刷新需父级按 `rowKey` 重映射（dependfix 已局部绕过）；Phase 67 M2-3 仅做文档 recipe，可选 API 待多仓确认后另行评估 | 3 | 2 | 延后 |
-| `Dialog` `busy` prop（提交中防关闭 API；文档 recipe 由 Phase 67 M2-4 承接） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N10 的 API 部分**：默认 `closable/closeOnOverlay/closeOnEsc` 为 true，提交中防误关闭需本地绑定；local-super-agent 以本地 `submitting` + 按钮 disabled/loading 约束；**2026-12-21 裁定 D3**：Phase 67 仅做文档 recipe，`busy` prop 待多仓确认后另行评估 | 2 | 1 | 延后 |
-| `Toast` `dedupeKey` / `update` API（去重/移动端定位文档 recipe 由 Phase 67 M2-4 承接） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N11 的 API 部分**：`useToast` 无 `dedupeKey/update`，local-super-agent 控制台已用 300ms 同文案去重 + ≤900px 左上定位 CSS 绕行；**2026-12-21 裁定 D3**：Phase 67 仅做文档 recipe，`dedupeKey`/`update(id, patch)` API 待多仓确认 | 2 | 1 | 延后 |
+| `ProgressSpinner` 任意数值 / CSS 长度 `size`（可选 API；文档示例已由 Phase 67 M2-2 交付） | [2026-12-20 下游反馈规划](drafts/2026-12-20-downstream-feedback-planning.md) | **新候选 N4**：afdian 6 处 64 / 128；现有 `--caomei-progress-spinner-size/-stroke` 文档化覆盖（需作用于组件根）；文档示例已随 Phase 67 M2-2 交付并归档（[Phase 67 归档批次](../design/governance/2026-12-22-phase67-archive.md)）；可选扩展 size 类型仍待多仓确认 | 2 | 1 | 延后 |
+| `DataTable` 受控 selection 可选 API（`selectionKey` / helper；文档 recipe 已由 Phase 67 M2-3 交付） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N9 的 API 部分**：受控选择默认按对象身份匹配（`data-table.vue:416-430`），刷新需父级按 `rowKey` 重映射（dependfix 已局部绕过）；Phase 67 M2-3 已交付文档 recipe 并归档（[Phase 67 归档批次](../design/governance/2026-12-22-phase67-archive.md)），可选 API 待多仓确认后另行评估 | 3 | 2 | 延后 |
+| `Dialog` `busy` prop（提交中防关闭 API；文档 recipe 已由 Phase 67 M2-4 交付） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N10 的 API 部分**：默认 `closable/closeOnOverlay/closeOnEsc` 为 true，提交中防误关闭需本地绑定；local-super-agent 以本地 `submitting` + 按钮 disabled/loading 约束；**2026-12-21 裁定 D3**：Phase 67 仅交付文档 recipe 并归档（[Phase 67 归档批次](../design/governance/2026-12-22-phase67-archive.md)），`busy` prop 待多仓确认后另行评估 | 2 | 1 | 延后 |
+| `Toast` `dedupeKey` / `update` API（去重/移动端定位文档 recipe 已由 Phase 67 M2-4 交付） | [2026-12-20 下游反馈汇总](drafts/2026-12-20-downstream-feedback-consolidated.md) | **新候选 N11 的 API 部分**：`useToast` 无 `dedupeKey/update`，local-super-agent 控制台已用 300ms 同文案去重 + ≤900px 左上定位 CSS 绕行；**2026-12-21 裁定 D3**：Phase 67 仅交付文档 recipe 并归档（[Phase 67 归档批次](../design/governance/2026-12-22-phase67-archive.md)），`dedupeKey`/`update(id, patch)` API 待多仓确认 | 2 | 1 | 延后 |
 
 ### 1.2 长尾组件候选（Tier 3）
 
@@ -47,7 +47,7 @@
 | `NumberKeyboard` / `FloatingBubble` 重新评估 | [第三十八轮评估](../design/governance/2026-12-03-next-stage-scope-evaluation-38.md) C6 | 可由 `InputNumber` + 系统键盘、固定定位 `Button` 承接。**触发条件 = 用户改判或明确页面需求** | 2 | 1 | 延后 |
 | 滚动容器键盘聚焦「无条件完整可见」 | 实测发现 | Chromium 焦点滚动机制限制；**触发条件 = 下游无障碍审计提出** | 2 | 1 | 延后 |
 | 真机验收（iOS `dvh` / 触摸惯性 / OTP 自动填充 / 触摸拖拽） | Phase 42 M2 仅模拟 | **等待外部条件**：需设备或真机反馈；本仓不设自研自动化 | 3 | 2 | 延后 |
-| `Select` / `DatePicker` 面板软键盘重定位 | [2026-12-20 Phase 66 M4 记录](../design/governance/2026-12-20-phase66-m4-mobile.md) | 面板不订阅 `visualViewport`，模拟键盘收缩后仍按布局视口定位；输入框由浏览器滚动。**触发条件 = 真机反馈或页面级证据**；2026-12-21 用户裁定 D2：维持条件触发，不纳入 Phase 67 | 2 | 2 | 延后 |
+| `Select` / `DatePicker` 面板软键盘重定位 | [2026-12-20 Phase 66 M4 记录](../design/governance/2026-12-20-phase66-m4-mobile.md) | 面板不订阅 `visualViewport`，模拟键盘收缩后仍按布局视口定位；输入框由浏览器滚动。**触发条件 = 真机反馈或页面级证据**；2026-12-21 用户裁定 D2：维持条件触发，不纳入 Phase 67；Phase 67 已归档（[归档批次](../design/governance/2026-12-22-phase67-archive.md)）仍保留本条件项 | 2 | 2 | 延后 |
 
 ### 1.6 基建与治理候选
 

@@ -59,6 +59,9 @@ overrides:
   # GHSA-ghv9-86vm-4v8m（critical）：cross-spawn 7.0.x 在 Windows 上生成批处理时存在命令注入（修复版 7.1.0）。
   # 传递链 cross-env 10.1.0 / eslint 10.16.0 及插件链、execa 8.0.1 / 9.6.1，均为开发作用域，取 7.x 最新修复版
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
+  # GHSA-42h4-gpjh-8xhf（high）/ CVE-2026-145165：domutils >=1.3.0 <=4.0.2 的 removeSubsets() 二次复杂度 DoS，修复版 4.1.0（开发作用域）
+  # 传递链 stylelint-config-cmyr → postcss-html → htmlparser2 → domutils（仅 re-export/getFeed 使用，postcss-html 实际只用 Parser/Tokenizer）
+  domutils@<4.1.0: ^4.1.2
 
 allowBuilds:
   '@parcel/watcher': true

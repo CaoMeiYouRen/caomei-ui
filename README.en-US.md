@@ -10,7 +10,7 @@
   <a href="http://ui.cmyr.dev/" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" />
+  <img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue.svg" />
   <a href="https://github.com/CaoMeiYouRen/caomei-ui/blob/master/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/github/license/CaoMeiYouRen/caomei-ui?color=yellow" />
   </a>
@@ -37,7 +37,7 @@ import { CaomeiButton } from 'caomei-ui'
 </template>
 ```
 
-- Node.js >= 22; pnpm is preferred.
+- Node.js `^22.13.0 || >=24` (see `engines` in the root `package.json`); pnpm is preferred.
 - Vue 3.5+ is a peer dependency and must be installed by your project; see [Versioning & Compatibility](./docs/guide/version-policy.md).
 
 > Current version is `1.9.0`; the style entry is `caomei-ui/theme.css`.

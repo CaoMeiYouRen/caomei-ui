@@ -4,7 +4,7 @@
 
 ## 迁移前置
 
-- 运行环境要求 Node `>=22`（`package.json` `engines`），先升级 Node 再切换依赖。
+- 运行环境要求 Node `^22.13.0 || >=24`（`package.json` `engines`），先升级 Node 再切换依赖。
 - 图标来自 `@lucide/vue`，需要在消费方直接声明该依赖；Vuetify 的 `@mdi/font` 与 `mdi-*` 类不会自动转换。
 - 暗色 / 主题预设与 `data-theme` 挂载规则见[主题定制](./theming.md)与[主题与样式设计](../design/theming.md)；自定义品牌色后的对比度由使用方负责。
 - 本库**不提供 Tailwind / UnoCSS 工具类**，也不提供 Vuetify 的 `d-flex` / `ma-*` / `text-*` 等 utility class；请用项目自己的 CSS 或布局组件（`Row` / `Col` 等）替代。

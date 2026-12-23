@@ -6,7 +6,7 @@
 pnpm add caomei-ui
 ```
 
-Vue 3.5+ 是 peer 依赖，需在项目中自行安装（下限见根 `package.json` 的 `peerDependencies.vue`）；Node.js >= 22，包管理器优先 pnpm。
+Vue 3.5+ 是 peer 依赖，需在项目中自行安装（下限见根 `package.json` 的 `peerDependencies.vue`）；Node.js `^22.13.0 || >=24`（见根 `package.json` 的 `engines`），包管理器优先 pnpm。
 
 ## 样式入口
 

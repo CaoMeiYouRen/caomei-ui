@@ -10,7 +10,7 @@
   <a href="http://ui.cmyr.dev/" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" />
+  <img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue.svg" />
   <a href="https://github.com/CaoMeiYouRen/caomei-ui/blob/master/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/github/license/CaoMeiYouRen/caomei-ui?color=yellow" />
   </a>
@@ -37,7 +37,7 @@ import { CaomeiButton } from 'caomei-ui'
 </template>
 ```
 
-- Node.js >= 22；包管理器优先 pnpm。
+- Node.js `^22.13.0 || >=24`（见根 `package.json` 的 `engines`）；包管理器优先 pnpm。
 - Vue 3.5+ 是 peer 依赖，需在项目中自行安装；版本与兼容策略见[版本与兼容策略](./docs/guide/version-policy.md)。
 
 > 当前版本：`1.9.0`；当前最新版本为 `1.9.0`；样式入口 `caomei-ui/theme.css`。

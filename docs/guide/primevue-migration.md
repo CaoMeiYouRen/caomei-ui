@@ -38,7 +38,7 @@
 
 ## 迁移前置与版本注意
 
-- **运行环境**：`caomei-ui` 的 `engines` 要求 Node `>=22`（见 [安装与依赖](./installation.md)）；先升级 Node 再接入。
+- **运行环境**：`caomei-ui` 的 `engines` 要求 Node `^22.13.0 || >=24`（见 [安装与依赖](./installation.md)）；先升级 Node 再接入。
 - **图标依赖**：图标组件由 `@lucide/vue` 提供，需要在消费方 `package.json` 中**直接声明**该依赖（见 [图标](../components/icons.md)），不要依赖传递安装。
 - **Select / AutoComplete 必填**：两者自 `1.9.0` 起支持 `required`（触发器 / 输入框输出 `aria-required="true"`；提供 `name` 时触发原生表单校验）；`1.8.0` 未包含，在 `1.8.0` 上请使用 FormItem 视觉必填 + 提交前校验。`FormItem` 不自动注入语义，请把插槽作用域的 `required` 显式绑定到控件。
 - **Select 的「全部 / 未分类」选项**：PrimeVue 允许 `null` 选项值；本库不渲染 `null` / `undefined` 选项值。请改用 `''` 哨兵 + `allowEmptyValue`（模型未选择为 `null`），在 API 边界把 `''` 映射回 `null`；示例见 [Select](../components/select.md)。

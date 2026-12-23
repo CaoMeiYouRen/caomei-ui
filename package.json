@@ -308,7 +308,7 @@
     "THIRD-PARTY-LICENSES"
   ],
   "engines": {
-    "node": ">=22"
+    "node": "^22.13.0 || >=24"
   },
   "homepage": "https://github.com/CaoMeiYouRen/caomei-ui#readme",
   "repository": {

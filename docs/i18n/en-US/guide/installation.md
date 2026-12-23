@@ -6,7 +6,7 @@
 pnpm add caomei-ui
 ```
 
-Vue 3.5+ is a peer dependency and must be installed by your project (see `peerDependencies.vue` in the root `package.json`); Node.js >= 22, pnpm preferred.
+Vue 3.5+ is a peer dependency and must be installed by your project (see `peerDependencies.vue` in the root `package.json`); Node.js `^22.13.0 || >=24` (see `engines` in the root `package.json`), pnpm preferred.
 
 ## Style entry
 

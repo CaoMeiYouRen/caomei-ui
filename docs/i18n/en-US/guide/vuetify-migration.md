@@ -4,7 +4,7 @@ This page gives the migration path and main differences for Vuetify 4 projects m
 
 ## Prerequisites
 
-- The runtime requires Node `>=22` (`engines` in `package.json`); upgrade Node before switching dependencies.
+- The runtime requires Node `^22.13.0 || >=24` (`engines` in `package.json`); upgrade Node before switching dependencies.
 - Icons come from `@lucide/vue`, which must be declared directly in the consumer; Vuetify's `@mdi/font` and `mdi-*` classes are not converted automatically.
 - Dark mode / theme presets and their mounting rules are covered in [Theming](./theming.md) and [Theming and styles](/design/theming); contrast after custom brand colors is the consumer's responsibility.
 - This library **does not ship Tailwind / UnoCSS utility classes** (`d-flex`, `ma-*`, `text-*`, ...). Use your own CSS or layout components (`Row` / `Col`, etc.) instead.

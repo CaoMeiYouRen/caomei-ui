@@ -38,7 +38,7 @@ A bridge carries contracts only (props / events / types), never visual parity; k
 
 ## Prerequisites and version notes
 
-- **Runtime**: `caomei-ui` requires Node `>=22` in `engines` (see [Installation & dependencies](./installation.md)); upgrade Node before migrating.
+- **Runtime**: `caomei-ui` requires Node `^22.13.0 || >=24` in `engines` (see [Installation & dependencies](./installation.md)); upgrade Node before migrating.
 - **Icon dependency**: icon components come from `@lucide/vue`; declare it **directly** in the consumer `package.json` (see [Icons](../components/icons.md)) instead of relying on a transitive install.
 - **Select / AutoComplete required**: both accept `required` since `1.9.0` (the trigger / input outputs `aria-required="true"`, and with `name` it triggers native form validation); it was not in `1.8.0`, where you should use the FormItem required mark plus submit-time validation. `FormItem` does not inject semantics automatically; bind its slot-scope `required` to the control explicitly.
 - **Select "All / Uncategorized" options**: PrimeVue allows `null` option values; this library does not render `null` / `undefined` option values. Use the `''` sentinel with `allowEmptyValue` (the unselected model is `null`) and map `''` back to `null` at the API boundary; see [Select](../components/select.md).

@@ -26,7 +26,16 @@ name: Downstream Compat
 #   - `caomei-todo`：公开仓库（默认分支 master，pnpm 11，Node >=22）；有 `test:e2e:smoke` / `test:visual`
 #     脚本，但需要 Playwright Chromium、Noto Sans CJK 字体与本地数据夹具，本工作流未安装/准备这些依赖，
 #     故只覆盖 `typecheck` + `build`，关键流与视觉回归按未覆盖登记（2026-12-22 只读确认）。
-#   上述判定取自各仓 `package.json` 的 `scripts`（2026-11-28 复核；2026-12-22 增补 caomei-todo）；下游移除对应脚本时本工作流会红，
+#   - `rss-impact-next`：公开仓库（默认分支 master，下游 packageManager pnpm@11.28.5 / lockfile 9.0，工作流使用 caomei-ui 的 pnpm 11，Node engines ^22.23.4 || ^24.22.1 || >=26.12.1）；
+#     有 `test:e2e`（Playwright 3 视口）/`test:a11y`，但本工作流未安装 Playwright Chromium，且 E2E 自带
+#     build 与启服务；无独立 `test:visual`（视觉证据仅截图 / 无溢出断言，非像素基线）；无外部凭据依赖。
+#     故本轮只覆盖 `typecheck` + `build`，关键流与视觉回归按未覆盖登记（2026-12-25 只读确认）。
+#   - `afdian-linker`：公开仓库（默认分支 master，下游未声明 packageManager / lockfile 9.0，工作流使用 caomei-ui 的 pnpm 11，Node engines ^22.22.2 || ^24.15.0 || >=26.0.0）；
+#     `tests/e2e` 为 vitest 单测（3 个 node 环境 + 1 个 happy-dom），无浏览器关键流脚本；`test:visual` 需
+#     Playwright Chromium 与固定 Noto Sans CJK / DejaVu 字体环境，完整 72 张基线需按主题 / 语言 4 次调用
+#     （默认仅 zh/light；2026-12-25 快照时工作区基线在途，真实 run 前重核）；`test:a11y` 非关键流、当前矩阵无对应字段。
+#     故本轮只覆盖 `typecheck` + `build`，关键流与视觉回归按未覆盖登记（2026-12-25 只读确认）。
+#   上述判定取自各仓 `package.json` 的 `scripts`（2026-11-28 复核；2026-12-22 增补 caomei-todo；2026-12-25 增补 rss-impact-next / afdian-linker 最低面）；下游移除对应脚本时本工作流会红，
 #   届时按下游实际能力重登。
 # - 触发：caomei-ui **发布 tag（`v*`）** 自动触发；另可 `workflow_dispatch` 手动（可传被测版本）。
 # - **下游默认分支是移动目标**：本工作流记录下游 revision（SHA）到 job summary，便于归因；
@@ -105,6 +114,30 @@ jobs:
             timeout-minutes: 30
             # 有 test:e2e:smoke / test:visual，但本工作流未安装 Playwright 浏览器 / CJK 字体 / 数据夹具：按未覆盖登记
             critical-command: ''
+            visual-command: ''
+            setup-command: |
+              pnpm exec nuxt prepare
+            typecheck-command: pnpm typecheck
+            build-command: pnpm build
+          - name: rss-impact-next
+            repository: CaoMeiYouRen/rss-impact-next
+            target-package: rss-impact-next
+            timeout-minutes: 30
+            # 有 test:e2e / test:a11y，但本工作流未安装 Playwright Chromium：按未覆盖登记（见文件头）
+            critical-command: ''
+            # 无独立 test:visual（视觉证据在 e2e 内，仅截图 / 溢出断言、非像素基线）：按未覆盖登记
+            visual-command: ''
+            setup-command: |
+              pnpm exec nuxt prepare
+            typecheck-command: pnpm typecheck
+            build-command: pnpm build
+          - name: afdian-linker
+            repository: CaoMeiYouRen/afdian-linker
+            target-package: afdian-linker
+            timeout-minutes: 30
+            # 无浏览器关键流脚本（tests/e2e 为 vitest 单测）：按未覆盖登记（见文件头）
+            critical-command: ''
+            # test:visual 需 Chromium + 固定 CJK 字体 + 4 次矩阵调用：按未覆盖登记
             visual-command: ''
             setup-command: |
               pnpm exec nuxt prepare

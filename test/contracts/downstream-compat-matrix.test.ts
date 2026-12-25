@@ -61,8 +61,16 @@ const entries = parseMatrixEntries(workflow)
 describe('Downstream Compat 工作流契约', () => {
     it('解析到全部受检下游（受检面不为空）', () => {
         expect(entries.map((entry) => entry.name)).toEqual(
-            expect.arrayContaining(['dependfix', 'caomei-auth', 'momei', 'caomei-todo']),
+            expect.arrayContaining([
+                'dependfix',
+                'caomei-auth',
+                'momei',
+                'caomei-todo',
+                'rss-impact-next',
+                'afdian-linker',
+            ]),
         )
+        expect(entries).toHaveLength(6)
     })
 
     it('每个矩阵条目都声明 critical-command 与 visual-command（允许空串）', () => {

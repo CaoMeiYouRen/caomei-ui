@@ -1,6 +1,6 @@
 # 2026-12-24 下一阶段（待裁定）规划草案：下游兼容扩面与可选 API 判定
 
-> **性质**：规划草案（`docs/plan/drafts/`），**尚未获用户授权、未登记、不标进行中**；不写入 `docs/plan/todo.md` 当前阶段、**不预分配阶段编号**（若用户批准启动，由登记批次按当时已有最大编号 + 1 分配）。本轮不改运行代码/依赖/配置、不 push、不发布。
+> **性质**：规划草案（`docs/plan/drafts/`），保留规划期基线与方案对比。**2026-12-25 后续**：用户通过收件箱决策卡（`dig_963799ec` / `dec_80c0f3fd`）选择**「方案 B + 两仓最低面扩面（推荐）」**，已按登记批次登记为 Phase 68（见 [Phase 68 登记批次](../../design/governance/2026-12-25-phase68-registration.md) 与 [2026-12-25 方案 B 预评估](./2026-12-25-round2-plan-b-preassessment.md)）；本文不再作为当前待裁定载体。初稿边界：未登记、不预分配编号、不改运行代码/依赖/配置、不发布。
 > **基线**：`master @ 86e3d111`（`origin/master` 同步、工作区干净）；`latest = 1.9.0`（2026-12-20 发布）；**当前无进行中阶段**（Phase 67 于 2026-12-22 归档，9 / 9；不发布）；open issue / PR = 0 / 0；`v1.9.0..HEAD` 共 28 个提交未发布。
 > **输入**：[2026-12-24 下游反馈第二轮收集](./2026-12-24-downstream-feedback-round2.md)、[Backlog](../backlog.md)、[Roadmap](../roadmap.md)、[Phase 67 归档批次](../../design/governance/2026-12-22-phase67-archive.md)、[2026-12-21 下一阶段规划草案](./2026-12-21-next-stage-planning.md)。
 > **预评估输入（2026-12-25）**：[方案 B 预评估（Compat 扩面、下游状态、可选 API 判定与 N4 Drawer）](./2026-12-25-round2-plan-b-preassessment.md)（N1–N4 仍未裁定）。

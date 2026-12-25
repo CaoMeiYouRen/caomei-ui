@@ -1,6 +1,7 @@
 # 2026-12-25 方案 B 预评估：Compat 扩面、下游状态、可选 API 判定与 N4 Drawer
 
-> **性质**：只读评估与决策材料（`docs/plan/drafts/`）；**N1–N4 仍待用户裁定**，未登记阶段、未改 `docs/plan/todo.md` 当前阶段、未改 Backlog 裁决状态、未改 Downstream Compat 工作流 / 矩阵 / 契约测试、未改公共 API / 组件 / 样式、未改下游仓库、未触发 workflow_dispatch、未发布。
+> **性质**：只读评估与决策材料（`docs/plan/drafts/`）；**2026-12-25 后续**：用户通过收件箱决策卡（`dig_963799ec` / `dec_80c0f3fd`）选择**「方案 B + 两仓最低面扩面（推荐）」**，已登记 [Phase 68 登记批次](../../design/governance/2026-12-25-phase68-registration.md)；本文保留预评估证据与规划期基线，N1–N4 裁定结果以登记批次为准（N1 方案 B、N2 两仓最低面扩面、N3 可选 API 全留、N4 条件项未触发）。
+> **初稿边界**：初稿为只读评估与决策材料，未登记阶段、未改 `docs/plan/todo.md` 当前阶段、未改 Backlog 裁决状态、未改 Downstream Compat 工作流 / 矩阵 / 契约测试、未改公共 API / 组件 / 样式、未改下游仓库、未触发 workflow_dispatch、未发布。
 > **基线**：本地 `master @ 2bb2859e`（`origin/master @ 8058c086`，本地领先 1 个未推送提交 `2bb2859e`＝2026-12-25 周审计记录，来自上午审计会话；工作区干净）；`latest = 1.9.0`（2026-12-20 发布，tag `v1.9.0`）；`v1.9.0..HEAD` 共 **43** 个未发布提交（origin 42 + 本地 1；无 `feat` / breaking，按 semantic-release 口径为 patch 候选）；**当前无进行中阶段**；open issue / PR = 0 / 0；open Dependabot / Code Scanning 告警 0；2026-12-25 周回归 run `51782597769` success（`8058c086`）；2026-12-25 周审计 `standard` Pass（`lastUiAudit` / `lastSecurityAudit` = 2026-12-25 / pass / `8058c086`，`nextAudit` = 2027-01-01，`lastReleaseUiAudit` = 2026-12-20 pass）。
 > **输入**：[2026-12-24 下一阶段规划草案](./2026-12-24-next-stage-planning.md)、[2026-12-24 下游反馈第二轮](./2026-12-24-downstream-feedback-round2.md)、[Backlog](../backlog.md)、`.github/workflows/downstream-compat.yml`、`test/contracts/downstream-compat-matrix.test.ts`、[发布指南 §10](../../guide/release.md)、7 家下游只读快照（2026-12-25 20:30–20:33 +08）与既有 2026-12-20 / 12-24 回收记录。
 > **边界**：不实现、不立项、不发布；方案 B 中涉及发布的动作仍按[发布指南 §1](../../guide/release.md) 不预排（当前为工作日，且距上次发布未满 5 天，仍需用户另行特别授权）。

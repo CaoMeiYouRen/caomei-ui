@@ -13,11 +13,20 @@ export interface TestFonts {
     cjk: GlyphFont
 }
 
+/** fontkit 3.1+ 自带 Node 入口类型，但 Bundler 解析会落到浏览器声明，这里只约束用到的 openSync。 */
+interface FontkitNodeModule {
+    openSync: (filename: string) => unknown
+}
+
 function isGlyphFont(font: unknown): font is GlyphFont {
     return typeof (font as GlyphFont).hasGlyphForCodePoint === 'function'
 }
 
-function openFont(fontkit: typeof import('fontkit'), file: string): GlyphFont {
+function isFontkitNodeModule(module: unknown): module is FontkitNodeModule {
+    return typeof (module as FontkitNodeModule).openSync === 'function'
+}
+
+function openFont(fontkit: FontkitNodeModule, file: string): GlyphFont {
     const font = fontkit.openSync(resolve(FONT_DIR, file))
     if (!isGlyphFont(font)) {
         throw new Error(`视觉测试字体必须是单字体文件：${file}`)
@@ -27,7 +36,10 @@ function openFont(fontkit: typeof import('fontkit'), file: string): GlyphFont {
 
 /** 打开仓库内视觉测试字体（woff2 子集）。 */
 export async function openTestFonts(): Promise<TestFonts> {
-    const fontkit = await import('fontkit')
+    const fontkit: unknown = await import('fontkit')
+    if (!isFontkitNodeModule(fontkit)) {
+        throw new Error('fontkit 未提供 Node 入口 openSync')
+    }
     return {
         latin: openFont(fontkit, 'caomei-test-latin.woff2'),
         cjk: openFont(fontkit, 'caomei-test-cjk.woff2'),

@@ -7,7 +7,7 @@
 ## 1. 现状与背景
 
 - 技术栈：Vite + Vue 3 + TypeScript，单仓库单包；组件库构建用 tsdown。
-- 当前状态：当前版本 `1.9.0`。
+- 当前状态：当前版本 `1.9.1`。
 - 发布状态：最近一次发布的版本、时间、产物校验与下游复验结果以 [Phase 56 归档批次](../design/governance/2026-12-05-phase56-archive.md) §2 为准（本节不写版本与日期字面量，避免滞后于实际发布）。
 - 阶段进度：**当前无进行中阶段**。Phase 68 已于 2026-12-26 完成并归档（**2 条主线 / 4 条原子条目**，4 / 4；不发布，`latest` 维持 `1.9.0`），见 [Phase 68 登记批次](../design/governance/2026-12-25-phase68-registration.md) 与 [Phase 68 归档批次](../design/governance/2026-12-26-phase68-archive.md)；上一阶段 Phase 67 已于 2026-12-22 完成并归档（**4 条主线 / 9 条原子条目**，9 / 9；不发布），见 [Phase 67 登记批次](../design/governance/2026-12-21-phase67-registration.md) 与 [Phase 67 归档批次](../design/governance/2026-12-22-phase67-archive.md)；更早 Phase 66 已于 2026-12-20 完成并归档（5 条主线 / 15 条原子条目，15 / 15；不发布），见 [Phase 66 归档批次](../design/governance/2026-12-20-phase66-archive.md)；`latest` = `1.9.0`（2026-12-20 发布）。本阶段不发布，发布须另行特别授权。
 - 更早阶段 Phase 53 已完成并归档（2026-12-04；6 条主线 / 17 条原子条目），归档见 [Phase 53 归档批次](../design/governance/2026-12-04-phase53-archive.md)，范围与验收口径见 [Phase 53 登记批次](../design/governance/2026-12-03-phase53-registration.md)。**Phase 52 已完成并归档**（2026-12-03；移动端第三批取证、国际化与宽屏评估、测试稳定与文档收口；6 条主线 / 10 条原子条目），归档见 [Phase 52 归档批次](../design/governance/2026-12-03-phase52-archive.md)。

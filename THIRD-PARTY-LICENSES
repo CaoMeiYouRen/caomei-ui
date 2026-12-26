@@ -252,7 +252,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## @lucide/vue@1.91.0
+## @lucide/vue@1.94.0
 
 License: ISC
 Copyright: 2026 Lucide Icons and Contributors
@@ -330,7 +330,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## @tanstack/vue-table@9.3.1
+## @tanstack/vue-table@9.3.4
 
 License: MIT
 Copyright: 2016 Tanner Linsley
@@ -696,7 +696,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## md-editor-v3@7.1.2
+## md-editor-v3@7.2.0
 
 License: MIT
 Copyright: 2021 imzbf
@@ -754,7 +754,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## vue@3.5.47
+## vue@3.5.48
 
 License: MIT
 Copyright: 2018-present, Yuxi (Evan) You

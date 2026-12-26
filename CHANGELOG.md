@@ -1,5 +1,28 @@
 # caomei-ui
 
+## 1.9.1 主要改动
+
+- **DataTable 分页回写修复**：非受控分页切换每页条数时，父级 `v-model:rows` 同值回写不再二次触发 `page` 事件；外部 `rows` / `totalRecords` 变化语义保持。
+- **Button reduced-motion 加载指示**：`prefers-reduced-motion: reduce` 下改为静态虚线环 + 中心点，保留 `aria-busy` 与禁用语义；普通模式动画与尺寸不变。
+- **下游兼容矩阵扩面**：Downstream Compat 新增 `caomei-todo`、`rss-impact-next`、`afdian-linker`（最低 `typecheck` + `build`；关键流 / 视觉按未覆盖登记）。
+- **文档与迁移契约**：样式覆盖契约、DataTable 受控 selection 重映射、Dialog 提交态、Toast 去重与窄屏定位等中英 recipe 与迁移文档补齐。
+- **工具链与供应链**：Node engines 收紧为 `^22.13.0 || >=24`；`@tanstack/vue-table` 9.3.4、`@lucide/vue` 1.94.0、`domutils` 4.1.2（开发作用域安全 override）、`eslint-config-cmyr` 3.0.0、Vitest / coverage-v8 5.1.2；移除 TODO to Issue 工作流。
+
+## 升级注意
+
+- 请确认运行环境 Node.js 满足 `^22.13.0 || >=24`（Node 22.13 以下与 Node 23 不在支持范围）。
+- 无公共 props / events / slots / CSS 变量 / 类名变更，无 BREAKING；行为修复与文档更新不要求下游强制改动，视觉基线未重采。
+- 下游兼容矩阵新增条目的首次真实 run 在发布后 / 授权 dispatch 时复核；完整发布与升级口径见 [发布指南](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/guide/release.md) §10。
+
+## [1.9.1](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.9.0...v1.9.1) (2026-12-26)
+
+
+### 🐛 Bug 修复
+
+* **button:** 补足 reduced-motion 下的加载指示 ([beb4415](https://github.com/CaoMeiYouRen/caomei-ui/commit/beb4415))
+* **data-table:** 修复 setPageSize 重复触发 page 事件 ([9747cf5](https://github.com/CaoMeiYouRen/caomei-ui/commit/9747cf5))
+* **deps:** 适配 fontkit 3.1.1 自带类型 ([#157](https://github.com/CaoMeiYouRen/caomei-ui/issues/157)) ([8058c08](https://github.com/CaoMeiYouRen/caomei-ui/commit/8058c08))
+
 ## 1.9.0 主要改动
 
 - **Select / AutoComplete 必填语义**：新增 `required`（默认 `false`），触发器 / 输入框输出 `aria-required="true"`，提供 `name` 时作用于隐藏原生表单控件触发原生校验；`allowEmptyValue` 下开发期提示原生校验不生效；`FormItem` 插槽的 `required` 可直接绑定。

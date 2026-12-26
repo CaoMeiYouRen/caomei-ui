@@ -23,11 +23,11 @@
     "revision": "9b381b1e672756e0d28cfd6bcebf2dc21126ff4f"
   },
   "lastReleaseUiAudit": {
-    "date": "2026-12-20",
+    "date": "2026-12-26",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-20-release-ui-audit.md",
-    "revision": "6f9df253ce6fe035318d3eaf2f30c94a2b98b3e6"
+    "record": "docs/design/governance/2026-12-26-release-ui-audit.md",
+    "revision": "ff7324cecdd9b1158f0d96a4b1300e42074f284b"
   },
   "lastDeepAudit": "2026-12-05",
   "nextAudit": "2027-01-01",

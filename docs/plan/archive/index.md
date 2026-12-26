@@ -60,6 +60,7 @@
 | [phase-65.md](./todo-archive-phases-65.md) | Phase 65（组件能力补强与收口：单行上传评估、Card filled 钩子、浮层注释、Release 单测去重、E2E CI 登记守卫、issue #123 关闭；不发布） |
 | [phase-66.md](./todo-archive-phases-66.md) | Phase 66（下游反馈收口、组件查漏与移动端巩固：样式钩子覆盖、全局浮层档位、跨库盘点与 Rating / DataTable 增强、移动端取证、下游护航；不发布） |
 | [phase-67.md](./todo-archive-phases-67.md) | Phase 67（下游反馈收口、样式契约与移动体验巩固：DataTable 分页回写修复、Button 减动效加载指示、样式覆盖与迁移文档契约、Dialog / Toast recipe、Downstream Compat 扩面、1.9.0 下游反馈回收、移动端体验回归；不发布） |
+| [phase-68.md](./todo-archive-phases-68.md) | Phase 68（下游兼容扩面与可选 API 判定：Downstream Compat 扩至 rss-impact-next / afdian-linker 最低 typecheck+build、7 家下游 2026-12-26 反馈回收、local-super-agent 身份与升级只读确认、可选 API 判定表与 D2 条件记录；不发布） |
 
 > `phase-07-12.md` 另含各阶段块之间的「跨阶段预落地条目」等过渡段，随迁入一并保留。
 
@@ -109,3 +110,4 @@
 - 2026-12-13（Phase 65 归档批次）：Phase 65 登记并**当日完成归档**（4 条主线 / 7 条原子条目，交付 7 / 7；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-65](./todo-archive-phases-65.md)；**批次口径载体见[治理记录](../../design/governance/2026-12-13-phase65-archive.md)**。
 - 2026-12-20（Phase 66 归档批次）：Phase 66 入窗并**当日完成归档**（5 条主线 / 15 条原子条目，交付 15 / 15；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-66](./todo-archive-phases-66.md)；批次口径载体见[治理记录](../../design/governance/2026-12-20-phase66-archive.md)。
 - 2026-12-22（Phase 67 归档批次）：Phase 67 于 2026-12-21 登记、**2026-12-22 完成归档**（4 条主线 / 9 条原子条目，交付 9 / 9；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-67](./todo-archive-phases-67.md)；批次口径载体见[治理记录](../../design/governance/2026-12-22-phase67-archive.md)。
+- 2026-12-26（Phase 68 归档批次）：Phase 68 于 2026-12-25 登记、**2026-12-26 完成归档**（2 条主线 / 4 条原子条目，交付 4 / 4；不发布）。主窗口维持「只保留索引」口径，完整块写入 [phase-68](./todo-archive-phases-68.md)；批次口径载体见[治理记录](../../design/governance/2026-12-26-phase68-archive.md)。

@@ -9,18 +9,18 @@
   "confirmedAt": "2026-12-05",
   "evidencePath": "docs/design/governance/",
   "lastSecurityAudit": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-25-weekly-audit.md",
-    "revision": "8058c086a6e34c65e4a06b9558dff1e7177ce9de"
+    "record": "docs/design/governance/2026-12-26-weekly-audit.md",
+    "revision": "9b381b1e672756e0d28cfd6bcebf2dc21126ff4f"
   },
   "lastUiAudit": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-25-weekly-audit.md",
-    "revision": "8058c086a6e34c65e4a06b9558dff1e7177ce9de"
+    "record": "docs/design/governance/2026-12-26-weekly-audit.md",
+    "revision": "9b381b1e672756e0d28cfd6bcebf2dc21126ff4f"
   },
   "lastReleaseUiAudit": {
     "date": "2026-12-20",

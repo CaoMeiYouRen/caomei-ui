@@ -30,7 +30,7 @@ overrides:
   # GHSA-w74x-v6f9-j3xg / GHSA-xhq7-xmqj-769h / GHSA-wjr9-j795-jxcr / GHSA-333x-w4r6-6crp：fast-uri < 3.1.9
   fast-uri@^3: ^3.1.9
   # GHSA-86w9-cpqp-85rv（<= 1.4.0）/ GHSA-6889-vf6x-f3g5 / GHSA-6cv4-p8m7-4r25 / GHSA-j8rw-jp99-435v / GHSA-w4xr-hqv8-ch44（<= 1.4.2）：取 1.4.3
-  node-forge: ^1.4.3
+  node-forge: ^1.5.0
   # simple-git 覆盖与补丁已随 nuxt 4.6.3 移除：@nuxt/devtools 3.4.4 起不再依赖 simple-git
   "@humanfs/node": 0.16.8
   # GHSA-g3hv-75wg-m249：minimatch >= 7.0.0 < 11.0.1 的 ReDoS，修复版 11.0.1（Dependabot #84，开发作用域）

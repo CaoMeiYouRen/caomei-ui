@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2026-12-31-polish-form-item-label-focus.md](./2026-12-31-polish-form-item-label-focus.md)：**2026-12-31 打磨批次：FormItem 标签点击跳过隐藏控件**。基于 Phase 69 M1-1 回收的 `caomei-auth` UI-OBS-01，修复 `resolveControl()` 命中 Select 隐藏原生 `<select aria-hidden="true">` 导致标签点击聚焦不可见控件；跳过 `aria-hidden` / `hidden` / `inert` 自身或祖先控件并优先可见控件；补单测 / 真实浏览器 E2E / 中英文档；不新开阶段、不改 Backlog 裁决、不发布。
 - [2026-12-30-phase69-archive.md](./2026-12-30-phase69-archive.md)：**Phase 69 归档批次**。方案 A（5 固定原子 + 1 可选条件项）固定原子 5 / 5 全部交付并归档：M1 下游 1.9.1 反馈回收、Compat 首跑复盘、local-super-agent 无 remote 观察、可选 API 六项复核留 Backlog；M2 Compat 关键流 / 视觉逐仓评估完成，可选条件实施低风险可验证条件不满足未激活；顺带核查 3 个未发布依赖 override、Dependabot Updates failure 与 `2027-01-01` 审计安排；不发布、不预排 1.9.2；同步归档载体与长期任务第 74 轮。
 - [2026-12-30-phase69-m1-1-downstream-feedback.md](./2026-12-30-phase69-m1-1-downstream-feedback.md)：**Phase 69 M1-1 7 家下游 1.9.1 反馈与 workaround 回收**。7 家均已在 1.9.1；未发现 1.9.1 新阻塞缺陷；2 处冗余覆盖已移除、`local-super-agent` Toast 窄屏与 Dialog 提交态 recipe 已迁移，其余为业务覆盖 / 文档化钩子 / Backlog API 绕行；记录非阻断观察与残余（含 `caomei-auth` UI-OBS-01）。
 - [2026-12-30-phase69-m1-2-compat-review.md](./2026-12-30-phase69-m1-2-compat-review.md)：**Phase 69 M1-2 Downstream Compat 1.9.1 首跑复盘**。run `51958375593` 6 仓 success（含新增三仓首次真实 run），最低面 `caomei-auth` / `dependfix` / `caomei-todo` / `rss-impact-next` / `afdian-linker` 与 `momei` 全部覆盖，关键流与视觉仅 `momei` 覆盖；其余仓未覆盖原因与风险维持登记（见记录 §2），可增益项转入 M2-1 评估。

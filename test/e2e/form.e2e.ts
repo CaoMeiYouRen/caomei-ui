@@ -42,6 +42,25 @@ test.describe('表单编排', () => {
         await expect(page.locator('#form-submitted')).toHaveText('已提交：草梅')
     })
 
+    test('点击 FormItem 标签聚焦可见 Select 触发器而非隐藏原生 select', async ({ page }) => {
+        await page.goto('/')
+
+        const item = page.locator('#form .caomei-form-item').filter({
+            has: page.locator('.caomei-form-item__label', { hasText: '水果' }),
+        })
+        const label = item.locator('.caomei-form-item__label')
+        const trigger = item.locator('button[role="combobox"]')
+        const nativeSelect = item.locator('select[name="fruit"]')
+
+        await expect(trigger).toBeVisible()
+        await expect(nativeSelect).toHaveAttribute('aria-hidden', 'true')
+
+        await label.click()
+
+        await expect(trigger).toBeFocused()
+        await expect(nativeSelect).not.toBeFocused()
+    })
+
     test('组型字段与 Switch 的可访问名、描述引用接线', async ({ page }) => {
         await page.goto('/')
 

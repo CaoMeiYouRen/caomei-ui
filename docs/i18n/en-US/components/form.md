@@ -140,7 +140,7 @@ A non-empty `error` implies an invalid state and renders a `role="alert"` error 
 
 - `required` renders a **visual asterisk only** (`aria-hidden`); it never injects `required` / `aria-required` automatically. The slot scope also provides `required` and `aria-required` for explicit binding (for example the native `required` on Input / Textarea, or the `required` prop on Select / AutoComplete / MultiSelect / Checkbox / CheckboxGroup / RadioGroup / Switch), or hand it to `validate`. Select accepts `required`, so binding the slot scope's `required` to it takes effect.
 - `FormItem` renders a `<span id>` as the visible label and associates it through `aria-labelledby`; it does not render `<label for>` because group roots are not labelable. The unified form avoids an invalid `for`.
-- Clicking the visible label focuses the inner control found by `resolveControl()`; pass `:label-focus="false"` to disable it (a static string attribute is truthy and will not disable it). It only moves focus and does not change `aria-labelledby` or keyboard semantics; clicking has no effect when no control is available or the control is disabled, and Checkbox / Switch / Radio fields only receive focus without toggling their state. For a stronger association use `FloatLabel` or draw your own `<label for>` (note that InputNumber / TagsInput keep `id` on the field root, so this does not apply to them).
+- Clicking the visible label focuses the inner visible control found by `resolveControl()`, skipping controls hidden by `aria-hidden` / `hidden` / `inert` (for example, Select's hidden native `<select>` does not capture focus); pass `:label-focus="false"` to disable it (a static string attribute is truthy and will not disable it). It only moves focus and does not change `aria-labelledby` or keyboard semantics; clicking has no effect when no control is available or the control is disabled, and Checkbox / Switch / Radio fields only receive focus without toggling their state. For a stronger association use `FloatLabel` or draw your own `<label for>` (note that InputNumber / TagsInput keep `id` on the field root, so this does not apply to them).
 - Hint / error only enter `aria-describedby` when actually rendered, so no dangling references are produced.
 
 ## Relationship with FloatLabel
@@ -182,7 +182,7 @@ Downstream code that used a single gap plus a negative message margin can switch
 
 ## Accessibility
 
-- The label is linked with `aria-labelledby` rather than `<label for>` (group roots are not labelable); clicking the label focuses the first focusable control.
+- The label is linked with `aria-labelledby` rather than `<label for>` (group roots are not labelable); clicking the label focuses the first visible focusable control (skipping `aria-hidden` / `hidden` / `inert` controls).
 - `hint` / `error` enter `aria-describedby` only when actually rendered; the error row uses `role="alert"` and a failed submit focuses the first invalid field in document order.
 - The required asterisk is `aria-hidden`; `required` / `aria-required` are passed through the slot scope, never injected automatically.
 - Keyboard / screen-reader checks should cover tab order, error announcements and required semantics; the component ships no rules DSL.

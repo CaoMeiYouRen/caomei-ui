@@ -65,6 +65,35 @@ describe('CaomeiSelect required', () => {
         wrapper.unmount()
     })
 
+    it('FormItem 点击标签聚焦可见 Select 触发器而非隐藏原生 select', async () => {
+        const wrapper = mount(defineComponent({
+            setup: () => () => h('form', [h(CaomeiFormItem, {
+                label: '水果',
+                name: 'fruit',
+                required: true,
+            }, {
+                default: (scope: FormItemSlotProps) => h(CaomeiSelect as unknown as Component, {
+                    id: scope.id,
+                    name: scope.name,
+                    required: scope.required,
+                    'aria-labelledby': scope['aria-labelledby'],
+                    options,
+                }),
+            })]),
+        }), { attachTo: document.body })
+        await nextTick()
+
+        const trigger = document.querySelector('.caomei-select') as HTMLElement
+        const nativeSelect = document.querySelector('select[name="fruit"]') as HTMLElement
+        expect(nativeSelect.getAttribute('aria-hidden')).toBe('true')
+
+        await wrapper.get('.caomei-form-item__label').trigger('click')
+
+        expect(document.activeElement).toBe(trigger)
+        expect(document.activeElement).not.toBe(nativeSelect)
+        wrapper.unmount()
+    })
+
     it('FormItem 作用域 required / invalid / aria 关联可绑定到 Select', async () => {
         const wrapper = mount(defineComponent({
             setup: () => () => h(CaomeiFormItem, {

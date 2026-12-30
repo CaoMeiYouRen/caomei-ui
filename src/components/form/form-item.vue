@@ -182,7 +182,8 @@ function runValidate(): FormValidateOutcome {
  * 字段内可聚焦控件的优先级：原生控件 → 可访问触发件 / 组根 → 非破坏性按钮。
  *
  * 逐个选择器查询（而非逗号合并）：合并后 `querySelector` 按文档顺序取首个命中，
- * 会让标签删除按钮（位于输入框之前）抢走焦点。
+ * 会让标签删除按钮（位于输入框之前）抢走焦点。隐藏控件（如 Select 的原生
+ * `<select aria-hidden="true">`）须跳过，否则标签点击会聚焦到视觉 / 读屏不可见元素。
  */
 const CONTROL_SELECTORS = [
     'input:not([type="hidden"])',
@@ -197,6 +198,12 @@ const CONTROL_SELECTORS = [
 ]
 /** 兜底按钮：排除 hit-target（清除 / 删除类破坏性按钮） */
 const FALLBACK_BUTTON_SELECTOR = 'button:not([disabled]):not(.caomei-hit-target)'
+/** 隐藏控件判定：自身或祖先 `aria-hidden="true"` / `hidden` / `inert` 均不参与标签聚焦 */
+const HIDDEN_CONTROL_SELECTOR = '[aria-hidden="true"], [hidden], [inert]'
+
+function isHiddenControl(element: HTMLElement): boolean {
+    return element.closest(HIDDEN_CONTROL_SELECTOR) !== null
+}
 
 /** 点击可见标签聚焦控件；只做焦点转移，不改变键盘 / ARIA 语义（标签本身仍不可聚焦） */
 function onLabelClick(): void {
@@ -212,12 +219,18 @@ function resolveControl(): HTMLElement | null {
         return null
     }
     for (const selector of CONTROL_SELECTORS) {
-        const found = root.querySelector<HTMLElement>(selector)
-        if (found) {
+        for (const found of root.querySelectorAll<HTMLElement>(selector)) {
+            if (!isHiddenControl(found)) {
+                return found
+            }
+        }
+    }
+    for (const found of root.querySelectorAll<HTMLElement>(FALLBACK_BUTTON_SELECTOR)) {
+        if (!isHiddenControl(found)) {
             return found
         }
     }
-    return root.querySelector<HTMLElement>(FALLBACK_BUTTON_SELECTOR)
+    return null
 }
 
 /**

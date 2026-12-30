@@ -76,9 +76,9 @@ export interface FormItemProps {
      */
     label?: string
     /**
-     * 点击可见标签时聚焦内部控件（按 `resolveControl()` 的查找顺序），默认 `true`
-     * @en Focus the inner control when the visible label is clicked (following `resolveControl()`
-     * order). Defaults to `true`
+     * 点击可见标签时聚焦内部可见控件（按 `resolveControl()` 的查找顺序，跳过 `aria-hidden` / `hidden` / `inert` 控件），默认 `true`
+     * @en Focus the inner visible control when the visible label is clicked (following `resolveControl()`
+     * order and skipping `aria-hidden` / `hidden` / `inert` controls). Defaults to `true`
      */
     labelFocus?: boolean
     /**

@@ -1,6 +1,7 @@
-# 2026-12-30 下一阶段（待裁定）规划评估：下游 1.9.1 联动与 Compat 能力补齐
+# 2026-12-30 下一阶段规划评估（决策后历史快照）：下游 1.9.1 联动与 Compat 能力补齐
 
-> **性质**：规划评估 / 决策材料（`docs/plan/drafts/`），**未获用户授权、未立项、不预分配阶段编号**；不改 `docs/plan/todo.md` 当前阶段、不改 `docs/plan/backlog.md` 裁决 / 状态、不改代码 / 依赖 / 配置 / `AGENTS.md`；不 push、不发布、不触发 workflow。本轮只做只读评估与候选整理。
+> **性质（历史快照）**：本文件保留 2026-12-30 **评估时点**内容（当时未获用户授权、未立项、未分配阶段编号；不改 `todo.md` / `backlog.md` / 代码 / 依赖 / 配置 / `AGENTS.md`；不 push / 发布 / 触发 workflow）。以下「待裁定 / 未授权 / 未创建阶段编号」均为评估时点历史描述，不代表当前状态。
+> **2026-12-30 决策更新**：用户已选择方案 A（5 固定原子 + 1 可选），已登记为 [Phase 69 登记批次](../../design/governance/2026-12-30-phase69-registration.md)；执行状态以 `docs/plan/todo.md` 与 Phase 69 记录为准。
 > **基线**：`master @ 695d0a16`（`origin/master` 同步，工作区干净）；`latest = 1.9.1`（2026-12-26 发布，tag `v1.9.1` = release 提交 `e21a866a`）；`v1.9.0..695d0a16` 共 56 个提交（其中 `v1.9.1..695d0a16` 为 3 个未发布 `chore(deps)` 安全 override 提交：`f394aa6b` node-forge、`a408a9ec` tar、`695d0a16` minimatch）；**当前无进行中阶段**（Phase 68 于 2026-12-26 归档，2 主线 / 4 原子，4 / 4，不发布）。
 > **输入**：[Phase 68 归档批次](../../design/governance/2026-12-26-phase68-archive.md)、[1.9.1 发布审计](../../design/governance/2026-12-26-release-1.9.1-audit.md)、[1.9.1 发布前就绪报告](../../design/governance/2026-12-26-release-readiness.md)、[1.9.1 发布说明](../../release-notes/1.9.1.md)、[2026-12-26 周审计](../../design/governance/2026-12-26-weekly-audit.md)、[Backlog](../backlog.md)、[长期任务](../recurring.md)、[Phase 68 M2-1 判定表](../../design/governance/2026-12-26-phase68-m2-1-optional-api-decision.md)，以及 2026-12-30 18:44–18:45 +08 只读仓库 / 下游 / CI 快照。
 
@@ -43,13 +44,14 @@
 
 ## 4. 拟纳入 / 明确排除
 
-- **拟纳入（方案 A，2 主线 / 5 固定原子 + 1 可选原子；固定 3.5–6 人日，含可选 5.5–10 人日）**：
+- **编号映射（提名期 → 登记后，详见登记记录 §2）**：7 家反馈 `M1-1 → M1-1`；Compat 首跑复盘 `M1-4 → M1-2`；`local-super-agent` 边界 `M1-2 → M1-3`；可选 API 复核 `M1-3 → M1-4`；`M2-1` / `M2-2` 不变。
+- **拟纳入（评估时点；方案 A，2 主线 / 5 固定原子 + 1 可选原子；固定 3.5–6 人日，含可选 5.5–10 人日）**：
   - M1-1 7 家 1.9.1 升级反馈与 workaround 收敛只读回收（C1）；M1-2 `local-super-agent` remote / 身份 / 1.9.1 后 workaround 边界确认（C3）；M1-3 可选 API 六项需求复核（仅证据汇总、留 Backlog，C4）；M1-4 Compat 1.9.1 run `51958375593` 复盘与六仓未覆盖风险台账（C2 背景）。
   - M2-1 Compat 关键流 / 视觉能力补齐评估（rss-impact-next / afdian-linker / caomei-todo；逐仓决策表、成本 / 风险 / 阻塞；C2-1）；M2-2（**可选 / 条件**）仅在用户批准后实施矩阵 / 工作流头 / 发布指南 §10 中英 / 契约测试联动（C2-2）。
 - **明确排除**：不实现可选 API N9 / N4 / N10 / N11 / N2 / N3；不启动 `Drawer` 条件项、D2 `visualViewport`、真机验收、RTL、`DatePicker.disabledDates` 与长尾组件；不改公共 API / 组件 / 样式 / 依赖 / 下游仓库 / `AGENTS.md`；不发布 / 不预排 1.9.2；不把 2027-01-01 周期审计或发布支持算作阶段原子（由长期任务 / 用户另行授权承接）。
 - **非目标**：不修改 `docs/plan/todo.md` 当前阶段、不修改 `docs/plan/backlog.md` 候选项裁决、不创建阶段编号；本轮评估本身不 push / 不发布 / 不触发 workflow。
 
-## 5. 待用户裁定（≤5 项）
+## 5. 评估时点待用户裁定（≤5 项；已于 2026-12-30 选择方案 A，以下保留历史选项）
 
 | 编号 | 问题 | 推荐 | 备选 |
 | :--- | :--- | :--- | :--- |
@@ -71,4 +73,4 @@
 
 - **仓库快照**：`git status` 干净；`HEAD` = `origin/master` = `695d0a16`；`v1.9.1` tag / npm latest 1.9.1 / GitHub Release v1.9.1（2026-12-26 发布）；`downstream-compat` run `51958375593` completed success（6 仓）；最近 push CI 于 `695d0a16` 全部 success；open issue / PR / 安全告警 0 / 0 / 0。
 - **下游快照（2026-12-30 18:44–18:45 +08 只读）**：`caomei-auth` `db804304`（1.9.1）；`momei` `361e4b05`（^1.9.1）；`dependfix` `b7b7e49c`（1.9.1）；`caomei-todo` `de40f6aa`（^1.9.1）；`afdian-linker` `11848a1c`（^1.9.1）；`rss-impact-next` `6d2c08bd`（1.9.1）；`local-super-agent` `ab3c3c8a`（^1.9.1，无 remote）；均干净。
-- **边界**：本评估只读；未修改 `todo.md` / `backlog.md` / 代码 / 配置 / 依赖 / `AGENTS.md` / 下游；未创建阶段编号；未 push / 发布 / 触发 workflow；除本规划草案文档外无仓库改动。评审：独立 Review Gate 工件见 `artifacts/review-gate/2026-12-30-next-stage-planning-review.md`。
+- **评估时点边界**：本评估只读；当时未修改 `todo.md` / `backlog.md` / 代码 / 配置 / 依赖 / `AGENTS.md` / 下游；当时未创建阶段编号；未 push / 发布 / 触发 workflow；除本规划草案文档外无仓库改动（后续登记与执行以 Phase 69 记录为准）。评审：独立 Review Gate 工件见 `artifacts/review-gate/2026-12-30-next-stage-planning-review.md`。

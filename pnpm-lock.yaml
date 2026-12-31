@@ -51,8 +51,8 @@ importers:
         specifier: ^1.48.0
         version: 1.96.0(vue@3.5.48(typescript@6.0.3))
       '@tanstack/vue-table':
-        specifier: 9.3.4
-        version: 9.3.4(vue@3.5.48(typescript@6.0.3))
+        specifier: 9.3.8
+        version: 9.3.8(vue@3.5.48(typescript@6.0.3))
       '@vavt/cm-extension':
         specifier: ^2.0.0
         version: 2.0.0(md-editor-v3@7.2.0(vue@3.5.48(typescript@6.0.3)))
@@ -2181,15 +2181,15 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/table-core@9.3.4':
-    resolution: {integrity: sha512-yx+6ujJP8WddtCbmuMAYwtAvmkTE08H+yFShBHlAFTl0CETicjZB2mcY5hWij5sy2me+1XWNTzItvLYQ4Kic0g==}
+  '@tanstack/table-core@9.3.8':
+    resolution: {integrity: sha512-+6gvQJKRrKdoxXqwCxM1SLsLtH+BnwhcyqrPWlsIxnoqufhPPTgN2TwDm3acYBhZbSNv6zs8eM+5PfAXNVMplA==}
     engines: {node: '>=20'}
 
   '@tanstack/virtual-core@3.17.9':
     resolution: {integrity: sha512-M8Bzy7CCMvUjRiuoHVH9mRjyUVczRs8v8RcUEphLFGc445ZP4KQ15Y1sLqhQqJi/HgGJrxfCHnEnIX0x9mVrBg==}
 
-  '@tanstack/vue-table@9.3.4':
-    resolution: {integrity: sha512-zJ+9RapQ4D4LXZR0DdmFHzM9QhhqUV9aW2jv86k1YaJgju70aNICyWSWkn7IlXsOK3Gd3zHv3KgaLGF0rF/Trg==}
+  '@tanstack/vue-table@9.3.8':
+    resolution: {integrity: sha512-oOYmb8kCDo+iW/xSWk7yKDi0ZGjn7N63KvwejRC1fyB/lIcLrhutMBvcr7f0fG1VFnzO3t9fayD224uxtFKnsQ==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: '>=3.2'
@@ -9911,16 +9911,16 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/table-core@9.3.4':
+  '@tanstack/table-core@9.3.8':
     dependencies:
       '@tanstack/store': 0.11.3
 
   '@tanstack/virtual-core@3.17.9': {}
 
-  '@tanstack/vue-table@9.3.4(vue@3.5.48(typescript@6.0.3))':
+  '@tanstack/vue-table@9.3.8(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@tanstack/store': 0.11.3
-      '@tanstack/table-core': 9.3.4
+      '@tanstack/table-core': 9.3.8
       vue: 3.5.48(typescript@6.0.3)
 
   '@tanstack/vue-virtual@3.13.37(vue@3.5.48(typescript@6.0.3))':

@@ -23,6 +23,7 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2027-01-02-phase70-m5-1-benchmark-matrix.md](./2027-01-02-phase70-m5-1-benchmark-matrix.md)：**Phase 70 M5-1（E1）一线组件库差距矩阵刷新**。刷新 5 个 Vue 一线库版本与 15 维矩阵，覆盖对账与未逐条取证边界见记录 §2 / §5；补充 Phase 66 M3 核心行为与 7 家下游使用面的差距 / 收益 / 风险清单；只读、不做代码实现。
 - [2027-01-02-phase70-m2-1-perf-baseline.md](./2027-01-02-phase70-m2-1-perf-baseline.md)：**Phase 70 M2-1（C1）性能基线加固**。3 次基线复测（整库 `dist` gzip 口径 JS 411.1KB / CSS 149.3KB；串行后首屏中位 desktop 400ms / mobile 2660ms、长列表 1/5ms、31 帧），`check:mobile-perf` 扩为 desktop + mobile 两 project（`--workers=1` 串行）并记录 project / 浏览器 / 视口 / DPR；未改预算阈值 / 组件代码 / CI workflow。
 - [2027-01-02-phase70-m1-1-mobile-narrow.md](./2027-01-02-phase70-m1-1-mobile-narrow.md)：**Phase 70 M1-1（B1）移动端窄屏边界修复**。`SelectButton` 长选项在 `≤768` 档段内折行且根 / 段受 `max-width: 100%` 约束，`Slider` 水平默认最小宽收敛为 `min(120px, 100%)`；补契约守卫 / 响应式 E2E（含 320 极窄与 100px 容器探针），中英文档与就绪矩阵同步；不改公共 API / 默认桌面形态、不发布。
 - [2027-01-02-phase70-registration.md](./2027-01-02-phase70-registration.md)：**Phase 70 登记批次**。用户 2027-01-01 决策 `dec_6c47e6a2` 选择方案 A（约 5–9 人日）；**5 条主线 / 5 条原子条目**（构成对账 1 + 1 + 1 + 1 + 1 = 5）：M1 B1 移动端窄屏边界修复、M2 C1 性能基线加固、M3 C2 包体 / 按需审计、M4 D1 极简 style 侵入审计、M5 E1 一线库对标矩阵刷新；不启动 Compat 条件实施 / 可选 API / 条件项 / 发布。

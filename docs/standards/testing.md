@@ -170,7 +170,7 @@
 
 - **定位**：`pnpm check:mobile-perf` 是**夹具级可重复烟测**，不替代真机 / RUM；用于拦住包体膨胀、长列表脚本耗时与帧间隔异常。
 - **夹具隔离**：探针使用独立轻量页 `test/e2e/fixtures/perf.html`（只加载移动壳层：NavBar / NoticeBar / SearchBar / List + 30 Cell / Button / Tabbar），不进入常规 `main.ts`，避免污染既有 E2E 页面高度与视觉基线。
-- **预算单一事实源**：`scripts/release/mobile-perf-budget.json`；读数为 `pnpm build` 后的整库 gzip 包体 + 页面内计时，运行环境（headless Chromium）固定为 desktop project。
+- **预算单一事实源**：`scripts/release/mobile-perf-budget.json`；读数为 `pnpm build` 后的整库 gzip 包体 + 页面内计时，运行环境（headless Chromium）固定为 desktop 与 mobile 两个 project（同一预算同时校验桌面视口与 Pixel 5 设备描述符 / 390×844 移动视口）；两支由 `--workers=1` 串行执行，避免并发争用 CPU 影响首屏 / 帧间隔读数；`[mobile-perf]` 日志附带 project / 浏览器版本 / 视口 / DPR 供归因。
 - **改动触发**：新增运行时依赖、首屏组件显著增重、列表 / 虚拟化改动、包体策略调整时运行；读数与预算须同批写入治理记录。
 - **已知边界**：首屏受 headless 启动与 Vite 首次编译影响（本机方差约 1.4s），预算需留 CI 余量；真机触摸惯性、iOS `dvh`、低端机 CPU 降速与内存峰值仍不在探针内。
 

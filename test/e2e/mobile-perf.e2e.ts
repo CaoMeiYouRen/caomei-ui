@@ -46,7 +46,7 @@ function gzipKb(extension: string): number {
     return Math.round((bytes / 1024) * 10) / 10
 }
 
-test('移动端性能基线：首屏 / 长列表 / 动画帧 / 包体', async ({ page }) => {
+test('移动端性能基线：首屏 / 长列表 / 动画帧 / 包体', async ({ page, browser }, testInfo) => {
     expect(existsSync(DIST), '缺少 dist：请先运行 pnpm build').toBe(true)
 
     await page.goto('/perf.html')
@@ -115,6 +115,12 @@ test('移动端性能基线：首屏 / 长列表 / 动画帧 / 包体', async ({
         longListLayoutMs: Math.round(longList.layout),
         frames,
         bundle,
+        environment: {
+            project: testInfo.project.name,
+            browser: browser.version(),
+            viewport: page.viewportSize(),
+            deviceScaleFactor: await page.evaluate(() => window.devicePixelRatio),
+        },
     }
     console.info(`[mobile-perf] ${JSON.stringify(readings)}`)
 

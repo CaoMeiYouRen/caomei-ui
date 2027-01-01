@@ -257,6 +257,11 @@ const WRAP_CASES: WrapCase[] = [
         members: '#wrap-select-button .caomei-select-button__item',
     },
     {
+        name: 'SelectButton 长选项',
+        container: '#wrap-select-button-long .caomei-select-button',
+        members: '#wrap-select-button-long .caomei-select-button__item',
+    },
+    {
         name: 'Dialog 页脚',
         container: '.caomei-dialog__footer',
         members: '.caomei-dialog__footer > *',
@@ -298,6 +303,8 @@ const CASE_SECTION_IDS = [
     'panel-auto-complete',
     'wrap-toolbar',
     'wrap-select-button',
+    'wrap-select-button-long',
+    'wrap-slider-narrow',
     'wrap-dialog-footer',
     'scroll-button-group',
     'scroll-split-button',
@@ -332,7 +339,7 @@ const CASE_SECTION_IDS = [
  * 一类静默收窄，不追求余量；配合下方逐 section 的「存在且唯一」断言补上「夹具 section 被移除」方向。
  * **清单扩项时须同步上调本值**（下界低于实际长度才拦得住删项）。
  */
-const MIN_SECTIONS = 30
+const MIN_SECTIONS = 32
 
 /**
  * 自动 fixture：每个用例独立收集 console error / page error（§4 断言 5），
@@ -708,6 +715,30 @@ test.describe('换行类容器：纵向不裁切', () => {
             await expectWrapContainerNotClipped(container, page.locator(wrapCase.members), wrapCase.name)
         })
     }
+})
+
+test.describe('极窄容器：Slider 根宽不超过容器', () => {
+    test('容器宽 100px 时滑块宽收敛到容器内且不产生页面横向溢出', async ({ page }) => {
+        const container = page.locator('#wrap-slider-narrow .fixture__narrow-slider')
+        const slider = page.locator('#wrap-slider-narrow .caomei-slider')
+        await expect(slider).toBeVisible()
+
+        const containerWidth = (await container.boundingBox())?.width ?? 0
+        const sliderWidth = (await slider.boundingBox())?.width ?? 0
+        expect(containerWidth).toBeGreaterThan(0)
+        expect(sliderWidth, '极窄容器下 Slider 根宽不得超过容器宽').toBeLessThanOrEqual(containerWidth + TOLERANCE)
+        await expectLocatorNoHorizontalOverflow(container, '极窄容器滑块')
+        await expectPageNoHorizontalOverflow(page)
+
+        // 显式覆盖钩子仍优先于默认的 min(120px, 100%) 收敛
+        await container.evaluate((element) => {
+            ;(element as HTMLElement).style.setProperty('--caomei-slider-min-width', '140px')
+        })
+        expect((await slider.boundingBox())?.width ?? 0, '显式 --caomei-slider-min-width 覆盖仍生效').toBeGreaterThanOrEqual(139)
+        await container.evaluate((element) => {
+            ;(element as HTMLElement).style.removeProperty('--caomei-slider-min-width')
+        })
+    })
 })
 
 test.describe('Toolbar 收敛档边界', () => {

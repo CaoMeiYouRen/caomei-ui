@@ -139,7 +139,7 @@ function handleCommit(values: number[]): void {
     flex: 1 1 auto;
     align-items: center;
     width: var(--caomei-slider-width, 100%);
-    min-width: var(--caomei-slider-min-width, 120px);
+    min-width: var(--caomei-slider-min-width, min(120px, 100%));
     touch-action: none;
     user-select: none;
 }

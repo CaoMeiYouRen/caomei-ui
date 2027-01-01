@@ -180,13 +180,20 @@ function handleUpdate(value: unknown): void {
 */
 @media (width <= 768px) {
     .caomei-select-button {
+        max-width: 100%;
         flex-wrap: wrap;
         height: auto;
     }
 
     .caomei-select-button__item {
         flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
         min-height: var(--caomei-select-button-item-min-height, calc(var(--caomei-control-height-md) - 2px));
+
+        /* 超长选项在窄屏允许在段内折行，避免把根盒子撑宽而被裁剪 */
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }
 

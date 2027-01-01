@@ -336,6 +336,15 @@ const selectButtonOptions = [
 
 const segmentValue = ref<string>('created')
 
+const selectButtonLongOptions = [
+    { label: '按最近一次审核通过并同步到正式环境的发布时间排序（含手动回填）', value: 'reviewed' },
+    { label: '按浏览量排序', value: 'views' },
+]
+
+const segmentLongValue = ref<string>('reviewed')
+
+const narrowSlider = ref(40)
+
 const dialogFooterActions = [
     '取消此次发布操作',
     '仅保存为草稿',
@@ -1373,6 +1382,20 @@ function onDataTablePaginationPage(event: DataTablePageEvent): void {
                 :options="selectButtonOptions"
                 label="排序依据"
             />
+        </section>
+
+        <section id="wrap-select-button-long" class="fixture__case">
+            <CaomeiSelectButton
+                v-model="segmentLongValue"
+                :options="selectButtonLongOptions"
+                label="长选项排序依据"
+            />
+        </section>
+
+        <section id="wrap-slider-narrow" class="fixture__case">
+            <div class="fixture__narrow-slider">
+                <CaomeiSlider v-model="narrowSlider" label="极窄容器滑块" />
+            </div>
         </section>
 
         <section id="wrap-dialog-footer" class="fixture__case">
@@ -5476,6 +5499,13 @@ function onDataTablePaginationPage(event: DataTablePageEvent): void {
 */
 .fixture__case {
     box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* 极窄容器滑块：容器宽 100px 小于滑块默认最小宽 120px，用于验证组件侧收敛（不靠容器凑宽） */
+.fixture__narrow-slider {
+    box-sizing: border-box;
+    width: 100px;
     max-width: 100%;
 }
 

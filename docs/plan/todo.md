@@ -13,7 +13,7 @@
 | M1 移动端窄屏边界修复（B1） | 1 / 1 | 已闭环 | 见交付记录 | 见 RG 工件 | 1 → 1 |
 | M2 性能基线加固（C1） | 1 / 1 | 已闭环 | 见交付记录 | 见 RG 工件 | 1 → 1 |
 | M3 包体与按需加载审计（C2） | 1 / 1 | 已闭环 | 见交付记录 | 见 RG 工件 | 1 → 1 |
-| M4 极简模式 style 侵入审计（D1） | 0 / 1 | 未开始 | — | — | 1 → 0 |
+| M4 极简模式 style 侵入审计（D1） | 1 / 1 | 已闭环 | 见交付记录 | 见 RG 工件 | 1 → 1 |
 | M5 一线组件库对标矩阵刷新（E1） | 1 / 1 | 已闭环 | 见交付记录 | 见 RG 工件 | 1 → 1 |
 
 ## Phase 70 原子条目
@@ -23,11 +23,11 @@
 | M1-1 | M1 | B1 移动端窄屏边界修复（`SelectButton` 长选项 / `Slider` 极窄容器，复核高使用面组件） | 已交付 |
 | M2-1 | M2 | C1 性能基线加固（基线复测与探针口径评估，不先改阈值） | 已交付 |
 | M3-1 | M3 | C2 包体与按需加载审计（只读审计，不实施优化） | 已交付 |
-| M4-1 | M4 | D1 极简模式 style 侵入审计（只读审计 + 分类报告） | 未开始 |
+| M4-1 | M4 | D1 极简模式 style 侵入审计（只读审计 + 分类报告） | 已交付 |
 | M5-1 | M5 | E1 一线组件库对标矩阵刷新（只读，不做代码实现） | 已交付 |
 
 ## 未完成项指针
 
 > 未完成项与条件候选见 [Backlog](./backlog.md)，周期性治理见[长期任务](./recurring.md)，阶段规划依据见 [2027-01-01 下一阶段规划草案](./drafts/2027-01-01-next-stage-planning.md)；发布按[发布指南](../guide/release.md) §1 的强制授权规则执行；已完成阶段见[待办归档](./todo-archive.md)。
 >
-> 本阶段交付记录：[移动端窄屏边界修复](../design/governance/2027-01-02-phase70-m1-1-mobile-narrow.md)、[性能基线加固](../design/governance/2027-01-02-phase70-m2-1-perf-baseline.md)、[包体与按需加载审计](../design/governance/2027-01-02-phase70-m3-1-bundle-audit.md)、[一线库对标矩阵刷新](../design/governance/2027-01-02-phase70-m5-1-benchmark-matrix.md)。
+> 本阶段交付记录：[移动端窄屏边界修复](../design/governance/2027-01-02-phase70-m1-1-mobile-narrow.md)、[性能基线加固](../design/governance/2027-01-02-phase70-m2-1-perf-baseline.md)、[包体与按需加载审计](../design/governance/2027-01-02-phase70-m3-1-bundle-audit.md)、[极简模式 style 侵入审计](../design/governance/2027-01-02-phase70-m4-1-d1-minimal-style-audit.md)、[一线库对标矩阵刷新](../design/governance/2027-01-02-phase70-m5-1-benchmark-matrix.md)。

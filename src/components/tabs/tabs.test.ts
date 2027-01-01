@@ -175,13 +175,19 @@ describe('CaomeiTabs', () => {
         focusTab(wrapper, 0)
         await nextTick()
         await getTabs(wrapper)[0].trigger('keydown', { key: 'End' })
+        // Reka 2.13 起触发器用「本宏任务内已应答」标记抑制重复激活（复位依赖 setTimeout 宏任务），
+        // 两次键盘导航之间必须跨过该宏任务才是用户真实按键节奏，否则第二次按键的 focus 激活会被抑制
+        await new Promise((resolve) => setTimeout(resolve, 0))
         await flush()
         expect(getTabs(wrapper)[1].attributes('aria-selected')).toBe('true')
         expect(getTabs(wrapper)[2].attributes('aria-selected')).toBe('false')
+        expect(document.activeElement).toBe(getTabs(wrapper)[1].element)
 
         await getTabs(wrapper)[1].trigger('keydown', { key: 'Home' })
+        await new Promise((resolve) => setTimeout(resolve, 0))
         await flush()
         expect(getTabs(wrapper)[0].attributes('aria-selected')).toBe('true')
+        expect(document.activeElement).toBe(getTabs(wrapper)[0].element)
     })
 
     it('manual 模式下聚焦不激活，回车才激活', async () => {

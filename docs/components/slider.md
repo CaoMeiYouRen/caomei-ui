@@ -65,7 +65,7 @@
 | 变量 | 默认 | 说明 |
 |------|------|------|
 | `--caomei-slider-width` | `100%` | 水平滑块宽度 |
-| `--caomei-slider-min-width` | `120px` | 水平滑块最小宽度 |
+| `--caomei-slider-min-width` | `min(120px, 100%)` | 水平滑块最小宽度（极窄容器随容器收敛） |
 | `--caomei-slider-height` | `10rem` | 垂直滑块高度 |
 | `--caomei-slider-track-height` | `6px` | 轨道粗细 |
 | `--caomei-slider-track-radius` | `999px` | 轨道圆角 |
@@ -101,7 +101,7 @@
 
 ## 移动端适配
 
-- 320 / 390 / 768 三档 `width: 100%`，并带 `--caomei-slider-min-width`（默认 120px）下限——容器可用宽不足时轨道会撑出，请先保证容器宽度（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）。
+- 320 / 390 / 768 三档 `width: 100%`，`--caomei-slider-min-width` 默认 `min(120px, 100%)`：容器宽于 120px 时保留 120px 下限，容器窄于 120px 时随容器收敛，不再撑出（逐档读数见[移动端就绪矩阵](../guide/mobile-readiness.md)）；显式覆盖 `--caomei-slider-min-width` 时仍按覆盖值生效。
 - 滑柄视觉盒 18px，命中区经 `caomei-hit-target` 扩展到 ≥24×24（P1 已交付），触摸拖拽不受影响。
 - 触摸密度不改变滑柄与轨道尺寸（高度、轨道 6px、滑柄 18px 均为固定 token）；触摸可用性由 `caomei-hit-target` 提供的 ≥24×24 命中区保障。
 

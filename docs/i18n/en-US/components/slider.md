@@ -65,7 +65,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 | Variable | Default | Description |
 |------|------|------|
 | `--caomei-slider-width` | `100%` | Horizontal slider width |
-| `--caomei-slider-min-width` | `120px` | Horizontal slider minimum width |
+| `--caomei-slider-min-width` | `min(120px, 100%)` | Horizontal slider minimum width (shrinks in very narrow containers) |
 | `--caomei-slider-height` | `10rem` | Vertical slider height |
 | `--caomei-slider-track-height` | `6px` | Track thickness |
 | `--caomei-slider-track-radius` | `999px` | Track radius |
@@ -101,7 +101,7 @@ Styles are based on CSS variables and kept low-specificity for easy overriding:
 
 ## Mobile
 
-- At 320 / 390 / 768 the slider is `width: 100%` with a `--caomei-slider-min-width` floor (120px by default), so a narrower container makes the track overflow — keep the container wide enough (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)).
+- At 320 / 390 / 768 the slider is `width: 100%` with a `--caomei-slider-min-width` floor of `min(120px, 100%)` by default: containers wider than 120px keep the 120px floor, while containers narrower than 120px shrink with the container without overflowing (per-width readings in the [mobile readiness matrix](/en-US/guide/mobile-readiness)); an explicit `--caomei-slider-min-width` override still takes effect.
 - The thumb's visual box is 18px and its hit area extends to ≥24×24 via `caomei-hit-target` (delivered with P1), so touch dragging is unaffected.
 - Touch density changes neither the thumb nor the track size (the height, the 6px track and the 18px thumb are fixed tokens); touch usability comes from the ≥24×24 hit area provided by `caomei-hit-target`.
 

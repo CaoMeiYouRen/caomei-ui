@@ -88,9 +88,9 @@
 | `rich-text-editor` | Follows the container | Follows the container | Follows the container | No dedicated narrow-screen rule; width follows the container and overflow is the consumer’s to constrain | Layout measured at three widths; feel / real device not measured | No dedicated rule |
 | `row` | Breakpoint span/offset/order overrides | same (sm wins) | same (md tier) | Narrow tiers override wide ones | — | §3 #18 |
 | `select` | Panel = max(trigger, content) and ≤ available width | same | min-width = trigger width | Panel converges; options ellipsized | — | §3 #4 / #16 |
-| `select-button` | Options wrap, share the row, no vertical clipping | same as mobile | Wraps and shares the row (≤768) | Wrap + auto height; desktop one line of equal widths | Very long options still overflow at 320 | §3 #8 |
+| `select-button` | Options wrap and share the row; very long labels wrap inside the segment; no vertical clipping | same as mobile | Wraps and shares the row (≤768) | Wrap + auto height; desktop one line of equal widths | — | §3 #8 |
 | `skeleton` | Adapts to the container | same | same | Follows the container | — | §3 #15 |
-| `slider` | width:100%, 120px track floor | same | same | Follows the container | Track overflows under a 120px container | §3 #14 / #16 |
+| `slider` | width:100%, track floor `min(120px, 100%)` | same | same | Follows the container | Shrinks with very narrow containers without overflowing | §3 #14 / #16 |
 | `split-button` | Toolbar wraps; group scrolls horizontally | group scrolls (≤1024) | Toolbar wraps (<1024); group scrolls | Wrap or scroll, members never clipped | — | §3 #7 |
 | `splitter` | Root fills width/height; panels use `min-width: 0` + inner scrolling | same | same | Follows the container; panes compress by ratio and scroll internally | Readability at extreme widths depends on the minimum ratio | No dedicated rule |
 | `statistic` | Width follows the container; the value wraps via `overflow-wrap: anywhere` | same | same | Long values wrap instead of overflowing | — | §3 #15 |

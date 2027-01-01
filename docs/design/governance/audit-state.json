@@ -9,18 +9,18 @@
   "confirmedAt": "2026-12-05",
   "evidencePath": "docs/design/governance/",
   "lastSecurityAudit": {
-    "date": "2026-12-26",
+    "date": "2027-01-01",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-26-weekly-audit.md",
-    "revision": "9b381b1e672756e0d28cfd6bcebf2dc21126ff4f"
+    "record": "docs/design/governance/2027-01-01-weekly-audit.md",
+    "revision": "4e48e782a0834436be4f76635c9a571e308aa306"
   },
   "lastUiAudit": {
-    "date": "2026-12-26",
+    "date": "2027-01-01",
     "depth": "standard",
     "result": "pass",
-    "record": "docs/design/governance/2026-12-26-weekly-audit.md",
-    "revision": "9b381b1e672756e0d28cfd6bcebf2dc21126ff4f"
+    "record": "docs/design/governance/2027-01-01-weekly-audit.md",
+    "revision": "4e48e782a0834436be4f76635c9a571e308aa306"
   },
   "lastReleaseUiAudit": {
     "date": "2026-12-26",
@@ -30,7 +30,7 @@
     "revision": "ff7324cecdd9b1158f0d96a4b1300e42074f284b"
   },
   "lastDeepAudit": "2026-12-05",
-  "nextAudit": "2027-01-01",
+  "nextAudit": "2027-01-08",
   "findings": {
     "blockers": [
       {
@@ -104,6 +104,13 @@
         "fixRecord": "docs/design/governance/2026-12-18-weekly-audit.md",
         "verifiedIn": "6fd6f56a",
         "verifyRecord": "docs/design/governance/2026-12-18-weekly-audit.md"
+      },
+      {
+        "id": "SEC-W01",
+        "status": "open",
+        "releaseBlocking": false,
+        "record": "docs/design/governance/2027-01-01-weekly-audit.md",
+        "detail": "Dependabot #100（GHSA-ph72-6qx5-m2gq，medium）与 #103（GHSA-w4g8-mp59-hhc3，low）：开发作用域 glob@14.0.9，修复版 15.0.5 / 15.0.14；三条传递链均为 dev（@lint-md/cli、@vue/test-utils→js-beautify、nuxt→nitropack→@vercel/nft）"
       }
     ]
   }

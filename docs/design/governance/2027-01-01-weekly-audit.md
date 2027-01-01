@@ -11,8 +11,8 @@
 
 ## 2. 范围与基线
 
-- **基线**：上次周审计 `2026-12-26`（revision `9b381b1e672756e0d28cfd6bcebf2dc21126ff4f`）→ 本轮 `4e48e782a0834436be4f76635c9a571e308aa306`；`git log HEAD..@{u}` = 0（已同步 `origin/master`），工作区干净。
-- **变更统计**：`git log --since=2026-12-26 --oneline` = 26 条（含上次审计基线之前同日提交），加 `-- src docs .github` 过滤 = 14 条；审计基线区间 `git log --oneline 9b381b1e..HEAD` = **22 条提交**，`git diff --stat 9b381b1e..HEAD` = **43 文件 / +1563 −466**，其中 `src` + `docs` + `.github` = **35 文件**。
+- **基线**：上次周审计 `2026-12-26`（revision `9b381b1e672756e0d28cfd6bcebf2dc21126ff4f`）→ 本轮 `4e48e782a0834436be4f76635c9a571e308aa306`；基线 `4e48e782` 与上游同步（领先计数 0），工作区干净。
+- **变更统计**：`git log --since=2026-12-26T00:00:00+08:00 --oneline 4e48e782` = 26 条（含上次审计基线之前同日提交），加 `-- src docs .github` 过滤 = 14 条；审计基线区间 `git log --oneline 9b381b1e..4e48e782` = **22 条提交**，`git diff --stat 9b381b1e..4e48e782` = **43 文件 / +1563 −466**，其中 `src` + `docs` + `.github` = **35 文件**。
 - **变更面**：
   - `src/`（5 文件 / 2 提交）：`components/form/form-item.vue`（`resolveControl()` 遍历候选并跳过 `aria-hidden="true"` / `hidden` / `inert` 自身或祖先，`c5116bc1`）、`components/form/types.ts`（`labelFocus` JSDoc 同步）、`components/form/form-item-label-focus.test.ts`（新增）、`components/select/select.required.test.ts`（新增 FormItem + Select 组合用例）、`components/tabs/tabs.test.ts`（reka-ui 2.13 触发器宏任务级应答去重，补跨宏任务等待与焦点断言，`4e48e782`）。
   - 依赖：运行时 `reka-ui` 2.12.0 → **2.13.1**、`@tanstack/vue-table` 9.3.4 → 9.3.8、`@lucide/vue`（lockfile 解析）1.94.0 → 1.96.0（manifest 范围 `^1.48.0` 未变）；开发作用域 `vite` 8.4.5 → 8.4.6、`stylelint` 18.2.0 → 18.3.0、`unplugin-vue` 8.0.1 → 8.1.0、`vue-component-meta` 3.4.4 → 3.4.5、`commitizen` 6.1.0 → 6.1.1、`stylelint-config-cmyr` 1.1.0 → 1.1.1；`pnpm-workspace.yaml` overrides：`ws@^8` → `^8.23.4`、`js-yaml` → `4.3.3`（`bd7a401f`），以及本周早前 `node-forge` → `^1.5.0`、`tar@^7` → `^8.2.2`、`minimatch@>=11.0.0 <11.0.25` → `^11.0.25`。

@@ -1,6 +1,6 @@
 # Tree
 
-Display hierarchical data as an expandable structure with single / multiple selection, per-node disabled state and keyboard navigation. It wraps Reka UI's `TreeRoot` / `TreeItem` (**Alpha primitives**; this library pins `reka-ui@2.11.0` and ships regression tests for the wrapping surface).
+Display hierarchical data as an expandable structure with single / multiple selection, per-node disabled state and keyboard navigation. It wraps Reka UI's `TreeRoot` / `TreeItem` (**Alpha primitives**; this library pins `reka-ui@2.13.1` and ships regression tests for the wrapping surface).
 
 ## Basic usage
 

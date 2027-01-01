@@ -7,7 +7,9 @@ overrides:
   brace-expansion@^2: ^2.1.7
   brace-expansion@^5: ^5.0.7
   ajv@^6: ^6.14.0
-  js-yaml: 4.3.2
+  # GHSA-2xrw-5p2q-h55j（high）：js-yaml 的不可控资源消耗（Dependabot #97）；4.x 线 >= 4.0.0 < 4.3.3 修复版 4.3.3，3.x 线 < 3.15.3 修复版 3.15.3
+  # 传递链 cosmiconfig 9（^4）与 cosmiconfig 10（^5）等 linter / 发布工具依赖；沿用无作用域 key 统一钉到 4.3.3，不引入 5.x，当前无 3.x 请求方
+  js-yaml: 4.3.3
   # GHSA-gfr2-rv44-r23c（high）/ GHSA-vfgh-jcmw-g37q（low）：markdown-it < 14.3.3 的二次复杂度拒绝服务
   # 传递链 md-editor-v3（富文本可选 peer）→ markdown-it；属运行时作用域，须保持清零
   markdown-it@<14.3.3: 14.3.3
@@ -56,8 +58,11 @@ overrides:
   # GHSA-4fq2-59rh-c7cw（medium）：tar >= 8.0.0 <= 8.1.8 的符号链接逃逸（Dependabot #95，开发作用域）；首个修复版 8.1.9，取 8.2 线最新稳定范围以覆盖后续 8.x patch
   # 传递链 nuxt 4.7.0 → nitropack → @vercel/nft → @mapbox/node-pre-gyp；上游尚未发布 7.x 修复版，覆盖到 8.2.x
   tar@^7: ^8.2.2
-  # GHSA-37g9-w4hg-h9qr（high）：ws >=8.0.0 <8.23.0（dev 链 happy-dom / nuxt devtools），修复版 8.23.0
-  ws@^8: ^8.23.0
+  # GHSA-37g9-w4hg-h9qr（high）：ws 自动 pong 响应无界内存耗尽（dev 链 happy-dom / nuxt devtools）；8.x 线 < 8.23.0 修复版 8.23.0
+  # GHSA-w7p6-25gg-jppr（high）：ws 帧解析未捕获 TypeError 的 DoS（Dependabot #99）；8.x 线 < 8.23.2 修复版 8.23.2，5 / 6 / 7 线修复版 5.2.9 / 6.2.8 / 7.5.15
+  # GHSA-25qv-j4h4-x525（high）：ws 帧解析阻塞事件循环的 DoS（Dependabot #101）；8.x 线 < 8.23.4 修复版 8.23.4，5 / 6 / 7 线修复版 5.2.10 / 6.2.9 / 7.5.16
+  # 5 / 6 / 7 线当前无请求方，不设跨大版本 selector，由每日安全告警兜底
+  ws@^8: ^8.23.4
   # GHSA-ghv9-86vm-4v8m（critical）：cross-spawn 7.0.x 在 Windows 上生成批处理时存在命令注入（修复版 7.1.0）。
   # 传递链 cross-env 10.1.0 / eslint 10.16.0 及插件链、execa 8.0.1 / 9.6.1，均为开发作用域，取 7.x 最新修复版
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2

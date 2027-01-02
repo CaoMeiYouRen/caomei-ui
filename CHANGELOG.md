@@ -1,5 +1,27 @@
 # caomei-ui
 
+## 1.9.2 主要改动
+
+- **FormItem 标签点击聚焦可见控件**：点击标签时跳过 `aria-hidden` / `hidden` / `inert` 的隐藏控件（如 `Select` 必填场景的隐藏原生 `select`），聚焦实际可见控件并同步焦点可见样式（对应 `caomei-auth` UI-OBS-01）。
+- **移动端窄屏边界修复**：`SelectButton` 在 ≤768 档超长选项标签改在段内折行，不再撑宽根盒子或引起页面横向溢出；`Slider` 在极窄容器下轨道最小宽收敛为 `min(120px, 100%)`，消除 320 档横向溢出；桌面 >768 保持原样。
+- **依赖与供应链**：运行时 `reka-ui` 2.13.1、`@tanstack/vue-table` 9.3.8、`@lucide/vue` 1.96.0（lockfile 解析）；安全 override 上修 `ws` ^8.23.4、`js-yaml` 4.3.3、`minimatch` ^11.0.25、`tar` ^8.2.2、`node-forge` ^1.5.0；开发依赖小幅升级（`vite` 8.4.6、`stylelint` 18.3.0、`vue-component-meta` 3.4.5、`unplugin-vue` 8.1.0 等）。
+- **文档与治理**：移动端就绪文档与 `SelectButton`·`Slider`·`Form`·`Tree` 组件页及对应英文版本同步；响应式设计文档（`docs/design/responsive.md`，无独立英文版）同步更新；Phase 69 归档、2027-01-01 周审计与 Phase 70 交付记录（B1 窄屏边界、C1 内部性能探针校准与基线记录（非运行时性能改动）、C2 包体审计、D1 极简样式审计、E1 一线库对标刷新）。
+
+## 升级注意
+
+- 无公共 props / events / slots / CSS 变量 / 类名变更，无 BREAKING；`FormItem` 标签聚焦为行为修复，`SelectButton` / `Slider` 改动仅作用于窄屏 / 极窄容器，桌面视觉基线未重采。
+- 运行时依赖 `reka-ui` 2.13.1、`@tanstack/vue-table` 9.3.8 与 `@lucide/vue` 1.96.0 随本版上版，请重新安装依赖并复核下游 `typecheck` / `build`（发布后由 Downstream Compat 自动 dispatch 复验）。
+- 完整口径与升级说明见[发布指南](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/guide/release.md) §10。
+
+## [1.9.2](https://github.com/CaoMeiYouRen/caomei-ui/compare/v1.9.1...v1.9.2) (2027-01-02)
+
+
+### 🐛 Bug 修复
+
+* **form:** 标签点击跳过隐藏控件聚焦可见控件 ([c5116bc](https://github.com/CaoMeiYouRen/caomei-ui/commit/c5116bc))
+* **perf:** 校准性能基线并加固移动端探针 ([05ed0cb](https://github.com/CaoMeiYouRen/caomei-ui/commit/05ed0cb))
+* **ui:** 修复移动端窄屏边界（SelectButton 长标签 / Slider 极窄容器） ([37da3be](https://github.com/CaoMeiYouRen/caomei-ui/commit/37da3be))
+
 ## 1.9.1 主要改动
 
 - **DataTable 分页回写修复**：非受控分页切换每页条数时，父级 `v-model:rows` 同值回写不再二次触发 `page` 事件；外部 `rows` / `totalRecords` 变化语义保持。

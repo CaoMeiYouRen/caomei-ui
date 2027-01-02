@@ -252,7 +252,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## @lucide/vue@1.94.0
+## @lucide/vue@1.96.0
 
 License: ISC
 Copyright: 2026 Lucide Icons and Contributors
@@ -330,7 +330,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## @tanstack/vue-table@9.3.4
+## @tanstack/vue-table@9.3.8
 
 License: MIT
 Copyright: 2016 Tanner Linsley
@@ -726,7 +726,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## reka-ui@2.12.0
+## reka-ui@2.13.1
 
 License: MIT
 Copyright: 2023 UnoVue <https://github.com/unovue>

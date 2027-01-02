@@ -23,6 +23,8 @@
 - **摘要不写遗留规模的手写计数（任何量词）**：遗留规模随修复动作增长，手写数字会在同一轮内被自己的修复动作推翻（Phase 34 M1-3 多轮因此被 Review Gate 否决）；改为列出完整编号集合（含承接项；连续时可用区间），并指向记录内的遗留编号清单（章节号以各记录实际结构为准）。该规则自 2026-11-15 起适用于**新建与整条改写**的条目，存量摘要按快照保留。
 
 ## 当前条目
+- [2027-01-02-release-readiness.md](./2027-01-02-release-readiness.md)：**1.9.2 发布预备检查**。盘点较高优先级未实现需求（B2 / C2 / D1 残余 / 可选 API / Compat 实施 / 条件项 / 月度 deep 审计 / SEC-W01 / 下游反馈项），结论无发布阻塞；预期版本 `1.9.2`（patch），门禁与最终 HEAD Weekly Regression 通过；未发布，待用户授权与确认，详见记录 §2 / §4 / §7。
+- [2027-01-02-release-ui-audit.md](./2027-01-02-release-ui-audit.md)：**1.9.2 候选发版前 UI 审计（standard）**。覆盖表单 / Select / SelectButton / Slider / Tabs 页真实 Chromium 矩阵与 axe、视觉回归、Form E2E 与消费方可见面差分；结论 Pass，`lastReleaseUiAudit` 更新为 2027-01-02 / `6b44abe3`，边界见记录 §5。
 - [2027-01-02-phase70-m4-1-d1-minimal-style-audit.md](./2027-01-02-phase70-m4-1-d1-minimal-style-audit.md)：**Phase 70 M4-1（D1）极简模式 style 侵入审计**。静态盘点组件与全局样式并给出 F / V / H / X 粗分，记录 7 家下游覆盖原始计数与真实浏览器 `minimal` 抽样；只读审计，不改默认 minimal / 代码 / 下游，逐行下游归类留待另批。
 - [2027-01-02-phase70-m3-1-bundle-audit.md](./2027-01-02-phase70-m3-1-bundle-audit.md)：**Phase 70 M3-1（C2）包体与按需加载审计**。只读核对整库 gzip、贡献 Top、CSS 重复组、导出面与既有树摇 / resolver 守卫，列出优化候选与未覆盖边界；不改构建 / 依赖 / 导出 / 组件代码。
 - [2027-01-02-phase70-m5-1-benchmark-matrix.md](./2027-01-02-phase70-m5-1-benchmark-matrix.md)：**Phase 70 M5-1（E1）一线组件库差距矩阵刷新**。刷新 5 个 Vue 一线库版本与 15 维矩阵，覆盖对账与未逐条取证边界见记录 §2 / §5；补充 Phase 66 M3 核心行为与 7 家下游使用面的差距 / 收益 / 风险清单；只读、不做代码实现。

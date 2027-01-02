@@ -6,6 +6,7 @@
 
 ## 版本
 
+- [1.9.2](./1.9.2)：`FormItem` 标签点击聚焦可见控件与 `SelectButton` / `Slider` 窄屏边界修复、`reka-ui` 2.13.1 / `@tanstack/vue-table` 9.3.8 / `@lucide/vue` 1.96.0 依赖与安全 override 更新、移动端与组件文档同步（无 BREAKING）。
 - [1.9.1](./1.9.1)：DataTable 分页回写去重与 Button reduced-motion 加载指示修复、下游兼容矩阵扩面、样式 / 迁移 recipe 文档与工具链依赖更新（Node engines 收紧 `^22.13.0 || >=24`；无 BREAKING）。
 - [1.9.0](./1.9.0)：`Select` / `AutoComplete` 必填语义、`Dialog` 最大化与 17 语文案、`registerLocale` 运行期响应、MultiSelect 宽度上限修复、`--caomei-z-global`、DataTable `tableStyle`、Rating 半星 24px 目标，以及 Vuetify / PrimeVue 迁移文档（[升级指南](./1.9.0-upgrade)）。
 - [1.8.0](./1.8.0)：浮层默认堆栈（自动分层，`zIndex` 降为高级覆盖）、`Collapsible` 内建指示箭头、`VirtualList` 分组与粘性组头、`ActionSheet` 多档高度、`Picker` 有界自动可见行数（3–7 行 + `minVisibleCount` / `maxVisibleCount`）、`InputNumber` 步进按钮宽度动态与数值区变化、`TimePicker` wheel 字段宽度对齐、中性焦点表达、`TreeVirtualizer` 条目 `li`→`div` 与 `disabled` 语义、`Descriptions` 窄容器退纵向、`Cascader` 面板收缩与列宽变量、24px 命中区与列表标记修复，以及 `Button` / `Input` / `Select` / `Card` / `Form` 样式钩子（[升级指南](./1.8.0-upgrade)）。
